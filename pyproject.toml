@@ -1,0 +1,19 @@
+[project]
+name = "yugioh-tools"
+version = "0.1.0"
+description = "Source-linked competitive deck field guides"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.10,<3", "openpyxl>=3.1,<4", "UnityPy>=1.20,<2", "Pillow>=11,<13"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.17.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

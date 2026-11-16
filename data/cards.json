@@ -1,0 +1,1449 @@
+[
+  {
+    "id": 1122030,
+    "name": "Artmage Vandalism -Assault-",
+    "text": "When this card is activated: You can add 1 \"Medius the Pure\" from your Deck to your hand. You can target 1 face-up monster you control; if that face-up monster would be used as Fusion Material this turn, it can be treated as an \"Artmage\" monster. You can only use this effect of \"Artmage Vandalism -Assault-\" once per turn. If \"Artmage Academic Arcane Arts Acropolis\" you control would be destroyed by card effect, you can send this card you control to the GY instead. You can only activate 1 \"Artmage Vandalism -Assault-\" per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/1122030.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 2729965,
+    "name": "Hey, Space Trunade!",
+    "text": "Return up to 2 cards from the field to the hand, then each player places cards from their hand on the bottom of their Deck, in any order, equal to the number returned to their hand. You can only activate 1 \"Hey, Space Trunade!\" per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/2729965.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 4063756,
+    "name": "Mediclius the Extraordinary Power Patron",
+    "text": "2+ monsters, including a Fusion, Synchro, Xyz, or Link Monster\nGains these effects based on the number of monsters it points to.\n● 1+: Once per turn, during your Main Phase: You can negate the effects of all face-up monsters your opponent currently controls, also until the end of this turn, their ATK become halved.\n● 2+: Unaffected by your opponent's activated effects.\n● 3: Once per opponent's turn (Quick Effect): You can banish this card, also all cards your opponent controls.",
+    "alias_of": null,
+    "aliases": [
+      "mediclius"
+    ],
+    "card_type": "Monster",
+    "attribute": "WATER",
+    "level": 3,
+    "art": "/generated/art/4063756.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 5559570,
+    "name": "Elfnote June Pride",
+    "text": "1 Tuner + 1 non-Tuner Spellcaster monster\nWhile this card is in the center Main Monster Zone, neither player can declare attacks, except with monsters in their center Main Monster Zones. During the Main Phase, if this card is in the center Main Monster Zone (Quick Effect): You can return this card to the Extra Deck, and if you do, Special Summon up to 1 \"Elfnote\" monster each from your hand, Deck, and GY. You can only use this effect of \"Elfnote June Pride\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "june"
+    ],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 10,
+    "art": "/generated/art/5559570.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 5914858,
+    "name": "Junora the Power Patron of Tuning",
+    "text": "1 Tuner + 2 non-Tuners\nFor this card's Synchro Summon, you can treat 1 monster in your center Main Monster Zone as a Tuner. If this card is Synchro Summoned: You can negate the effects of all face-up cards your opponent controls. (Quick Effect): You can activate this effect; monsters your opponent controls in the same column as the \"Elfnote\" monster(s) you control cannot be used as material for a Fusion, Synchro, Xyz, or Link Summon, until the end of this turn. You can only use this effect of \"Junora the Power Patron of Tuning\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 10,
+    "art": "/generated/art/5914858.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 8165596,
+    "name": "Number 90: Galaxy-Eyes Photon Lord",
+    "text": "2 Level 8 monsters\nIf this card has a \"Photon\" card as material, it cannot be destroyed by card effects. You can only use each of the following effects of \"Number 90: Galaxy-Eyes Photon Lord\" once per turn.\n● When an opponent's monster activates its effect (Quick Effect): You can detach 1 material from this card; negate that monster's effect, and if the detached material was a \"Galaxy\" card, destroy that card.\n● During your opponent's turn (Quick Effect): You can take 1 \"Photon\" or \"Galaxy\" card from your Deck, and either add it to your hand or attach it to this card as material.",
+    "alias_of": null,
+    "aliases": [
+      "photon"
+    ],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 8,
+    "art": "/generated/art/8165596.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 8264361,
+    "name": "Dharc the Dark Charmer, Gloomy",
+    "text": "2 monsters, including a DARK monster\n(This card is always treated as a \"Familiar-Possessed\" card.)\nYou can target 1 DARK monster in your opponent's GY; Special Summon it to your zone this card points to. If this Link Summoned card is destroyed by battle, or is destroyed by an opponent's card effect while in its owner's Monster Zone: You can add 1 DARK monster with 1500 or less DEF from your Deck to your hand. You can only use each effect of \"Dharc the Dark Charmer, Gloomy\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "dharc"
+    ],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 2,
+    "art": "/generated/art/8264361.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 9464441,
+    "name": "Adamancipator Risen - Dragite",
+    "text": "1 Tuner + 1+ non-Tuner monsters\nDuring your Main Phase: You can excavate the top 5 cards of your Deck, and if you do, you can return cards your opponent controls to the hand, up to the number of excavated Rock monsters, also place the excavated cards on the bottom of your Deck in any order. When your opponent activates a Spell/Trap Card or effect, while a WATER monster is in your GY (Quick Effect): You can negate the activation, and if you do, destroy it. You can only use each effect of \"Adamancipator Risen - Dragite\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WATER",
+    "level": 8,
+    "art": "/generated/art/9464441.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 9742784,
+    "name": "Jet Synchron",
+    "text": "If this card is sent to the GY as Synchro Material: You can add 1 \"Junk\" monster from your Deck to your hand. If this card is in your GY: You can send 1 card from your hand to the GY; Special Summon this card, but banish it when it leaves the field. You can only use 1 \"Jet Synchron\" effect per turn, and only once that turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 1,
+    "art": "/generated/art/9742784.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 9763474,
+    "name": "Haggard Lizardose",
+    "text": "2 monsters with different names\nYou can banish 1 monster from your face-up field or GY with 2000 or less ATK, then target 1 face-up monster on the field; make its ATK become equal to the original ATK of the monster banished to activate this effect (until the end of this turn), then if you banished a monster that was originally Reptile, draw 1 card. You can only use this effect of \"Haggard Lizardose\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WATER",
+    "level": 2,
+    "art": "/generated/art/9763474.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 10045474,
+    "name": "Infinite Impermanence",
+    "text": "Target 1 face-up monster your opponent controls; negate its effects (until the end of this turn), then if this card was Set before activation and is on the field at resolution, for the rest of this turn all other Spell/Trap effects in this column are negated. If you control no cards, you can activate this card from your hand.",
+    "alias_of": null,
+    "aliases": [
+      "imperm"
+    ],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/10045474.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 10266279,
+    "name": "Junoldo the Shadespirit Power Patron",
+    "text": "P\nIf a \"Power Patron\" or \"Elfnote\" monster(s) is Special Summoned to your field, while this card is in your Pendulum Zone (except during the Damage Step): You can destroy this card, and if you do, draw 2 cards, then discard 1 card. You can only use this effect of \"Junoldo the Shadespirit Power Patron\" once per turn.\nE\n(This card is always treated as an \"Elfnote\" card.)\nYou can banish the top 3 cards of your Deck, face-down; destroy this card, and if you do, Special Summon 1 \"Junora the Power Patron of Tuning\" from your Extra Deck (this is treated as a Synchro Summon). If this card is added to your Extra Deck face-up: You can add 1 \"Power Patron\" or \"Elfnote\" card from your face-up Extra Deck or GY to your hand, except \"Junoldo the Shadespirit Power Patron\". You can only use each effect of \"Junoldo the Shadespirit Power Patron\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "junoldo"
+    ],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 10,
+    "art": "/generated/art/10266279.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 12375297,
+    "name": "Elfnote Power Patron",
+    "text": "You cannot Special Summon from the Extra Deck, except Synchro Monsters. You can only use each of the following effects of \"Elfnote Power Patron\" once per turn. During the Main Phase (Quick Effect): You can target 1 monster in your center Main Monster Zone; increase its Level by 3 (until the end of this turn), then immediately after this effect resolves, you can Synchro Summon 1 \"Elfnote\" Synchro Monster or 1 \"Junora the Power Patron of Tuning\". If this card is sent to the GY as Synchro Material: You can add 1 \"Elfnote\" card from your Deck to your hand.",
+    "alias_of": null,
+    "aliases": [
+      "peacock"
+    ],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 1,
+    "art": "/generated/art/12375297.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 13597785,
+    "name": "Elfnote Lucina",
+    "text": "You can Special Summon this card (from your hand) to your center Main Monster Zone. You can only Special Summon \"Elfnote Lucina\" once per turn this way. You can only use each of the following effects of \"Elfnote Lucina\" once per turn. During your Main Phase: You can add 1 \"Elfnote\" monster from your Deck to your hand, except \"Elfnote Lucina\". During your opponent's turn (Quick Effect): You can switch the locations of this card in your Main Monster Zone and the monster in your center Main Monster Zone, then you can return 1 Level 6 or lower monster your opponent controls to the hand.",
+    "alias_of": null,
+    "aliases": [
+      "lucina"
+    ],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 6,
+    "art": "/generated/art/13597785.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 14558127,
+    "name": "Ash Blossom & Joyous Spring",
+    "text": "When a card or effect is activated that includes any of these effects (Quick Effect): You can discard this card; negate that effect.\n● Add a card from the Deck to the hand.\n● Special Summon from the Deck.\n● Send a card from the Deck to the GY.\nYou can only use this effect of \"Ash Blossom & Joyous Spring\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "ash"
+    ],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 3,
+    "art": "/generated/art/14558127.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 14883228,
+    "name": "Typhoon",
+    "text": "Target 1 face-up Spell/Trap on the field; destroy it. If your opponent controls 2 or more Spells/Traps and you control no Spells/Traps, you can activate this card from your hand.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/14883228.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 14965712,
+    "name": "Kuriboh - Multiply!",
+    "text": "When your opponent activates a monster effect, or an opponent's monster declares an attack (Quick Effect): You can Special Summon this card from your hand. You can only use this effect of \"Kuriboh - Multiply!\" once per turn. Once per turn, when your opponent activates a monster effect on the field, or during damage calculation when an opponent's monster attacks (Quick Effect): You can add to your hand or Special Summon, from your Deck or GY, 1 \"Dark Magician\" or 1 monster with 300 ATK/200 DEF, then you can change that opponent's monster's ATK to 0.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 1,
+    "art": "/generated/art/14965712.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 17473466,
+    "name": "Nervedo the Shadebeast Power Patron",
+    "text": "P\nYou can negate a monster effect activated by your opponent in response to the activation of a \"Power Patron\" or \"Artmage\" monster effect, then destroy this card. You can only use this effect of \"Nervedo the Shadebeast Power Patron\" once per turn.\nE\n(This card is always treated as an \"Artmage\" card.)\nYou can banish the top 3 cards of your Deck, face-down; destroy this card, and if you do, Special Summon 1 \"Nerva the Power Patron of Creation\" from your Extra Deck (this is treated as a Fusion Summon). If this card is added to your Extra Deck face-up: You can Special Summon 1 \"Power Patron\" or \"Artmage\" monster from your Deck or face-up Extra Deck, except \"Nervedo the Shadebeast Power Patron\". You can only use each effect of \"Nervedo the Shadebeast Power Patron\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "nervedo"
+    ],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 10,
+    "art": "/generated/art/17473466.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 18144506,
+    "name": "Harpie's Feather Duster",
+    "text": "Destroy all Spells and Traps your opponent controls.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/18144506.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 22125101,
+    "name": "Beyond the Pendulum",
+    "text": "2 Effect Monsters, including a Pendulum Monster\nIf this card is Link Summoned in the Extra Monster Zone: You can pay 1200 LP; add 1 Pendulum Monster from your Deck to your hand, but for the rest of this turn, unless you Pendulum Summon after this effect resolves, you cannot activate monster effects, and the effects of any cards in your Pendulum Zones are negated. If 2 monsters with different original Levels are Pendulum Summoned at the same time to the zones this card points to: You can target 2 cards on the field; destroy them. You can only use this effect of \"Beyond the Pendulum\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 2,
+    "art": "/generated/art/22125101.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 22850702,
+    "name": "Chaos Angel",
+    "text": "1 Tuner + 1+ non-Tuner LIGHT or DARK monsters\nFor this card's Synchro Summon, you can treat 1 LIGHT or DARK monster you control as a Tuner. If this card is Special Summoned: You can target 1 card on the field; banish it. This card gains these effects based on the original Attributes of materials used for its Synchro Summon.\n● LIGHT: Synchro Monsters you control are unaffected by monster effects activated by your opponent.\n● DARK: Monsters you control cannot be destroyed by battle.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 10,
+    "art": "/generated/art/22850702.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 23599634,
+    "name": "Artmage Pact -Awakening-",
+    "text": "Special Summon 1 \"Artmage\" monster or 1 \"Medius the Pure\" from your Deck, also for the rest of this turn, the activation of your cards and effects that include an effect that Fusion Summons a Fusion Monster cannot be negated, also your opponent cannot activate cards or effects when a monster is Fusion Summoned this way. You can banish this card from your GY, then target 1 \"Artmage\" monster you control; return that monster to the hand/Extra Deck, and if you do, destroy 1 card your opponent controls. You can only use 1 \"Artmage Pact -Awakening-\" effect per turn, and only once that turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/23599634.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 23829452,
+    "name": "Artmage Power Patron",
+    "text": "You cannot Special Summon from the Extra Deck, except Fusion Monsters. You can only use each of the following effects of \"Artmage Power Patron\" once per turn. During the Main Phase (Quick Effect): You can Fusion Summon 1 \"Artmage\" Fusion Monster or 1 \"Nerva the Power Patron of Creation\" from your Extra Deck, using this card you control and monsters from your hand or field. If this card is sent from the hand or field to the GY: You can add 1 \"Artmage\" Spell/Trap from your Deck to your hand, with a different name from the cards in your GY.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "EARTH",
+    "level": 1,
+    "art": "/generated/art/23829452.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 24092792,
+    "name": "Elfnotes: Rhapsodia of Madness",
+    "text": "While you control a monster in your center Main Monster Zone, your opponent's monsters cannot attack, except to attack that monster. You can send 1 monster from your hand or field to the GY, then target 1 \"Elfnote\" monster in your GY with a different original Attribute; Special Summon it, then if you control a Synchro Monster, you can negate the effects of 1 face-up card your opponent controls until the end of this turn. You can only use this effect of \"Elfnotes: Rhapsodia of Madness\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "trap"
+    ],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/24092792.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 24203749,
+    "name": "The Great Gallant Bandit",
+    "text": "You can Tribute Summon this card face-up by Tributing monsters in your hand and/or your opponent's field, while you control no monsters. You can only use each of the following effects of \"The Great Gallant Bandit\" once per turn. When your opponent activates a card effect in the hand, GY, or banishment, and you control this Normal Summoned/Set card (Quick Effect): You can negate that effect, and if you do, destroy that card. During the Battle Phase (Quick Effect): You can reveal your entire hand; change all monsters your opponent controls to Defense Position.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 10,
+    "art": "/generated/art/24203749.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 25661743,
+    "name": "Prohibited Power Patron Portal - Terminus",
+    "text": "Send 1 \"Power Patron\" monster from your Deck/Extra Deck to the GY, then you can add 1 DARK Fairy monster from your Deck to your hand, also you cannot declare attacks for the rest of this turn, except with \"Power Patron\" monsters. At the start of the Damage Step, if your \"Power Patron\" monster battles an opponent's monster: You can banish this card from your GY; banish (face-down) that opponent's monster. You can only use each effect of \"Prohibited Power Patron Portal - Terminus\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "terminus"
+    ],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/25661743.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 26237713,
+    "name": "Pendulum Treasure",
+    "text": "Add 1 Pendulum Monster from your Deck to your Extra Deck face-up. You can only activate 1 \"Pendulum Treasure\" per turn.",
+    "alias_of": null,
+    "aliases": [
+      "treasure"
+    ],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/26237713.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 27184601,
+    "name": "Artmage Diactorus",
+    "text": "\"Medius the Pure\" + 1 \"Artmage\" monster\nYou can target 1 monster on the field; change its battle position. When your opponent activates a card or effect on the field, if you have 3 or more different Monster Types on your field (Quick Effect): You can negate the activation, and if you do, destroy that card. If this Fusion Summoned card is destroyed: You can Special Summon 1 \"Medius the Pure\" from your hand, Deck, or banishment. You can only use each effect of \"Artmage Diactorus\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "diactorus"
+    ],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 8,
+    "art": "/generated/art/27184601.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 27204311,
+    "name": "Nibiru, the Primal Being",
+    "text": "During the Main Phase, if your opponent Normal or Special Summoned 5 or more monsters this turn (Quick Effect): You can Tribute as many face-up monsters on the field as possible, and if you do, Special Summon this card from your hand, then Special Summon 1 \"Primal Being Token\" (Rock/LIGHT/Level 11/ATK ?/DEF ?) to your opponent's field (this Token's ATK/DEF become the combined original ATK/DEF of the Tributed monsters). You can only use this effect of \"Nibiru, the Primal Being\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "nib"
+    ],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 11,
+    "art": "/generated/art/27204311.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 29301450,
+    "name": "S:P Little Knight",
+    "text": "2 Effect Monsters\nIf this card is Link Summoned using a Fusion, Synchro, Xyz, or Link Monster as material: You can target 1 card on the field or in either GY; banish it, also your monsters cannot attack directly this turn. When your opponent activates a card or effect (Quick Effect): You can target 2 face-up monsters on the field, including a monster you control; banish both until the End Phase. You can only use each effect of \"S:P Little Knight\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "sp"
+    ],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 2,
+    "art": "/generated/art/29301450.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 30983281,
+    "name": "Accel Synchro Stardust Dragon",
+    "text": "1 Tuner + 1+ non-Tuner monsters\nIf this card is Synchro Summoned: You can Special Summon 1 Level 2 or lower Tuner from your GY. During the Main Phase (Quick Effect): You can Tribute this card; Special Summon 1 \"Stardust Dragon\" from your Extra Deck (this is treated as a Synchro Summon), then, immediately after this effect resolves, Synchro Summon using monsters you control as material. For the rest of this turn, the monsters Synchro Summoned by this effect are unaffected by your opponent's activated effects. You can only use each effect of \"Accel Synchro Stardust Dragon\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "accel"
+    ],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 8,
+    "art": "/generated/art/30983281.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 31822037,
+    "name": "Purification Power Patron",
+    "text": "2 non-Link Monsters\nIf this card is Link Summoned, and you have a \"Power Patron\" monster in your GY: You can add 1 \"Theorealize\" card from your Deck to your hand. During the Main Phase, if you control another DARK Fairy monster, you can (Quick Effect): Immediately after this effect resolves, Link Summon 1 Link Monster using materials you control, including this card. You can only use each effect of \"Purification Power Patron\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "purification"
+    ],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 2,
+    "art": "/generated/art/31822037.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 33017964,
+    "name": "Illusion Gate",
+    "text": "Pay half your LP; destroy as many monsters your opponent controls as possible, then you can Special Summon 1 monster from your opponent's GY to your field, ignoring its Summoning conditions. You can only apply this effect of \"Illusion Gate\" once per Duel.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/33017964.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 33158448,
+    "name": "F.A. Dawn Dragster",
+    "text": "1 Tuner + 1+ non-Tuner monsters\nGains ATK equal to its Level x 300. If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent. Each time a \"F.A.\" Spell/Trap Card or effect is activated (even during the Damage Step): You can increase this card's Level by 1. Once per turn, when your opponent activates a Spell/Trap Card or effect (Quick Effect): You can reduce this card's Level by 2, and if you do, negate the activation, and if you do that, destroy that card.",
+    "alias_of": null,
+    "aliases": [
+      "dragster"
+    ],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 7,
+    "art": "/generated/art/33158448.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 34541940,
+    "name": "Artmage Finmel",
+    "text": "Your opponent cannot target Level 6 or lower \"Artmage\" monsters you control with card effects. You can only use each of the following effects of \"Artmage Finmel\" once per turn. If you control an \"Artmage\" card: You can Special Summon this card from your hand, then you can draw 1 card. During the Main Phase, if you have 3 or more different Monster Types on your field (Quick Effect): You can negate the effects of all face-up monsters your opponent currently controls, also until the end of this turn, their ATK's become halved.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 7,
+    "art": "/generated/art/34541940.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 35269904,
+    "name": "Triple Tactics Thrust",
+    "text": "If your opponent has activated a monster effect during this turn: Set 1 Normal Spell/Trap from your Deck, except \"Triple Tactics Thrust\", or if your opponent controls a monster, you can add it to your hand instead. That Set card cannot be activated this turn. You can only activate 1 \"Triple Tactics Thrust\" per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/35269904.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 36270527,
+    "name": "Ars Magna the Finite and the Infinite",
+    "text": "You can banish this card from your hand; add 1 non-Warrior \"Ars Magna\" monster from your Deck to your hand, also for the rest of this turn, the original ATK of all \"Power Patron\" Link Monsters you control become tripled. If a Fusion or Link Monster(s) is Special Summoned, while this card is banished (except during the Damage Step): You can Special Summon this card. If you control a \"Power Patron\" Link Monster: You can target 1 monster on the field; banish it. You can only use each effect of \"Ars Magna the Finite and the Infinite\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "earth"
+    ],
+    "card_type": "Monster",
+    "attribute": "EARTH",
+    "level": 8,
+    "art": "/generated/art/36270527.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 36709484,
+    "name": "Theorealize Past Lull",
+    "text": "If you control an \"Artmage\", \"DoomZ\", or \"Elfnote\" card: You can Special Summon 1 \"Medius the Pure\" from your hand or Deck. Your opponent cannot activate cards or effects when that monster is Special Summoned. You can banish this card from your GY, then target 1 Fusion, Synchro, or Xyz Monster in your GY; Special Summon it to your zone a Link Monster points to. You can only use 1 \"Theorealize Past Lull\" effect per turn, and only once that turn.",
+    "alias_of": null,
+    "aliases": [
+      "past"
+    ],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/36709484.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 37279096,
+    "name": "Ars Magna \"Citrinitas\"",
+    "text": "(This card is always treated as an \"Artmage\", \"DoomZ\", and \"Elfnote\" card.)\nWhile you control a \"Power Patron\" Link Monster, you can activate the effects of monsters you control with \"Ars Magna\" in their original names, as Quick Effects. Once, while this card is face-up on the field, during your Main Phase: You can add 1 \"Medius\" or \"Ars Magna\" monster from your Deck to your hand. You can only use this effect of \"Ars Magna \"Citrinitas\"\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "spell"
+    ],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/37279096.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 37675907,
+    "name": "Accel Synchron",
+    "text": "1 Tuner + 1+ non-Tuner monsters\nOnce per turn: You can send 1 \"Synchron\" monster from your Deck to the GY, then activate 1 of these effects;\n● Increase this card's Level by the Level of the sent monster.\n● Reduce this card's Level by the Level of the sent monster.\nDuring your opponent's Main Phase, you can (Quick Effect): Immediately after this effect resolves, Synchro Summon using this card you control. You can only Synchro Summon \"Accel Synchron\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 5,
+    "art": "/generated/art/37675907.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 37706769,
+    "name": "The Executor of the Underworld - Pluto",
+    "text": "1 Tuner + 1+ non-Tuner monsters\n(This card is always treated as a \"The Agent\" card.)\nOnce per turn: You can banish 1 monster from your GY, then target 1 Effect Monster on the field; change it to face-down Defense Position. This is a Quick Effect if \"The Sanctuary in the Sky\" is on the field or in either GY. You can banish this card from your GY; add 1 \"The Sanctuary in the Sky\" from your Deck or GY to your hand. You can only use this effect of \"The Executor of the Underworld - Pluto\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 5,
+    "art": "/generated/art/37706769.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 41420027,
+    "name": "Solemn Judgment",
+    "text": "When a monster(s) would be Summoned, OR a Spell/Trap Card is activated: Pay half your LP; negate the Summon or activation, and if you do, destroy that card.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/41420027.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 41739381,
+    "name": "Clockwork Knight",
+    "text": "1 non-Link Machine monster with 1000 or less original ATK\nIf this card is Link Summoned: You can send 1 face-up Continuous Spell you control to the GY; add 1 \"Clockwork Night\" from your Deck to your hand. You can target 1 Machine monster with 1000 or less ATK in your GY; Tribute 1 Machine monster, except this card, and if you do, Special Summon that targeted monster in Defense Position. You can only use each effect of \"Clockwork Knight\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "EARTH",
+    "level": 1,
+    "art": "/generated/art/41739381.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 42141493,
+    "name": "Mulcharmy Fuwalos",
+    "text": "If you control no cards (Quick Effect): You can discard this card; apply these effects this turn.\n● Each time your opponent Special Summons a monster(s) from the Deck and/or Extra Deck, immediately draw 1 card.\n● Once, during this End Phase, if the number of cards in your hand is more than the number of cards your opponent controls +6, you must randomly shuffle cards from your hand into the Deck so the number in your hand equals the number your opponent controls +6.\nYou can only activate 1 other \"Mulcharmy\" monster effect, the turn you activate this effect.",
+    "alias_of": null,
+    "aliases": [
+      "fuwalos"
+    ],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 4,
+    "art": "/generated/art/42141493.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 42302563,
+    "name": "Elfnote Seraphim Strelitzia",
+    "text": "1 Tuner + 1+ non-Tuners\nThis card's original ATK becomes 3000, while in the center Main Monster Zone. During the Main Phase (Quick Effect): You can Special Summon 1 Level 6 or lower \"Elfnote\" monster from your hand or GY, then you can reduce the Levels of all Level 4 or higher monsters on the field by 3 until the end of this turn, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters. You can only use this effect of \"Elfnote Seraphim Strelitzia\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "strelitzia"
+    ],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 7,
+    "art": "/generated/art/42302563.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 43871165,
+    "name": "Jupredo the Shademachine Power Patron",
+    "text": "P\nDuring your Main Phase: You can destroy this card and 1 \"Power Patron\" or \"DoomZ\" monster in your hand or face-up field, then you can destroy 1 card on the field. You can only use this effect of \"Jupredo the Shademachine Power Patron\" once per turn.\nE\n(This card is always treated as a \"DoomZ\" card.)\nYou can banish the top 3 cards of your Deck, face-down; destroy this card, and if you do, Special Summon 1 \"Jupiter the Power Patron of Destruction\" from your Extra Deck (this is treated as an Xyz Summon), then you can attach 1 card from your hand to it. If this card is added to your Extra Deck face-up: You can add 1 \"Power Patron\" or \"DoomZ\" Spell/Trap from your Deck to your hand. You can only use each effect of \"Jupredo the Shademachine Power Patron\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 10,
+    "art": "/generated/art/43871165.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 44654994,
+    "name": "Artmage Impasto -Recapture-",
+    "text": "If you control an \"Artmage\" monster, you can activate this card the turn it was Set. When your opponent activates a monster effect: You can banish 1 Fusion Monster you control (until the End Phase), and if you do, negate the activation, and if you do that, destroy that monster, then if you have 3 or more different Monster Types on your field, you can return all Spells/Traps your opponent controls to the hand. You can only activate 1 \"Artmage Impasto -Recapture-\" per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/44654994.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 45819647,
+    "name": "Selene, Queen of the Master Magicians",
+    "text": "2+ monsters, including a Spellcaster monster\nIf this card is Link Summoned: Place Spell Counters on this card, equal to the number of Spells on the field and in the GYs. While an \"Endymion\" card(s) is on the field, your opponent's monsters cannot target this card for attacks. Once per turn, during the Main Phase (Quick Effect): You can remove 3 Spell Counters from your field; Special Summon 1 Spellcaster monster from your hand or GY in Defense Position, to your zone this card points to.",
+    "alias_of": null,
+    "aliases": [
+      "selene"
+    ],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 3,
+    "art": "/generated/art/45819647.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 48130397,
+    "name": "Super Polymerization",
+    "text": "Discard 1 card; Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from either field. Neither player can activate cards or effects in response to this card's activation.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/48130397.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 48739627,
+    "name": "Theorealize",
+    "text": "Send 1 \"Medius the Pure\" from your Deck to the GY; look at the top card of your opponent's Deck, and place it on the top or bottom of the Deck. You can banish this card from your GY, then target 1 face-up monster you control and declare 1 Monster Type and 1 Attribute; that monster becomes that Type and Attribute, until the end of your opponent's turn. You can only use each effect of \"Theorealize\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "theorealize"
+    ],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/48739627.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 50954680,
+    "name": "Crystal Wing Synchro Dragon",
+    "text": "1 Tuner + 1+ non-Tuner Synchro Monsters\nOnce per turn, when another monster's effect is activated (Quick Effect): You can negate the activation, and if you do, destroy that monster, and if you do that, this card gains ATK equal to the destroyed monster's original ATK until the end of this turn. If this card battles an opponent's Level 5 or higher monster, during damage calculation: This card gains ATK equal to the current ATK of the opponent's monster it is battling during that damage calculation only.",
+    "alias_of": null,
+    "aliases": [
+      "crystal"
+    ],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 8,
+    "art": "/generated/art/50954680.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 51669847,
+    "name": "Plundered Power Patron Plane - Vidolia",
+    "text": "You can reveal 1 \"Power Patron\" monster in your Extra Deck; banish (face-down) 1 card from your hand, then add to your hand or Special Summon, 1 monster from your Deck that mentions that revealed monster's name (except in its once-per-turn restriction clause). You can only use this effect of \"Plundered Power Patron Plane - Vidolia\" once per turn. Monsters your opponent controls lose 100 ATK for each banished card. Your opponent cannot activate the effects of cards in the GY, while you control \"Nerva the Power Patron of Creation\", \"Jupiter the Power Patron of Destruction\", and \"Junora the Power Patron of Tuning\".",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/51669847.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 53589300,
+    "name": "Nerva the Power Patron of Creation",
+    "text": "3 \"Artmage\" monsters\nMust first be either Fusion Summoned, or Special Summoned (from your Extra Deck) in Defense Position by Tributing 3 monsters with different Types. You can only Special Summon \"Nerva the Power Patron of Creation(s)\" once per turn. While a card is in the Field Zone, this card cannot be destroyed by card effects. Once per turn, when you activate an \"Artmage\" monster's effect (Quick Effect): You can make the activated effect become \"Destroy all cards your opponent controls\".",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "EARTH",
+    "level": 10,
+    "art": "/generated/art/53589300.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 54757758,
+    "name": "Mudragon of the Swamp",
+    "text": "2 monsters with the same Attribute but different Types\nYour opponent cannot target this card, or monsters on the field with the same Attribute as this card, with card effects. Once per turn (Quick Effect): You can declare 1 Attribute; this card becomes that Attribute until the end of this turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WATER",
+    "level": 4,
+    "art": "/generated/art/54757758.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 56651978,
+    "name": "Elfnote Regina",
+    "text": "If this card is in your hand (Quick Effect): You can send 1 other \"Elfnote\" card from your hand or face-up field to the GY; Special Summon this card. If this card is Normal or Special Summoned to the center Main Monster Zone: You can Special Summon 1 \"Elfnote\" monster from your Deck, except \"Elfnote Regina\". If this card is sent to the GY as Synchro Material: You can add this card to your hand. You can only use each effect of \"Elfnote Regina\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "regina"
+    ],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 6,
+    "art": "/generated/art/56651978.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 56910167,
+    "name": "Superdreadnought Rail Cannon Gustav Max",
+    "text": "2 Level 10 monsters\nOnce per turn: You can detach 1 material from this card; inflict 2000 damage to your opponent.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "EARTH",
+    "level": 10,
+    "art": "/generated/art/56910167.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 59438930,
+    "name": "Ghost Ogre & Snow Rabbit",
+    "text": "When a monster on the field activates its effect, or when a Spell/Trap that is already face-up on the field activates its effect (Quick Effect): You can send this card from your hand or field to the GY; destroy that card on the field. You can only use this effect of \"Ghost Ogre & Snow Rabbit\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 3,
+    "art": "/generated/art/59438930.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 59581480,
+    "name": "Elfnote Tinia",
+    "text": "You can Special Summon this card (from your hand) to your center Main Monster Zone. You can only Special Summon \"Elfnote Tinia\" once per turn this way. You can only use each of the following effects of \"Elfnote Tinia\" once per turn. During your Main Phase: You can place 1 \"Elfnote\" Continuous Spell from your Deck face-up on your field. During your opponent's turn (Quick Effect): You can switch the locations of this card in your Main Monster Zone and the monster in your center Main Monster Zone, then you can banish (face-up) 1 random card from your opponent's hand, until the End Phase.",
+    "alias_of": null,
+    "aliases": [
+      "tinia"
+    ],
+    "card_type": "Monster",
+    "attribute": "WATER",
+    "level": 6,
+    "art": "/generated/art/59581480.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 60465049,
+    "name": "Psychic End Punisher",
+    "text": "1 Tuner + 1+ non-Tuner monsters\nWhile your LP are less than or equal to your opponent's, this Synchro Summoned card is unaffected by your opponent's activated effects. Once per turn: You can pay 1000 LP, then target 1 monster you control and 1 card your opponent controls; banish them. At the start of the Battle Phase: You can make this card gain ATK equal to the difference in your LP and your opponent's.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 11,
+    "art": "/generated/art/60465049.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 60946049,
+    "name": "Artmage Graflare",
+    "text": "The first time this card would be destroyed by battle each turn, it is not destroyed. You can only use each of the following effects of \"Artmage Graflare\" once per turn. If you control an \"Artmage\" card: You can Special Summon this card from your hand, then you can Set 1 \"Artmage\" Spell from your Deck. You can target 1 Spell/Trap your opponent controls; destroy it. This is a Quick Effect if you have 3 or more different Monster Types on your field.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 5,
+    "art": "/generated/art/60946049.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 61775475,
+    "name": "Arms of Genex Return Zero",
+    "text": "1 DARK Tuner + 1+ non-Tuner monsters\nWhen your opponent activates a monster effect (Quick Effect): You can banish 1 monster from your GY with the same Attribute; negate the activation, and if you do, destroy that monster. (You can only banish each Attribute once per turn to activate this effect of \"Arms of Genex Return Zero\".) Once per turn: You can target up to 6 of your \"Genex\" monsters with different Attributes that are banished and/or in your GY; shuffle them into the Deck, then you can destroy up to that many cards in the Spell & Trap Zones.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 10,
+    "art": "/generated/art/61775475.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 62368221,
+    "name": "Ars Magna the Corruption and the Purification",
+    "text": "You can banish this card from your hand; add 1 \"Ars Magna\" Spell/Trap from your Deck to your hand, also until the end of the next turn, the first three times each \"Power Patron\" Link Monster you control would be destroyed by battle, it is not destroyed. If an Xyz or Link Monster(s) is Special Summoned, while this card is banished (except during the Damage Step): You can Special Summon this card. You can target Spells/Traps on the field, up to the number of \"Power Patron\" Link Monsters you control; banish them. You can only use each effect of \"Ars Magna the Corruption and the Purification\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "wind"
+    ],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 8,
+    "art": "/generated/art/62368221.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 63767246,
+    "name": "Number 38: Hope Harbinger Dragon Titanic Galaxy",
+    "text": "2 Level 8 monsters\nOnce per turn, when a Spell Card or effect is activated on the field (Quick Effect): You can negate that effect, and if you do, attach that card to this card as material. When an opponent's monster declares an attack: You can detach 1 material from this card; change the attack target to this card and perform damage calculation. If another face-up Xyz Monster(s) you control is destroyed by battle or card effect: You can target 1 face-up Xyz Monster you control; it gains ATK equal to 1 of those destroyed monster's original ATK.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 8,
+    "art": "/generated/art/63767246.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 64491754,
+    "name": "Elfnotes: Welcome Home",
+    "text": "The monster in your center Main Monster Zone cannot be destroyed by card effects. You can send 1 monster from your hand or field to the GY; Special Summon 1 \"Elfnote\" monster with a different original Attribute from your Deck in Defense Position, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters. You can only use this effect of \"Elfnotes: Welcome Home\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "welcome"
+    ],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/64491754.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 66122213,
+    "name": "Infernal Strike Fighter",
+    "text": "1 Tuner + 1+ non-Tuners\nDuring Main Phase 2 (Quick Effect): You can destroy as many face-up monsters on the field as possible, and if you do, inflict damage to your opponent equal to the total original Levels of those destroyed monsters x 200. If this card is destroyed by battle or card effect: You can target 1 Level 5 or lower Machine monster in your GY; Special Summon it in Defense Position. You can only use each effect of \"Infernal Strike Fighter\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 7,
+    "art": "/generated/art/66122213.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 67750322,
+    "name": "Skull Meister",
+    "text": "When a card effect is activated in your opponent's GY (Quick Effect): You can send this card from your hand to the GY; negate that effect.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 4,
+    "art": "/generated/art/67750322.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 69946549,
+    "name": "Predaplant Dragostapelia",
+    "text": "1 Fusion Monster + 1 DARK monster\nOnce per turn (Quick Effect): You can target 1 face-up monster your opponent controls; place 1 Predator Counter on it, and if it is Level 2 or higher, it becomes Level 1 as long as it has a Predator Counter. Negate the activated effects of your opponent's monsters that have Predator Counters.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 8,
+    "art": "/generated/art/69946549.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 70488851,
+    "name": "Vidolium the Unstable Power Patron of Unity",
+    "text": "P\nYou can activate 1 of these effects;\n● Destroy this card, and if you do, Special Summon 1 \"Power Patron\" monster from your hand or GY.\n● Destroy this card, also for the rest of this turn, \"Power Patron\" monsters you control whose original Level is 12 gain 5000 ATK.\nYou can only use this effect of \"Vidolium the Unstable Power Patron of Unity\" once per turn.\nE\nCannot be Normal Summoned/Set. Must be Special Summoned (from your Extra Deck or GY) by returning 3 monsters (1 Fusion, 1 Synchro, and 1 Xyz) from your face-up field and/or GY to the Extra Deck. Unaffected by monster effects, except \"Power Patron\" monsters. If this card is added to your Extra Deck face-up: You can add 1 \"Power Patron\" card from your Deck to your hand. You can only use this effect of \"Vidolium the Unstable Power Patron of Unity\" once per turn. If this card is Special Summoned: Banish (face-down) all cards in the GYs.",
+    "alias_of": null,
+    "aliases": [
+      "vidolium"
+    ],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 12,
+    "art": "/generated/art/70488851.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 73580471,
+    "name": "Black Rose Dragon",
+    "text": "1 Tuner + 1+ non-Tuners\nWhen this card is Synchro Summoned: You can destroy all cards on the field. Once per turn: You can banish 1 Plant monster from your GY, then target 1 Defense Position monster your opponent controls; change that target to face-up Attack Position, and if you do, its ATK becomes 0 until the end of this turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 7,
+    "art": "/generated/art/73580471.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 73642296,
+    "name": "Ghost Belle & Haunted Mansion",
+    "text": "When a card or effect is activated that includes any of these effects (Quick Effect): You can discard this card; negate that activation.\n● Add a card(s) from the GY to the hand, Deck, and/or Extra Deck.\n● Special Summon a Monster Card(s) from the GY.\n● Banish a card(s) from the GY.\nYou can only use this effect of \"Ghost Belle & Haunted Mansion\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "EARTH",
+    "level": 3,
+    "art": "/generated/art/73642296.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 74011784,
+    "name": "Artmage Varnish -Alteration-",
+    "text": "Place 1 \"Artmage Academic Arcane Arts Acropolis\" from your Deck or GY, face-up in your Field Zone, or if you control \"Artmage Academic Arcane Arts Acropolis\", add 1 \"Artmage\" card from your Deck to your hand instead, except \"Artmage Varnish -Alteration-\". When your \"Artmage\" monster is targeted for an attack: You can banish this card from your GY; negate that attack, then you can Special Summon 1 \"Medius the Pure\" from your hand. You can only use each effect of \"Artmage Varnish -Alteration-\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/74011784.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 74631897,
+    "name": "Artmage Non-Finito",
+    "text": "2 \"Artmage\" monsters\nMust be either Fusion Summoned, or Special Summoned (from your Extra Deck) by discarding 1 Spell/Trap and Tributing 1 Level 7 or higher \"Artmage\" monster from your hand or field. You can only Special Summon \"Artmage Non-Finito\" once per turn this way, no matter which method you use. If this card is Special Summoned: You can Set 1 \"Artmage\" Spell/Trap from your Deck. Once per opponent's turn (Quick Effect): You can Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters you control.",
+    "alias_of": null,
+    "aliases": [
+      "nonfinito"
+    ],
+    "card_type": "Monster",
+    "attribute": "EARTH",
+    "level": 7,
+    "art": "/generated/art/74631897.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 74733322,
+    "name": "Artmage Academic Arcane Arts Acropolis",
+    "text": "During your Main Phase, you can Normal Summon 1 \"Medius the Pure\", in addition to your Normal Summon/Set (you can only gain this effect once per turn). You can discard 1 Spell/Trap, and declare 1 \"Artmage\" Monster Card name that is not among the monsters you control and has not been declared for \"Artmage Academic Arcane Arts Acropolis\" this turn; add that monster from your Deck to your hand, also you cannot Special Summon for the rest of this turn, except \"Artmage\" monsters, \"Medius the Pure\", or from the Extra Deck.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/74733322.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 77456448,
+    "name": "Spell Shattering Sword",
+    "text": "Activate 1 of these effects;\n● Destroy all face-up Spells your opponent controls.\n● Target 1 face-up monster your opponent controls; show 1 \"Light and Darkness Ritual\" in your hand or GY, then that monster's ATK becomes 0, also its effects are negated.\n If this card in its owner's possession is destroyed by an opponent's card: You can destroy 1 card in your opponent's hand (at random) or their field. You can only activate 1 \"Spell Shattering Sword\" per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/77456448.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 78114463,
+    "name": "Solemn Accusation",
+    "text": "You can activate this card the turn it was Set, by revealing 1 other face-down Trap you control. When a Spell/Trap Card is activated: You can activate 1 of these effects;\n● Pay 1500 LP; negate the activation, and if you do, destroy it, and if you do that, neither player can activate cards, or the effects of cards, with the same original name as that destroyed card for the rest of this turn.\n● Pay 3000 LP; negate the activation, and if you do, banish it, then your opponent banishes all cards from their hand and Deck with the same original name as that banished card.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/78114463.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 84192580,
+    "name": "Mulcharmy Purulia",
+    "text": "If you control no cards (Quick Effect): You can discard this card; apply these effects this turn.\n● Each time your opponent Normal or Special Summons a monster(s) from the hand, immediately draw 1 card.\n● Once, during this End Phase, if the number of cards in your hand is more than the number of cards your opponent controls +6, you must randomly shuffle cards from your hand into the Deck so the number in your hand equals the number your opponent controls +6.\nYou can only activate 1 other \"Mulcharmy\" monster effect, the turn you activate this effect.",
+    "alias_of": null,
+    "aliases": [
+      "purulia"
+    ],
+    "card_type": "Monster",
+    "attribute": "WATER",
+    "level": 4,
+    "art": "/generated/art/84192580.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 84749824,
+    "name": "Solemn Warning",
+    "text": "When a monster(s) would be Summoned, OR when a Spell/Trap Card, or monster effect, is activated that includes an effect that Special Summons a monster(s): Pay 2000 LP; negate the Summon or activation, and if you do, destroy it.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/84749824.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 85976588,
+    "name": "Elfnote Fortuna",
+    "text": "You can Special Summon this card (from your hand) to your center Main Monster Zone. You can only Special Summon \"Elfnote Fortuna\" once per turn this way. You can only use each of the following effects of \"Elfnote Fortuna\" once per turn. During your Main Phase: You can place 1 \"Elfnote\" Continuous Trap from your hand or Deck, face-up on your field. During your opponent's turn (Quick Effect): You can switch the locations of this card in your Main Monster Zone and the monster in your center Main Monster Zone, then you can return 1 face-up Spell/Trap on the field to the hand.",
+    "alias_of": null,
+    "aliases": [
+      "fortuna"
+    ],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 6,
+    "art": "/generated/art/85976588.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 86066372,
+    "name": "Accesscode Talker",
+    "text": "2+ Effect Monsters\nYour opponent cannot activate cards or effects in response to this card's effect activations. If this card is Link Summoned: You can target 1 Link Monster that was used as its Link Material; this card gains ATK equal to that monster's Link Rating x 1000. You can banish 1 Link Monster from your field or GY; destroy 1 card your opponent controls, also for the rest of this turn, you cannot banish monsters with that same Attribute to activate this effect of \"Accesscode Talker\".",
+    "alias_of": null,
+    "aliases": [
+      "accesscode"
+    ],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 4,
+    "art": "/generated/art/86066372.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 87188910,
+    "name": "Ravenous Crocodragon Archethys",
+    "text": "1 Tuner + 1+ non-Tuners\nGains 500 ATK/DEF for each card in your hand. You can only use each of the following effects of \"Ravenous Crocodragon Archethys\" once per turn. If this card is Synchro Summoned: You can draw cards equal to the number of non-Tuners used for its Synchro Summon. (Quick Effect): You can discard 2 cards, then target 1 card on the field; destroy it.",
+    "alias_of": null,
+    "aliases": [
+      "croc"
+    ],
+    "card_type": "Monster",
+    "attribute": "WATER",
+    "level": 9,
+    "art": "/generated/art/87188910.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 90728287,
+    "name": "Ars Magna \"Philosophorum\"",
+    "text": "Target up to 3 \"Ars Magna\" monsters in your field or GY; banish them, then until the end of this turn, you can negate the effects of up to that many other face-up cards on the field. You can banish this card from your GY; return 1 \"Power Patron\" Link Monster from your GY to the Extra Deck, then you can Special Summon it. You can only use 1 \"Ars Magna \"Philosophorum\"\" effect per turn, and only once that turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/90728287.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 90875418,
+    "name": "Theorealized Medius",
+    "text": "(This card is always treated as a \"Power Patron\" card.)\nIf a \"Power Patron\" card is on the field: You can Special Summon this card from your hand, then you can add 1 \"Theorealize\" Spell/Trap from your Deck to your hand. If a monster is banished face-up (except during the Damage Step): You can activate 1 of these effects;\n● Add 1 \"Ars Magna\" card from your Deck to your hand.\n● Banish this card, and if you do, Special Summon 1 \"Diactorus\" monster from your Extra Deck.\nYou can only use each effect of \"Theorealized Medius\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "theo"
+    ],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 4,
+    "art": "/generated/art/90875418.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 92359409,
+    "name": "Superdreadnought Rail Cannon Gustav Rocket",
+    "text": "3 Level 10 monsters\nOnce per turn, you can also Xyz Summon \"Superdreadnought Rail Cannon Gustav Rocket\" by discarding 1 card and using 1 \"Superdreadnought Rail Cannon Gustav Max\" you control (transfer its materials). When your opponent activates a monster effect, while this card has material (Quick Effect): You can negate that effect, and if you do, destroy that card, then inflict 1000 damage to your opponent. You can only use this effect of \"Superdreadnought Rail Cannon Gustav Rocket\" once per turn. Once per turn, during your End Phase: Detach 1 material from this card or destroy this card.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "EARTH",
+    "level": 10,
+    "art": "/generated/art/92359409.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 94145021,
+    "name": "Droll & Lock Bird",
+    "text": "If a card(s) is added from the Main Deck to your opponent's hand, except during the Draw Phase (Quick Effect): You can send this card from your hand to the GY; for the rest of this turn, cards cannot be added from either player's Main Deck to the hand.",
+    "alias_of": null,
+    "aliases": [
+      "droll"
+    ],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 1,
+    "art": "/generated/art/94145021.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 97268402,
+    "name": "Effect Veiler",
+    "text": "During your opponent's Main Phase (Quick Effect): You can send this card from your hand to the GY, then target 1 Effect Monster your opponent controls; negate the effects of that face-up monster your opponent controls, until the end of this turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 1,
+    "art": "/generated/art/97268402.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 97434754,
+    "name": "Artmage Litera",
+    "text": "You take no damage from battles involving this card. You can only use each of the following effects of \"Artmage Litera\" once per turn. If you control an \"Artmage\" card: You can Special Summon this card from your hand, then you can add 1 \"Artmage\" card from your GY to your hand. During your opponent's Main Phase (Quick Effect): You can Special Summon 1 \"Artmage\" monster from your hand or GY, except \"Artmage Litera\", then return this card from the field to the hand.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 3,
+    "art": "/generated/art/97434754.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 97462632,
+    "name": "Griffoh",
+    "text": "(Quick Effect): You can discard this card, then activate 1 of these effects;\n● The next battle or effect damage you take this turn will become 0.\n● Set 1 Quick-Play Spell or Trap that mentions \"Light and Darkness Ritual\" from your Deck. It can be activated this turn.\nYou can only use this effect of \"Griffoh\" once per turn. If you Ritual Summon exactly 1 Level 8 Ritual Monster with a card effect that requires use of monsters, this card can be used as the entire Tribute.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 1,
+    "art": "/generated/art/97462632.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 97556336,
+    "name": "Medius the Pure",
+    "text": "If this card is Normal or Special Summoned: You can add to your hand, or Special Summon, 1 \"Power Patron\" monster from your Deck. If this card is in your GY: You can shuffle 1 monster from your hand or face-up field into the Deck, and if you do, Special Summon this card, but banish it when it leaves the field. You can only use each effect of \"Medius the Pure\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "medius"
+    ],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 4,
+    "art": "/generated/art/97556336.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 98476659,
+    "name": "Pot of Sloth",
+    "text": "Draw cards equal to the number of cards your opponent controls, then if you drew 2 or more cards, place cards from your hand on the bottom of the Deck in any order, equal to the number you drew -1. For the rest of this turn after this card resolves, you cannot activate \"Pot of Sloth\".",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": 0,
+    "art": "/generated/art/98476659.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 98978921,
+    "name": "Link Spider",
+    "text": "1 Normal Monster\nOnce per turn: You can Special Summon 1 Level 4 or lower Normal Monster from your hand to your zone this card points to.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "EARTH",
+    "level": 1,
+    "art": "/generated/art/98978921.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  },
+  {
+    "id": 99753860,
+    "name": "Ars Magna the Division and the Union",
+    "text": "You can banish this card from your hand; Special Summon 1 non-Spellcaster \"Ars Magna\" monster from your GY or banishment, also your \"Power Patron\" Link Monsters can make up to 3 attacks on monsters during each Battle Phase this turn. If a Synchro or Link Monster(s) is Special Summoned, while this card is banished (except during the Damage Step): You can Special Summon this card. You can banish 1 \"Ars Magna\" card from your GY; draw 1 card. You can only use each effect of \"Ars Magna the Division and the Union\" once per turn.",
+    "alias_of": null,
+    "aliases": [
+      "fire"
+    ],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 8,
+    "art": "/generated/art/99753860.jpg",
+    "resolution": "resolved",
+    "sources": [
+      "omega"
+    ]
+  }
+]
