@@ -10,6 +10,12 @@ Sheets: Metadata, Cards, Sources, Decks, Guides, Combos, Steps, Branches, Outcom
 
 Combos reference `guide_id`; Steps/Branches/Outcomes reference both `guide_id` and `combo_id`. Guides retain sections as JSON; deck arrays preserve order/copies. Diagrams consume precisely these canonical step/edge IDs, not a second hand-maintained narrative.
 
+### Human-readable combo guide
+
+The XLSX export also includes an export-only `Combo Guide` sheet for players and external tools. It contains one combo per row, ordinary readable text, resolved card names, branch/outcome summaries, and dynamic `Step 1`, `Step 2`, and later columns through the longest exported route. Formula-like source text remains a literal string rather than an executable spreadsheet formula.
+
+`Combo Guide` is derived presentation, not an authoring source. Workbook reimport accepts and ignores this optional sheet; edits or removal do not change canonical content. Continue editing the normalized JSON-encoded sheets for lossless round trips. CSV exports remain normalized and do not include a separate friendly combo table.
+
 ## Banlist Markdown
 
 Keep a separate dated file under `data/TCG_banlists/` with `- Effective date: YYYY-MM-DD`, `- Retrieved: YYYY-MM-DD`, and `- Official source: URL`, plus five-column card tables. Card names are code-formatted. Delayed changes use the published sentence form `- **Delayed change:** the change to CARD does not take effect ... **Month D, YYYY**`. An unrecognized delayed-change note fails validation. A future row does not establish its previous restriction or availability.

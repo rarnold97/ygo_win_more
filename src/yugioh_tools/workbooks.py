@@ -4,8 +4,8 @@ from pathlib import Path
 from typing import Any, TextIO
 from zipfile import ZipFile
 from openpyxl import Workbook, load_workbook
-from openpyxl.styles import Font, PatternFill
-from yugioh_tools.models import Dataset
+from openpyxl.styles import Alignment, Font, PatternFill
+from yugioh_tools.models import Dataset, Requirement
 
 
 def content_tables(dataset: Dataset) -> dict[str, list[dict[str, Any]]]:
@@ -38,6 +38,28 @@ def content_tables(dataset: Dataset) -> dict[str, list[dict[str, Any]]]:
     return tables
 
 
+def readable_requirement(requirement: Requirement, cards: dict[int, str]) -> str:
+    parts: list[str] = []
+    if requirement.description:
+        parts.append(requirement.description)
+    parts.append(f"{requirement.count} {requirement.kind}")
+    if requirement.cards:
+        parts.append(
+            "Cards: "
+            + ", ".join(
+                cards.get(card, f"Unknown card {card}") for card in requirement.cards
+            )
+        )
+    if requirement.exclude:
+        parts.append(
+            "Excludes: "
+            + ", ".join(
+                cards.get(card, f"Unknown card {card}") for card in requirement.exclude
+            )
+        )
+    return " | ".join(parts)
+
+
 def export_workbook(dataset: Dataset, path: Path) -> None:
     book: Workbook = Workbook()
     book.remove(book.active)
@@ -60,6 +82,132 @@ def export_workbook(dataset: Dataset, path: Path) -> None:
             cell.fill = PatternFill("solid", fgColor="223B39")
         for cell in sheet[1]:
             sheet.column_dimensions[cell.column_letter].width = 35
+
+    cards: dict[int, str] = {card.id: card.name for card in dataset.cards}
+    sources: dict[str, str] = {
+        source.id: " — ".join(
+            value
+            for value in (source.title, source.url or source.path)
+            if value is not None
+        )
+        for source in dataset.sources
+    }
+    combos: list[tuple[str, Any]] = [
+        (guide.title, combo) for guide in dataset.guides for combo in guide.combos
+    ]
+    maximum_steps: int = max((len(combo.steps) for _, combo in combos), default=1)
+    friendly_headers: list[str] = [
+        "Guide",
+        "Combo",
+        "Variant",
+        "Direction",
+        "Review",
+        "Legality",
+        "Starters",
+        "Requirements",
+        "Assumptions",
+        *(f"Step {index}" for index in range(1, maximum_steps + 1)),
+        "Branches",
+        "Outcomes",
+        "Warnings",
+        "Sources",
+    ]
+    friendly: Any = book.create_sheet("Combo Guide")
+    friendly.append(friendly_headers)
+    guide_title: str
+    combo: Any
+    for guide_title, combo in combos:
+        step_numbers: dict[str, str] = {
+            step.id: f"Step {index}" for index, step in enumerate(combo.steps, start=1)
+        }
+        steps: list[str] = []
+        step: Any
+        for step in combo.steps:
+            parts: list[str] = [step.action]
+            if step.cards:
+                parts.append(
+                    "Cards: "
+                    + ", ".join(
+                        cards.get(card, f"Unknown card {card}") for card in step.cards
+                    )
+                )
+            if step.explanation:
+                parts.append(f"Why: {step.explanation}")
+            if step.zone:
+                parts.append(f"Zone: {step.zone}")
+            if step.costs:
+                parts.append("Costs: " + "; ".join(step.costs))
+            if step.locks_added:
+                parts.append("Locks: " + "; ".join(step.locks_added))
+            steps.append("\n".join(parts))
+        branches: list[str] = []
+        branch: Any
+        for branch in combo.branches:
+            requirements: str = "; ".join(
+                readable_requirement(requirement, cards)
+                for requirement in branch.requirements
+            )
+            summary: str = (
+                f"{step_numbers[branch.source]} → {step_numbers[branch.target]} "
+                f"[{branch.category}]: {branch.condition}"
+            )
+            branches.append(
+                summary + (f" | Requirements: {requirements}" if requirements else "")
+            )
+        outcomes: list[str] = []
+        outcome: Any
+        for outcome in combo.outcomes:
+            board: str = ", ".join(
+                cards.get(card, f"Unknown card {card}") for card in outcome.board
+            )
+            outcomes.append(
+                f"{outcome.id} at {step_numbers[outcome.step]}"
+                + (f" | Board: {board}" if board else "")
+                + f" | Usage: {outcome.usage} | Follow-up: {outcome.follow_up}"
+            )
+        citation_ids: list[str] = list(
+            dict.fromkeys(
+                combo.citations
+                + [citation for step in combo.steps for citation in step.citations]
+            )
+        )
+        row: list[str | None] = [
+            guide_title,
+            combo.title,
+            combo.variant,
+            combo.direction,
+            combo.review,
+            combo.legality,
+            ", ".join(
+                cards.get(card, f"Unknown card {card}") for card in combo.starters
+            ),
+            "\n".join(
+                readable_requirement(requirement, cards)
+                for requirement in combo.requirements
+            ),
+            "\n".join(combo.assumptions),
+            *steps,
+            *(None for _ in range(maximum_steps - len(steps))),
+            "\n".join(branches),
+            "\n".join(outcomes),
+            "\n".join(combo.warnings),
+            "\n".join(sources.get(source, source) for source in citation_ids),
+        ]
+        friendly.append(row)
+    friendly.freeze_panes = "A2"
+    friendly.auto_filter.ref = friendly.dimensions
+    for cell in friendly[1]:
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = PatternFill("solid", fgColor="223B39")
+    for row in friendly.iter_rows(min_row=2):
+        for cell in row:
+            if cell.value is not None:
+                cell.data_type = "s"
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+    for cell in friendly[1]:
+        friendly.column_dimensions[cell.column_letter].width = (
+            55 if str(cell.value).startswith("Step ") else 28
+        )
     path.parent.mkdir(parents=True, exist_ok=True)
     book.save(path)
 
@@ -75,6 +223,8 @@ def import_workbook(path: Path) -> Dataset:
     tables: dict[str, list[dict[str, Any]]] = {}
     sheet: Any
     for sheet in book:
+        if sheet.title == "Combo Guide":
+            continue
         rows: Any = sheet.iter_rows()
         first: Any = next(rows, ())
         headers: list[str] = [str(cell.value) for cell in first]
