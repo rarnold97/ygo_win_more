@@ -451,5 +451,82 @@
     }
   ],
   "route_count": 12,
-  "scope": "Teaching routes include labeled tactical bridges; no current-legal complete routes certified."
+  "scope": "Teaching routes include labeled tactical bridges; no current-legal complete routes certified.",
+  "post_banlist": {
+    "source_sha256": "e8b759b87db1a6602a1b671b7fa89b38e8a9bf63bcbaa680ad9fac2be6f86495",
+    "lessons": [
+      {
+        "lesson": 49,
+        "title": "Lesson 49: Post-Banlist Introduction, Discussion &Theory",
+        "start_line": 5,
+        "end_line": 32,
+        "status": "strategy notes"
+      },
+      {
+        "lesson": 50,
+        "title": "Lesson 50: Understanding the Deck's New Weaknesses",
+        "start_line": 33,
+        "end_line": 59,
+        "status": "strategy notes"
+      },
+      {
+        "lesson": 51,
+        "title": "Lesson 51: Replacing Tinia, Dragster & Crystal Wing",
+        "start_line": 60,
+        "end_line": 122,
+        "status": "strategy notes"
+      },
+      {
+        "lesson": 52,
+        "title": "Lesson 52: New Decklists, Options & Choices",
+        "start_line": 123,
+        "end_line": 232,
+        "status": "strategy notes"
+      },
+      {
+        "lesson": 53,
+        "title": "Lesson 53: Updated Siding Patterns",
+        "start_line": 233,
+        "end_line": 295,
+        "status": "strategy notes"
+      },
+      {
+        "lesson": 54,
+        "title": "Lesson 54: New Combo Lines, Endboards & Halfboards",
+        "start_line": 296,
+        "end_line": 422,
+        "status": "strategy notes"
+      },
+      {
+        "lesson": 55,
+        "title": "Lesson 55: New Anti-Hand Trap Combos",
+        "start_line": 423,
+        "end_line": 447,
+        "status": "strategy notes"
+      },
+      {
+        "lesson": 56,
+        "title": "Lesson 56: More Chess Matchup Tips",
+        "start_line": 448,
+        "end_line": 489,
+        "status": "strategy notes"
+      },
+      {
+        "lesson": 57,
+        "title": "Lesson 57: More Medius Matchup Tips",
+        "start_line": 490,
+        "end_line": 564,
+        "status": "strategy notes"
+      },
+      {
+        "lesson": 58,
+        "title": "Lesson 58: Post-Banlist Conclusions & Final Recommendations",
+        "start_line": 565,
+        "end_line": 596,
+        "status": "strategy notes"
+      }
+    ],
+    "verified_playable_routes": 0,
+    "note": "Lucina and Medius demonstrations reuse earlier sequencing and omit intermediate state. The Elfnote halfboard starts from an assumed board; opponent-turn timing, exact resources and TCG card availability were not independently established for publication."
+  }
 }

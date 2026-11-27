@@ -414,5 +414,105 @@
     "start_line": 1403,
     "end_line": 1455,
     "notes": "Source sequence checked against the supplied transcript; not a card-ruling certification."
+  },
+  {
+    "id": "post-october-lesson-49",
+    "title": "Lesson 49: Post-Banlist Introduction, Discussion &Theory",
+    "kind": "creator",
+    "path": "video_transcripts/trif_gaming_medius_power_patron_master_class_post_october_banlist.md",
+    "sha256": "e8b759b87db1a6602a1b671b7fa89b38e8a9bf63bcbaa680ad9fac2be6f86495",
+    "start_line": 5,
+    "end_line": 32,
+    "retrieved": "2026-11-27"
+  },
+  {
+    "id": "post-october-lesson-50",
+    "title": "Lesson 50: Understanding the Deck's New Weaknesses",
+    "kind": "creator",
+    "path": "video_transcripts/trif_gaming_medius_power_patron_master_class_post_october_banlist.md",
+    "sha256": "e8b759b87db1a6602a1b671b7fa89b38e8a9bf63bcbaa680ad9fac2be6f86495",
+    "start_line": 33,
+    "end_line": 59,
+    "retrieved": "2026-11-27"
+  },
+  {
+    "id": "post-october-lesson-51",
+    "title": "Lesson 51: Replacing Tinia, Dragster & Crystal Wing",
+    "kind": "creator",
+    "path": "video_transcripts/trif_gaming_medius_power_patron_master_class_post_october_banlist.md",
+    "sha256": "e8b759b87db1a6602a1b671b7fa89b38e8a9bf63bcbaa680ad9fac2be6f86495",
+    "start_line": 60,
+    "end_line": 122,
+    "retrieved": "2026-11-27"
+  },
+  {
+    "id": "post-october-lesson-52",
+    "title": "Lesson 52: New Decklists, Options & Choices",
+    "kind": "creator",
+    "path": "video_transcripts/trif_gaming_medius_power_patron_master_class_post_october_banlist.md",
+    "sha256": "e8b759b87db1a6602a1b671b7fa89b38e8a9bf63bcbaa680ad9fac2be6f86495",
+    "start_line": 123,
+    "end_line": 232,
+    "retrieved": "2026-11-27"
+  },
+  {
+    "id": "post-october-lesson-53",
+    "title": "Lesson 53: Updated Siding Patterns",
+    "kind": "creator",
+    "path": "video_transcripts/trif_gaming_medius_power_patron_master_class_post_october_banlist.md",
+    "sha256": "e8b759b87db1a6602a1b671b7fa89b38e8a9bf63bcbaa680ad9fac2be6f86495",
+    "start_line": 233,
+    "end_line": 295,
+    "retrieved": "2026-11-27"
+  },
+  {
+    "id": "post-october-lesson-54",
+    "title": "Lesson 54: New Combo Lines, Endboards & Halfboards",
+    "kind": "creator",
+    "path": "video_transcripts/trif_gaming_medius_power_patron_master_class_post_october_banlist.md",
+    "sha256": "e8b759b87db1a6602a1b671b7fa89b38e8a9bf63bcbaa680ad9fac2be6f86495",
+    "start_line": 296,
+    "end_line": 422,
+    "retrieved": "2026-11-27"
+  },
+  {
+    "id": "post-october-lesson-55",
+    "title": "Lesson 55: New Anti-Hand Trap Combos",
+    "kind": "creator",
+    "path": "video_transcripts/trif_gaming_medius_power_patron_master_class_post_october_banlist.md",
+    "sha256": "e8b759b87db1a6602a1b671b7fa89b38e8a9bf63bcbaa680ad9fac2be6f86495",
+    "start_line": 423,
+    "end_line": 447,
+    "retrieved": "2026-11-27"
+  },
+  {
+    "id": "post-october-lesson-56",
+    "title": "Lesson 56: More Chess Matchup Tips",
+    "kind": "creator",
+    "path": "video_transcripts/trif_gaming_medius_power_patron_master_class_post_october_banlist.md",
+    "sha256": "e8b759b87db1a6602a1b671b7fa89b38e8a9bf63bcbaa680ad9fac2be6f86495",
+    "start_line": 448,
+    "end_line": 489,
+    "retrieved": "2026-11-27"
+  },
+  {
+    "id": "post-october-lesson-57",
+    "title": "Lesson 57: More Medius Matchup Tips",
+    "kind": "creator",
+    "path": "video_transcripts/trif_gaming_medius_power_patron_master_class_post_october_banlist.md",
+    "sha256": "e8b759b87db1a6602a1b671b7fa89b38e8a9bf63bcbaa680ad9fac2be6f86495",
+    "start_line": 490,
+    "end_line": 564,
+    "retrieved": "2026-11-27"
+  },
+  {
+    "id": "post-october-lesson-58",
+    "title": "Lesson 58: Post-Banlist Conclusions & Final Recommendations",
+    "kind": "creator",
+    "path": "video_transcripts/trif_gaming_medius_power_patron_master_class_post_october_banlist.md",
+    "sha256": "e8b759b87db1a6602a1b671b7fa89b38e8a9bf63bcbaa680ad9fac2be6f86495",
+    "start_line": 565,
+    "end_line": 596,
+    "retrieved": "2026-11-27"
   }
 ]

@@ -123,22 +123,22 @@ def test_cli_accepts_reviewed_dataset(dataset: Dataset, tmp_path: Path) -> None:
     assert (output / "content.json").exists()
 
 
-def test_delayed_medius_recovery_requirement_only_applies_to_nibiru_branch() -> None:
-    guide: dict[str, object] = json.loads(
-        Path("data/guides/trif-medius.json").read_text()
+def test_medius_exports_only_post_banlist_routes(tmp_path: Path) -> None:
+    from yugioh_tools.build import load_dataset
+
+    dataset: Dataset = load_dataset(Path("data"))
+    guide = dataset.guides[0]
+    assert any(
+        section.id == "post-banlist" and section.citations for section in guide.sections
     )
-    combos: list[dict[str, object]] = guide["combos"]  # type: ignore[assignment]
-    combo: dict[str, object] = next(
-        item for item in combos if item["id"] == "delayed-medius-effect"
+    assert all(combo.legality == "current" for combo in guide.combos)
+    destination: Path = tmp_path / "generated"
+    build_dataset(dataset, destination)
+    published: Dataset = Dataset.model_validate_json(
+        (destination / "content.json").read_text()
     )
-    branches: list[dict[str, object]] = combo["branches"]  # type: ignore[assignment]
-    assert all(
-        not branch["requirements"] for branch in branches if branch["id"] != "branch1"
-    )
-    nibiru: dict[str, object] = next(
-        branch for branch in branches if branch["id"] == "branch1"
-    )
-    assert nibiru["requirements"]
+    assert published.guides[0].combos == guide.combos
+    assert import_workbook(destination / "combos.xlsx").guides[0].combos == guide.combos
 
 
 def test_snapshot_identity_and_date_must_match(dataset: Dataset) -> None:
@@ -154,4 +154,25 @@ def test_snapshot_identity_and_date_must_match(dataset: Dataset) -> None:
     dataset.guides[0].banlist = "2026-10-19"
     dataset.guides[0].as_of = date(2026, 10, 18)
     with pytest.raises(ValueError):
+        validate_dataset(dataset, Path("data/TCG_banlists/2026-10-19.md"))
+
+
+def test_current_route_rejects_forbidden_branch_material(dataset: Dataset) -> None:
+    import pytest
+    from yugioh_tools.build import validate_dataset
+    from yugioh_tools.models import Branch, Card, Requirement
+
+    dataset.cards.append(Card(id=2, name="Elfnote Tinia"))
+    combo = dataset.guides[0].combos[0]
+    combo.legality = "current"
+    combo.branches.append(
+        Branch(
+            id="test-branch",
+            source="a",
+            target="b",
+            condition="Fallback",
+            requirements=[Requirement(cards=[2], count=1)],
+        )
+    )
+    with pytest.raises(ValueError, match="Elfnote Tinia"):
         validate_dataset(dataset, Path("data/TCG_banlists/2026-10-19.md"))

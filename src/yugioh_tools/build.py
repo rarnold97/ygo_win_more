@@ -63,6 +63,18 @@ def validate_dataset(dataset: Dataset, banlist_path: Path) -> list[Finding]:
         for combo in guide.combos:
             referenced: set[int] = set(
                 combo.starters
+                + combo.deck_targets
+                + [
+                    cid
+                    for requirement in combo.requirements
+                    for cid in requirement.cards
+                ]
+                + [
+                    cid
+                    for branch in combo.branches
+                    for requirement in branch.requirements
+                    for cid in requirement.cards
+                ]
                 + [cid for step in combo.steps for cid in step.cards]
                 + [cid for outcome in combo.outcomes for cid in outcome.board]
                 + [cid for values in combo.deck_requirements.values() for cid in values]

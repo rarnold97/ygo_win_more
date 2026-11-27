@@ -13,6 +13,7 @@ import { DeckView } from "./DeckView";
 import { matchCombos } from "./matching";
 const nav = [
   ["overview", "Field notes"],
+  ["post-banlist", "Post-banlist strategy"],
   ["engines", "The engines"],
   ["combos", "Combo lab"],
   ["interaction", "Through interaction"],
@@ -75,9 +76,11 @@ export default function App() {
     guide: Guide | undefined =
       data.guides?.find((g) => g.id === selectedGuideId) ?? data.guides?.[0];
   if (!guide) return <main>No guides generated.</main>;
-  const matches = matchCombos(hand, deck, guide, mode, cards);
+  const postBanlist = Boolean(guide.sections?.some((s) => s.id === "post-banlist"));
+  const activeMode = postBanlist ? "current" : mode;
+  const matches = matchCombos(hand, deck, guide, activeMode, cards);
   const available = (guide.combos ?? []).filter(
-    (c) => mode === "historical" || matches.some((m) => m.comboId === c.id),
+    (c) => activeMode === "historical" || matches.some((m) => m.comboId === c.id),
   );
   const filtered = available.filter(
     (c) =>
@@ -108,7 +111,7 @@ export default function App() {
         </a>
         <div className="sidebar-label">COMPETITIVE STUDY / 001</div>
         <nav aria-label="Guide sections">
-          {nav.map(([id, label], i) => (
+          {nav.filter(([id]) => id !== "post-banlist" || postBanlist).map(([id, label], i) => (
             <a href={`#${id}`} key={id}>
               <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               {label}
@@ -154,7 +157,7 @@ export default function App() {
           <div className="hero-copy">
             <div className="eyebrow">
               <span className="pill">FIELD GUIDE 001</span> TCG ADVANCED ·
-              HISTORICAL STUDY
+              {postBanlist ? "POST-BANLIST STRATEGY" : "HISTORICAL STUDY"}
             </div>
             <h1>{guide.title}</h1>
             <p className="hero-subtitle">
@@ -291,7 +294,7 @@ export default function App() {
             bridge endpoints are labeled. Source-checked does not mean
             judge-certified.
           </p>
-          <div className="segmented scope-switch">
+          {!postBanlist && <div className="segmented scope-switch">
             <button
               aria-pressed={mode === "historical"}
               onClick={() => setMode("historical")}
@@ -304,7 +307,7 @@ export default function App() {
             >
               Current recommendations
             </button>
-          </div>
+          </div>}
           <details className="hand-helper">
             <summary>
               Opening-hand helper <span>{hand.length} selected</span>
@@ -379,7 +382,12 @@ export default function App() {
               </div>
             )}
           </details>
-          {mode === "current" && filtered.length === 0 ? (
+          {postBanlist && available.length === 0 ? (
+            <div className="empty-state">
+              <h3>No verified post-banlist combo routes yet.</h3>
+              <p>See the <a href="#post-banlist">dated strategy notes</a> for the updated lines and their limitations.</p>
+            </div>
+          ) : mode === "current" && filtered.length === 0 ? (
             <div className="empty-state">
               <span>↗</span>
               <h3>No current-format routes certified.</h3>
@@ -460,7 +468,7 @@ export default function App() {
             </>
           )}
         </section>
-        {["interaction", "endboard", "second", "follow-up", "variants"].map(
+        {["post-banlist", "interaction", "endboard", "second", "post-banlist-chess", "post-banlist-mirror", "follow-up", "variants"].map(
           (id, i) => {
             const s = section(id);
             return s ? (

@@ -27,3 +27,7 @@ Omega includes Rush Duel cards with duplicate names: name resolution must filter
 ## Teaching coverage
 
 Twelve distinct source-supported teaching routes include full lines and explicitly labeled tactical bridges. They are **historical/unverified**, not twelve current-legal competitive lines. Per-lesson coverage is in `data/guides/trif-coverage.json`; cited passages were checked, not every assertion in all 50 lessons. Replays and video-only context are unavailable. No exact Trif 41-card list is reconstructed from an incomplete text decklist; the user's sample is not relabeled as his list. Further work: official rulings/card-release checks and a separately approved current-legal build.
+
+## Post-banlist lesson integration
+
+Lessons 49–58 are summarized with local transcript citations. The Lucina and Medius demonstrations reference earlier sequences and do not independently establish every step, cost, and endpoint. The Riser/Diabell halfboard begins from an assumed state. Card availability and complete sequencing have not been independently verified for those candidates, so they remain strategy notes and no playable combo is exported. The announced regional results and exact Orlando list are not supplied.
