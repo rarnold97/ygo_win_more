@@ -1,0 +1,2186 @@
+[
+  {
+    "id": 8233522,
+    "name": "Ally of Justice Cycle Reader",
+    "text": "(Quick Effect): You can discard this card to the GY, then target up to 2 LIGHT monsters in your opponent's GY; banish those targets.",
+    "art": "/generated/art/8233522.jpg"
+  },
+  {
+    "id": 34267821,
+    "name": "Artifact Lancea",
+    "text": "You can Set this card from your hand to your Spell & Trap Zone as a Spell. During your opponent's turn, if this Set card in the Spell & Trap Zone is destroyed and sent to your GY: Special Summon it. During your opponent's turn (Quick Effect): You can Tribute this card from your hand or face-up field; neither player can banish cards for the rest of this turn.",
+    "art": "/generated/art/34267821.jpg"
+  },
+  {
+    "id": 14558127,
+    "name": "Ash Blossom & Joyous Spring",
+    "text": "When a card or effect is activated that includes any of these effects (Quick Effect): You can discard this card; negate that effect.\n\u25cf Add a card from the Deck to the hand.\n\u25cf Special Summon from the Deck.\n\u25cf Send a card from the Deck to the GY.\nYou can only use this effect of \"Ash Blossom & Joyous Spring\" once per turn.",
+    "art": "/generated/art/14558127.jpg"
+  },
+  {
+    "id": 72656408,
+    "name": "Bystial Baldrake",
+    "text": "You can target 1 LIGHT or DARK monster in either GY; banish it, and if you do, Special Summon this card from your hand. This is a Quick Effect if your opponent controls a monster. If your opponent Special Summons a Ritual, Fusion, Synchro, Xyz, and/or Link Monster(s) (except during the Damage Step): You can Tribute 1 other LIGHT or DARK monster, then target 1 of those Special Summoned monsters; banish it. You can only use each effect of \"Bystial Baldrake\" once per turn.",
+    "art": "/generated/art/72656408.jpg"
+  },
+  {
+    "id": 6637331,
+    "name": "Bystial Druiswurm",
+    "text": "You can target 1 LIGHT or DARK monster in either GY; banish it, and if you do, Special Summon this card from your hand. This is a Quick Effect if your opponent controls a monster. If this card is sent from the field to the GY: You can target 1 Special Summoned monster your opponent controls; send it to the GY. You can only use each effect of \"Bystial Druiswurm\" once per turn.",
+    "art": "/generated/art/6637331.jpg"
+  },
+  {
+    "id": 33854624,
+    "name": "Bystial Magnamhut",
+    "text": "You can target 1 LIGHT or DARK monster in either GY; banish it, and if you do, Special Summon this card from your hand. This is a Quick Effect if your opponent controls a monster. If this card is Special Summoned: You can activate this effect; during the End Phase of this turn, add 1 Dragon monster from your Deck or GY to your hand, except \"Bystial Magnamhut\". You can only use each effect of \"Bystial Magnamhut\" once per turn.",
+    "art": "/generated/art/33854624.jpg"
+  },
+  {
+    "id": 60242223,
+    "name": "Bystial Saronir",
+    "text": "You can target 1 LIGHT or DARK monster in either GY; banish it, and if you do, Special Summon this card from your hand. This is a Quick Effect if your opponent controls a monster. If this card is sent to the GY: You can send 1 \"Bystial\" monster or 1 \"Branded\" Spell/Trap from your Deck to the GY, except \"Bystial Saronir\". You can only use each effect of \"Bystial Saronir\" once per turn.",
+    "art": "/generated/art/60242223.jpg"
+  },
+  {
+    "id": 15721123,
+    "name": "Confronting the \"C\"",
+    "text": "When your opponent Special Summons a monster(s) from the Extra Deck (except during the Damage Step): You can Special Summon this card from your hand. If you do, this card is unaffected by monster effects that target this card.",
+    "art": "/generated/art/15721123.jpg"
+  },
+  {
+    "id": 87170768,
+    "name": "Contact \"C\"",
+    "text": "When your opponent Normal or Special Summons a monster(s) (except during the Damage Step): You can Special Summon this card from your hand to the opponent's field in Defense Position. This card's controller cannot Fusion, Synchro, Xyz, or Link Summon unless they use this card as material.",
+    "art": "/generated/art/87170768.jpg"
+  },
+  {
+    "id": 24508238,
+    "name": "D.D. Crow",
+    "text": "(Quick Effect): You can discard this card to the GY, then target 1 card in your opponent's GY; banish that target.",
+    "art": "/generated/art/24508238.jpg"
+  },
+  {
+    "id": 49109013,
+    "name": "Doomstar Ulka",
+    "text": "When exactly 1 monster you control (and no other monsters) leaves the field by an opponent's card effect (except during the Damage Step): You can banish this card from your hand or GY; if that monster is in the GY or banished face-up, Special Summon it, otherwise, Special Summon this banished card. If this card is Special Summoned: You can make this card gain 1500 ATK until the end of the next turn. You can only use each effect of \"Doomstar Ulka\" once per turn.",
+    "art": "/generated/art/49109013.jpg"
+  },
+  {
+    "id": 94145021,
+    "name": "Droll & Lock Bird",
+    "text": "If a card(s) is added from the Main Deck to your opponent's hand, except during the Draw Phase (Quick Effect): You can send this card from your hand to the GY; for the rest of this turn, cards cannot be added from either player's Main Deck to the hand.",
+    "art": "/generated/art/94145021.jpg"
+  },
+  {
+    "id": 97268402,
+    "name": "Effect Veiler",
+    "text": "During your opponent's Main Phase (Quick Effect): You can send this card from your hand to the GY, then target 1 Effect Monster your opponent controls; negate the effects of that face-up monster your opponent controls, until the end of this turn.",
+    "art": "/generated/art/97268402.jpg"
+  },
+  {
+    "id": 50078320,
+    "name": "Engraver of the Mark",
+    "text": "When your opponent activates a card or effect by declaring exactly 1 card name (Quick Effect): You can send this card from your hand to the GY; declare 1 other card name. The card name your opponent declared becomes the card name declared by this effect. Once per turn (Quick Effect): You can target 1 face-up card on the field; destroy it during the End Phase of the next turn.",
+    "art": "/generated/art/50078320.jpg"
+  },
+  {
+    "id": 78661358,
+    "name": "Fantastical Dragon Phantazmay",
+    "text": "If your opponent Special Summons a Link Monster(s) (except during the Damage Step): You can Special Summon this card from your hand, draw cards equal to the number of Link Monsters your opponent controls +1, then shuffle cards from your hand into the Deck equal to the number of Link Monsters they control. When your opponent activates a card or effect that targets a monster(s) you control (Quick Effect): You can discard 1 card; negate the activation, and if you do, destroy it. You can only use each effect of \"Fantastical Dragon Phantazmay\" once per turn.",
+    "art": "/generated/art/78661358.jpg"
+  },
+  {
+    "id": 80978111,
+    "name": "Flying \"C\"",
+    "text": "When your opponent Normal or Special Summons a monster(s) (except during the Damage Step): You can Special Summon this card from your hand to the opponent's field in Defense Position. The controller of this card cannot Xyz Summon.",
+    "art": "/generated/art/80978111.jpg"
+  },
+  {
+    "id": 70088809,
+    "name": "Fydraulis Harmonia",
+    "text": "When a monster your opponent controls activates its effect (Quick Effect): You can reveal this card in your hand and up to 5 Synchro Monsters in your Extra Deck; apply all of these effects in sequence, based on the number revealed, also you cannot activate the effects of monsters Special Summoned from the Extra Deck until the end of your next turn after this effect resolves, except Synchro Monsters.\n\u25cf 2+: Special Summon this card. \u25cf 4+: Send 1 revealed Synchro Monster to the GY. \u25cf 6: Destroy 1 monster your opponent controls.\nYou can only use this effect of \"Fydraulis Harmonia\" once per turn.",
+    "art": "/generated/art/70088809.jpg"
+  },
+  {
+    "id": 67688478,
+    "name": "Gemini Imps",
+    "text": "During either player's turn, when your opponent activates a Spell Card, Trap Card, or monster effect that could make you discard when it resolves: You can send this card from your hand to the Graveyard; negate the activation, and if you do, destroy it. Then draw 1 card.",
+    "art": "/generated/art/67688478.jpg"
+  },
+  {
+    "id": 73642296,
+    "name": "Ghost Belle & Haunted Mansion",
+    "text": "When a card or effect is activated that includes any of these effects (Quick Effect): You can discard this card; negate that activation.\n\u25cf Add a card(s) from the GY to the hand, Deck, and/or Extra Deck.\n\u25cf Special Summon a Monster Card(s) from the GY.\n\u25cf Banish a card(s) from the GY.\nYou can only use this effect of \"Ghost Belle & Haunted Mansion\" once per turn.",
+    "art": "/generated/art/73642296.jpg"
+  },
+  {
+    "id": 52038441,
+    "name": "Ghost Mourner & Moonlit Chill",
+    "text": "If your opponent Special Summons a monster(s) face-up (except during the Damage Step): You can discard this card, then target 1 of those face-up monsters; negate its effects until the end of this turn, also if that face-up monster leaves the field this turn, its controller takes damage equal to its original ATK. You can only use this effect of \"Ghost Mourner & Moonlit Chill\" once per turn.",
+    "art": "/generated/art/52038441.jpg"
+  },
+  {
+    "id": 59438930,
+    "name": "Ghost Ogre & Snow Rabbit",
+    "text": "When a monster on the field activates its effect, or when a Spell/Trap that is already face-up on the field activates its effect (Quick Effect): You can send this card from your hand or field to the GY; destroy that card on the field. You can only use this effect of \"Ghost Ogre & Snow Rabbit\" once per turn.",
+    "art": "/generated/art/59438930.jpg"
+  },
+  {
+    "id": 62015408,
+    "name": "Ghost Reaper & Winter Cherries",
+    "text": "If your opponent controls more monsters than you do (Quick Effect): You can discard this card; reveal 1 card in your Extra Deck, then look at your opponent's Extra Deck, also banish all cards in their Extra Deck with the same name as that revealed card. You can only use this effect of \"Ghost Reaper & Winter Cherries\" once per turn.",
+    "art": "/generated/art/62015408.jpg"
+  },
+  {
+    "id": 60643553,
+    "name": "Ghost Sister & Spooky Dogwood",
+    "text": "During either turn, except the End Phase (Quick Effect): You can discard this card; apply this effect this turn. You can only use this effect of \"Ghost Sister & Spooky Dogwood\" once per turn.\n\u25cf Each time your opponent Special Summons an Effect Monster(s) during the Main Phase or Battle Phase, you gain LP equal to that monster's ATK. If you did not gain LP by this effect, your LP are halved during the End Phase.",
+    "art": "/generated/art/60643553.jpg"
+  },
+  {
+    "id": 58655504,
+    "name": "Gnomaterial",
+    "text": "If your opponent Special Summons a monster(s) while you control no cards: You can discard this card, then target 1 face-up monster your opponent controls; this turn, that monster cannot be Tributed, or used as material for a Fusion, Synchro, Xyz, or Link Summon. You can only use this effect of \"Gnomaterial\" once per turn.",
+    "art": "/generated/art/58655504.jpg"
+  },
+  {
+    "id": 26084285,
+    "name": "Gravekeeper's Watcher",
+    "text": "During either player's turn, when your opponent activates a Spell/Trap Card or monster effect that could make them discard when it resolves: You can send this card from your hand to the Graveyard; negate the activation, and if you do, destroy it.",
+    "art": "/generated/art/26084285.jpg"
+  },
+  {
+    "id": 17063599,
+    "name": "Heavenly Zephyr - Miradora",
+    "text": "The activation and effect of this card's effects cannot be negated. If your opponent Special Summons a monster(s) with 2000 or more ATK from the Extra Deck (except during the Damage Step): You can Special Summon this card from your hand. If this card is Special Summoned from the hand: You can target 1 face-up opponent's monster that was Special Summoned from the Extra Deck; neither player can activate that monster's effects while this monster is face-up on the field. You can only use each effect of \"Heavenly Zephyr - Miradora\" once per turn.",
+    "art": "/generated/art/17063599.jpg"
+  },
+  {
+    "id": 21074344,
+    "name": "Herald of Green Light",
+    "text": "When your opponent activates a Spell Card (Quick Effect): You can send this card and 1 other Fairy monster from your hand to the GY; negate the activation, and if you do, destroy it.",
+    "art": "/generated/art/21074344.jpg"
+  },
+  {
+    "id": 17266660,
+    "name": "Herald of Orange Light",
+    "text": "When your opponent activates a monster effect (Quick Effect): You can send this card and 1 other Fairy monster from your hand to the GY; negate the activation, and if you do, destroy it.",
+    "art": "/generated/art/17266660.jpg"
+  },
+  {
+    "id": 94689635,
+    "name": "Herald of Purple Light",
+    "text": "When your opponent activates a Trap Card (Quick Effect): You can send this card and 1 other Fairy monster from your hand to the GY; negate the activation, and if you do, destroy it.",
+    "art": "/generated/art/94689635.jpg"
+  },
+  {
+    "id": 42141493,
+    "name": "Mulcharmy Fuwalos",
+    "text": "If you control no cards (Quick Effect): You can discard this card; apply these effects this turn.\n\u25cf Each time your opponent Special Summons a monster(s) from the Deck and/or Extra Deck, immediately draw 1 card.\n\u25cf Once, during this End Phase, if the number of cards in your hand is more than the number of cards your opponent controls +6, you must randomly shuffle cards from your hand into the Deck so the number in your hand equals the number your opponent controls +6.\nYou can only activate 1 other \"Mulcharmy\" monster effect, the turn you activate this effect.",
+    "art": "/generated/art/42141493.jpg"
+  },
+  {
+    "id": 87126721,
+    "name": "Mulcharmy Meowls",
+    "text": "If you control no cards (Quick Effect): You can discard this card; apply these effects this turn.\n\u25cf Each time your opponent Special Summons a monster(s) from any GY(s) or banishment, immediately draw 1 card.\n\u25cf Once, during this End Phase, if the number of cards in your hand is more than the number of cards your opponent controls +6, you must randomly shuffle cards from your hand into the Deck so the number in your hand equals the number your opponent controls +6.\nYou can only activate 1 other \"Mulcharmy\" monster effect, the turn you activate this effect.",
+    "art": "/generated/art/87126721.jpg"
+  },
+  {
+    "id": 84192580,
+    "name": "Mulcharmy Purulia",
+    "text": "If you control no cards (Quick Effect): You can discard this card; apply these effects this turn.\n\u25cf Each time your opponent Normal or Special Summons a monster(s) from the hand, immediately draw 1 card.\n\u25cf Once, during this End Phase, if the number of cards in your hand is more than the number of cards your opponent controls +6, you must randomly shuffle cards from your hand into the Deck so the number in your hand equals the number your opponent controls +6.\nYou can only activate 1 other \"Mulcharmy\" monster effect, the turn you activate this effect.",
+    "art": "/generated/art/84192580.jpg"
+  },
+  {
+    "id": 27204311,
+    "name": "Nibiru, the Primal Being",
+    "text": "During the Main Phase, if your opponent Normal or Special Summoned 5 or more monsters this turn (Quick Effect): You can Tribute as many face-up monsters on the field as possible, and if you do, Special Summon this card from your hand, then Special Summon 1 \"Primal Being Token\" (Rock/LIGHT/Level 11/ATK ?/DEF ?) to your opponent's field (this Token's ATK/DEF become the combined original ATK/DEF of the Tributed monsters). You can only use this effect of \"Nibiru, the Primal Being\" once per turn.",
+    "art": "/generated/art/27204311.jpg"
+  },
+  {
+    "id": 75425043,
+    "name": "PSY-Framegear Alpha",
+    "text": "Cannot be Normal Summoned/Set. Must be Special Summoned by a card effect, and cannot be Special Summoned by other ways. When your opponent Normal or Special Summons a monster(s) while you control no monsters (except during the Damage Step): You can Special Summon both this card from your hand and 1 \"PSY-Frame Driver\" from your hand, Deck, or Graveyard, and if you do, add 1 \"PSY-Frame\" card from your Deck to your hand, except \"PSY-Framegear Alpha\". During the End Phase, banish the face-up monsters Special Summoned by this effect.",
+    "art": "/generated/art/75425043.jpg"
+  },
+  {
+    "id": 2810642,
+    "name": "PSY-Framegear Beta",
+    "text": "Cannot be Normal Summoned/Set. Must be Special Summoned by a card effect, and cannot be Special Summoned by other ways. When an opponent's monster declares an attack while you control no monsters: You can Special Summon both this card from your hand and 1 \"PSY-Frame Driver\" from your hand, Deck, or Graveyard, and if you do, destroy the attacking monster, then end the Battle Phase. During the End Phase, banish the face-up monsters Special Summoned by this effect.",
+    "art": "/generated/art/2810642.jpg"
+  },
+  {
+    "id": 74203495,
+    "name": "PSY-Framegear Delta",
+    "text": "Cannot be Normal Summoned/Set. Must be Special Summoned by card effect. Once per Chain, when your opponent activates a Spell Card while you control no monsters (Quick Effect): You can Special Summon both this card from your hand and 1 \"PSY-Frame Driver\" from your hand, Deck, or GY, and if you do, negate that activation, and if you do that, destroy that Spell. During the End Phase, banish the face-up monsters Special Summoned by this effect.",
+    "art": "/generated/art/74203495.jpg"
+  },
+  {
+    "id": 1697104,
+    "name": "PSY-Framegear Epsilon",
+    "text": "Cannot be Normal Summoned/Set. Must be Special Summoned by a card effect, and cannot be Special Summoned by other ways. During either player's turn, when your opponent activates a Trap Card while you control no monsters: You can Special Summon both this card from your hand and 1 \"PSY-Frame Driver\" from your hand, Deck, or Graveyard, and if you do, negate that activation, and if you do that, destroy that Trap Card. During the End Phase, banish the face-up monsters Special Summoned by this effect.",
+    "art": "/generated/art/1697104.jpg"
+  },
+  {
+    "id": 38814750,
+    "name": "PSY-Framegear Gamma",
+    "text": "Cannot be Normal Summoned/Set. Must be Special Summoned by card effect. Once per Chain, when your opponent activates a monster effect while you control no monsters (Quick Effect): You can Special Summon both this card from your hand and 1 \"PSY-Frame Driver\" from your hand, Deck, or GY, and if you do, negate that activation, and if you do that, destroy that monster. During the End Phase, banish the face-up monsters Special Summoned by this effect.",
+    "art": "/generated/art/38814750.jpg"
+  },
+  {
+    "id": 46502744,
+    "name": "Retaliating \"C\"",
+    "text": "When your opponent activates a Spell Card that includes an effect that Special Summons a monster(s) (Quick Effect): You can Special Summon this card from your hand. If Summoned this way, while this card is face-up on the field, any card sent to the GY is banished instead. If this card is sent from the field to the GY: You can add 1 EARTH Insect monster with 1500 or less ATK from your Deck to your hand, except \"Retaliating \"C\"\".",
+    "art": "/generated/art/46502744.jpg"
+  },
+  {
+    "id": 4810828,
+    "name": "Sauravis, the Ancient and Ascended",
+    "text": "You can Ritual Summon this card with \"Sprite's Blessing\". When your opponent activates a card or effect that targets a monster you control (Quick Effect): You can discard this card; negate the activation. When your opponent would Special Summon a monster(s) (Quick Effect): You can return this card to the hand; negate the Special Summon, and if you do, banish that monster(s).",
+    "art": "/generated/art/4810828.jpg"
+  },
+  {
+    "id": 67750322,
+    "name": "Skull Meister",
+    "text": "When a card effect is activated in your opponent's GY (Quick Effect): You can send this card from your hand to the GY; negate that effect.",
+    "art": "/generated/art/67750322.jpg"
+  },
+  {
+    "id": 25137581,
+    "name": "Sneaky \"C\"",
+    "text": "When your opponent Special Summons a monster(s) (except during the Damage Step): You can Special Summon this card from your hand in face-down Defense Position, and if you do, during the End Phase of this turn, change it to face-up Defense Position. You can only use this effect of \"Sneaky \"C\"\" once per turn. If this card is flipped face-up during the End Phase: Destroy all Special Summoned monsters on the field.",
+    "art": "/generated/art/25137581.jpg"
+  },
+  {
+    "id": 88392300,
+    "name": "Wattkinetic Puppeteer",
+    "text": "(Quick Effect): You can send this card from your hand or field to the GY, then target 1 monster your opponent controls; move that target to another of their Main Monster Zones.",
+    "art": "/generated/art/88392300.jpg"
+  },
+  {
+    "id": 72930878,
+    "name": "Black Sonic",
+    "text": "When an opponent's monster declares an attack on a \"Blackwing\" monster you control: Banish all face-up Attack Position monsters your opponent controls. If you control exactly 3 \"Blackwing\" monsters (and no other monsters), you can activate this card from your hand.",
+    "art": "/generated/art/72930878.jpg"
+  },
+  {
+    "id": 80254726,
+    "name": "Blackbird Close",
+    "text": "When a monster your opponent controls activates its effect: You can send 1 face-up \"Blackwing\" monster you control to the GY; negate the activation, and if you do, destroy it, then, you can Special Summon 1 \"Black-Winged Dragon\" from your Extra Deck. If you control a \"Blackwing\" Synchro Monster or \"Black-Winged Dragon\", you can activate this card from your hand.",
+    "art": "/generated/art/80254726.jpg"
+  },
+  {
+    "id": 69973414,
+    "name": "Blackwing - Twin Shadow",
+    "text": "Shuffle 2 of your \"Blackwing\" monsters (1 Tuner and 1 non-Tuner) that are banished and/or in your GY into the Deck/Extra Deck; Special Summon 1 \"Blackwing\" Synchro Monster or \"Black-Winged Dragon\" from your Extra Deck whose Level equals the total Levels of those 2 monsters. (This is treated as a Synchro Summon.) If you control 2 or more \"Blackwing\" monsters, you can activate this card from your hand. You can only activate 1 \"Blackwing - Twin Shadow\" per turn.",
+    "art": "/generated/art/69973414.jpg"
+  },
+  {
+    "id": 59839761,
+    "name": "Delta Crow - Anti Reverse",
+    "text": "If you control a \"Blackwing\" monster: Destroy all face-down Spells/Traps your opponent controls. If you control exactly 3 \"Blackwing\" monsters, you can activate this card from your hand.",
+    "art": "/generated/art/59839761.jpg"
+  },
+  {
+    "id": 40366667,
+    "name": "Dominus Impulse",
+    "text": "If your opponent controls a card, you can activate this card from your hand. When a card or effect is activated that includes an effect that Special Summons a monster(s): Negate that effect, then if you have a Trap in your GY, destroy that card. If you activated this card from your hand, you cannot activate the effects of LIGHT, EARTH, and WIND monsters for the rest of this Duel. You can only activate 1 \"Dominus Impulse\" per turn.",
+    "art": "/generated/art/40366667.jpg"
+  },
+  {
+    "id": 97045737,
+    "name": "Dominus Purge",
+    "text": "If your opponent controls a card, you can activate this card from your hand. When a card or effect is activated that includes an effect that adds a card(s) from the Deck to the hand: Negate that effect, then if you have a Trap in your GY, destroy that card. If you activated this card from your hand, you cannot activate the effects of DARK, WATER, and FIRE monsters for the rest of this Duel. You can only activate 1 \"Dominus Purge\" per turn.",
+    "art": "/generated/art/97045737.jpg"
+  },
+  {
+    "id": 6325660,
+    "name": "Dominus Spark",
+    "text": "During the turn in which your opponent has activated a monster effect in the hand or GY, you can activate this card from your hand. Target 1 monster your opponent controls; banish it, then if you have no Traps in your GY, your opponent can Special Summon 1 monster from their hand. If you activated this card from your hand, you cannot activate the effects of EARTH, WATER, FIRE, and WIND monsters for the rest of this Duel. You can only activate 1 \"Dominus Spark\" per turn.",
+    "art": "/generated/art/6325660.jpg"
+  },
+  {
+    "id": 42091632,
+    "name": "Dominus Spiral",
+    "text": "During the turn in which your opponent has activated a monster effect in the hand or GY, you can activate this card from your hand. Target 1 monster your opponent controls; return it to the hand/Extra Deck, then if you have no Traps in your GY, your opponent can Special Summon 1 monster from their GY. If you activated this card from your hand, you cannot activate the effects of LIGHT or DARK monsters for the rest of this Duel. You can only activate 1 \"Dominus Spiral\" per turn.",
+    "art": "/generated/art/42091632.jpg"
+  },
+  {
+    "id": 15693423,
+    "name": "Evenly Matched",
+    "text": "At the end of the Battle Phase, if your opponent controls more cards than you do: You can make your opponent banish cards from their field face-down so they control the same number of cards as you do. If you control no cards, you can activate this card from your hand.",
+    "art": "/generated/art/15693423.jpg"
+  },
+  {
+    "id": 10045474,
+    "name": "Infinite Impermanence",
+    "text": "Target 1 face-up monster your opponent controls; negate its effects (until the end of this turn), then if this card was Set before activation and is on the field at resolution, for the rest of this turn all other Spell/Trap effects in this column are negated. If you control no cards, you can activate this card from your hand.",
+    "art": "/generated/art/10045474.jpg"
+  },
+  {
+    "id": 27012990,
+    "name": "Marincess Cascade",
+    "text": "Banish any number of \"Marincess\" Link Monsters you control (until your next Standby Phase), then target 1 face-up monster on the field; it gains ATK equal to the total Link Rating of the monsters banished to activate this card x 300, until the end of this turn. If you control a Link-3 or higher \"Marincess\" monster, you can activate this card from your hand.",
+    "art": "/generated/art/27012990.jpg"
+  },
+  {
+    "id": 83723605,
+    "name": "Marincess Circulation",
+    "text": "Target 1 WATER Link Monster you control; return it to the Extra Deck, and if you do, Special Summon 1 \"Marincess\" Link Monster from your Extra Deck with the same Link Rating but a different name, but it cannot attack directly or be destroyed by battle this turn. (This is treated as a Link Summon.) If you control a Link-3 or higher \"Marincess\" monster, you can activate this card from your hand.",
+    "art": "/generated/art/83723605.jpg"
+  },
+  {
+    "id": 84430165,
+    "name": "Marincess Current",
+    "text": "When a \"Marincess\" Link Monster you control destroys an opponent's monster by battle: Inflict damage to your opponent equal to the Link Rating of that monster you control x 400, then, if you destroyed an opponent's Link Monster by that battle while you controlled a Link-2 or higher \"Marincess\" monster, inflict damage to your opponent equal to that destroyed monster's Link Rating x 500. You can only activate 1 \"Marincess Current\" per turn. If you control a Link-3 or higher \"Marincess\" monster, you can activate this card from your hand.",
+    "art": "/generated/art/84430165.jpg"
+  },
+  {
+    "id": 52945066,
+    "name": "Marincess Wave",
+    "text": "If you control a \"Marincess\" Link Monster: Target 1 face-up monster your opponent controls; negate that face-up monster's effects until the end of this turn, then, if you control a Link-2 or higher \"Marincess\" monster, all face-up monsters you currently control are unaffected by your opponent's card effects until the end of this turn. If you control a Link-3 or higher \"Marincess\" monster, you can activate this card from your hand.",
+    "art": "/generated/art/52945066.jpg"
+  },
+  {
+    "id": 74414885,
+    "name": "NEXT",
+    "text": "Special Summon any number of monsters with different names from your hand and/or GY, in Defense Position, that are all \"Neo-Spacian\" monsters or \"Elemental HERO Neos\", but negate their effects, and as long as you control any of those Special Summoned monsters face-up, you cannot Special Summon from the Extra Deck, except Fusion Monsters. You can only activate 1 \"NEXT\" per turn. If you control no cards, you can activate this card from your hand.",
+    "art": "/generated/art/74414885.jpg"
+  },
+  {
+    "id": 97795930,
+    "name": "Phantasm Spiral Assault",
+    "text": "Target 1 \"Phantasm Spiral Dragon\" you control; when it destroys 3 Effect Monsters your opponent controls, by battle, while equipped with 3 or more \"Phantasm Spiral\" Equip Spell Cards with different names, you win the Duel. If \"Umi\" is on the field, you can activate this card from your hand. If a Normal Monster(s) you control would be destroyed by battle or card effect, you can banish this card from your Graveyard instead.",
+    "art": "/generated/art/97795930.jpg"
+  },
+  {
+    "id": 34302287,
+    "name": "Phantasm Spiral Battle",
+    "text": "If all monsters you control are Normal Monsters (min. 1): Target 1 card your opponent controls; destroy it. If \"Umi\" is on the field, you can activate this card from your hand. You can banish this card from your Graveyard, then target 1 Normal Monster you control; equip that Normal Monster with all \"Phantasm Spiral\" Equip Spell Cards you control that can equip to it.",
+    "art": "/generated/art/34302287.jpg"
+  },
+  {
+    "id": 61397885,
+    "name": "Phantasm Spiral Power",
+    "text": "If all monsters you control are Normal Monsters (min. 1): Target 1 Effect Monster your opponent controls; until the end of this turn, it loses 1000 ATK and DEF, also it has its effects negated. If \"Umi\" is on the field, you can activate this card from your hand. You can banish this card from your Graveyard, then target 1 Normal Monster you control; equip 1 \"Phantasm Spiral\" Equip Spell Card from your hand or Graveyard to that Normal Monster.",
+    "art": "/generated/art/61397885.jpg"
+  },
+  {
+    "id": 58053438,
+    "name": "Songs of the Dominators",
+    "text": "If you have no monsters in your GY, you can activate this card from your hand. When your opponent activates a monster effect on the field: Negate that effect, then if you have a Trap in your GY, you can add 1 \"Dominus\" card from your Deck to your hand. If you activated this card from your hand, you cannot activate the effects of monsters in your hand, GY, and banishment, until the end of the next turn. You can only activate 1 \"Songs of the Dominators\" per turn.",
+    "art": "/generated/art/58053438.jpg"
+  },
+  {
+    "id": 89789152,
+    "name": "Tachyon Spiral Galaxy",
+    "text": "Target 1 Dragon \"Galaxy\" monster you control; until the end of this turn, it cannot be destroyed by battle, also it is unaffected by other card effects, except its own. You can only activate 1 \"Tachyon Spiral Galaxy\" per turn. If you control a \"Galaxy-Eyes Tachyon Dragon\" monster, you can activate this card from your hand.",
+    "art": "/generated/art/89789152.jpg"
+  },
+  {
+    "id": 8038143,
+    "name": "Tachyon Transmigration",
+    "text": "If you control a \"Galaxy-Eyes\" monster: Activate as Chain Link 2 or higher; negate the activations of your opponent's Spell/Trap Cards and monster effects activated before this card in this Chain, and if you do, shuffle the negated cards on the field into the Deck. If you control a \"Galaxy-Eyes Tachyon Dragon\" monster, you can activate this card from your hand.",
+    "art": "/generated/art/8038143.jpg"
+  },
+  {
+    "id": 14883228,
+    "name": "Typhoon",
+    "text": "Target 1 face-up Spell/Trap on the field; destroy it. If your opponent controls 2 or more Spells/Traps and you control no Spells/Traps, you can activate this card from your hand.",
+    "art": "/generated/art/14883228.jpg"
+  },
+  {
+    "id": 96073342,
+    "name": "Zefra War",
+    "text": "Target 1 other \"Zefra\" card you control and 1 card your opponent controls; destroy them. If you have 2 \"Zefra\" cards in your Pendulum Zones, you can activate this card from your hand. You can only activate 1 \"Zefra War\" per turn.",
+    "art": "/generated/art/96073342.jpg"
+  },
+  {
+    "id": 52927340,
+    "name": "Altergeist Kunquery",
+    "text": "When an opponent's monster declares an attack, if you control an \"Altergeist\" card: You can Special Summon this card from your hand, and if you do, negate that attack. If this card is Special Summoned: You can target 1 face-up card your opponent controls; negate the effects of that card while it and this monster are face-up on the field.",
+    "art": "/generated/art/52927340.jpg"
+  },
+  {
+    "id": 42790071,
+    "name": "Altergeist Multifaker",
+    "text": "If you activate a Trap Card (except during the Damage Step): You can Special Summon this card from your hand. If this card is Special Summoned: You can Special Summon 1 \"Altergeist\" monster from your Deck in Defense Position, except \"Altergeist Multifaker\". You cannot Special Summon monsters the turn you activate this effect, except \"Altergeist\" monsters. You can only use each effect of \"Altergeist Multifaker\" once per turn.",
+    "art": "/generated/art/42790071.jpg"
+  },
+  {
+    "id": 73602965,
+    "name": "Arias the Labrynth Butler",
+    "text": "During the Main Phase (Quick Effect): You can send this card from your hand or field to the GY; Special Summon 1 \"Labrynth\" monster, or Set 1 Normal Trap, from your hand. The Set Normal Trap can be activated this turn. When your opponent activates a card or effect in response to your card or effect activation of a Normal Trap or a \"Labrynth\" card, except \"Arias the Labrynth Butler\" (Quick Effect): You can activate this effect in the GY; Special Summon this card. You can only use each effect of \"Arias the Labrynth Butler\" once per turn.",
+    "art": "/generated/art/73602965.jpg"
+  },
+  {
+    "id": 58916810,
+    "name": "Crackle Blitzclique",
+    "text": "During your opponent's turn, when your opponent activates a monster effect on the field (Quick Effect): You can reveal this card in your hand; destroy that monster, and if you do, Special Summon 1 Thunder monster from your hand, also for the rest of this turn, you cannot Special Summon Effect Monsters, except from the hand. If another card(s) is destroyed by card effect, while this card is in the Monster Zone (except during the Damage Step): You can send 1 \"Blitzclique\" Spell/Trap from your Deck to the GY. You can only use each effect of \"Crackle Blitzclique\" once per turn.",
+    "art": "/generated/art/58916810.jpg"
+  },
+  {
+    "id": 69680031,
+    "name": "Dogmatika Fleurdelis, the Knighted",
+    "text": "During the Main Phase, if a monster Special Summoned from the Extra Deck is on the field (Quick Effect): You can Special Summon this card from your hand, then, if you control another \"Dogmatika\" monster, you can negate the effects of 1 face-up monster on the field, until the end of this turn. When your \"Dogmatika\" monster declares an attack: You can make all \"Dogmatika\" monsters you currently control gain 500 ATK. You can only use each effect of \"Dogmatika Fleurdelis, the Knighted\" once per turn.",
+    "art": "/generated/art/69680031.jpg"
+  },
+  {
+    "id": 73355772,
+    "name": "Dogmatika Fleurdelis, the Thunderbolt",
+    "text": "During the Main Phase, if a monster Special Summoned from the Extra Deck is on the field (Quick Effect): You can Special Summon this card from your hand. If this card is Special Summoned from the hand: You can Set 1 \"Dogmatika\" Trap from your Deck. It can be activated this turn, while your opponent controls a Fusion, Synchro, Xyz, or Link Monster with 2500 or more ATK. You can only use each effect of \"Dogmatika Fleurdelis, the Thunderbolt\" once per turn.",
+    "art": "/generated/art/73355772.jpg"
+  },
+  {
+    "id": 29280589,
+    "name": "Edge Imp Scythe",
+    "text": "During your opponent's Main Phase (Quick Effect): You can reveal this card in your hand; Fusion Summon 1 \"Frightfur\" Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material, including this card in your hand. If a \"Frightfur\" Fusion Monster(s) you control would be destroyed by battle or card effect, you can banish this card from your GY instead. You can only use each effect of \"Edge Imp Scythe\" once per turn.",
+    "art": "/generated/art/29280589.jpg"
+  },
+  {
+    "id": 56651978,
+    "name": "Elfnote Regina",
+    "text": "If this card is in your hand (Quick Effect): You can send 1 other \"Elfnote\" card from your hand or face-up field to the GY; Special Summon this card. If this card is Normal or Special Summoned to the center Main Monster Zone: You can Special Summon 1 \"Elfnote\" monster from your Deck, except \"Elfnote Regina\". If this card is sent to the GY as Synchro Material: You can add this card to your hand. You can only use each effect of \"Elfnote Regina\" once per turn.",
+    "art": "/generated/art/56651978.jpg"
+  },
+  {
+    "id": 2526224,
+    "name": "Fire King High Avatar Kirin",
+    "text": "During the Main Phase, if this card is in your hand (Quick Effect): You can destroy 1 other FIRE monster in your hand or face-up field, and if you do, Special Summon this card. If this card is destroyed and sent to the GY: You can Special Summon 1 \"Fire King\" monster from your hand or GY, except \"Fire King High Avatar Kirin\", then you can destroy 1 card on the field. You can only use each effect of \"Fire King High Avatar Kirin\" once per turn.",
+    "art": "/generated/art/2526224.jpg"
+  },
+  {
+    "id": 68144894,
+    "name": "Hecahands Godos",
+    "text": "If this card battles a monster, neither can be destroyed by that battle. You can only use each of the following effects of \"Hecahands Godos\" once per turn. If a card(s) is added to your opponent's hand (except during the Draw Phase or Damage Step): You can Special Summon this card from your hand. During your opponent's Main Phase (Quick Effect): You can target 1 monster in your opponent's GY; Special Summon it to your field, but banish it when it leaves the field.",
+    "art": "/generated/art/68144894.jpg"
+  },
+  {
+    "id": 60880471,
+    "name": "Hellebore the Rikka Fairy",
+    "text": "When your opponent activates a monster effect that targets a monster(s) you control, while you control a \"Rikka\" monster (Quick Effect): You can Tribute this card from your hand or face-up field; negate that effect. If this card is in your GY: You can Tribute 1 Plant monster; Special Summon this card in Defense Position, but banish it when it leaves the field. You can only use each effect of \"Hellebore the Rikka Fairy\" once per turn.",
+    "art": "/generated/art/60880471.jpg"
+  },
+  {
+    "id": 42198835,
+    "name": "Illegal Knight",
+    "text": "During the Main Phase, if you control no monsters, or control an \"Adventurer Token\" (Quick Effect): You can Special Summon this card from your hand. If you control an \"Adventurer Token\" (Quick Effect): You can target up to 2 cards your opponent controls; give control of this card to your opponent, and if you do, return that card(s) to the hand. You can only use each effect of \"Illegal Knight\" once per turn.",
+    "art": "/generated/art/42198835.jpg"
+  },
+  {
+    "id": 92248362,
+    "name": "K9-17 Izuna",
+    "text": "If your opponent has 2 or more cards in their hand, you can Normal Summon this card without Tributing. You can only use each of the following effects of \"K9-17 Izuna\" once per turn. During the Main Phase, if your opponent has activated a monster effect in the hand or GY this turn (Quick Effect): You can Special Summon this card from your hand. If this card is Normal or Special Summoned: You can send 1 \"K9\" card from your Deck to the GY, except \"K9-17 Izuna\".",
+    "art": "/generated/art/92248362.jpg"
+  },
+  {
+    "id": 43904702,
+    "name": "Kewl Tune Clip",
+    "text": "If this card on the field would be used as Synchro Material, 1 Tuner in your hand can be used as 1 of the other materials. You can only use each of the following effects of \"Kewl Tune Clip\" once per turn. During your opponent's Main Phase, if this card is in your hand (Quick Effect): You can Special Summon this card, then immediately after this effect resolves, you can Synchro Summon 1 Tuner Synchro Monster. If this card is sent to the GY as Synchro Material: You can banish (face-up) 1 random face-down card from your opponent's Extra Deck.",
+    "art": "/generated/art/43904702.jpg"
+  },
+  {
+    "id": 14965712,
+    "name": "Kuriboh - Multiply!",
+    "text": "When your opponent activates a monster effect, or an opponent's monster declares an attack (Quick Effect): You can Special Summon this card from your hand. You can only use this effect of \"Kuriboh - Multiply!\" once per turn. Once per turn, when your opponent activates a monster effect on the field, or during damage calculation when an opponent's monster attacks (Quick Effect): You can add to your hand or Special Summon, from your Deck or GY, 1 \"Dark Magician\" or 1 monster with 300 ATK/200 DEF, then you can change that opponent's monster's ATK to 0.",
+    "art": "/generated/art/14965712.jpg"
+  },
+  {
+    "id": 37629703,
+    "name": "Labrynth Chandraglier",
+    "text": "(Quick Effect): You can send this card from your hand or field to the GY and discard 1 card; Set 1 \"Labrynth\" Spell/Trap from your hand or Deck. If a monster(s) leaves the field by your Normal Trap effect, while this card is in your GY (except during the Damage Step): You can add this card to your hand. You can only use each effect of \"Labrynth Chandraglier\" once per turn.",
+    "art": "/generated/art/37629703.jpg"
+  },
+  {
+    "id": 2511,
+    "name": "Labrynth Cooclock",
+    "text": "(Quick Effect): You can discard this card; this turn, you can activate 1 Normal Trap Card that was Set this turn, if you control a \"Labrynth\" monster. If a card(s) is sent from your hand to the GY to activate your Normal Trap Card or your \"Labrynth\" card or effect, except \"Labrynth Cooclock\", while this card is in your GY (except during the Damage Step): You can add this card to your hand, or Special Summon it. You can only use each effect of \"Labrynth Cooclock\" once per turn.",
+    "art": "/generated/art/2511.jpg"
+  },
+  {
+    "id": 74018812,
+    "name": "Labrynth Stovie Torbie",
+    "text": "(Quick Effect): You can send this card from your hand or field to the GY and discard 1 card; Set 1 \"Labrynth\" Spell/Trap from your hand or Deck. If a monster(s) leaves the field by your Normal Trap effect, while this card is in your GY (except during the Damage Step): You can Special Summon this card. You can only use each effect of \"Labrynth Stovie Torbie\" once per turn.",
+    "art": "/generated/art/74018812.jpg"
+  },
+  {
+    "id": 81497285,
+    "name": "Lady Labrynth of the Silver Castle",
+    "text": "While you control a Set card, your opponent cannot target this card with card effects, also it cannot be destroyed by your opponent's card effects. You can only use each of the following effects of \"Lady Labrynth of the Silver Castle\" once per turn. If a \"Labrynth\" card or effect or a Normal Trap Card was activated this turn, except \"Lady Labrynth of the Silver Castle\" (Quick Effect): You can Special Summon this card from your hand in Defense Position. When a Normal Trap Card is activated (Quick Effect): You can Set 1 Normal Trap with a different name directly from your Deck.",
+    "art": "/generated/art/81497285.jpg"
+  },
+  {
+    "id": 25726386,
+    "name": "Megalith Aratron",
+    "text": "You can Ritual Summon this card with a \"Megalith\" card. During the Main Phase (Quick Effect): You can discard this card; Ritual Summon 1 \"Megalith\" Ritual Monster from your hand, by Tributing monsters from your hand or field whose total Levels equal or exceed its Level. When your opponent activates a card or effect that targets a card you control (Quick Effect): You can place 1 Ritual Monster from your GY on the bottom of the Deck, and if you do, negate that activation, and if you do that, destroy it. You can only use each effect of \"Megalith Aratron\" once per turn.",
+    "art": "/generated/art/25726386.jpg"
+  },
+  {
+    "id": 17943271,
+    "name": "Mementotlan Goblin",
+    "text": "During the Main Phase, if you control \"Mementoal Tecuhtlica - Combined Creation\" (Quick Effect): You can discard this card; for the rest of this turn, your opponent cannot target \"Memento\" monsters you control with card effects. During your Main Phase: You can destroy 1 \"Memento\" monster you control, and if you do, send up to 2 \"Memento\" cards with different names from each other from your Deck to the GY, except \"Mementotlan Goblin\". You can only use each effect of \"Mementotlan Goblin\" once per turn.",
+    "art": "/generated/art/17943271.jpg"
+  },
+  {
+    "id": 81945676,
+    "name": "Mementotlan Mace",
+    "text": "During your opponent's Main Phase, if you control \"Mementoal Tecuhtlica - Combined Creation\" (Quick Effect): You can discard this card, then target 1 face-up monster your opponent controls; take control of it until the End Phase. During your Main Phase: You can destroy 1 \"Memento\" monster you control, and if you do, add 1 \"Memento\" card from your Deck to your hand, except \"Mementotlan Mace\". You can only use each effect of \"Mementotlan Mace\" once per turn.",
+    "art": "/generated/art/81945676.jpg"
+  },
+  {
+    "id": 89785779,
+    "name": "Millennium-Eyes Illusionist",
+    "text": "(Quick Effect): You can discard this card, then target 1 Effect Monster your opponent controls; equip that target to an \"Eyes Restrict\" Fusion Monster or \"Relinquished\" you control, as if it were equipped by that monster's effect. If an \"Eyes Restrict\" Fusion Monster(s) or a \"Relinquished\" is Special Summoned: Add this card from your GY to your hand (this is not optional). You can only use each effect of \"Millennium-Eyes Illusionist\" once per turn.",
+    "art": "/generated/art/89785779.jpg"
+  },
+  {
+    "id": 38572779,
+    "name": "Miscellaneousaurus",
+    "text": "During the Main Phase (Quick Effect): You can send this card from your hand to the GY; during this Main Phase, Dinosaur monsters you control are unaffected by your opponent's activated effects. You can banish any number of Dinosaur monsters from your GY, including this card; Special Summon 1 Dinosaur monster from your Deck with a Level equal to the total number of monsters banished to activate this effect, but destroy it during the End Phase. You can only use this effect of \"Miscellaneousaurus\" once per turn.",
+    "art": "/generated/art/38572779.jpg"
+  },
+  {
+    "id": 24027078,
+    "name": "Morgan, the Enchantress of Avalon",
+    "text": "When your opponent activates a card or effect, while you control a \"Noble Knight\" monster and a \"Noble Arms\" Equip Spell (Quick Effect): You can send this card from your hand to the GY; destroy 1 \"Noble Arms\" Equip Spell you control, and if you do, negate the activation. You can only use this effect of \"Morgan, the Enchantress of Avalon\" once per turn.",
+    "art": "/generated/art/24027078.jpg"
+  },
+  {
+    "id": 88240999,
+    "name": "Nekroz of Decisive Armor",
+    "text": "You can Ritual Summon this card with any \"Nekroz\" Ritual Spell. Must be Ritual Summoned, using monsters, and you cannot use Level 10 monsters. You can only use each of these effects of \"Nekroz of Decisive Armor\" once per turn.\n\u25cf (Quick Effect): You can discard this card, then target 1 \"Nekroz\" monster you control; it gains 1000 ATK/DEF until the end of this turn.\n\u25cf You can target 1 Set card your opponent controls; destroy it, and if you do, banish it.",
+    "art": "/generated/art/88240999.jpg"
+  },
+  {
+    "id": 74122412,
+    "name": "Nekroz of Gungnir",
+    "text": "You can Ritual Summon this card with any \"Nekroz\" Ritual Spell. Must be Ritual Summoned, without using any Level 7 monsters. You can only use each of these effects of \"Nekroz of Gungnir\" once per turn.\n\u25cf (Quick Effect): You can discard this card, then target 1 \"Nekroz\" monster you control; it cannot be destroyed by battle or card effects this turn.\n\u25cf (Quick Effect): You can discard 1 \"Nekroz\" card, then target 1 card on the field; destroy it.",
+    "art": "/generated/art/74122412.jpg"
+  },
+  {
+    "id": 21105106,
+    "name": "Nekroz of Sophia",
+    "text": "You can Ritual Summon this card with any \"Nekroz\" Ritual Spell. Must be Ritual Summoned, using 3 monsters you control with different Types. During the Main Phase 1 (Quick Effect): You can discard this card and 1 \"Nekroz\" Spell; your opponent cannot Special Summon from the Extra Deck during this phase. When this card is Ritual Summoned: You can banish all other cards on the field and in the GYs. You cannot Normal Summon/Set or Special Summon other monsters the turn you activate this effect.",
+    "art": "/generated/art/21105106.jpg"
+  },
+  {
+    "id": 52068432,
+    "name": "Nekroz of Trishula",
+    "text": "You can Ritual Summon this card with any \"Nekroz\" Ritual Spell. Must be Ritual Summoned, using monsters, and you cannot use Level 9 monsters. You can only use each of these effects of \"Nekroz of Trishula\" once per turn.\n\u25cf When a card or effect is activated that targets a \"Nekroz\" monster(s) you control (Quick Effect): You can discard this card; negate the activation.\n\u25cf When this card is Ritual Summoned, you can: Banish exactly 3 of your opponent's cards, 1 each from their hand, field, and GY. (The card in the hand is chosen at random.)",
+    "art": "/generated/art/52068432.jpg"
+  },
+  {
+    "id": 25857246,
+    "name": "Nekroz of Valkyrus",
+    "text": "You can Ritual Summon this card with any \"Nekroz\" Ritual Spell. Must be Ritual Summoned, without using any Level 8 monsters. You can only use each of these effects of \"Nekroz of Valkyrus\" once per turn.\n\u25cf When an opponent's monster declares an attack: You can banish 1 \"Nekroz\" card from your GY and discard this card; negate the attack, then end the Battle Phase.\n\u25cf During your Main Phase: You can Tribute up to 2 monsters from your hand and/or field, and if you do, draw the same number of cards you Tributed.",
+    "art": "/generated/art/25857246.jpg"
+  },
+  {
+    "id": 65734501,
+    "name": "Rescue-ACE Air Lifter",
+    "text": "If this card is Normal or Special Summoned: You can add 1 \"Rescue-ACE\" Spell from your Deck to your hand. When your opponent activates a monster effect on the field (Quick Effect): You can Tribute this card from your hand or face-up field; Special Summon 1 \"Rescue-ACE\" monster from your hand, except \"Rescue-ACE Air Lifter\". You can only use each effect of \"Rescue-ACE Air Lifter\" once per turn.",
+    "art": "/generated/art/65734501.jpg"
+  },
+  {
+    "id": 38339996,
+    "name": "Rescue-ACE Impulse",
+    "text": "During your Main Phase: You can choose the 1 Effect Monster your opponent controls with the highest ATK (your choice, if tied), and neither player can activate that monster's effects on the field this turn. When your opponent activates a monster effect on the field (Quick Effect): You can Tribute this card from your hand or face-up field; Special Summon 1 Machine \"Rescue-ACE\" monster from your Deck. You can only use each effect of \"Rescue-ACE Impulse\" once per turn.",
+    "art": "/generated/art/38339996.jpg"
+  },
+  {
+    "id": 91222209,
+    "name": "Rescue-ACE Monitor",
+    "text": "If this card is Normal or Special Summoned: You can add 1 \"Rescue-ACE\" Trap from your Deck to your hand. When your opponent activates a monster effect on the field (Quick Effect): You can Tribute this card from your hand or face-up field, then target 1 \"Rescue-ACE\" monster in your GY, except \"Rescue-ACE Monitor\"; Special Summon it. You can only use each effect of \"Rescue-ACE Monitor\" once per turn.",
+    "art": "/generated/art/91222209.jpg"
+  },
+  {
+    "id": 51852507,
+    "name": "Rose Archer",
+    "text": "When your opponent activates a Trap Card while you control a Plant monster (Quick Effect): You can send this card from your hand to the GY; negate the activation, and if you do, destroy it.",
+    "art": "/generated/art/51852507.jpg"
+  },
+  {
+    "id": 57357130,
+    "name": "Salamangreat Weasel",
+    "text": "If you have 2 or more \"Salamangreat\" monsters in your GY: You can Special Summon this card from your hand. If a \"Salamangreat\" Ritual, Fusion, Synchro, Xyz, or Link Monster(s) is Special Summoned to your field, while this card is in your GY (except during the Damage Step): You can target 1 other \"Salamangreat\" monster in your GY; place this card on the bottom of your Deck, and if you do, Special Summon that monster to your opponent's field, then draw 1 card. You can only use each effect of \"Salamangreat Weasel\" once per turn.",
+    "art": "/generated/art/57357130.jpg"
+  },
+  {
+    "id": 39522887,
+    "name": "Snopios, Shade of the Ghoti",
+    "text": "During the Main Phase (Quick Effect): You can banish 2 Fish monsters from your hand and/or GY; Special Summon this card from your hand. If this card is Special Summoned: You can target 1 face-up card on the field; banish it when it leaves the field. If this card is banished: You can banish 1 Fish monster from your GY; add this card to your hand. You can only use each effect of \"Snopios, Shade of the Ghoti\" once per turn.",
+    "art": "/generated/art/39522887.jpg"
+  },
+  {
+    "id": 74762582,
+    "name": "Subterror Fiendess",
+    "text": "When your opponent activates a card or effect (Quick Effect): You can send this card from your hand or field to the GY, then target 1 \"Subterror\" monster you control; negate the activation, then change the targeted monster to face-down Defense Position. You can target 1 face-up monster you control; change it to face-down Defense Position, and if you do, Special Summon 1 \"Subterror\" monster from your hand or GY, in face-up or face-down Defense Position. You can only use each effect of \"Subterror Fiendess\" once per turn.",
+    "art": "/generated/art/74762582.jpg"
+  },
+  {
+    "id": 29913783,
+    "name": "Super Anti-Kaiju War Machine Mecha-Thunder-King",
+    "text": "During the Main Phase (Quick Effect): You can discard this card; banish 1 \"Kaiju\" monster you control that is owned by your opponent, then, you can Special Summon 1 monster from your GY. You can only control 1 \"Kaiju\" monster. This card is unaffected by other \"Kaiju\" cards' effects, also it cannot be destroyed by battle with a \"Kaiju\" monster. During your End Phase, if this card is in your GY: You can Special Summon this card. You can only use this effect of \"Super Anti-Kaiju War Machine Mecha-Thunder-King\" once per Duel.",
+    "art": "/generated/art/29913783.jpg"
+  },
+  {
+    "id": 29884951,
+    "name": "Swordsoul Auspice Chunjun",
+    "text": "Before damage calculation, if your Wyrm monster battles an opponent's monster that was Special Summoned from the Extra Deck: You can destroy both that opponent's monster and this card. You can only use each of the following effects of \"Swordsoul Auspice Chunjun\" once per turn. During the Main Phase (Quick Effect): You can Tribute 1 monster; Special Summon this card from your hand. If this card is sent to the GY as Synchro Material: You can target 1 card on the field or in either GY; banish it.",
+    "art": "/generated/art/29884951.jpg"
+  },
+  {
+    "id": 37961969,
+    "name": "Tearlaments Havnis",
+    "text": "When your opponent activates a monster effect on the field (Quick Effect): You can Special Summon this card from your hand, and if you do, send the top 3 cards of your Deck to the GY. If this card is sent to the GY by card effect (except during the Damage Step): You can Fusion Summon 1 Fusion Monster from your Extra Deck, by placing Fusion Materials mentioned on it from your hand, field, and/or GY, including this card from your GY, on the bottom of the Deck in any order. You can only use each effect of \"Tearlaments Havnis\" once per turn.",
+    "art": "/generated/art/37961969.jpg"
+  },
+  {
+    "id": 4928565,
+    "name": "Tearlaments Kashtira",
+    "text": "During the Main Phase (Quick Effect): You can Special Summon this card from your hand, and if you do, banish 1 \"Kashtira\" or \"Tearlaments\" card from your hand or GY. If this card is Normal or Special Summoned: You can send the top 3 cards of either player's Deck to the GY. If this card is sent to the GY by card effect: You can send the top 2 cards of your Deck to the GY. You can only use each effect of \"Tearlaments Kashtira\" once per turn.",
+    "art": "/generated/art/4928565.jpg"
+  },
+  {
+    "id": 82489470,
+    "name": "The Golden Swordsoul",
+    "text": "When a monster declares an attack: You can Special Summon this card from your hand, and if you do, negate that attack, then, if you control a Fusion Monster that mentions \"Fallen of Albaz\" as material, you can destroy the monster that declared that attack. If a monster is banished face-up (except during the Damage Step): You can banish this card from your field or GY; Special Summon 1 LIGHT Spellcaster monster from your hand or GY whose ATK equals its own DEF. You can only use this effect of \"The Golden Swordsoul\" once per turn.",
+    "art": "/generated/art/82489470.jpg"
+  },
+  {
+    "id": 56713174,
+    "name": "Thunder Dragondark",
+    "text": "(Quick Effect): You can discard this card; add 1 \"Thunder Dragondark\" from your Deck to your hand. If this card is banished, or sent from the field to the GY: You can add 1 \"Thunder Dragon\" card from your Deck to your hand, except \"Thunder Dragondark\". You can only use 1 \"Thunder Dragondark\" effect per turn, and only once that turn.",
+    "art": "/generated/art/56713174.jpg"
+  },
+  {
+    "id": 20318029,
+    "name": "Thunder Dragonmatrix",
+    "text": "(Quick Effect): You can discard this card, then target 1 Thunder monster you control; it gains 500 ATK. If this card is banished, or sent from the field to the GY: You can add 1 \"Thunder Dragonmatrix\" from your Deck to your hand. You can only use 1 \"Thunder Dragonmatrix\" effect per turn, and only once that turn.",
+    "art": "/generated/art/20318029.jpg"
+  },
+  {
+    "id": 19096726,
+    "name": "Tri-Brigade Mercourier",
+    "text": "When your opponent activates a monster effect, while you control a Fusion Monster that mentions \"Fallen of Albaz\" as material (Quick Effect): You can send this card from your hand or face-up field to the GY; negate that effect. If this card is banished: You can add from your Deck to your hand, 1 \"Fallen of Albaz\", or 1 monster that mentions it, except \"Tri-Brigade Mercourier\". You can only use each effect of \"Tri-Brigade Mercourier\" once per turn.",
+    "art": "/generated/art/19096726.jpg"
+  },
+  {
+    "id": 91073013,
+    "name": "Vanquish Soul Caesar Valius",
+    "text": "During the Main Phase (Quick Effect): You can target 1 non-Dragon \"Vanquish Soul\" monster you control; return it to the hand, and if you do, Special Summon this card from your hand. (Quick Effect): You can activate 1 of these effects, by revealing monster(s) in your hand with the listed Attribute(s);\n\u25cf EARTH: This face-up card is unaffected by your opponent's activated effects this turn.\n\u25cf EARTH, FIRE, & DARK: Destroy 1 other card on the field.\nYou can only use each effect of \"Vanquish Soul Caesar Valius\" once per turn, and cannot activate more than 1 in the same Chain.",
+    "art": "/generated/art/91073013.jpg"
+  },
+  {
+    "id": 92895501,
+    "name": "Vanquish Soul Heavy Borger",
+    "text": "During the Main Phase (Quick Effect): You can target 1 non-Machine \"Vanquish Soul\" monster you control; return it to the hand, and if you do, Special Summon this card from your hand. (Quick Effect): You can activate 1 of these effects, by revealing monster(s) in your hand with the listed Attribute(s);\n\u25cf DARK: Draw 1 card.\n\u25cf EARTH & FIRE: Inflict 1500 damage to your opponent.\nYou can only use each effect of \"Vanquish Soul Heavy Borger\" once per turn, and cannot activate more than 1 in the same Chain.",
+    "art": "/generated/art/92895501.jpg"
+  },
+  {
+    "id": 93156774,
+    "name": "Vanquish Soul Hollie Sue",
+    "text": "During the Main Phase (Quick Effect): You can reveal 1 other \"Vanquish Soul\" monster in your hand; Special Summon this card from your hand. (Quick Effect): You can activate 1 of these effects, by revealing monster(s) in your hand with the listed Attribute(s);\n\u25cf EARTH & DARK: Take control of 1 monster your opponent controls with the lowest ATK (your choice, if tied) until the End Phase.\n\u25cf FIRE & DARK: Special Summon 1 non-Psychic \"Vanquish Soul\" monster from your Deck.\nYou can only use each effect of \"Vanquish Soul Hollie Sue\" once per turn, and cannot activate more than 1 in the same Chain.",
+    "art": "/generated/art/93156774.jpg"
+  },
+  {
+    "id": 9091064,
+    "name": "Vanquish Soul Jiaolong",
+    "text": "If you reveal a card(s) in your hand to activate a \"Vanquish Soul\" card or effect (except during the Damage Step): You can Special Summon this card from your hand. (Quick Effect): You can activate 1 of these effects, by revealing monster(s) in your hand with the listed Attribute(s);\n\u25cf FIRE: Change the battle position of 1 monster on the field.\n\u25cf 2 FIRE: Add 1 \"Vanquish Soul\" card from your Deck to your hand, except \"Vanquish Soul Jiaolong\".\nYou can only use each effect of \"Vanquish Soul Jiaolong\" once per turn, and cannot activate more than 1 in the same Chain.",
+    "art": "/generated/art/9091064.jpg"
+  },
+  {
+    "id": 55688914,
+    "name": "Vanquish Soul Pluton HG",
+    "text": "During your opponent's turn, if you control no monsters, or only \"Vanquish Soul\" monsters, in your Main Monster Zone (Quick Effect): You can Special Summon this card from your hand. (Quick Effect): You can activate 1 of these effects, by revealing monster(s) in your hand with the listed Attribute(s);\n\u25cf FIRE: This card gains 3000 DEF until the end of this turn.\n\u25cf DARK & EARTH: This card gains 3000 ATK until the end of this turn.\nYou can only use each effect of \"Vanquish Soul Pluton HG\" once per turn, and cannot activate more than 1 in the same Chain.",
+    "art": "/generated/art/55688914.jpg"
+  },
+  {
+    "id": 85523502,
+    "name": "Whisker Blitzclique",
+    "text": "During the turn a card(s) was destroyed by your \"Blitzclique\" card effect (Quick Effect): You can reveal this card in your hand; Special Summon up to 3 Thunder monsters from your hand, then you can destroy up to that many cards on the field, also for the rest of this turn, you cannot Special Summon Effect Monsters, except from the hand. When a monster effect is activated, except in the hand (Quick Effect): You can return 1 other Thunder monster you control to the hand; negate the activation, and if you do, destroy that monster. You can only use each effect of \"Whisker Blitzclique\" once per turn.",
+    "art": "/generated/art/85523502.jpg"
+  },
+  {
+    "id": 595626,
+    "name": "Ankuriboh",
+    "text": "When an opponent's monster declares an attack: You can discard this card, then target 1 monster in either GY, except this card; Special Summon it to your field, but send it to the GY during the End Phase. If this card is destroyed by battle or card effect and sent to the GY: You can add 1 \"Monster Reborn\" from your Deck or GY to your hand during the End Phase of this turn. You can only use each effect of \"Ankuriboh\" once per turn.",
+    "art": "/generated/art/595626.jpg"
+  },
+  {
+    "id": 5846183,
+    "name": "Appliancer Breakerbuncle",
+    "text": "During damage calculation, if an \"Appliancer\" monster you control battles an opponent's monster (Quick Effect): You can discard this card; for that battle, that monster you control cannot be destroyed, also you take no battle damage. If an \"Appliancer\" monster(s) you control would be destroyed by a card effect, you can banish this card from your field or GY instead.",
+    "art": "/generated/art/5846183.jpg"
+  },
+  {
+    "id": 60953118,
+    "name": "Arcana Force XIV - Temperance",
+    "text": "During damage calculation (Quick Effect): You can discard this card; you take no battle damage from that battle. If this card is Summoned: Toss a coin.\n\u25cf Heads: Halve all battle damage you take.\n\u25cf Tails: Halve all battle damage your opponent takes.",
+    "art": "/generated/art/60953118.jpg"
+  },
+  {
+    "id": 89127526,
+    "name": "Barrier Resonator",
+    "text": "(Quick Effect): You can send this card from your hand to the GY, then target 1 Tuner you control; this turn, it cannot be destroyed by battle, also you take no battle damage from attacks involving it.",
+    "art": "/generated/art/89127526.jpg"
+  },
+  {
+    "id": 19665973,
+    "name": "Battle Fader",
+    "text": "When an opponent's monster declares a direct attack: You can Special Summon this card from your hand, then end the Battle Phase. If Summoned this way, banish it when it leaves the field.",
+    "art": "/generated/art/19665973.jpg"
+  },
+  {
+    "id": 4549095,
+    "name": "Battlin' Boxer Counterpunch",
+    "text": "During the Damage Step of either player's turn, when a \"Battlin' Boxer\" monster you control is attacking or being attacked: You can banish this card from your hand or Graveyard; that monster gains 1000 ATK, until the end of this turn. You can only use the effect of \"Battlin' Boxer Counterpunch\" once per turn.",
+    "art": "/generated/art/4549095.jpg"
+  },
+  {
+    "id": 24184846,
+    "name": "Battlin' Boxer Rib Gardna",
+    "text": "During either player's turn: You can banish this card from your hand or Graveyard, then target 1 \"Battlin' Boxer\" monster you control; banish it until your next Standby Phase.",
+    "art": "/generated/art/24184846.jpg"
+  },
+  {
+    "id": 13313278,
+    "name": "Battlin' Boxer Veil",
+    "text": "When you take battle damage: You can Special Summon this card from your hand, and if you do, gain Life Points equal to the damage you took.",
+    "art": "/generated/art/13313278.jpg"
+  },
+  {
+    "id": 26775203,
+    "name": "Blackwing - Ghibli the Searing Wind",
+    "text": "When your opponent declares a direct attack: You can Special Summon this card from your hand. Once per turn: You can switch the original ATK and DEF of this card, until the end of this turn.",
+    "art": "/generated/art/26775203.jpg"
+  },
+  {
+    "id": 87390067,
+    "name": "Blackwing - Jetstream the Blue Sky",
+    "text": "During damage calculation, you can send this card from your hand to the Graveyard to prevent a \"Blackwing\" monster you control from being destroyed by this battle.",
+    "art": "/generated/art/87390067.jpg"
+  },
+  {
+    "id": 85215458,
+    "name": "Blackwing - Kalut the Moon Shadow",
+    "text": "During the Damage Step, when your \"Blackwing\" monster battles (Quick Effect): You can send this card from your hand to the GY; that monster gains 1400 ATK until the end of this turn.",
+    "art": "/generated/art/85215458.jpg"
+  },
+  {
+    "id": 27352108,
+    "name": "Chobham Armor Dragon",
+    "text": "When an opponent's monster declares a direct attack: You can Special Summon this card from your hand in Attack Position, and if you do, for the rest of this turn, it cannot be destroyed by battle and the battle damage you take from battles involving this card is halved. If this card is sent to the GY as Link Material: You can target 1 other DARK monster in your GY; add it to your hand, also your opponent can add 1 monster from their GY to their hand. You can only use this effect of \"Chobham Armor Dragon\" once per turn.",
+    "art": "/generated/art/27352108.jpg"
+  },
+  {
+    "id": 99902789,
+    "name": "Chow Chow Chan",
+    "text": "When your opponent activates a Normal Trap Card in response to your monster's attack declaration targeting an opponent's monster: You can discard this card; negate the activation, and if you do, destroy that card (this is a Quick Effect).",
+    "art": "/generated/art/99902789.jpg"
+  },
+  {
+    "id": 46613515,
+    "name": "Clear Kuriboh",
+    "text": "When your opponent activates a monster effect that would inflict damage (Quick Effect): You can discard this card; negate the activation. When an opponent's monster declares a direct attack: You can banish this card from your GY; draw 1 card, and if it is a monster, you can Special Summon it, then change the attack target to it. You can only use this effect of \"Clear Kuriboh\" once per turn.",
+    "art": "/generated/art/46613515.jpg"
+  },
+  {
+    "id": 34475451,
+    "name": "Construction Train Signal Red",
+    "text": "When an opponent's monster declares an attack: You can Special Summon this card from your hand, and if you do, change the attack target to this card and proceed to damage calculation. This card cannot be destroyed by that battle.",
+    "art": "/generated/art/34475451.jpg"
+  },
+  {
+    "id": 50613779,
+    "name": "Damage Mage",
+    "text": "When you take damage from a card effect: You can Special Summon this card from your hand, and if you do, gain Life Points equal to the damage you took.",
+    "art": "/generated/art/50613779.jpg"
+  },
+  {
+    "id": 26914168,
+    "name": "Dark Honest",
+    "text": "Once per turn, during your Main Phase: You can return this face-up card to the hand. During the Damage Step, when your DARK monster battles an opponent's monster (Quick Effect): You can send this card from your hand to the GY; that opponent's monster loses ATK equal to its own ATK, until the end of this turn.",
+    "art": "/generated/art/26914168.jpg"
+  },
+  {
+    "id": 88234365,
+    "name": "Darklord Tezcatlipoca",
+    "text": "If a \"Darklord\" monster(s) you control would be destroyed by battle or card effect, you can discard this card instead. During either player's turn: You can pay 1000 LP, then target 1 \"Darklord\" Spell/Trap Card in your Graveyard; apply that target's effect, then shuffle that target into the Deck. You can only use this effect of \"Darklord Tezcatlipoca\" once per turn. You can only Special Summon \"Darklord Tezcatlipoca(s)\" once per turn.",
+    "art": "/generated/art/88234365.jpg"
+  },
+  {
+    "id": 55461064,
+    "name": "Destiny HERO - Blade Master",
+    "text": "During your opponent's Battle Phase (Quick Effect): You can discard this card; all \"Destiny HERO\" monsters you currently control gain 800 ATK until the end of this turn.",
+    "art": "/generated/art/55461064.jpg"
+  },
+  {
+    "id": 37780349,
+    "name": "Destiny HERO - Dynatag",
+    "text": "During damage calculation, when you would take battle damage (Quick Effect): You can discard this card; make yourself take no battle damage from that battle, and if you do, each player takes 1000 damage. You can banish this card from your GY, then target 1 \"Destiny HERO\" monster you control; it gains 1000 ATK until the end of your opponent's next turn.",
+    "art": "/generated/art/37780349.jpg"
+  },
+  {
+    "id": 14124483,
+    "name": "Elemental HERO Honest Neos",
+    "text": "(Quick Effect): You can discard this card, then target 1 \"HERO\" monster on the field; it gains 2500 ATK until the end of this turn. (Quick Effect): You can discard 1 \"HERO\" monster; this card gains ATK equal to the discarded monster's ATK until the end of this turn. You can only use each effect of \"Elemental HERO Honest Neos\" once per turn.",
+    "art": "/generated/art/14124483.jpg"
+  },
+  {
+    "id": 13256226,
+    "name": "Elemental HERO Spirit of Neos",
+    "text": "When an opponent's monster declares an attack: You can Special Summon this card from your hand in Defense Position, and if you do, it cannot be destroyed by battle. If this card is Special Summoned: You can add from your Deck to your hand 1 \"Polymerization\" or 1 Spell/Trap that mentions an \"Elemental HERO\" monster's card name. During your Main Phase: You can shuffle this card into the Deck, and if you do, Special Summon 1 \"Elemental HERO\" Normal Monster from your Deck. You can only use each effect of \"Elemental HERO Spirit of Neos\" once per turn.",
+    "art": "/generated/art/13256226.jpg"
+  },
+  {
+    "id": 38695361,
+    "name": "Envoy of Chaos",
+    "text": "During the Battle Phase (Quick Effect): You can discard this card, then target 1 \"Black Luster Soldier\" monster or \"Gaia The Fierce Knight\" monster you control; it gains 1500 ATK until the end of this turn, and if it does, every opponent's monster that battles it this turn has its ATK become that monster's original ATK during damage calculation only. Once per turn, during the End Phase, if this card is in your GY: You can banish 1 LIGHT and 1 DARK monster from your GY, except this card; add this card to your hand.",
+    "art": "/generated/art/38695361.jpg"
+  },
+  {
+    "id": 32391566,
+    "name": "Extra Veiler",
+    "text": "When your opponent Special Summons a monster(s), except during the Damage Step: You can Special Summon this card from your hand, and if you do, your opponent takes any effect damage you would have taken from their card effects this turn, instead.",
+    "art": "/generated/art/32391566.jpg"
+  },
+  {
+    "id": 46261704,
+    "name": "Galactikuriboh",
+    "text": "(This card is always treated as a \"Galaxy\" card.)\nWhen an opponent's monster declares an attack: You can discard this card; Special Summon 1 \"Galaxy-Eyes Photon Dragon\" from your hand or Deck, then change the attack target to it, then you can attach this card from the GY to 1 Xyz Monster on the field as material. If a \"Photon\" or \"Galaxy\" monster(s) you control would be destroyed by battle or an opponent's card effect, you can banish this card from your GY instead.",
+    "art": "/generated/art/46261704.jpg"
+  },
+  {
+    "id": 53408006,
+    "name": "Gem-Merchant",
+    "text": "During the Damage Step, when an EARTH Normal Monster you control battles (Quick Effect): You can send this card from your hand to the GY; that monster gains 1000 ATK/DEF until the end of this turn.",
+    "art": "/generated/art/53408006.jpg"
+  },
+  {
+    "id": 72589042,
+    "name": "Goddess of Sweet Revenge",
+    "text": "While you control no cards and this is the only card in your hand, when an opponent's monster declares an attack: You can discard this card; destroy as many cards as possible your opponent controls, then you can Special Summon 1 monster from your Deck.",
+    "art": "/generated/art/72589042.jpg"
+  },
+  {
+    "id": 44330098,
+    "name": "Gorz the Emissary of Darkness",
+    "text": "When you take damage from a card in your opponent's possession: You can Special Summon this card from your hand. You must control no cards to activate and to resolve this effect. When this card is Special Summoned by its effect: Activate the appropriate effect, based on the type of damage;\n\u25cf Battle damage: Special Summon 1 \"Emissary of Darkness Token\" (Fairy/LIGHT/Level 7/ATK ?/DEF ?). Its ATK/DEF are each equal to the amount of battle damage you took.\n\u25cf Effect damage: Inflict damage to your opponent equal to the damage you took.",
+    "art": "/generated/art/44330098.jpg"
+  },
+  {
+    "id": 71555408,
+    "name": "Gouki Iron Claw",
+    "text": "During the Damage Step, when your \"Gouki\" monster battles an opponent's monster (Quick Effect): You can send this card from your hand to the GY; until the end of this turn, your monster gains 500 ATK, and if it does, it is unaffected by your opponent's card effects. If this card is sent from the field to the GY: You can add 1 \"Gouki\" card from your Deck to your hand, except \"Gouki Iron Claw\". You can only use each effect of \"Gouki Iron Claw\" once per turn.",
+    "art": "/generated/art/71555408.jpg"
+  },
+  {
+    "id": 85008676,
+    "name": "Gouki Octostretch",
+    "text": "If your opponent's monster attacks, during damage calculation (Quick Effect): You can discard this card; the damage you take from that battle is halved. When your opponent activates an effect that would inflict damage to you (even during the Damage Step) (Quick Effect): You can discard this card; the damage you take from that effect is halved. If this card is sent from the field to the GY: You can add 1 \"Gouki\" card from your Deck to your hand, except \"Gouki Octostretch\". You can only use this effect of \"Gouki Octostretch\" once per turn.",
+    "art": "/generated/art/85008676.jpg"
+  },
+  {
+    "id": 55762976,
+    "name": "Gussari @Ignister",
+    "text": "When a Link Monster is destroyed by battle: You can Special Summon this card from your hand. When your Link Monster destroys an opponent's monster by battle: You can inflict damage to your opponent equal to that destroyed monster's original ATK. When an attack is declared involving a Link Monster you control and an opponent's monster: You can banish this card from your GY; the ATK's of those monsters become 3000. You can only use each effect of \"Gussari @Ignister\" once per turn.",
+    "art": "/generated/art/55762976.jpg"
+  },
+  {
+    "id": 20450925,
+    "name": "Hanewata",
+    "text": "(Quick Effect): You can discard this card; you take no effect damage this turn.",
+    "art": "/generated/art/20450925.jpg"
+  },
+  {
+    "id": 59042331,
+    "name": "Hedge Guard",
+    "text": "During damage calculation, in either player's turn, when a monster you control attacks or is attacked: You can send this card from your hand to the Graveyard; halve the ATK of that monster you control until the end of this turn, but that monster cannot be destroyed by this battle.",
+    "art": "/generated/art/59042331.jpg"
+  },
+  {
+    "id": 52370835,
+    "name": "Heroic Challenger - Swordshield",
+    "text": "During either player's turn, if you control a face-up \"Heroic\" monster: You can send this card from your hand to the Graveyard; for the rest of this turn, you take no Battle Damage and \"Heroic\" monsters you control cannot be destroyed by battle.",
+    "art": "/generated/art/52370835.jpg"
+  },
+  {
+    "id": 37742478,
+    "name": "Honest",
+    "text": "During your Main Phase: You can return this face-up card from the field to the hand. During the Damage Step, when a LIGHT monster you control battles (Quick Effect): You can send this card from your hand to the GY; that monster gains ATK equal to the ATK of the opponent's monster it is battling, until the end of this turn.",
+    "art": "/generated/art/37742478.jpg"
+  },
+  {
+    "id": 68120130,
+    "name": "Junk Defender",
+    "text": "When an opponent's monster declares a direct attack: You can Special Summon this card from your hand. Once per turn, during either player's turn: You can have this card gain 300 DEF until the end of this turn.",
+    "art": "/generated/art/68120130.jpg"
+  },
+  {
+    "id": 38491199,
+    "name": "Junkuriboh",
+    "text": "When your opponent activates a card or effect that would inflict damage to you (Quick Effect): You can send this card from your hand or field to the GY; negate the activation, and if you do, destroy that card.",
+    "art": "/generated/art/38491199.jpg"
+  },
+  {
+    "id": 59546797,
+    "name": "Juragedo",
+    "text": "During the Battle Step (Quick Effect): You can Special Summon this card from your hand, and if you do, gain 1000 LP. You can only use this effect of \"Juragedo\" once per turn. (Quick Effect): You can Tribute this card, then target 1 face-up monster you control; it gains 1000 ATK until the end of the next turn.",
+    "art": "/generated/art/59546797.jpg"
+  },
+  {
+    "id": 82627406,
+    "name": "Kiwi Magician Girl",
+    "text": "During either player's turn: You can discard this card; \"Magician Girl\" monsters you currently control gain 300 ATK and DEF for each \"Magician Girl\" monster with different names on the field and in the Graveyards, until the end of this turn. Spellcaster-Type monsters you control cannot be destroyed by card effects, and your opponent cannot target them with card effects.",
+    "art": "/generated/art/82627406.jpg"
+  },
+  {
+    "id": 34419588,
+    "name": "Kuribeh",
+    "text": "(This card is always treated as a \"Kuriboh\" card.)\n(Quick Effect): You can discard this card, then target 1 \"Kuriboh\" monster you control; it gains 1500 ATK. You can Tribute this card you control and 1 each of \"Kuribah\", \"Kuribee\", \"Kuriboo\" and \"Kuriboh\" from your hand and/or field; add 1 \"Kuribandit\" from your Deck or GY to your hand, then, immediately after this effect resolves, you can Normal Summon 1 Fiend monster from your hand.",
+    "art": "/generated/art/34419588.jpg"
+  },
+  {
+    "id": 40640057,
+    "name": "Kuriboh",
+    "text": "During damage calculation, if your opponent's monster attacks (Quick Effect): You can discard this card; you take no battle damage from that battle.",
+    "art": "/generated/art/40640057.jpg"
+  },
+  {
+    "id": 78355370,
+    "name": "Kuribohrn",
+    "text": "At the end of the Battle Phase: You can discard this card, then target 1 monster in your GY that was destroyed by battle and sent there this turn; Special Summon it. When an opponent's monster declares an attack: You can banish this card from your GY, then target any number of \"Kuriboh\" monsters in your GY; Special Summon them.",
+    "art": "/generated/art/78355370.jpg"
+  },
+  {
+    "id": 7021574,
+    "name": "Kuriboo",
+    "text": "(This card is always treated as a \"Kuriboh\" card.)\nWhen an opponent's monster declares an attack: You can discard this card; add 1 \"Kuriboh\" monster from your Deck to your hand, except \"Kuriboo\". Once per turn (Quick Effect): You can discard 1 Trap, then target 1 face-up monster your opponent controls; it loses 1500 ATK until the end of this turn.",
+    "art": "/generated/art/7021574.jpg"
+  },
+  {
+    "id": 35112613,
+    "name": "Kuriphoton",
+    "text": "(Quick Effect): You can send this card from your hand to the GY and pay 2000 LP; you take no damage this turn. If this card is in your GY: You can send 1 \"Photon\" monster from your hand to the GY, except \"Kuriphoton\"; add this card from your GY to your hand. You can only use this effect of \"Kuriphoton\" once per turn.",
+    "art": "/generated/art/35112613.jpg"
+  },
+  {
+    "id": 76214441,
+    "name": "Lifeforce Harmonizer",
+    "text": "When your opponent activates a card's effect that inflicts damage, you can discard this card to negate its activation and destroy it.",
+    "art": "/generated/art/76214441.jpg"
+  },
+  {
+    "id": 545781,
+    "name": "Mahaama the Fairy Dragon",
+    "text": "During your opponent's turn, when either player takes battle damage: You can Special Summon this card from your hand, then apply 1 of these effects.\n\u25cf Gain LP equal to that battle damage.\n\u25cf Inflict damage to your opponent equal to that battle damage.",
+    "art": "/generated/art/545781.jpg"
+  },
+  {
+    "id": 25727454,
+    "name": "Master Craftsman Gamil",
+    "text": "During the Damage Step, when a face-up monster you control battles (Quick Effect): You can send this card from your hand to the GY; that monster gains 300 ATK until the end of this turn.",
+    "art": "/generated/art/25727454.jpg"
+  },
+  {
+    "id": 42352091,
+    "name": "Numeron Wall",
+    "text": "If you control no cards, except \"Numeron Wall(s)\" (Quick Effect): You can send this card from your hand or field to the GY; activate 1 \"Numeron Network\" directly from your hand or Deck. You can only use this effect of \"Numeron Wall\" once per turn. When you take battle damage: You can Special Summon this card from your hand, and if you do, end the Battle Phase after the Damage Step.",
+    "art": "/generated/art/42352091.jpg"
+  },
+  {
+    "id": 68819554,
+    "name": "Performage Damage Juggler",
+    "text": "When a card or effect is activated that would inflict damage to you (Quick Effect): You can discard this card; negate the activation, and if you do, destroy that card. During the Battle Phase (Quick Effect): You can discard this card; reduce the next battle damage you would take this turn to 0. You can banish this card from your GY; add 1 \"Performage\" monster from your Deck to your hand, except \"Performage Damage Juggler\". You can only use this effect of \"Performage Damage Juggler\" once per turn.",
+    "art": "/generated/art/68819554.jpg"
+  },
+  {
+    "id": 19050066,
+    "name": "Performapal Barokuriboh",
+    "text": "P\nOnce per turn, at the start of the Battle Phase: You can add 1 monster with 300 ATK/200 DEF from your Deck to your hand, then destroy this card.\nE\nWhen your monster is destroyed by battle: You can Special Summon this card from your hand. Your opponent's monsters cannot target monsters for attacks, except this one. If this card is attacked, change it to Attack Position at the end of the Damage Step.",
+    "art": "/generated/art/19050066.jpg"
+  },
+  {
+    "id": 71985676,
+    "name": "Performapal Inflater Tapir",
+    "text": "During damage calculation (in either player's turn), if a monster you control battles an opponent's monster: You can discard this card; neither player takes any battle damage from that battle. When an opponent's monster declares a direct attack while this card is in your Graveyard: You can discard 1 \"Performapal\" monster; Special Summon this card in Defense Position. You can only use this effect of \"Performapal Inflater Tapir\" once per turn.",
+    "art": "/generated/art/71985676.jpg"
+  },
+  {
+    "id": 69181753,
+    "name": "Performapal Kuribohble",
+    "text": "When an opponent's monster declares a direct attack: You can Special Summon this card from your hand, and if you do, change the attack target to this card, and proceed to damage calculation. If you would take battle damage from that battle, you gain that much LP instead.",
+    "art": "/generated/art/69181753.jpg"
+  },
+  {
+    "id": 7268133,
+    "name": "Performapal Life Swordsman",
+    "text": "When your opponent gains LP (except during the Damage Step): You can Special Summon this card from your hand, and if you do, this card's ATK becomes equal to the LP your opponent gained. You can Tribute this card, then target 1 face-up monster you control; it gains 1000 ATK until the end of this turn.",
+    "art": "/generated/art/7268133.jpg"
+  },
+  {
+    "id": 16617334,
+    "name": "Performapal Rain Goat",
+    "text": "When a card or effect is activated that would inflict damage to you (Quick Effect): You can discard this card; make that effect damage to you 0. During the Main Phase (Quick Effect): You can discard this card, then target 1 \"Performapal\" or \"Odd-Eyes\" card you control; this turn, it cannot be destroyed by battle or card effects.",
+    "art": "/generated/art/16617334.jpg"
+  },
+  {
+    "id": 39732186,
+    "name": "Prohibit Snake",
+    "text": "At the start of the Damage Step, if your Cyberse Link Monster battles an opponent's monster: You can send this card from your hand to the GY; return that opponent's monster to the hand. When your Cyberse monster destroys an opponent's monster by battle and sends it to the GY, while this card is in your GY: You can banish 1 card from your GY, then target 1 Level 4 or lower Cyberse monster in your GY; add it to your hand. You can only use each effect of \"Prohibit Snake\" once per turn.",
+    "art": "/generated/art/39732186.jpg"
+  },
+  {
+    "id": 63009228,
+    "name": "Rescue Interlacer",
+    "text": "During damage calculation, if your Cyberse monster is attacked (Quick Effect): You can discard this card; you take no battle damage from that battle. You can only use this effect of \"Rescue Interlacer\" once per turn. Once per turn, during the End Phase, if this card is in the GY because it was discarded there to activate this effect this turn: Special Summon this card.",
+    "art": "/generated/art/63009228.jpg"
+  },
+  {
+    "id": 36736723,
+    "name": "Rush Warrior",
+    "text": "During damage calculation, if a \"Warrior\" Synchro Monster you control battles an opponent's monster (Quick Effect): You can send this card from your hand to the GY; your battling monster's ATK becomes double its current ATK during that damage calculation only. You can banish this card from your GY, then target 1 \"Synchron\" monster in your GY; add it to your hand. You can only use each effect of \"Rush Warrior\" once per turn.",
+    "art": "/generated/art/36736723.jpg"
+  },
+  {
+    "id": 41767843,
+    "name": "Score the Melodious Diva",
+    "text": "During damage calculation (in either player's turn), if a \"Melodious\" monster you control battles an opponent's monster: You can send this card from your hand to the Graveyard; change that opponent's monster's ATK and DEF to 0, until the end of this turn.",
+    "art": "/generated/art/41767843.jpg"
+  },
+  {
+    "id": 33883834,
+    "name": "Shien's Squire",
+    "text": "During damage calculation, in either player's turn, if a \"Six Samurai\" monster you control battles: You can send this card from your hand to the Graveyard; that monster cannot be destroyed by battle this turn.",
+    "art": "/generated/art/33883834.jpg"
+  },
+  {
+    "id": 28427869,
+    "name": "Smoke Mosquito",
+    "text": "During damage calculation, if you would take battle damage from an opponent's monster's attack (Quick Effect): You can Special Summon this card from your hand, and if you do, the damage you take from that battle is halved, also end the Battle Phase after the Damage Step. You can target 1 face-up monster you control; this card's Level becomes the same as that monster's, until the end of this turn. You can only use each effect of \"Smoke Mosquito\" once per turn.",
+    "art": "/generated/art/28427869.jpg"
+  },
+  {
+    "id": 33245030,
+    "name": "Sphere Kuriboh",
+    "text": "When an opponent's monster declares an attack: You can send this card from your hand to the GY; change the attacking monster to Defense Position. When you Ritual Summon, you can banish this card from your GY as 1 of the monsters required for the Ritual Summon.",
+    "art": "/generated/art/33245030.jpg"
+  },
+  {
+    "id": 23535429,
+    "name": "Stronghold Guardian",
+    "text": "If a Defense Position monster you control is attacked, you can send this card from your hand to the Graveyard during the Damage Step to have your attacked monster gain 1500 DEF until the End Phase.",
+    "art": "/generated/art/23535429.jpg"
+  },
+  {
+    "id": 44891812,
+    "name": "Superheavy Samurai Helper",
+    "text": "During damage calculation, if your Defense Position monster battles an opponent's monster while you have no Spells/Traps in your GY (Quick Effect): You can discard this card, then target 1 \"Superheavy Samurai\" monster you control other than the battling monster; your battling monster gains DEF equal to that monster's DEF, during that damage calculation only. When an opponent's monster declares a direct attack: You can banish this card from your GY, then target 1 \"Superheavy Samurai\" monster in your GY; Special Summon it.",
+    "art": "/generated/art/44891812.jpg"
+  },
+  {
+    "id": 35800511,
+    "name": "Superheavy Samurai Soulbuster Gauntlet",
+    "text": "You can target 1 \"Superheavy Samurai\" monster you control; equip this monster from your hand or field to that target. It gains 400 DEF. During either player's Damage Step, when a Defense Position \"Superheavy Samurai\" monster you control battles an opponent's monster, and you have no Spell/Trap Cards in your Graveyard: You can send this card from your hand to the Graveyard; your battling monster's DEF becomes double its original DEF until the end of this turn.",
+    "art": "/generated/art/35800511.jpg"
+  },
+  {
+    "id": 4786063,
+    "name": "Superheavy Samurai Soulfire Suit",
+    "text": "You can target 1 \"Superheavy Samurai\" monster you control; equip this monster from your hand or your side of the field to that target. Its Level becomes 5. During either player's turn: You can discard this card, then target 1 Defense Position \"Superheavy Samurai\" monster you control; until the end of this turn, it loses 800 DEF, but cannot be destroyed by battle or by card effects.",
+    "art": "/generated/art/4786063.jpg"
+  },
+  {
+    "id": 18964575,
+    "name": "Swift Scarecrow",
+    "text": "When an opponent's monster declares a direct attack (Quick Effect): You can discard this card; negate the attack, then end the Battle Phase.",
+    "art": "/generated/art/18964575.jpg"
+  },
+  {
+    "id": 64605089,
+    "name": "Swordsman of Revealing Light",
+    "text": "When an opponent's monster declares a direct attack: You can Special Summon this card from your hand, then if this card's DEF is higher than the attacking monster's ATK, destroy that attacking monster. An Xyz Monster that was Summoned using this card on the field as Xyz Material gains this effect.\n\u25cf Each turn, the first time this card would be destroyed by battle, it is not destroyed.",
+    "art": "/generated/art/64605089.jpg"
+  },
+  {
+    "id": 73625877,
+    "name": "Time Escaper",
+    "text": "During either player's turn: You can discard this card, then target 1 Psychic-Type monster you control; banish it until your next Standby Phase.",
+    "art": "/generated/art/73625877.jpg"
+  },
+  {
+    "id": 98777036,
+    "name": "Tragoedia",
+    "text": "When you take battle damage: You can Special Summon this card from your hand. Gains 600 ATK/DEF for each card in your hand. Once per turn: You can send 1 monster from your hand to the GY, then target 1 face-up monster your opponent controls with the same Level the sent monster had in the hand; take control of that face-up monster. Once per turn: You can target 1 monster in your GY; this card's Level becomes the same as that target's, until the end of this turn.",
+    "art": "/generated/art/98777036.jpg"
+  },
+  {
+    "id": 6039967,
+    "name": "Vampire Fraulein",
+    "text": "When a monster declares an attack: You can Special Summon this card from your hand in Defense Position. You can only use this effect of \"Vampire Fraulein\" once per turn. Once per battle, if your Zombie monster battles an opponent's monster, during that damage calculation (Quick Effect): You can pay LP in multiples of 100 (max. 3000); your battling monster gains that much ATK/DEF during that damage calculation only. At the end of the Battle Phase, if this card destroyed any monster(s) by battle: You can Special Summon them from the GYs to your field.",
+    "art": "/generated/art/6039967.jpg"
+  },
+  {
+    "id": 46647144,
+    "name": "World Legacy - \"World Lance\"",
+    "text": "Monsters your opponent controls cannot attack \"World Legacy\" monsters you control, except this one. You can only use each of the following effects of \"World Legacy - \"World Lance\"\" once per turn.\n\u25cf During damage calculation, if a Link Monster battles a monster (Quick Effect): You can discard this card; the opponent's battling monster loses 3000 ATK.\n\u25cf If a monster(s) is Special Summoned from the Extra Deck: Special Summon 1 \"World Legacy Token\" (Machine/DARK/Level 1/ATK 0/DEF 0) to both players' fields in Defense Position.",
+    "art": "/generated/art/46647144.jpg"
+  },
+  {
+    "id": 25244515,
+    "name": "Yosenju Tsujik",
+    "text": "During the End Phase, if this card was Normal Summoned this turn: Return it to the hand. You can only use each of these effects of \"Yosenju Tsujik\" once per turn.\n\u25cf During either player's Damage Step, when a \"Yosenju\" monster you control battles an opponent's monster: You can discard this card; that monster you control gains 1000 ATK until the end of this turn.\n\u25cf You can target 1 \"Yosenju\" monster on the field; it gains 1000 ATK until the end of this turn.",
+    "art": "/generated/art/25244515.jpg"
+  },
+  {
+    "id": 1966438,
+    "name": "Abominable Unchained Soul",
+    "text": "You can only Special Summon \"Abominable Unchained Soul(s)\" once per turn. If a card(s) you control is destroyed by battle or card effect: You can Special Summon this card from your hand. If this card is Special Summoned: You can discard 1 card; destroy 1 card on the field. Once per turn, during the End Phase, if this card is in the GY because it was destroyed on the field and sent there this turn: You can Special Summon this card, but place it on the bottom of the Deck when it leaves the field.",
+    "art": "/generated/art/1966438.jpg"
+  },
+  {
+    "id": 78310590,
+    "name": "Abyss Actor - Mellow Madonna",
+    "text": "P\nYou can pay 1000 LP; add 1 \"Abyss Actor\" Pendulum Monster from your Deck to your hand, except \"Abyss Actor - Mellow Madonna\", also you cannot Special Summon monsters for the rest of this turn, except \"Abyss Actor\" Pendulum Monsters (even if this card leaves the field). You can only use this effect of \"Abyss Actor - Mellow Madonna\" once per turn.\nE\nGains 100 ATK for each \"Abyss Script\" Spell in your GY. You can only use each of the following effects of \"Abyss Actor - Mellow Madonna\" once per turn.\n\u25cf When a Pendulum Monster you control is destroyed by battle: You can Special Summon this card from your hand.\n\u25cf If an \"Abyss Script\" Spell Card or effect is activated: You can Special Summon 1 Level 4 or lower \"Abyss Actor\" Pendulum Monster from your Deck, but return it to the hand during the End Phase.",
+    "art": "/generated/art/78310590.jpg"
+  },
+  {
+    "id": 62476197,
+    "name": "Achacha Chanbara",
+    "text": "During either player's turn, when a card or effect is activated that will inflict damage when it resolves: You can Special Summon this card from your hand, and if you do, inflict 400 damage to your opponent.",
+    "art": "/generated/art/62476197.jpg"
+  },
+  {
+    "id": 33656832,
+    "name": "Acrobatic Magician",
+    "text": "P\nWhen a monster(s) you control is destroyed by a card effect (except during the Damage Step): You can Special Summon this card from your Pendulum Zone. You can only use this effect of \"Acrobatic Magician\" once per turn.\nE\nIf the activation of a Spell/Trap Card is negated (except during the Damage Step): You can Special Summon this card from your hand. When this card is destroyed by battle: You can place this card in your Pendulum Zone.",
+    "art": "/generated/art/33656832.jpg"
+  },
+  {
+    "id": 86120751,
+    "name": "Aleister the Invoker",
+    "text": "(Quick Effect): You can send this card from your hand to the GY, then target 1 Fusion Monster you control; it gains 1000 ATK/DEF until the end of this turn. If this card is Normal Summoned or flipped face-up: You can add 1 \"Invocation\" from your Deck to your hand.",
+    "art": "/generated/art/86120751.jpg"
+  },
+  {
+    "id": 45154513,
+    "name": "Alghoul Mazera",
+    "text": "If a Zombie monster(s) you control would be destroyed by battle or card effect, you can banish this card from your hand or GY instead. If this card is banished from the hand or GY: You can Special Summon this card in Defense Position, then you can reduce its Level by 1. You can only use each effect of \"Alghoul Mazera\" once per turn.",
+    "art": "/generated/art/45154513.jpg"
+  },
+  {
+    "id": 27132400,
+    "name": "Altergeist Malwisp",
+    "text": "If this card is added to your hand, except by drawing it: You can Special Summon it. If this card is Normal or Special Summoned: You can target 1 \"Altergeist\" monster in your GY, except \"Altergeist Malwisp\"; Special Summon it in Defense Position, but for the rest of this turn, it cannot activate its effects. You can only use each effect of \"Altergeist Malwisp\" once per turn.",
+    "art": "/generated/art/27132400.jpg"
+  },
+  {
+    "id": 94821366,
+    "name": "Amazement Administrator Arlekino",
+    "text": "Once per turn: You can banish any number of \"Attraction\" Traps from your GY, then target that many cards your opponent controls; destroy them. You can only use each of the following effects of \"Amazement Administrator Arlekino\" once per turn. If a Trap Card is activated (except during the Damage Step): You can Special Summon this card from your hand. If your opponent Normal or Special Summons a monster(s) (except during the Damage Step): You can target 1 of those face-up monsters they control; equip 1 \"Attraction\" Trap from your Deck to that target.",
+    "art": "/generated/art/94821366.jpg"
+  },
+  {
+    "id": 60033398,
+    "name": "Ancient Warriors - Fearsome Zhang Yuan",
+    "text": "All other \"Ancient Warriors\" monsters you control cannot be destroyed by battle. You can only use each of the following effects of \"Ancient Warriors - Fearsome Zhang Yuan\" once per turn.\n\u25cf At the start of the Damage Step, when your \"Ancient Warriors\" monster battles an opponent's face-up monster: You can Special Summon this card from your hand, and if you do, that opponent's monster loses 1000 ATK.\n\u25cf If a card(s) your opponent controls is destroyed by battle or card effect: You can target 1 card your opponent controls; destroy it.",
+    "art": "/generated/art/60033398.jpg"
+  },
+  {
+    "id": 40663548,
+    "name": "Aromage Marjoram",
+    "text": "While your LP are higher than your opponent's, you take no battle damage from attacks involving your Plant monsters. You can only use each of the following effects of \"Aromage Marjoram\" once per turn.\n\u25cf When a Plant monster you control is destroyed by battle: You can Special Summon this card from your hand, then gain 500 LP.\n\u25cf If you gain LP: Target cards in your opponent's GY, up to the number of \"Aroma\" monsters you control; banish them.",
+    "art": "/generated/art/40663548.jpg"
+  },
+  {
+    "id": 16759958,
+    "name": "Aromaseraphy Angelica",
+    "text": "During either player's turn: You can discard this card, then target 1 \"Aroma\" monster in your Graveyard; gain LP equal to that target's ATK. While your LP is higher than your opponent's, you control an \"Aroma\" monster, and this card is in your Graveyard: You can Special Summon this card, but banish it when it leaves the field. You can only use each effect of \"Aromaseraphy Angelica\" once per turn.",
+    "art": "/generated/art/16759958.jpg"
+  },
+  {
+    "id": 47863787,
+    "name": "Artifact Labrys",
+    "text": "You can Set this card from your hand to your Spell & Trap Zone as a Spell Card. During your opponent's turn, if this Set card in the Spell & Trap Zone is destroyed and sent to your Graveyard: Special Summon it. When an \"Artifact\" card(s) is destroyed and sent to your Graveyard (except during the Damage Step): You can Special Summon this card from your hand.",
+    "art": "/generated/art/47863787.jpg"
+  },
+  {
+    "id": 69304426,
+    "name": "Artifact Vajra",
+    "text": "You can Set this card from your hand to your Spell & Trap Zone as a Spell. During your opponent's turn, if this Set card in the Spell & Trap Zone is destroyed and sent to your GY: Special Summon it. If this card is Special Summoned during your opponent's turn: Destroy all cards in your Spell & Trap Zones. When an opponent's monster declares a direct attack: You can Special Summon this card from your hand.",
+    "art": "/generated/art/69304426.jpg"
+  },
+  {
+    "id": 76794549,
+    "name": "Astrograph Sorcerer",
+    "text": "P\nDuring your Main Phase: You can destroy this card, and if you do, take 1 \"Stargazer Magician\" from your hand or Deck, and either place it in your Pendulum Zone or Special Summon it. You can only use this effect of \"Astrograph Sorcerer\" once per turn.\nE\nIf a card(s) you control is destroyed by battle or card effect: You can Special Summon this card from your hand, then you can choose 1 monster in the GY, Extra Deck, or that is banished, and that was destroyed this turn, and add 1 monster with the same name from your Deck to your hand. You can banish this card you control, plus 4 monsters from your hand, field, and/or GY (1 each with \"Pendulum Dragon\", \"Xyz Dragon\", \"Synchro Dragon\", and \"Fusion Dragon\" in their names); Special Summon 1 \"Supreme King Z-ARC\" from your Extra Deck. (This is treated as a Fusion Summon.)",
+    "art": "/generated/art/76794549.jpg"
+  },
+  {
+    "id": 4472318,
+    "name": "Bayerock Dragon",
+    "text": "If a monster(s) you control or in your hand is destroyed by battle or card effect: You can Special Summon this card from your hand. If this card in its owner's possession is destroyed by an opponent's card: You can target 1 other Dinosaur monster and/or 1 Rock monster in your GY; Special Summon them. You can only use each effect of \"Bayerock Dragon\" once per turn.",
+    "art": "/generated/art/4472318.jpg"
+  },
+  {
+    "id": 78564023,
+    "name": "Blackwing - Etesian of Two Swords",
+    "text": "If a \"Blackwing\" monster you control battles an opponent's monster, and your opponent still controls that monster at the end of the Damage Step: You can send this card from your hand to the Graveyard; inflict 1000 damage to your opponent.",
+    "art": "/generated/art/78564023.jpg"
+  },
+  {
+    "id": 49460512,
+    "name": "Blackwing - Kogarashi the Wanderer",
+    "text": "When a face-up \"Blackwing\" monster you control is destroyed by a card effect and sent to the Graveyard (except during the Damage Step): You can Special Summon this card from your hand. When a monster is Synchro Summoned using this card as a Synchro Material, the opponent of this card's owner cannot activate cards or effects.",
+    "art": "/generated/art/49460512.jpg"
+  },
+  {
+    "id": 53678698,
+    "name": "Bujin Mikazuchi",
+    "text": "When a Beast-Warrior-Type \"Bujin\" monster(s) you control is destroyed by battle or by card effect and sent to the Graveyard: You can Special Summon this card from your hand. Once per turn, during the End Phase, if a \"Bujin\" monster(s) was sent from your hand to your Graveyard this turn while you controlled this face-up card: You can add 1 \"Bujin\" Spell/Trap Card from your Deck to your hand. You can only control 1 \"Bujin Mikazuchi\".",
+    "art": "/generated/art/53678698.jpg"
+  },
+  {
+    "id": 68601507,
+    "name": "Bujingi Crane",
+    "text": "During damage calculation (in either player's turn), if a Beast-Warrior-Type \"Bujin\" monster you control battles an opponent's monster: You can send this card from your hand to the Graveyard; the ATK of your monster becomes double its original ATK, during that damage calculation only.",
+    "art": "/generated/art/68601507.jpg"
+  },
+  {
+    "id": 89662736,
+    "name": "Bujingi Crow",
+    "text": "When a Beast-Warrior-Type \"Bujin\" monster you control is targeted for an attack by an opponent's monster: You can send this card from your hand to the Graveyard; negate the attack, and if you do, inflict damage to your opponent equal to half the attacker's ATK. You can only use the effect of \"Bujingi Crow\" once per turn.",
+    "art": "/generated/art/89662736.jpg"
+  },
+  {
+    "id": 10860121,
+    "name": "Bujingi Pavo",
+    "text": "When a Beast-Warrior-Type \"Bujin\" monster you control is destroyed by battle and sent to the Graveyard: You can send this card from your hand to the Graveyard; Special Summon 1 \"Bujin\" monster from your Deck. You can only use the effect of \"Bujingi Pavo\" once per turn.",
+    "art": "/generated/art/10860121.jpg"
+  },
+  {
+    "id": 11958188,
+    "name": "Bujingi Raven",
+    "text": "When a \"Bujin\" monster you control is destroyed by battle with an opponent's monster and sent to your Graveyard: You can send this card from your hand to the Graveyard; destroy that opponent's monster.",
+    "art": "/generated/art/11958188.jpg"
+  },
+  {
+    "id": 62850093,
+    "name": "Cataclysmic Circumpolar Chilblainia",
+    "text": "If a face-up WATER monster(s) you control is destroyed by battle or an opponent's card effect: You can Special Summon this card from your hand, then you can send 1 random card from your opponent's hand to the GY. You can only use this effect of \"Cataclysmic Circumpolar Chilblainia\" once per turn.",
+    "art": "/generated/art/62850093.jpg"
+  },
+  {
+    "id": 9028399,
+    "name": "Cataclysmic Crusted Calcifida",
+    "text": "If a face-up EARTH monster(s) you control is destroyed by battle or an opponent's card effect: You can Special Summon this card from your hand, then, you can send 1 monster from your Deck to the GY. You can only use this effect of \"Cataclysmic Crusted Calcifida\" once per turn.",
+    "art": "/generated/art/9028399.jpg"
+  },
+  {
+    "id": 19420830,
+    "name": "Cataclysmic Cryonic Coldo",
+    "text": "If a face-up WIND monster(s) you control is destroyed by battle or an opponent's card effect: You can Special Summon this card from your hand, then, you can place 1 Spell/Trap from the field on top of the Deck. You can only use this effect of \"Cataclysmic Cryonic Coldo\" once per turn.",
+    "art": "/generated/art/19420830.jpg"
+  },
+  {
+    "id": 39505816,
+    "name": "Cataclysmic Scorching Sunburner",
+    "text": "If a face-up FIRE monster(s) you control is destroyed by battle or an opponent's card effect: You can Special Summon this card from your hand, then, you can inflict damage to your opponent equal to half the ATK of 1 of those destroyed FIRE monsters in your GY. You can only use this effect of \"Cataclysmic Scorching Sunburner\" once per turn.",
+    "art": "/generated/art/39505816.jpg"
+  },
+  {
+    "id": 50412166,
+    "name": "Charm of Shabti",
+    "text": "During either player's turn: You can discard this card; until the End Phase, \"Gravekeeper's\" monsters you control cannot be destroyed by battle.",
+    "art": "/generated/art/50412166.jpg"
+  },
+  {
+    "id": 94136469,
+    "name": "Checksum Dragon",
+    "text": "When an opponent's monster declares an attack: You can Special Summon this card from your hand, then, gain LP equal to half this card's DEF. This Attack Position card cannot be destroyed by battle.",
+    "art": "/generated/art/94136469.jpg"
+  },
+  {
+    "id": 12289247,
+    "name": "Chronograph Sorcerer",
+    "text": "P\nDuring your Main Phase: You can destroy this card, and if you do, take 1 \"Timegazer Magician\" from your hand or Deck, and either place it in your Pendulum Zone or Special Summon it. You can only use this effect of \"Chronograph Sorcerer\" once per turn.\nE\nIf a card(s) you control is destroyed by battle or card effect: You can Special Summon this card from your hand, then you can Special Summon 1 monster from your hand. You can banish this card you control, plus 4 monsters from your hand, field, and/or GY (1 each with \"Pendulum Dragon\", \"Xyz Dragon\", \"Synchro Dragon\", and \"Fusion Dragon\" in their names); Special Summon 1 \"Supreme King Z-ARC\" from your Extra Deck. (This is treated as a Fusion Summon.)",
+    "art": "/generated/art/12289247.jpg"
+  },
+  {
+    "id": 24506253,
+    "name": "Chronomaly Acambaro Figures",
+    "text": "If a \"Chronomaly\" monster(s) you control would be destroyed by battle or your opponent's card effect, you can discard this card instead. If this card is in your GY: You can pay 1000 LP; Special Summon this card, but return it to the hand during the End Phase. You cannot Special Summon monsters the turn you activate this effect, except \"Chronomaly\" monsters. You can only use this effect of \"Chronomaly Acambaro Figures\" once per turn.",
+    "art": "/generated/art/24506253.jpg"
+  },
+  {
+    "id": 58383100,
+    "name": "Cipher Mirror Knight",
+    "text": "When a \"Cipher\" monster you control is destroyed by battle and sent to your Graveyard: You can discard this card; send 1 card from your hand or field to the Graveyard, and if you do, Special Summon that destroyed monster. During the End Phase, if this card is in the Graveyard because it was sent there this turn: You can add 1 \"Cipher\" card from your Deck to your hand. You can only use this effect of \"Cipher Mirror Knight\" once per turn.",
+    "art": "/generated/art/58383100.jpg"
+  },
+  {
+    "id": 36795102,
+    "name": "Crystal Beast Rainbow Dragon",
+    "text": "If this face-up card is destroyed in a Monster Zone, you can place it face-up in your Spell & Trap Zone as a Continuous Spell, instead of sending it to the GY. You can only use each of the following effects of \"Crystal Beast Rainbow Dragon\" once per turn. When an attack is declared involving a \"Crystal Beast\" monster: You can Special Summon this card from your hand. You can banish this card treated as a Continuous Spell; Special Summon 1 Level 4 or lower \"Crystal Beast\" monster from your Deck, but negate its effects, and if you do, add 1 \"Ultimate Crystal\" monster from your Deck to your hand.",
+    "art": "/generated/art/36795102.jpg"
+  },
+  {
+    "id": 14469229,
+    "name": "Crystal Keeper",
+    "text": "P\nEach turn, the first time an \"Ultimate Crystal\" monster(s) and/or \"Crystal Beast\" card(s) you control would be destroyed by card effect that turn, it is not destroyed.\nE\nIf a \"Crystal Beast\" monster you control battles an opponent's monster, during damage calculation (Quick Effect): You can Tribute this card from your hand or face-up field; your battling monster's ATK/DEF become double its original ATK/DEF during that damage calculation only, but it is destroyed at the end of this Damage Step.",
+    "art": "/generated/art/14469229.jpg"
+  },
+  {
+    "id": 39439590,
+    "name": "Cyber Dinosaur",
+    "text": "When your opponent Special Summons a monster from their hand (except during the Damage Step): You can Special Summon this card from your hand.",
+    "art": "/generated/art/39439590.jpg"
+  },
+  {
+    "id": 72181263,
+    "name": "D/D Orthros",
+    "text": "P\nOnce per turn: You can target 1 Spell/Trap Card on the field and 1 other \"D/D\" or \"Dark Contract\" card you control; destroy them.\nE\nWhen you take battle or effect damage: You can Special Summon this card from your hand. If this card is Special Summoned to your field, you cannot Special Summon monsters for the rest of this turn, except Fiend-Type monsters.",
+    "art": "/generated/art/72181263.jpg"
+  },
+  {
+    "id": 74605254,
+    "name": "D/D Savant Galilei",
+    "text": "P\nYou cannot Pendulum Summon monsters, except \"D/D\" monsters. This effect cannot be negated. Once per turn, during your Standby Phase: Increase this card's Pendulum Scale by 2 (max. 10), then destroy all monsters you control with a Level less than or equal to this card's Pendulum Scale, except \"D/D\" monsters.\nE\nDuring either player's turn: You can discard this card, then target 1 \"D/D\" or \"Dark Contract\" card you control; return it to the hand. You can only use this effect of \"D/D Savant Galilei\" once per turn.",
+    "art": "/generated/art/74605254.jpg"
+  },
+  {
+    "id": 92536468,
+    "name": "D/D/D Rebel King Leonidas",
+    "text": "P\nWhen you take effect damage (except during the Damage Step): You can destroy this card, and if you do, any effect that would inflict damage to a player this turn increases their LP by the same amount, instead.\nE\nWhen you take effect damage (except during the Damage Step): You can Special Summon this card from your hand, and if you do, gain LP equal to the damage you took. You take no effect damage.",
+    "art": "/generated/art/92536468.jpg"
+  },
+  {
+    "id": 66192538,
+    "name": "Danmari @Ignister",
+    "text": "When an attack is declared involving your \"@Ignister\" monster: You can Special Summon this card from your hand, and if you do, negate that attack. While you control a Link-6 monster (Quick Effect): You can banish this card from your field or GY, then target 1 face-up card your opponent controls; negate its effects until the end of this turn. You can only use each effect of \"Danmari @Ignister\" once per turn.",
+    "art": "/generated/art/66192538.jpg"
+  },
+  {
+    "id": 28593329,
+    "name": "Dark Angel",
+    "text": "When your Fairy monster is targeted for an attack: You can Tribute it and send this card from your hand to the GY, then target 1 face-up monster you control; change the attack target to your targeted monster, and if you do, it gains ATK equal to the original ATK of the Tributed monster, until the end of this turn.",
+    "art": "/generated/art/28593329.jpg"
+  },
+  {
+    "id": 90724272,
+    "name": "Dark Rose Fairy",
+    "text": "If a Tuner(s) is Special Summoned (except during the Damage Step): You can Special Summon this card from your hand. If this card is in your GY: You can send 1 card from your hand or field to the GY; place this card on the top or bottom of your Deck. You can only use each effect of \"Dark Rose Fairy\" once per turn.",
+    "art": "/generated/art/90724272.jpg"
+  },
+  {
+    "id": 50383626,
+    "name": "Darkest Diabolos, Lord of the Lair",
+    "text": "Your opponent cannot Tribute this face-up card on the field, and cannot target it with card effects. You can only use each of these effects of \"Darkest Diabolos, Lord of the Lair\" once per turn.\n\u25cf If a DARK monster you control is Tributed (except during the Damage Step): You can Special Summon this card from your GY (if it was there when you Tributed) or hand (even if not).\n\u25cf You can Tribute 1 DARK monster; your opponent places 1 card from their hand on either the top or bottom of the Deck.",
+    "art": "/generated/art/50383626.jpg"
+  },
+  {
+    "id": 22804410,
+    "name": "Deep-Eyes White Dragon",
+    "text": "When a face-up \"Blue-Eyes\" monster(s) you control is destroyed by battle or an opponent's card effect, and you have a Dragon-Type monster in your Graveyard: You can Special Summon this card from your hand, and if you do, inflict 600 damage to your opponent for each Dragon-Type monster with different names in your Graveyard. If this card is Normal or Special Summoned: Target 1 Dragon-Type monster in your Graveyard; this card's ATK becomes equal to that monster's. If this card on the field is destroyed by a card effect: Destroy all monsters your opponent controls.",
+    "art": "/generated/art/22804410.jpg"
+  },
+  {
+    "id": 76728982,
+    "name": "Desperado Barrel Dragon",
+    "text": "If a face-up DARK Machine monster(s) you control is destroyed by battle or card effect: You can Special Summon this card from your hand. Once per turn, during the Battle Phase (Quick Effect): You can toss a coin 3 times; destroy face-up monsters on the field, up to the number of heads, then if the result was 3 heads, draw 1 card. This card cannot attack the turn this effect is activated. If this card is sent to the GY: You can add 1 Level 7 or lower monster that has a coin tossing effect, from your Deck to your hand.",
+    "art": "/generated/art/76728982.jpg"
+  },
+  {
+    "id": 90179822,
+    "name": "Despian Comedy",
+    "text": "When your opponent activates a card or effect that targets a face-up \"Despia\" card(s) you control (Quick Effect): You can discard this card; negate that effect. If this card is in your GY (Quick Effect): You can Tribute 1 Fusion Monster; Special Summon this card. You can only use 1 \"Despian Comedy\" effect per turn, and only once that turn.",
+    "art": "/generated/art/90179822.jpg"
+  },
+  {
+    "id": 72192100,
+    "name": "Desrook Archfiend",
+    "text": "Once per turn, during your Standby Phase, you must pay 500 LP (this is not optional), or this card is destroyed. When resolving an opponent's card effect that targets this card, roll a six-sided die and negate that effect if you roll a 3, and if you do, destroy that card. When \"Terrorking Archfiend\" you control is destroyed and sent to the GY (even during the Damage Step) (Quick Effect): You can send this card from your hand to the GY, then target that \"Terrorking Archfiend\" in your GY; Special Summon it.",
+    "art": "/generated/art/72192100.jpg"
+  },
+  {
+    "id": 11755663,
+    "name": "Dinowrestler Martial Anga",
+    "text": "During damage calculation, when your \"Dinowrestler\" monster battles a monster with an equal or higher ATK (Quick Effect): You can send this card from your hand to the GY; your battling monster cannot be destroyed by that battle, also end the Battle Phase after the Damage Step. Once per turn, during the End Phase, if this card is in the GY because it was sent there to activate this effect this turn, and your opponent controls more monsters than you do: You can Special Summon this card.",
+    "art": "/generated/art/11755663.jpg"
+  },
+  {
+    "id": 13694209,
+    "name": "Dogmatika Ashiyan",
+    "text": "If a Fusion, Synchro, Xyz, or Link Monster(s) is sent to the GY (except during the Damage Step): You can Special Summon this card from your hand. If this card is Special Summoned from the hand: You can target 1 \"Dogmatika\" card in your GY, except \"Dogmatika Ashiyan\"; add it to your hand. When an opponent's monster declares an attack: You can make all \"Dogmatika\" monsters you currently control gain 500 ATK. You can only use each effect of \"Dogmatika Ashiyan\" once per turn.",
+    "art": "/generated/art/13694209.jpg"
+  },
+  {
+    "id": 14146794,
+    "name": "Donyoribo @Ignister",
+    "text": "During damage calculation, if your \"@Ignister\" monster is attacked (Quick Effect): You can discard this card; you take no battle damage from that battle. When an \"@Ignister\" monster effect, or \"A.I.\" Spell/Trap Card or effect, is activated that inflicts damage to your opponent, even during the Damage Step (Quick Effect): You can banish this card from your GY; double that damage inflicted to your opponent. You can only use each effect of \"Donyoribo @Ignister\" once per turn.",
+    "art": "/generated/art/14146794.jpg"
+  },
+  {
+    "id": 76782778,
+    "name": "Dragonmaid Ernus",
+    "text": "Cannot be destroyed by card effects while you control a Fusion Monster. You can only use each of the following effects of \"Dragonmaid Ernus\" once per turn.\n\u25cf (Quick Effect): You can discard this card; Special Summon 1 Level 4 or lower \"Dragonmaid\" monster from your hand.\n\u25cf At the end of the Battle Phase: You can return this card to the hand, and if you do, Special Summon 1 Level 2 \"Dragonmaid\" monster from your hand.",
+    "art": "/generated/art/76782778.jpg"
+  },
+  {
+    "id": 42055234,
+    "name": "Dragonmaid Tinkhec",
+    "text": "Cannot be destroyed by card effects while you control a Fusion Monster. You can only use each of the following effects of \"Dragonmaid Tinkhec\" once per turn.\n\u25cf (Quick Effect): You can discard this card, then target 1 \"Dragonmaid\" monster you control; it gains 2000 ATK until the end of this turn.\n\u25cf At the end of the Battle Phase: You can return this card to the hand, and if you do, Special Summon 1 Level 3 \"Dragonmaid\" monster from your hand.",
+    "art": "/generated/art/42055234.jpg"
+  },
+  {
+    "id": 11759079,
+    "name": "Dual Avatar Feet - Kokoku",
+    "text": "If this card is Normal or Special Summoned: You can add 1 \"Dual Avatar\" Trap from your Deck to your hand. During your opponent's turn, if a face-up \"Dual Avatar\" monster(s) you control, except \"Dual Avatar Feet - Kokoku\", is destroyed by battle or card effect: You can Special Summon this card from your hand, then you can apply this effect.\n\u25cf Destroy 1 \"Dual Avatar\" monster you control, and if you do, Special Summon 1 \"Dual Avatar\" Fusion Monster from your Extra Deck.\nYou can only use each effect of \"Dual Avatar Feet - Kokoku\" once per turn.",
+    "art": "/generated/art/11759079.jpg"
+  },
+  {
+    "id": 4192696,
+    "name": "Eco, Mystical Spirit of the Forest",
+    "text": "When you take damage from an opponent's card effect: You can Special Summon this card from your hand, and if you do, inflict damage to your opponent equal to the damage you took, also both players take no further effect damage this turn.",
+    "art": "/generated/art/4192696.jpg"
+  },
+  {
+    "id": 11895663,
+    "name": "Emi Blitzclique",
+    "text": "If this card is added to your hand, except by drawing it: You can reveal this card, then target 1 card on the field; destroy it, and if you do, Special Summon 1 Thunder monster from your hand, also for the rest of this turn, you cannot Special Summon Effect Monsters, except from the hand. If another card(s) is destroyed by card effect, while this card is in the Monster Zone (except during the Damage Step): You can add 1 \"Blitzclique\" Trap from your Deck to your hand. You can only use each effect of \"Emi Blitzclique\" once per turn.",
+    "art": "/generated/art/11895663.jpg"
+  },
+  {
+    "id": 7407724,
+    "name": "Erica the Rikka Fairy",
+    "text": "When an attack is declared involving another Plant monster you control: You can Tribute this card from your hand or face-up field; that monster you control gains 1000 ATK/DEF until the end of this turn. If a Plant monster(s) you control is Tributed, while this card is in your GY (except during the Damage Step): You can Special Summon this card in Defense Position, but banish it when it leaves the field. You can only use each effect of \"Erica the Rikka Fairy\" once per turn.",
+    "art": "/generated/art/7407724.jpg"
+  },
+  {
+    "id": 81109178,
+    "name": "Fire Cracker",
+    "text": "(Quick Effect): You can discard this card; inflict 1000 damage to your opponent, and if you do, skip your next Draw Phase. You can only use this effect of \"Fire Cracker\" once per turn. Each time your opponent takes effect damage, place 1 counter on this card. Once per turn, during the End Phase: Remove all counters from this card that were placed by its effect, and if you do, inflict 300 damage to your opponent for each.",
+    "art": "/generated/art/81109178.jpg"
+  },
+  {
+    "id": 69000994,
+    "name": "Fire King Avatar Barong",
+    "text": "If a face-up \"Fire King\" monster(s) you control is destroyed by card effect (except during the Damage Step): You can Special Summon this card from your hand. Once per turn, during the next Standby Phase after this card was destroyed by card effect and sent to the GY: Add 1 \"Fire King\" card from your Deck to your hand, except \"Fire King Avatar Barong\".",
+    "art": "/generated/art/69000994.jpg"
+  },
+  {
+    "id": 54149433,
+    "name": "Fire King Avatar Garunix",
+    "text": "If a face-up \"Fire King\" monster(s) you control is destroyed by card effect (except during the Damage Step): You can Special Summon this card from your hand. If this card in your possession is destroyed by an opponent's card and sent to your GY: You can Special Summon 1 \"Fire King Avatar\" monster from your Deck.",
+    "art": "/generated/art/54149433.jpg"
+  },
+  {
+    "id": 96594609,
+    "name": "Fire King Avatar Kirin",
+    "text": "If a face-up \"Fire King\" monster(s) you control is destroyed by card effect (except during the Damage Step): You can Special Summon this card from your hand. If this card is destroyed and sent to the GY: You can send 1 FIRE monster from your Deck to the GY.",
+    "art": "/generated/art/96594609.jpg"
+  },
+  {
+    "id": 66413481,
+    "name": "Fire King Avatar Yaksha",
+    "text": "If a face-up \"Fire King\" monster(s) you control is destroyed by card effect (except during the Damage Step): You can Special Summon this card from your hand. If this card is destroyed and sent to the GY: You can destroy 1 card in your hand or field. You can only use this effect of \"Fire King Avatar Yaksha\" once per turn.",
+    "art": "/generated/art/66413481.jpg"
+  },
+  {
+    "id": 10851853,
+    "name": "Flowerdino",
+    "text": "Cannot be Normal Summoned/Set. Must be Special Summoned by its own effect. You can only use each of the following effects of \"Flowerdino\" once per turn. If you activate a Trap Card or effect, or your opponent activates a Spell Card or effect: You can Special Summon this card from your hand. If this card is sent to the GY: You can target 3 banished Spells/Traps; place them on the bottom of the appropriate Deck(s) in any order, then draw 1 card.",
+    "art": "/generated/art/10851853.jpg"
+  },
+  {
+    "id": 12423762,
+    "name": "Gagaga Gardna",
+    "text": "When an opponent's monster declares a direct attack: You can Special Summon this card from your hand. When this card is targeted for an attack: You can discard 1 card; this card cannot be destroyed by that battle.",
+    "art": "/generated/art/12423762.jpg"
+  },
+  {
+    "id": 24658418,
+    "name": "Galaxy Tyranno",
+    "text": "When a \"Galaxy\" monster you control is targeted for an attack: You can Special Summon this card from your hand in Defense Position. When Summoned this way, you can: Immediately after this effect resolves, Xyz Summon 1 \"Galaxy\" Xyz Monster, using only \"Galaxy\" monsters you control.",
+    "art": "/generated/art/24658418.jpg"
+  },
+  {
+    "id": 54635862,
+    "name": "Gentlemander",
+    "text": "When an opponent's monster declares an attack: You can Special Summon this card from your hand. Your opponent's monsters cannot attack any monsters, except this one.",
+    "art": "/generated/art/54635862.jpg"
+  },
+  {
+    "id": 98707192,
+    "name": "Ghostrick Mary",
+    "text": "Cannot be Normal Summoned, unless you control a \"Ghostrick\" monster. Once per turn: You can change this card to face-down Defense Position. When you take damage: You can discard this card; Special Summon 1 \"Ghostrick\" monster from your Deck in face-down Defense Position. You can only use this effect of \"Ghostrick Mary\" once per turn.",
+    "art": "/generated/art/98707192.jpg"
+  },
+  {
+    "id": 81907872,
+    "name": "Ghostrick Specter",
+    "text": "Cannot be Normal Summoned, unless you control a \"Ghostrick\" monster. Once per turn: You can change this card to face-down Defense Position. When a \"Ghostrick\" monster is destroyed by an opponent's card effect, or by battle with their attacking monster, and sent to your GY: You can Special Summon this card from your hand in face-down Defense Position, and if you do, draw 1 card.",
+    "art": "/generated/art/81907872.jpg"
+  },
+  {
+    "id": 90361289,
+    "name": "Gizmek Uka, the Festive Fox of Fecundity",
+    "text": "Each time your opponent Normal or Special Summons a monster(s): Inflict 300 damage to them. You can only use each of the following effects of \"Gizmek Uka, the Festive Fox of Fecundity\" once per turn.\n\u25cf If a monster(s) is Special Summoned from the Main Deck (except during the Damage Step): You can Special Summon this card from your hand.\n\u25cf If this card is Normal or Special Summoned: You can target 1 face-up monster your opponent controls; Special Summon 1 monster from your hand or Deck whose ATK equals its own DEF, with a same Attribute as that monster.",
+    "art": "/generated/art/90361289.jpg"
+  },
+  {
+    "id": 67385964,
+    "name": "Gladiator Beast Noxious",
+    "text": "When an opponent's monster declares a direct attack: You can Special Summon this card from your hand, and if you do, change the attack target to this card, and proceed to damage calculation. This card cannot be destroyed by that battle. If this card is Special Summoned by the effect of a \"Gladiator Beast\" monster: You can send 1 \"Gladiator Beast\" monster from your Deck to the GY. At the end of the Battle Phase, if this card battled: You can shuffle it into the Deck; Special Summon 1 \"Gladiator Beast\" monster from your Deck, except \"Gladiator Beast Noxious\".",
+    "art": "/generated/art/67385964.jpg"
+  },
+  {
+    "id": 88996322,
+    "name": "Gladiator Beast Vespasius",
+    "text": "At the start of the Damage Step, if your \"Gladiator Beast\" monster battles a monster: You can Special Summon this card from your hand. You can only use this effect of \"Gladiator Beast Vespasius\" once per turn. While you control this card, Special Summoned by the effect of a \"Gladiator Beast\" monster, all monsters you control gain 500 ATK. At the end of the Battle Phase, if this card battled: You can shuffle this card into the Deck; Special Summon 1 \"Gladiator Beast\" monster from your Deck, except \"Gladiator Beast Vespasius\".",
+    "art": "/generated/art/88996322.jpg"
+  },
+  {
+    "id": 99581584,
+    "name": "Guard Penguin",
+    "text": "When you take damage from a card effect (except during the Damage Step): You can Special Summon this card from your hand, and if you do, gain LP equal to the damage you took.",
+    "art": "/generated/art/99581584.jpg"
+  },
+  {
+    "id": 18175985,
+    "name": "Guardian Dreadscythe",
+    "text": "Cannot be Normal Summoned/Set. Must be Special Summoned by its own effect. If a \"Guardian Eatos\" is destroyed by battle or card effect and sent to your GY: You can Special Summon this card from your hand. When this card is Special Summoned: You can equip 1 \"Reaper Scythe - Dreadscythe\" from your Deck to this card. You cannot Normal or Special Summon monsters (but you can Normal Set). If this card is sent from the field to the GY: Send 1 card from your hand to the GY, and if you do, Special Summon this card from the GY.",
+    "art": "/generated/art/18175985.jpg"
+  },
+  {
+    "id": 15771991,
+    "name": "Guardian Slime",
+    "text": "If you take battle or effect damage: You can Special Summon this card from your hand. During damage calculation, if this card battles an opponent's monster (Quick Effect): You can make this card gain DEF equal to that opponent's monster's ATK during that damage calculation only. If this card is sent from the hand or field to the GY: You can add 1 Spell/Trap from your Deck to your hand that mentions \"The Winged Dragon of Ra\". You can only use each effect of \"Guardian Slime\" once per turn.",
+    "art": "/generated/art/15771991.jpg"
+  },
+  {
+    "id": 43411769,
+    "name": "Guardragon Garmides",
+    "text": "If a Normal Monster(s) is sent to your GY (except during the Damage Step): You can Special Summon this card from your hand. If this card is in your GY: You can send 1 Dragon monster from your hand to the GY; add this card to your hand. You can only use each effect of \"Guardragon Garmides\" once per turn.",
+    "art": "/generated/art/43411769.jpg"
+  },
+  {
+    "id": 86277379,
+    "name": "Gusto Vedir",
+    "text": "If a face-up \"Gusto\" monster on the field is destroyed by battle or sent to your GY: You can Special Summon this card from your hand. If this card is Normal or Special Summoned: You can send 1 \"Gusto\" monster from your Deck to the GY, then, you can Special Summon 1 \"Gusto\" monster from your hand. You can only use each effect of \"Gusto Vedir\" once per turn.",
+    "art": "/generated/art/86277379.jpg"
+  },
+  {
+    "id": 9627468,
+    "name": "Humongous Hive Hegemon - Zexstagger",
+    "text": "Gains 300 ATK for each Insect monster on the field, except this card. You can only use each of the following effects of \"Humongous Hive Hegemon - Zexstagger\" once per turn. If an Insect monster(s) is Special Summoned (except during the Damage Step): You can Special Summon this card from your hand. During the End Phase: Activate this effect; each player can Special Summon 1 Insect monster from their hand or GY, but negate its effects.",
+    "art": "/generated/art/9627468.jpg"
+  },
+  {
+    "id": 39078434,
+    "name": "Infinite Antlion",
+    "text": "Once per turn, at the start of the Damage Step, when an Insect monster battles: You can target 1 card you control and 1 card your opponent controls; destroy them. You can only use each of the following effects of \"Infinite Antlion\" once per turn. When an opponent's monster declares an attack: You can Special Summon this card from your hand. If this card is Normal or Special Summoned: You can equip 1 Insect monster from your hand or GY to this card as an Equip Spell that gives it 500 ATK/DEF.",
+    "art": "/generated/art/39078434.jpg"
+  },
+  {
+    "id": 25206027,
+    "name": "Interplanetarypurplythorny Dragon",
+    "text": "If a monster you control is destroyed by battle or card effect and sent to the Graveyard: You can Special Summon this card from your hand.",
+    "art": "/generated/art/25206027.jpg"
+  },
+  {
+    "id": 2414188,
+    "name": "Interrupt Resistor",
+    "text": "When you take battle damage: You can Special Summon this card from your hand, and if you do, it gains ATK equal to the damage you took. Once per turn, during damage calculation, when another Defense Position monster you control is attacked by an opponent's monster (Quick Effect): You can activate this effect; during this damage calculation, your attacked monster's DEF becomes equal to this card's DEF, also it cannot be destroyed by that battle.",
+    "art": "/generated/art/2414188.jpg"
+  },
+  {
+    "id": 46247282,
+    "name": "Iron Dragon Tiamaton",
+    "text": "Cannot be Normal Summoned/Set. Must be Special Summoned by the following effect. If 3 or more cards are in the same column (Quick Effect): You can Special Summon this card from your hand. You can only use this effect of \"Iron Dragon Tiamaton\" once per turn. If this card is Special Summoned: Destroy all other cards in this card's column. Neither player can use the unused zones in this card's column.",
+    "art": "/generated/art/46247282.jpg"
+  },
+  {
+    "id": 3137279,
+    "name": "Ixeep, Omen of the Ghoti",
+    "text": "If a Fish monster(s) is banished (except during the Damage Step): You can Special Summon this card from your hand. During the Standby Phase of the next turn after this card was banished: You can target 1 of your \"Ghoti\" Traps that is banished or in your GY; Set that target. You can only use each effect of \"Ixeep, Omen of the Ghoti\" once per turn.",
+    "art": "/generated/art/3137279.jpg"
+  },
+  {
+    "id": 16111820,
+    "name": "Jurrac Herra",
+    "text": "When a Defense Position \"Jurrac\" monster you control, except \"Jurrac Herra\", is destroyed by battle and sent to the GY: You can Special Summon this card from your hand or GY.",
+    "art": "/generated/art/16111820.jpg"
+  },
+  {
+    "id": 9794980,
+    "name": "Knightmare Incarnation Idlee",
+    "text": "Level 9 monsters you control cannot be destroyed by card effects. You can only use each of the following effects of \"Knightmare Incarnation Idlee\" once per turn.\n\u25cf If the total Link Rating of the monsters on the field is 8 or more (Quick Effect): You can Special Summon this card from your hand.\n\u25cf If this card is Special Summoned, while your opponent controls more Link Monsters than you do: You can send all Link Monsters on the field to the GY.",
+    "art": "/generated/art/9794980.jpg"
+  },
+  {
+    "id": 80839052,
+    "name": "Koa'ki Meiru Supplier",
+    "text": "If a face-up Rock monster you control is sent to the GY (except during the Damage Step): You can Special Summon this card from your hand. If this card is Special Summoned: You can add from your Deck to your hand, 1 \"Iron Core of Koa'ki Meiru\" or 1 card that mentions \"Iron Core of Koa'ki Meiru\", except \"Koa'ki Meiru Supplier\". You can only use each effect of \"Koa'ki Meiru Supplier\" once per turn.",
+    "art": "/generated/art/80839052.jpg"
+  },
+  {
+    "id": 48745395,
+    "name": "Labrynth Archfiend",
+    "text": "Gains 400 ATK for each Normal Trap with a different name in your GY. Your opponent's monsters cannot target Fiend monsters for attacks, except \"Labrynth Archfiend\". You can only use each of the following effects of \"Labrynth Archfiend\" once per turn. If a Trap Card is activated (except during the Damage Step): You can Special Summon this card from your hand. If this card is Special Summoned: You can Set 1 Normal Trap from your Deck that can only be activated when an attack is declared.",
+    "art": "/generated/art/48745395.jpg"
+  },
+  {
+    "id": 37310367,
+    "name": "Lockout Gardna",
+    "text": "When an opponent's monster declares a direct attack: You can Special Summon this card from your hand in Attack Position, and if you do, it cannot be destroyed by battle this turn. When an effect of a monster your opponent controls is activated that targets 1 Cyberse monster you control (and no other cards) (Quick Effect): You can negate the effects of both that Cyberse monster you control and that opponent's monster until the end of this turn.",
+    "art": "/generated/art/37310367.jpg"
+  },
+  {
+    "id": 9822220,
+    "name": "Lord of the Heavenly Prison",
+    "text": "During your Main Phase: You can activate this effect; this card in your hand becomes revealed until the end of your opponent's turn. While this card is revealed by this effect, Set cards on the field cannot be destroyed by card effects. If a Set Spell/Trap Card is activated (except during the Damage Step): You can Special Summon this card from your hand, then, if you activated this effect while this card was revealed, you can reveal and Set 1 Spell/Trap from your Deck, but banish it during the End Phase of the next turn. You can only use 1 \"Lord of the Heavenly Prison\" effect per turn, and only once that turn.",
+    "art": "/generated/art/9822220.jpg"
+  },
+  {
+    "id": 86993168,
+    "name": "Mad Hacker",
+    "text": "If a monster(s) is Special Summoned to your opponent's field (except during the Damage Step): You can Special Summon this card from your hand. During the End Phase: You can banish this card you control; take control of 1 monster your opponent controls with the lowest ATK (your choice, if tied), but while it is face-up on your field, it cannot activate its effects also you cannot Special Summon monsters from the Extra Deck, except Link Monsters. You can only use each effect of \"Mad Hacker\" once per turn.",
+    "art": "/generated/art/86993168.jpg"
+  },
+  {
+    "id": 35191415,
+    "name": "Magician of Dark Illusion",
+    "text": "This card's name becomes \"Dark Magician\" while on the field. You can only use each of these effects of \"Magician of Dark Illusion\" once per turn.\n\u25cf During your opponent's turn, if you activate a Spell/Trap Card or effect (except during the Damage Step): You can Special Summon this card from your hand.\n\u25cf If you activate a Spell/Trap Card or effect while this card is face-up on your field (except during the Damage Step): You can target 1 \"Dark Magician\" in your GY; Special Summon it. This effect can only be used once while this card is face-up on the field.",
+    "art": "/generated/art/35191415.jpg"
+  },
+  {
+    "id": 31699677,
+    "name": "Magikuriboh",
+    "text": "During the Main or Battle Phase, if you took damage by battle or an opponent's card effect this turn (Quick Effect): You can send this card from your hand to the GY; Special Summon 1 \"Dark Magician\" or 1 \"Dark Magician Girl\" from your Deck or GY. If a face-up Spellcaster monster(s) you control is destroyed by battle or an opponent's card effect: You can add this card from the GY to your hand. You can only use each effect of \"Magikuriboh\" once per turn.",
+    "art": "/generated/art/31699677.jpg"
+  },
+  {
+    "id": 92332424,
+    "name": "Majesty Pegasus, the Dracoslayer",
+    "text": "P\nIf you have a \"Dracoslayer\" or \"Majespecter\" card in your other Pendulum Zone: You can add 1 \"Dracoslayer\" Pendulum Monster with a different original name than that card from your Deck to your hand, then you can destroy 1 card in your Pendulum Zone. You can only use this effect of \"Majesty Pegasus, the Dracoslayer\" once per turn.\nE\n(This card is always treated as a \"Majespecter\" card.)\n(Quick Effect): You can discard this card; for the rest of this turn, your opponent cannot target \"Dracoslayer\" monsters you control with card effects, also they cannot be destroyed by your opponent's card effects. If this card is Special Summoned by the effect of a \"Dracoslayer\" card, or Pendulum Summoned: You can add 1 Field Spell from your Deck to your hand, then discard 1 card. You can only use this effect of \"Majesty Pegasus, the Dracoslayer\" once per turn.",
+    "art": "/generated/art/92332424.jpg"
+  },
+  {
+    "id": 100000061,
+    "name": "Meklord Emperor Granel",
+    "text": "If this card was Special Summoned by the effect of \"Grand Core\", this card gains ATK/DEF equal to half of your LP. Cannot be targeted by an opponent's card effects. Once per turn: You can target 1 Synchro Monster your opponent controls; equip that target to this card (max. 1). This card gains ATK equal to the ATK of the monster equipped to it by this effect. You can only control 1 \"Meklord Emperor\" monster.",
+    "art": "/generated/art/100000061.jpg"
+  },
+  {
+    "id": 100000056,
+    "name": "Meklord Emperor Skiel",
+    "text": "Gains ATK/DEF equal to the combined ATK of all other \"Wisel\", \"Granel\", and \"Skiel\" monsters you control. Cannot be targeted by an opponent's card effects. Once per turn: You can target 1 Synchro Monster your opponent controls; equip that target to this card (max. 1). This card gains ATK equal to the ATK of the monster equipped to it by this effect. You can only control 1 \"Meklord Emperor\" monster.",
+    "art": "/generated/art/100000056.jpg"
+  },
+  {
+    "id": 100000050,
+    "name": "Meklord Emperor Wisel",
+    "text": "Gains ATK/DEF equal to the combined ATK of all other \"Wisel\", \"Granel\", and \"Skiel\" monsters you control. Cannot be targeted by an opponent's card effects. Once per turn: You can target 1 Synchro Monster your opponent controls; equip that target to this card (max. 1). This card gains ATK equal to the ATK of the monster equipped to it by this effect. You can only control 1 \"Meklord Emperor\" monster.",
+    "art": "/generated/art/100000050.jpg"
+  },
+  {
+    "id": 34800281,
+    "name": "Melffy Pinny",
+    "text": "If a face-up Beast monster you control was returned to the hand this turn, except \"Melffy Pinny\" (Quick Effect): You can Special Summon this card from your hand, then immediately after this effect resolves, Synchro Summon 1 Synchro Monster using only this card you control and \"Melffy\" monsters in your hand. During your End Phase, if this card is in your GY: You can target 1 Beast Xyz Monster you control; attach this card to it as material. You can only use each effect of \"Melffy Pinny\" once per turn.",
+    "art": "/generated/art/34800281.jpg"
+  },
+  {
+    "id": 46955132,
+    "name": "Melffy Rabbys",
+    "text": "If your opponent Normal or Special Summons a monster(s) (except during the Damage Step): You can Special Summon this card from your hand, then you can Fusion Summon 1 \"Melffy\" Fusion Monster from your Extra Deck, using monsters from your hand or field. If this card is Normal or Special Summoned: You can add 1 \"Melffy\" monster from your Deck to your hand, then if you added a Normal Monster, you can Special Summon any number of Beast monsters from your hand. You can only use 1 \"Melffy Rabbys\" effect per turn, and only once that turn.",
+    "art": "/generated/art/46955132.jpg"
+  },
+  {
+    "id": 34198387,
+    "name": "Meowseclick",
+    "text": "If a Field Spell Card is activated: You can Special Summon this card from your hand, then, if face-up cards are in both Field Zones, this card cannot be destroyed by battle or card effects this turn. You can only use this effect of \"Meowseclick\" once per turn. During your turn, the effects of the face-up card in your opponent's Field Zone are negated. During your opponent's turn, the effects of the face-up card in your Field Zone are negated.",
+    "art": "/generated/art/34198387.jpg"
+  },
+  {
+    "id": 71133680,
+    "name": "Mermail Abyssnerei",
+    "text": "(Quick Effect): You can discard this card, then target 1 WATER monster you control; destroy 1 other WATER monster in your hand or field, and if you do, the targeted monster gains ATK/DEF equal to the destroyed monster's original ATK/DEF, until the end of this turn. If this card is sent from the field to the GY: You can draw 1 card, then discard 1 card. You can only use each effect of \"Mermail Abyssnerei\" once per turn.",
+    "art": "/generated/art/71133680.jpg"
+  },
+  {
+    "id": 99748883,
+    "name": "Meteor Rush - Monochroid",
+    "text": "During the Battle Phase, if 5 or more attacks have been declared this turn (Quick Effect): You can Special Summon this card from your hand. You can only use this effect of \"Meteor Rush - Monochroid\" once per turn. If this card battles, it gains 1000 ATK for each attack declared this turn, during the Damage Step only.",
+    "art": "/generated/art/99748883.jpg"
+  },
+  {
+    "id": 5130393,
+    "name": "Millennium Seeker",
+    "text": "When you take 1000 or more battle or effect damage: You can Special Summon this card from your hand. You can target 1 monster in your opponent's GY, except a monster with ? ATK; your opponent can choose 1 monster from their Deck, except a monster with ? ATK. If they chose not to, or if the targeted monster has higher ATK than the chosen monster, Special Summon the targeted monster to your field, and if you do, shuffle the chosen monster back into the Deck. Otherwise, your opponent adds the chosen monster to the hand. You can only use each effect of \"Millennium Seeker\" once per turn.",
+    "art": "/generated/art/5130393.jpg"
+  },
+  {
+    "id": 61845881,
+    "name": "Minairuka",
+    "text": "When a WATER monster's effect is activated (Quick Effect): You can Special Summon this card from your hand. You can banish 1 face-up Fish, Sea Serpent, or Aqua monster you control, then target 1 face-up card on the field; negate its effects until the end of your opponent's turn. You can only use each effect of \"Minairuka\" once per turn.",
+    "art": "/generated/art/61845881.jpg"
+  },
+  {
+    "id": 15613529,
+    "name": "Mystical Elf - White Lightning",
+    "text": "When a monster your opponent controls activates its effect, while you control a Level 5 or higher Normal Monster (Quick Effect): You can Special Summon this card from your hand, and if you do, negate that effect. During your opponent's Battle Phase (Quick Effect): You can target 1 Normal Monster in either GY; Special Summon it to your field, and if you do, all monsters your opponent controls must attack that monster this turn, if able, while you control it. You can only use each effect of \"Mystical Elf - White Lightning\" once per turn.",
+    "art": "/generated/art/15613529.jpg"
+  },
+  {
+    "id": 43709490,
+    "name": "Myutant GB-88",
+    "text": "During your opponent's Main Phase, if \"Myutant Evolution Lab\" is in your Field Zone (Quick Effect): You can Special Summon this card from your hand. If this card is Special Summoned during your opponent's turn: You can Tribute this card, then banish 1 card from your hand or face-up field; Special Summon 1 of your Level 8 \"Myutant\" monsters that is banished or in your GY. You can only use each effect of \"Myutant GB-88\" once per turn.",
+    "art": "/generated/art/43709490.jpg"
+  },
+  {
+    "id": 98437424,
+    "name": "Naturia Cosmobeet",
+    "text": "When your opponent Normal Summons/Sets a monster: You can Special Summon this card from your hand.",
+    "art": "/generated/art/98437424.jpg"
+  },
+  {
+    "id": 70333910,
+    "name": "Noctovision Dragon",
+    "text": "When your opponent activates a card or effect that targets a face-down card(s) you control (Quick Effect): You can banish this card from your GY; negate that effect, also your opponent cannot target that face-down card(s) with card effects for the rest of this turn. You can only use each of the following effects of \"Noctovision Dragon\" once per turn.\n\u25cf If a DARK Dragon monster(s) is Special Summoned to your field (except during the Damage Step): You can Special Summon this card from your hand.\n\u25cf If this card is sent to the GY as Link Material: You can draw 1 card.",
+    "art": "/generated/art/70333910.jpg"
+  },
+  {
+    "id": 170000167,
+    "name": "Orichalcos Shunoros",
+    "text": "Cannot be Normal Summoned/Set. Must be Special Summoned with \"Orichalcos Kyutora\", and cannot be Special Summoned by other ways. When this card is Summoned: You can Special Summon 1 \"Orichalcos Aristeros\" and 1 \"Orichalcos Dexia\" from your hand and/or Deck. This card's ATK becomes equal to the total amount of battle damage reduced to 0 by the effect of the \"Orichalcos Kyutora\" that Summoned this card. If this card battles an opponent's monster, after damage calculation: This card loses ATK equal to either the ATK or DEF of the opponent's monster, depending on the battle position of that monster. If this card on the field is destroyed while it has 0 ATK, and you have 10,000 or more LP: Special Summon 1 \"Divine Serpent Geh\" from your hand or Deck.",
+    "art": "/generated/art/170000167.jpg"
+  },
+  {
+    "id": 76589546,
+    "name": "Overflow Dragon",
+    "text": "When a monster(s) on the field is destroyed by card effect (except during the Damage Step): You can Special Summon this card from your hand, then, if 2 or more monsters on the field were destroyed by that card effect, you can Special Summon 1 \"Overflow Token\" (Dragon/DARK/Level 1/ATK 0/DEF 0). You can only use this effect of \"Overflow Dragon\" once per turn.",
+    "art": "/generated/art/76589546.jpg"
+  },
+  {
+    "id": 71278040,
+    "name": "Parallel eXceed",
+    "text": "If this card is Special Summoned by the effect of \"Parallel eXceed\", its Level becomes 4 and its original ATK/DEF become halved. You can only use each of the following effects of \"Parallel eXceed\" once per turn.\n\u25cf If you Link Summon: You can Special Summon this card from your hand to your zone that Link Monster points to.\n\u25cf If this card is Normal or Special Summoned: You can Special Summon 1 \"Parallel eXceed\" from your Deck.",
+    "art": "/generated/art/71278040.jpg"
+  },
+  {
+    "id": 17988746,
+    "name": "Parry Knights",
+    "text": "When you take battle damage from an opponent's attacking monster: You can Special Summon this card from your hand, then you can Special Summon 1 monster from your hand with ATK less than or equal to the damage you took.",
+    "art": "/generated/art/17988746.jpg"
+  },
+  {
+    "id": 73640163,
+    "name": "Penguin Cleric",
+    "text": "If a \"Penguin\" monster(s) is sent from your Monster Zone to your GY by an opponent's card, even during the Damage Step: You can target 1 of them; discard this card, and if you do, Special Summon that monster in face-down Defense Position. You can only use this effect of \"Penguin Cleric\" once per turn. Once per turn: You can target 1 \"Penguin\" monster you control; it gains 600 ATK until the end of the turn, and you gain 600 LP.",
+    "art": "/generated/art/73640163.jpg"
+  },
+  {
+    "id": 46136942,
+    "name": "Performapal Odd-Eyes Dissolver",
+    "text": "P\nOnce per turn, during your Main Phase: You can Fusion Summon 1 Dragon Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material.\nE\nAt the start of the Damage Step, if your Pendulum Monster battles an opponent's monster: You can Special Summon this card from your hand, and if you do, your monster cannot be destroyed by that battle. You can only use this effect of \"Performapal Odd-Eyes Dissolver\" once per turn. During your Main Phase: You can Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your field and/or Pendulum Zones, including this card.",
+    "art": "/generated/art/46136942.jpg"
+  },
+  {
+    "id": 49879995,
+    "name": "Phantom Dragon",
+    "text": "When your opponent Special Summons a monster (except during the Damage Step): You can Special Summon this card from your hand. 2 of your Monster Card Zones cannot be used.",
+    "art": "/generated/art/49879995.jpg"
+  },
+  {
+    "id": 53819028,
+    "name": "Predaplant Sarraceniant",
+    "text": "When an opponent's monster declares a direct attack: You can Special Summon this card from your hand. After damage calculation, if this card battled an opponent's monster: You can destroy that opponent's monster. If this card is destroyed by battle, or if this card on the field is sent to the Graveyard by a card effect: You can add 1 \"Predap\" card from your Deck to your hand, except \"Predaplant Sarraceniant\". You can only use this effect of \"Predaplant Sarraceniant\" once per turn.",
+    "art": "/generated/art/53819028.jpg"
+  },
+  {
+    "id": 49729312,
+    "name": "Primineral Kongreat",
+    "text": "Cannot be Normal Summoned/Set. Must be Special Summoned by a card effect. If a monster is sent from your opponent's hand or Deck to the GY (except during the Damage Step): You can Special Summon this card from your hand in face-down Defense Position. If this card is flipped face-up: You can target up to 2 cards on the field; destroy them.",
+    "art": "/generated/art/49729312.jpg"
+  },
+  {
+    "id": 8129306,
+    "name": "Primula the Rikka Fairy",
+    "text": "If a monster you control is Tributed (except during the Damage Step): You can Special Summon this card from your hand in Defense Position. You can target up to 2 Plant monsters you control; increase their Level(s) by 2 until the end of this turn. You can only use each effect of \"Primula the Rikka Fairy\" once per turn.",
+    "art": "/generated/art/8129306.jpg"
+  },
+  {
+    "id": 84339249,
+    "name": "Protecting Spirit Loagaeth",
+    "text": "If this card on the field is destroyed by battle or card effect: You can target 1 monster on the field; it cannot be destroyed by battle this turn. You can only use each of the following effects of \"Protecting Spirit Loagaeth\" once per turn. If an effect of a Fairy monster you control is activated (except during the Damage Step): You can Special Summon this card from your hand. You can target 1 face-up card your opponent controls and 1 Attack Position monster you control; banish that opponent's card, and if you do, change your monster to Defense Position.",
+    "art": "/generated/art/84339249.jpg"
+  },
+  {
+    "id": 43266605,
+    "name": "PSY-Frame Multi-Threader",
+    "text": "This card's name becomes \"PSY-Frame Driver\" while it is in the hand or Graveyard. If a \"PSY-Frame\" card(s) you control would be destroyed by battle or card effect, you can discard this card instead. If a \"PSY-Frame\" Tuner is Special Summoned to your field, while this card is in your Graveyard (except during the Damage Step): You can Special Summon this card, but banish it when it leaves the field. You can only use this effect of \"PSY-Frame Multi-Threader\" once per turn.",
+    "art": "/generated/art/43266605.jpg"
+  },
+  {
+    "id": 15001619,
+    "name": "Puppet Queen",
+    "text": "When your opponent adds a monster(s) from the Main Deck to their hand, except by drawing it (and except during the Damage Step): You can Special Summon this card from your hand. If this card is Normal or Special Summoned: You can Special Summon 1 Level 7 EARTH Warrior monster from your hand or GY, and if you Special Summoned \"Puppet King\" by this effect, all EARTH Warrior monsters you currently control gain 1000 ATK until the end of the next turn. You can only use this effect of \"Puppet Queen\" once per turn.",
+    "art": "/generated/art/15001619.jpg"
+  },
+  {
+    "id": 8836329,
+    "name": "Raging Storm Dragon - Beaufort IX",
+    "text": "You can Ritual Summon this card with \"Breath of Acclamation\". When an opponent's monster declares a direct attack: You can discard this card; negate the attack, and if you do, negate that monster's effects. (Quick Effect): You can target 1 face-up monster your opponent controls; return both that monster and this card to the hand. You can only use each effect of \"Raging Storm Dragon - Beaufort IX\" once per turn.",
+    "art": "/generated/art/8836329.jpg"
+  },
+  {
+    "id": 10194329,
+    "name": "Raidraptor - Avenge Vulture",
+    "text": "If you take damage: You can Special Summon this card from your hand, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except \"Raidraptor\" monsters.",
+    "art": "/generated/art/10194329.jpg"
+  },
+  {
+    "id": 73977033,
+    "name": "Raidraptor - Booster Strix",
+    "text": "When a \"Raidraptor\" monster you control is targeted for an attack by an opponent's monster: You can banish this card from your hand; destroy the attacking monster.",
+    "art": "/generated/art/73977033.jpg"
+  },
+  {
+    "id": 97219708,
+    "name": "Raidraptor - Last Strix",
+    "text": "If a \"Raidraptor\" monster you control battles, while you have any Spell/Trap Cards on your field or in your Graveyard, during damage calculation (in either player's turn): You can Special Summon this card from your hand, then gain 100 LP for each Spell/Trap Card you control and in your Graveyard. You can Tribute this card; your opponent takes no battle damage this turn, also you Special Summon 1 \"Raidraptor\" Xyz Monster from your Extra Deck in Defense Position, but its effects are negated, also return it to the Extra Deck during the End Phase. You can only use this effect of \"Raidraptor - Last Strix\" once per turn.",
+    "art": "/generated/art/97219708.jpg"
+  },
+  {
+    "id": 28651400,
+    "name": "Raviel, Lord of Phantasms - Shimmering Scraper",
+    "text": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by Tributing 3 monsters. You can only use each of the following effects of \"Raviel, Lord of Phantasms - Shimmering Scraper\" once per turn.\n\u25cf (Quick Effect): You can discard this card and target 1 \"Raviel, Lord of Phantasms\" you control; for the rest of this turn, its ATK becomes double its current ATK, also it can attack all monsters your opponent controls once each.\n\u25cf If this card is in your GY: You can Tribute 1 monster; add this card to your hand.",
+    "art": "/generated/art/28651400.jpg"
+  },
+  {
+    "id": 72318602,
+    "name": "Red Gardna",
+    "text": "During either player's turn, when your opponent activates a card or effect while you control a \"Red Dragon Archfiend\" monster: You can send this card from your hand to the Graveyard; this turn, monsters you control cannot be destroyed by your opponent's card effects.",
+    "art": "/generated/art/72318602.jpg"
+  },
+  {
+    "id": 8706701,
+    "name": "Red Mirror",
+    "text": "When an opponent's monster declares an attack: You can send this card from your hand to the Graveyard, then target 1 FIRE Fiend-Type monster in your Graveyard, except \"Red Mirror\"; add it to your hand. If you Synchro Summon while this card is in your Graveyard (except during the Damage Step, or the turn this card was sent to the Graveyard): You can add this card to your hand. You can only use each effect of \"Red Mirror\" once per turn.",
+    "art": "/generated/art/8706701.jpg"
+  },
+  {
+    "id": 6556909,
+    "name": "Red-Eyes Soul",
+    "text": "This card's name becomes \"Red-Eyes Black Dragon\" while on the field or in the GY. If your opponent Special Summons a monster(s) (except during the Damage Step): You can send this card from your hand or field to the GY; Special Summon 1 \"Red-Eyes\" monster from your hand or Deck, except \"Red-Eyes Soul\". You can only use this effect of \"Red-Eyes Soul\" once per turn. (Quick Effect): You can target 1 \"Red-Eyes Black Dragon\" you control; inflict damage to your opponent equal to that monster's original ATK. You can only use this effect of \"Red-Eyes Soul\" once per Duel.",
+    "art": "/generated/art/6556909.jpg"
+  },
+  {
+    "id": 42090294,
+    "name": "Reptilianne Nyami",
+    "text": "During the Main Phase, if you have a Reptile monster in your GY (Quick Effect): You can send this card from your hand to the GY, then target 1 face-up monster your opponent controls; change its ATK to 0. If your opponent controls a monster with 0 ATK: You can Special Summon this card from your GY. You can only use 1 \"Reptilianne Nyami\" effect per turn, and only once that turn.",
+    "art": "/generated/art/42090294.jpg"
+  },
+  {
+    "id": 64612053,
+    "name": "Rescue-ACE Fire Attacker",
+    "text": "If a \"Rescue-ACE\" monster(s) is Normal or Special Summoned to your field, except \"Rescue-ACE Fire Attacker\" (except during the Damage Step): You can Special Summon this card from your hand. If a card(s) is added to your opponent's hand, except by drawing it (except during the Damage Step): You can draw 2 cards, then discard 1 card. You can only use each effect of \"Rescue-ACE Fire Attacker\" once per turn.",
+    "art": "/generated/art/64612053.jpg"
+  },
+  {
+    "id": 90000652,
+    "name": "Rescue-ACE Fire Engine",
+    "text": "If a \"Rescue-ACE\" monster(s) is Normal or Special Summoned to your field, except \"Rescue-ACE Fire Engine\" (except during the Damage Step): You can Special Summon this card from your hand. If a monster(s) is Special Summoned to your opponent's field (except during the Damage Step): You can Special Summon 1 Level 4 or lower \"Rescue-ACE\" monster from your hand, Deck, or GY. You can only use each effect of \"Rescue-ACE Fire Engine\" once per turn.",
+    "art": "/generated/art/90000652.jpg"
+  },
+  {
+    "id": 29177818,
+    "name": "Rose Girl",
+    "text": "If a face-up Plant monster(s) you control is sent to the GY (except during the Damage Step): You can Special Summon this card from your hand. If a Plant monster is on the field and this card is in your GY: You can add this card to your hand. You can only use 1 \"Rose Girl\" effect per turn, and only once that turn.",
+    "art": "/generated/art/29177818.jpg"
+  },
+  {
+    "id": 26889158,
+    "name": "Salamangreat Gazelle",
+    "text": "If a \"Salamangreat\" monster is sent to your GY, except \"Salamangreat Gazelle\" (except during the Damage Step): You can Special Summon this card from your hand. If this card is Normal or Special Summoned: You can send 1 \"Salamangreat\" card from your Deck to the GY, except \"Salamangreat Gazelle\". You can only use each effect of \"Salamangreat Gazelle\" once per turn.",
+    "art": "/generated/art/26889158.jpg"
+  },
+  {
+    "id": 59577547,
+    "name": "Salamangreat Parro",
+    "text": "When an opponent's monster declares an attack: You can Special Summon this card from your hand, in Attack Position. If this card is Special Summoned: You can target 1 \"Salamangreat\" monster in your GY; this card's ATK becomes that target's. You can Tribute this card; gain 2000 LP. You can only use this effect of \"Salamangreat Parro\" once per turn.",
+    "art": "/generated/art/59577547.jpg"
+  },
+  {
+    "id": 53490455,
+    "name": "Salamangreat Raccoon",
+    "text": "When your \"Salamangreat\" monster is targeted for an attack by an opponent's monster: You can send this card from your hand to the GY, then target those 2 monsters that would battle; gain LP equal to the ATK of that opponent's monster, also your targeted monster cannot be destroyed by battle this turn. When your \"Salamangreat\" monster destroys an opponent's monster by battle and sends it to the GY, while this card is in your GY: You can add this card to your hand. You can only use this effect of \"Salamangreat Raccoon\" once per turn.",
+    "art": "/generated/art/53490455.jpg"
+  },
+  {
+    "id": 78534861,
+    "name": "Scareclaw Kashtira",
+    "text": "During the Main Phase (Quick Effect): You can Special Summon this card from your hand, and if you do, banish 1 \"Kashtira\" or \"Scareclaw\" card from your hand or GY. You can only use this effect of \"Scareclaw Kashtira\" once per turn. This card can attack while in face-up Defense Position. If it does, apply its DEF for damage calculation. If your \"Kashtira\" or \"Scareclaw\" monster battles an opponent's monster, that opponent's monster's effects are negated until the end of this turn.",
+    "art": "/generated/art/78534861.jpg"
+  },
+  {
+    "id": 90241276,
+    "name": "Snake-Eyes Poplar",
+    "text": "If this card is added to your hand, except by drawing it: You can Special Summon this card. If this card is Normal or Special Summoned: You can add 1 \"Snake-Eye\" Spell/Trap from your Deck to your hand. If this card is sent to the GY: You can target 1 FIRE monster in your GY; place it face-up in its owner's Spell & Trap Zone as a Continuous Spell. You can only use each effect of \"Snake-Eyes Poplar\" once per turn.",
+    "art": "/generated/art/90241276.jpg"
+  },
+  {
+    "id": 24731453,
+    "name": "Snow Plow Hustle Rustle",
+    "text": "When your opponent's monster declares a direct attack, while you control a card(s) in your Spell & Trap Zone: You can Special Summon this card from your hand, then destroy as many cards in your Spell & Trap Zone as possible, and if you do, inflict 200 damage to your opponent for each destroyed card. You cannot Special Summon any monsters, except Machine monsters.",
+    "art": "/generated/art/24731453.jpg"
+  },
+  {
+    "id": 12950294,
+    "name": "Speedburst Dragon",
+    "text": "When you take effect damage (except during the Damage Step): You can Special Summon this card from your hand, then inflict damage to your opponent equal to the damage you took, and if you do, you gain LP equal to half that damage you inflicted. When this card is Tribute Summoned: You can add 2 \"Rokket\" monsters with different names from your Deck to your hand. You can only use each effect of \"Speedburst Dragon\" once per turn.",
+    "art": "/generated/art/12950294.jpg"
+  },
+  {
+    "id": 70939418,
+    "name": "Speedroid Gum Prize",
+    "text": "During the Battle Phase, if you take battle or effect damage: You can Special Summon this card from your hand. During either player's Battle Phase in which this card was Special Summoned by its effect, you can: Immediately after this effect resolves, Synchro Summon 1 Synchro Monster, using only WIND monsters you control, including this card. If this card is sent to the Graveyard as a Synchro Material: You can send the top card of your Deck to the Graveyard, and if the sent card was a \"Speedroid\" monster, the Synchro Monster that used this card as Synchro Material gains 1000 ATK.",
+    "art": "/generated/art/70939418.jpg"
+  },
+  {
+    "id": 35494107,
+    "name": "Speedroid Skull Marbles",
+    "text": "Once per turn, during the Standby Phase, if your opponent controls a face-up monster that was Special Summoned from the Extra Deck: You can Special Summon this card from your hand. Cannot be destroyed by battle with a Normal Summoned/Set monster. Your opponent takes any battle damage you would have taken from battles involving this card. You can only use this effect of \"Speedroid Skull Marbles\" once per turn. If you control a face-up monster that is not a \"Speedroid\" monster, destroy this card.",
+    "art": "/generated/art/35494107.jpg"
+  },
+  {
+    "id": 90829280,
+    "name": "Spirit of Yubel",
+    "text": "Cannot be destroyed by battle, also you take no damage from battles involving this card. If this card is destroyed: You can Special Summon 1 of your \"Yubel\" that is banished or in your hand, Deck, or GY. You can only use each of the following effects of \"Spirit of Yubel\" once per turn. When an opponent's monster declares an attack: You can Special Summon this card from your hand. If this card is Special Summoned: You can add to your hand or Set 1 Spell/Trap from your Deck that mentions \"Yubel\".",
+    "art": "/generated/art/90829280.jpg"
+  },
+  {
+    "id": 63184227,
+    "name": "Stardust Trail",
+    "text": "If a monster you control is Tributed (except during the Damage Step): You can Special Summon this card from your hand or GY, but banish it when it leaves the field. If a \"Warrior\", \"Synchron\", or \"Stardust\" Synchro Monster is Synchro Summoned using this card as material: You can Special Summon 1 \"Stardust Token\" (Dragon/LIGHT/Level 1/ATK 0/DEF 0). You can only use each effect of \"Stardust Trail\" once per turn.",
+    "art": "/generated/art/63184227.jpg"
+  },
+  {
+    "id": 95218695,
+    "name": "Subterror Behemoth Dragossuary",
+    "text": "FLIP: You can activate this effect; this turn, \"Subterror\" cards you control cannot be destroyed by your opponent's card effects. You can only use this effect of \"Subterror Behemoth Dragossuary\" once per turn.\nWhen a face-up monster you control is flipped face-down, if you control no face-up monsters: You can Special Summon this card from your hand in Defense Position. Once per turn: You can change this card to face-down Defense Position.",
+    "art": "/generated/art/95218695.jpg"
+  },
+  {
+    "id": 1151281,
+    "name": "Subterror Behemoth Phospheroglacier",
+    "text": "FLIP: You can send 1 card from your Deck to the Graveyard. You can only use this effect of \"Subterror Behemoth Phospheroglacier\" once per turn.\nWhen a face-up monster you control is flipped face-down, if you control no face-up monsters: You can Special Summon this card from your hand in Defense Position. Once per turn: You can change this card to face-down Defense Position.",
+    "art": "/generated/art/1151281.jpg"
+  },
+  {
+    "id": 47556396,
+    "name": "Subterror Behemoth Speleogeist",
+    "text": "FLIP: You can target 1 monster on the field; change it to face-up Attack Position if it is in Defense Position, also change its ATK to 0. You can only use this effect of \"Subterror Behemoth Speleogeist\" once per turn.\nWhen a face-up monster you control is flipped face-down, if you control no face-up monsters: You can Special Summon this card from your hand in Defense Position. Once per turn: You can change this card to face-down Defense Position.",
+    "art": "/generated/art/47556396.jpg"
+  },
+  {
+    "id": 78202553,
+    "name": "Subterror Behemoth Stalagmo",
+    "text": "FLIP: You can discard 1 \"Subterror\" monster, and if you do, draw 2 cards. You can only use this effect of \"Subterror Behemoth Stalagmo\" once per turn.\nWhen a face-up monster you control is flipped face-down, if you control no face-up monsters: You can Special Summon this card from your hand in Defense Position. Once per turn: You can change this card to face-down Defense Position.",
+    "art": "/generated/art/78202553.jpg"
+  },
+  {
+    "id": 65976795,
+    "name": "Subterror Behemoth Stygokraken",
+    "text": "FLIP: You can target Set cards on the field, equal to the number of \"Subterror Behemoth\" monsters you control; destroy them. You can only use this effect of \"Subterror Behemoth Stygokraken\" once per turn.\nWhen a face-up monster you control is flipped face-down, if you control no face-up monsters: You can Special Summon this card from your hand in Defense Position. Once per turn: You can change this card to face-down Defense Position.",
+    "art": "/generated/art/65976795.jpg"
+  },
+  {
+    "id": 92970404,
+    "name": "Subterror Behemoth Ultramafus",
+    "text": "FLIP: You can change all other face-up monsters on the field to face-down Defense Position. You can only use this effect of \"Subterror Behemoth Ultramafus\" once per turn.\nWhen a face-up monster you control is flipped face-down, if you control no face-up monsters: You can Special Summon this card from your hand in Defense Position. Once per turn: You can change this card to face-down Defense Position.",
+    "art": "/generated/art/92970404.jpg"
+  },
+  {
+    "id": 42713844,
+    "name": "Subterror Behemoth Umastryx",
+    "text": "FLIP: You can target 1 monster your opponent controls; banish it. You can only use this effect of \"Subterror Behemoth Umastryx\" once per turn.\nWhen a face-up monster you control is flipped face-down, if you control no face-up monsters: You can Special Summon this card from your hand in Defense Position. Once per turn: You can change this card to face-down Defense Position.",
+    "art": "/generated/art/42713844.jpg"
+  },
+  {
+    "id": 21607304,
+    "name": "Subterror Behemoth Voltelluric",
+    "text": "FLIP: You can target 1 Set monster your opponent controls; take control of it until your next End Phase. You can only use this effect of \"Subterror Behemoth Voltelluric\" once per turn.\nWhen a face-up monster you control is flipped face-down, if you control no face-up monsters: You can Special Summon this card from your hand in Defense Position. Once per turn: You can change this card to face-down Defense Position.",
+    "art": "/generated/art/21607304.jpg"
+  },
+  {
+    "id": 53618293,
+    "name": "Sunvine Maiden",
+    "text": "When your opponent activates a card or effect that targets a Plant monster(s) you control that was Special Summoned from the Extra Deck (Quick Effect): You can Special Summon this card from your hand, and if you do, negate that effect. You can only use this effect of \"Sunvine Maiden\" once per turn. Your opponent cannot target \"Sunavalon\" or \"Sunvine\" Spells/Traps you control with card effects.",
+    "art": "/generated/art/53618293.jpg"
+  },
+  {
+    "id": 7864030,
+    "name": "Superheavy Samurai Blowtorch",
+    "text": "When an opponent's monster declares an attack while you have no Spell/Trap Cards in your Graveyard: You can send this card from your hand to the Graveyard, then target 1 \"Superheavy Samurai\" monster you control; change the attack target to it and perform damage calculation. Once per turn, when an opponent's monster declares an attack: You can change the attack target to this card and perform damage calculation. Cannot be destroyed by battle.",
+    "art": "/generated/art/7864030.jpg"
+  },
+  {
+    "id": 27756115,
+    "name": "Superheavy Samurai Soulbeads",
+    "text": "You can target 1 \"Superheavy Samurai\" monster you control; equip this monster from your hand or your side of the field to that target. Each turn, the first time the monster equipped with this card by this effect would be destroyed by a card effect, it is not destroyed. When a Defense Position monster is destroyed by battle and sent to your Graveyard: You can send this card from your hand to the Graveyard; Special Summon that monster in Attack Position.",
+    "art": "/generated/art/27756115.jpg"
+  },
+  {
+    "id": 10530913,
+    "name": "Sylvan Sagequoia",
+    "text": "When a \"Sylvan\" monster is sent to the Graveyard (except during the Damage Step): You can Special Summon this card from your hand. Once per turn: You can excavate the top card of your Deck, and if it is a Plant-Type monster, send it to the Graveyard. Otherwise, place it on the bottom of your Deck. If this card is excavated from the Deck and sent to the Graveyard by a card effect: You can target 1 \"Sylvan\" Spell/Trap Card in your Graveyard; add that target to your hand.",
+    "art": "/generated/art/10530913.jpg"
+  },
+  {
+    "id": 66733743,
+    "name": "T.G. Metal Skeleton",
+    "text": "If a monster(s) on the field is destroyed by battle or an opponent's card effect: You can Special Summon this card from your hand. If a \"T.G.\" monster(s) you control would be destroyed by battle or card effect, you can banish this card from your field or GY instead. You can only use each effect of \"T.G. Metal Skeleton\" once per turn.",
+    "art": "/generated/art/66733743.jpg"
+  },
+  {
+    "id": 293542,
+    "name": "T.G. Warwolf",
+    "text": "When a Level 4 or lower monster(s) is Special Summoned (except during the Damage Step): You can Special Summon this card from your hand. Once per turn, during the End Phase, if this card is in the GY because it was destroyed on the field and sent there this turn: You can add 1 \"T.G.\" monster from your Deck to your hand, except \"T.G. Warwolf\".",
+    "art": "/generated/art/293542.jpg"
+  },
+  {
+    "id": 14677495,
+    "name": "Tanngnjostr of the Nordic Beasts",
+    "text": "When a monster you control is destroyed by battle and sent to the GY: You can Special Summon this card from your hand. Once per turn, when this Defense Position card on the field is changed to face-up Attack Position: You can Special Summon 1 \"Nordic Beast\" monster from your Deck in Defense Position, except \"Tanngnjostr of the Nordic Beasts\".",
+    "art": "/generated/art/14677495.jpg"
+  },
+  {
+    "id": 23657016,
+    "name": "Tenpai Dragon Genroku",
+    "text": "If this card is added to your hand, except by drawing it: You can Special Summon this card as a Tuner, then you can increase its Level by 1. (Quick Effect): You can Tribute this card; Special Summon 1 \"Tenpai Dragon\" monster from your Deck, except \"Tenpai Dragon Genroku\", also you cannot Special Summon for the rest of this turn, except Dragon monsters. You can only use each effect of \"Tenpai Dragon Genroku\" once per turn.",
+    "art": "/generated/art/23657016.jpg"
+  },
+  {
+    "id": 62849088,
+    "name": "The Iris Swordsoul",
+    "text": "During the Main Phase, if a monster, whose effects are negated, is on the field (Quick Effect): You can Special Summon this card from your hand. If your opponent Special Summons a monster(s) (except during the Damage Step): You can activate 1 of these effects based on where it was Special Summoned from;\n\u25cf Hand: Special Summon 1 monster from your hand. \u25cf Deck: Draw 2 cards.\n\u25cf Extra Deck: Destroy 1 of those monsters Special Summoned from the Extra Deck.\nYou can only use each effect of \"The Iris Swordsoul\" once per turn.",
+    "art": "/generated/art/62849088.jpg"
+  },
+  {
+    "id": 36704180,
+    "name": "The Phantom Knights of Fragile Armor",
+    "text": "If a face-up \"The Phantom Knights\" monster(s) you control is destroyed by battle or card effect: You can Special Summon this card from your hand. You can banish this card from your GY and send 1 \"Phantom Knights\" card from your hand to the GY; draw 1 card. You can only use each effect of \"The Phantom Knights of Fragile Armor\" once per turn.",
+    "art": "/generated/art/36704180.jpg"
+  },
+  {
+    "id": 84813516,
+    "name": "Thunder Ball",
+    "text": "At the end of the Damage Step, if a monster battled: You can Special Summon this card from your hand. You can send 1 Trap from your hand or that's Set on your field to the GY; destroy all other monsters in this card's column. If this card in the Monster Zone is destroyed by battle or card effect and sent to the GY: You can target 1 card in your GY; roll a six-sided die, and if the result is 6, add that target to your hand. You can only use each effect of \"Thunder Ball\" once per turn.",
+    "art": "/generated/art/84813516.jpg"
+  },
+  {
+    "id": 75416738,
+    "name": "Traptrix Arachnocampa",
+    "text": "Unaffected by the effects of \"Hole\" Normal Traps. The first time each Set card in your Spell & Trap Zone would be destroyed by card effect each turn, it is not destroyed. During the Main Phase, if you control a \"Traptrix\" monster (Quick Effect): You can Special Summon this card from your hand, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except Insect or Plant monsters. You can only use this effect of \"Traptrix Arachnocampa\" once per turn.",
+    "art": "/generated/art/75416738.jpg"
+  },
+  {
+    "id": 68406755,
+    "name": "Triamid Sphinx",
+    "text": "Cannot be Normal Summoned/Set. Must be Special Summoned with the effect of a \"Triamid\" card, and cannot be Special Summoned by other ways. If a face-up \"Triamid\" card(s) you control, except \"Triamid Sphinx\", is destroyed by battle or card effect: You can Special Summon this card from your hand. While you control another \"Triamid\" card, this card gains 500 ATK and DEF for each Field Spell Card with a different name in your Graveyard, also monsters your opponent controls cannot attack, except to attack \"Triamid Sphinx\".",
+    "art": "/generated/art/68406755.jpg"
+  },
+  {
+    "id": 98169343,
+    "name": "Trickstar Corobane",
+    "text": "If you control no monsters, or all monsters you control are \"Trickstar\" monsters: You can Special Summon this card from your hand. During the Damage Step, when your \"Trickstar\" monster battles an opponent's monster (Quick Effect): You can send this card from your hand to the GY; that monster you control gains ATK equal to its original ATK until the end of this turn. You can only use 1 \"Trickstar Corobane\" effect per turn, and only once that turn.",
+    "art": "/generated/art/98169343.jpg"
+  },
+  {
+    "id": 91505214,
+    "name": "Trickstar Narkissus",
+    "text": "If your opponent takes effect damage (except during the Damage Step): You can Special Summon this card from your hand. You can only use this effect of \"Trickstar Narkissus\" once per turn. Each time your opponent activates a monster effect in their hand or GY, inflict 200 damage to them immediately after it resolves.",
+    "art": "/generated/art/91505214.jpg"
+  },
+  {
+    "id": 12275533,
+    "name": "Trifortressops",
+    "text": "During either player's turn, if your opponent Summoned 3 or more monsters this turn: You can Special Summon this card from your hand. If Summoned this way, it is unaffected by other cards' effects, but loses 500 DEF during each player's Standby Phase.",
+    "art": "/generated/art/12275533.jpg"
+  },
+  {
+    "id": 27769400,
+    "name": "Tualatin",
+    "text": "If it is your opponent's Battle Phase, a monster you controlled at the start of this Battle Phase was just destroyed, and all monsters you controlled at the start of this Battle Phase (min. 2) have now been destroyed by battle and sent to the GY: You can Special Summon this card from your hand. If Summoned this way: Choose an Attribute, and if you do, destroy all face-up monsters with that Attribute. Your opponent cannot Normal or Special Summon monsters with that Attribute.",
+    "art": "/generated/art/27769400.jpg"
+  },
+  {
+    "id": 8700633,
+    "name": "Undaunted Bumpkin Beast",
+    "text": "During the Main Phase, if your opponent Special Summoned 3 or more monsters this turn (Quick Effect): You can Special Summon this card from your hand or GY. You can only use this effect of \"Undaunted Bumpkin Beast\" once per turn. While you control no other monsters, this Attack Position card cannot be destroyed by battle.",
+    "art": "/generated/art/8700633.jpg"
+  },
+  {
+    "id": 24857466,
+    "name": "Van'Dalgyon the Dark Dragon Lord",
+    "text": "If you negate the activation of an opponent's Spell/Trap Card(s), or opponent's monster effect(s), with a Counter Trap Card (except during the Damage Step): You can Special Summon this card from your hand. If Summoned this way, activate these effects and resolve in sequence, depending on the type of card(s) negated by that Counter Trap:\n\u25cf Spell: Inflict 1500 damage to your opponent.\n\u25cf Trap: Target 1 card your opponent controls; destroy that target.\n\u25cf Monster: Target 1 monster in your Graveyard; Special Summon it.",
+    "art": "/generated/art/24857466.jpg"
+  },
+  {
+    "id": 27015862,
+    "name": "Veda Kalanta",
+    "text": "If a card(s) on the field is destroyed by card effect, and \"Visas Starfrost\" is on the field (except during the Damage Step): You can Special Summon this card from your hand, then you can add 1 \"Clear New World\" from your Deck or GY to your hand. If another monster(s) in your possession is destroyed by card effect (except during the Damage Step): You can target 1 monster your opponent controls; destroy it, and if you do, this card gains ATK equal to that monster's original ATK, until the end of this turn. You can only use each effect of \"Veda Kalanta\" once per turn.",
+    "art": "/generated/art/27015862.jpg"
+  },
+  {
+    "id": 10642488,
+    "name": "Vic Viper T301",
+    "text": "When an attack is declared involving your face-up monster and an opponent's monster: You can Special Summon this card from your hand or GY, but banish it when it leaves the field. You can only use this effect of \"Vic Viper T301\" once per turn. Other LIGHT Machine monsters you control gain 1200 ATK.",
+    "art": "/generated/art/10642488.jpg"
+  },
+  {
+    "id": 3248469,
+    "name": "Wannabee!",
+    "text": "During the End Phase: You can send this card from your hand or field to the GY; excavate cards from the top of your Deck, equal to the number of your opponent's unused Spell & Trap Zones, and you can Set 1 excavated Trap to your field (but send it to the GY during the next End Phase), also place the rest on the bottom of the Deck in any order. You can only use this effect of \"Wannabee!\" once per turn.",
+    "art": "/generated/art/3248469.jpg"
+  },
+  {
+    "id": 33776734,
+    "name": "Winged Kuriboh LV9",
+    "text": "Activate only as Chain Link 3 or higher (Quick Effect): You can Special Summon this card from your hand. Spell Cards that have been activated are banished instead of being sent to the GY. The ATK/DEF of this card are each equal to the number of Spells in your opponent's GY x 500. You can only control 1 \"Winged Kuriboh LV9\".",
+    "art": "/generated/art/33776734.jpg"
+  },
+  {
+    "id": 10132124,
+    "name": "Wingtortoise",
+    "text": "When a face-up Fish, Sea Serpent, or Aqua-Type monster(s) you control is banished: You can Special Summon this card from your hand or Graveyard. (The banished monster(s) must be Fish, Sea Serpent, or Aqua-Type even after being banished.)",
+    "art": "/generated/art/10132124.jpg"
+  },
+  {
+    "id": 42388271,
+    "name": "World Legacy - \"World Ark\"",
+    "text": "This card can be treated as 2 Tributes for the Tribute Summon of a monster. You can only use each of the following effects of \"World Legacy - \"World Ark\"\" once per turn.\n\u25cf If a Link Monster(s) you control is destroyed by an opponent's card effect and sent to your GY (except during the Damage Step): You can send this card from your hand to the GY, then target 1 of those Link Monsters; Special Summon it.\n\u25cf If your opponent Special Summons a monster(s) from the Extra Deck, while this Normal Summoned/Set card is on the field (except during the Damage Step): You can send 1 monster from your Deck to the GY.",
+    "art": "/generated/art/42388271.jpg"
+  },
+  {
+    "id": 83477829,
+    "name": "World Legacy - \"World Armor\"",
+    "text": "When a monster is Flip Summoned: You can Special Summon this card from your hand. If this card is Normal or Special Summoned: You can add 1 \"World Legacy\" card from your Deck to your hand. If this Normal Summoned/Set card is on the field (Quick Effect): You can target 1 face-up opponent's monster that was Special Summoned from the Extra Deck; return both that monster and this card to the hand. You can only use each effect of \"World Legacy - \"World Armor\"\" once per turn.",
+    "art": "/generated/art/83477829.jpg"
+  },
+  {
+    "id": 5852388,
+    "name": "Xeno Meteorus",
+    "text": "If a card(s) is destroyed by battle or card effect: You can Special Summon this card from your hand. During your Main Phase: You can destroy 1 Dinosaur monster in your hand or field, then Special Summon 1 Dinosaur Normal Monster from your hand or Deck, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Dragon, Dinosaur, Sea Serpent, or Wyrm monsters. You can only use each effect of \"Xeno Meteorus\" once per turn.",
+    "art": "/generated/art/5852388.jpg"
+  },
+  {
+    "id": 24689197,
+    "name": "Aromalilith Rosalina",
+    "text": "(Quick Effect): You can discard this card, then target 1 \"Aroma\" monster you control; gain LP equal to half its ATK. If this card is Normal or Special Summoned: You can Special Summon 1 non-Tuner \"Aroma\" monster from your Deck, also you cannot Special Summon for the rest of this turn, except Plant monsters. You can only use each effect of \"Aromalilith Rosalina\" once per turn.",
+    "art": "/generated/art/24689197.jpg"
+  }
+]

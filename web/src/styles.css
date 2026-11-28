@@ -1906,3 +1906,223 @@ section[id] {
     display: none;
   }
 }
+
+/* Replay layout keeps zone coordinates stable and card text outside the field. */
+.replay-workspace {
+  border: 1px solid var(--line, #34524d);
+  border-radius: 14px;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  background: #0b1e1b;
+  color: #eef7f1;
+}
+.replay-workspace button,
+.replay-workspace select,
+.replay-workspace input,
+.replay-workspace textarea {
+  font: inherit;
+}
+.replay-controls,
+.replay-piles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+.replay-controls button[aria-pressed="true"] {
+  outline: 2px solid #c5d99c;
+}
+.replay-workspace button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.replay-workspace select,
+.replay-workspace input,
+.replay-workspace textarea {
+  max-width: 100%;
+  color: #edf6f1;
+  background: #18372f;
+  padding: 0.45rem;
+  border: 1px solid #638478;
+  border-radius: 5px;
+}
+.replay-workspace label {
+  display: inline-flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.4rem;
+}
+.replay-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 1rem;
+}
+.replay-table {
+  min-width: 0;
+}
+.replay-field {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.35rem;
+  background: radial-gradient(ellipse at center, #1a493c, #102921);
+  padding: 0.5rem;
+  border: 1px solid #638478;
+  border-radius: 10px;
+}
+.replay-zone {
+  min-height: 110px;
+  border: 1px dashed #6f9385;
+  padding: 0.2rem;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  overflow: hidden;
+}
+.zone-label {
+  font-size: 0.55rem;
+  color: #c5d9cf;
+  text-align: center;
+}
+.replay-zone[data-zone="opponent:field"] {
+  grid-row: 1;
+  grid-column: 6;
+}
+.replay-zone[data-zone^="opponent:s"] {
+  grid-row: 1;
+}
+.replay-zone[data-zone^="opponent:m"] {
+  grid-row: 2;
+}
+.replay-zone[data-zone="emz:1"] {
+  grid-row: 3;
+  grid-column: 2;
+}
+.replay-zone[data-zone="emz:2"] {
+  grid-row: 3;
+  grid-column: 4;
+}
+.replay-zone[data-zone^="player:m"] {
+  grid-row: 4;
+}
+.replay-zone[data-zone^="player:s"] {
+  grid-row: 5;
+}
+.replay-zone[data-zone="player:field"] {
+  grid-row: 5;
+  grid-column: 6;
+}
+.replay-card {
+  background: #142b25;
+  color: #fff;
+  padding: 0.15rem;
+  width: 80px;
+  max-width: 100%;
+  border: 1px solid #769484;
+  border-radius: 4px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: top;
+}
+.replay-card img {
+  width: 100%;
+  aspect-ratio: 59/86;
+  object-fit: contain;
+}
+.replay-card small {
+  font-size: 0.6rem;
+  overflow-wrap: anywhere;
+}
+.replay-card.defense img {
+  transform: rotate(90deg) scale(0.68);
+}
+.replay-placeholder {
+  min-height: 55px;
+  font-size: 0.7rem;
+  display: grid;
+  place-items: center;
+}
+.replay-hand {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin: 0.75rem 0;
+}
+.replay-hand h4 {
+  width: 100%;
+  margin: 0.25rem 0;
+}
+.replay-inspector {
+  padding: 0.75rem;
+  border-radius: 6px;
+  background: #122e26;
+  overflow-wrap: anywhere;
+}
+.replay-inspector p {
+  white-space: pre-wrap;
+  font-size: 0.85rem;
+}
+.replay-inspector li {
+  font-size: 0.75rem;
+}
+.handtrap-controls {
+  border-block: 1px solid #527563;
+  padding: 0.75rem 0;
+}
+.catalogue-list {
+  max-height: 230px;
+  overflow-y: auto;
+  display: grid;
+  gap: 0.25rem;
+}
+.catalogue-list button {
+  text-align: left;
+  font-size: 0.85rem;
+}
+@media (max-width: 900px) {
+  .replay-columns {
+    grid-template-columns: 1fr;
+  }
+  .replay-inspector {
+    max-height: 330px;
+    overflow: auto;
+  }
+}
+@media (max-width: 600px) {
+  .replay-workspace {
+    padding: 0.5rem;
+  }
+  .replay-field {
+    gap: 0.15rem;
+    padding: 0.2rem;
+  }
+  .replay-zone {
+    min-height: 70px;
+    padding: 0.1rem;
+  }
+  .zone-label {
+    font-size: 0.45rem;
+  }
+  .replay-card small {
+    font-size: 0.45rem;
+  }
+}
+@media print {
+  .replay-workspace {
+    display: none;
+  }
+}
+.replay-workspace label {
+  min-width: 0;
+  max-width: 100%;
+}
+.replay-workspace select {
+  min-width: 0;
+  width: 100%;
+}
+.replay-controls label {
+  flex: 1 1 180px;
+}

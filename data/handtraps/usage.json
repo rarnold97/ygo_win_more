@@ -1,0 +1,2403 @@
+{
+  "banlist": "2026-10-19",
+  "retrieved": "2026-11-28T03:55:58.841029+00:00",
+  "sample_size": 100,
+  "missing_side": 1,
+  "dates": [
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22"
+  ],
+  "sources": [
+    "https://www.yugiohmeta.com/top-decks/ourense-november-2026-regional/elfnote/sergio-carballa/sitZD/",
+    "https://www.yugiohmeta.com/top-decks/ourense-november-2026-regional/radiant-typhoon/thami-bouya-perez/kWi8V/",
+    "https://www.yugiohmeta.com/top-decks/ourense-november-2026-regional/ashtra/iago-sieiro-garcía/qYjPZ/",
+    "https://www.yugiohmeta.com/top-decks/ourense-november-2026-regional/unchained/pablo-fernández-fernández/_GQg7/",
+    "https://www.yugiohmeta.com/top-decks/bordeaux-november-2026-regional/blitzclique/arthur-veyssieres/KNdlA/",
+    "https://www.yugiohmeta.com/top-decks/bordeaux-november-2026-regional/toon-tri-brigade/maxime-beauval/uP9_S/",
+    "https://www.yugiohmeta.com/top-decks/bordeaux-november-2026-regional/invoked/romain-jannekeyn/buoe5/",
+    "https://www.yugiohmeta.com/top-decks/rome-november-2026-regional/angelechy/sonny-candeloro/gP6i7/",
+    "https://www.yugiohmeta.com/top-decks/rome-november-2026-regional/elfnote/luca-lepore/j_-bu/",
+    "https://www.yugiohmeta.com/top-decks/bordeaux-november-2026-regional/angelechy/clément-pholien/zDvMb/",
+    "https://www.yugiohmeta.com/top-decks/ourense-november-2026-regional/angelechy/lepprince/5jpRY/",
+    "https://www.yugiohmeta.com/top-decks/viana-do-castelo-november-2026-regional/sacred-beast/joão-fernandes/ARV7m/",
+    "https://www.yugiohmeta.com/top-decks/barreiro-november-2026-regional/angelechy/diogo-pia/w5Lpd/",
+    "https://www.yugiohmeta.com/top-decks/la-spezia-november-2026-regional/elfnote/michele-margiacchi/Yl27s/",
+    "https://www.yugiohmeta.com/top-decks/la-spezia-november-2026-regional/elfnote/arber-kodra/9pf4n/",
+    "https://www.yugiohmeta.com/top-decks/la-spezia-november-2026-regional/magistus-fairy-tail/rosario-gentile/lZU9F/",
+    "https://www.yugiohmeta.com/top-decks/la-spezia-november-2026-regional/angelechy/ifran-khan/zgA6V/",
+    "https://www.yugiohmeta.com/top-decks/rende-november-2026-regional/clown-crew/marco-fiorino/uAY1R/",
+    "https://www.yugiohmeta.com/top-decks/rende-november-2026-regional/ars-magna-chaos-ritual/davide-riitano/BGrzP/",
+    "https://www.yugiohmeta.com/top-decks/rende-november-2026-regional/angelechy/emilio-leone/MqyyG/",
+    "https://www.yugiohmeta.com/top-decks/rende-november-2026-regional/toon/matteo-mastroianni/cABRN/",
+    "https://www.yugiohmeta.com/top-decks/henin-beaumont-november-2026-regional/maliss/grégoire-carrié/7a6Ao/",
+    "https://www.yugiohmeta.com/top-decks/henin-beaumont-november-2026-regional/angelechy/dieudonne-muaka/mzFzx/",
+    "https://www.yugiohmeta.com/top-decks/henin-beaumont-november-2026-regional/angelechy/gabriel-huart/28ZU1/",
+    "https://www.yugiohmeta.com/top-decks/ljubljana-november-2026-regional/elfnote/matit-king/ILrPi/",
+    "https://www.yugiohmeta.com/top-decks/münster-november-2026-regional/angelechy/charalampos-mavidis/irVPu/",
+    "https://www.yugiohmeta.com/top-decks/ljubljana-november-2026-regional/artmage/lovro-smolnikar/GvY9J/",
+    "https://www.yugiohmeta.com/top-decks/tuggerah-november-2026-regional/radiant-typhoon/tianpai-li/-5aD1/",
+    "https://www.yugiohmeta.com/top-decks/münster-november-2026-regional/angelechy/jonas-kortmann/IJ2h1/",
+    "https://www.yugiohmeta.com/top-decks/münster-november-2026-regional/witchcrafter/yuna-dicks/ytf0s/",
+    "https://www.yugiohmeta.com/top-decks/hoorn-november-2026-regional/angelechy/luuk-verhagen/ZWbOl/",
+    "https://www.yugiohmeta.com/top-decks/hoorn-november-2026-regional/toon-tri-brigade/temmie-angevare/-8UAa/",
+    "https://www.yugiohmeta.com/top-decks/hoorn-november-2026-regional/branded/bozhidar-stavrev/Df6nh/",
+    "https://www.yugiohmeta.com/top-decks/hoorn-november-2026-regional/unchained/bas-spitzenberger/aE9B4/",
+    "https://www.yugiohmeta.com/top-decks/hoorn-november-2026-regional/elfnote/tur-a./zAcUo/",
+    "https://www.yugiohmeta.com/top-decks/hoorn-november-2026-regional/dracotail/vinh-nguyen/PGkjY/",
+    "https://www.yugiohmeta.com/top-decks/hoorn-november-2026-regional/artmage/danyllo-verweij/PMLO1/",
+    "https://www.yugiohmeta.com/top-decks/ljubljana-november-2026-regional/elfnote/luka-milošević/jy-xJ/",
+    "https://www.yugiohmeta.com/top-decks/sofia-november-2026-regional/toon-tri-brigade/nikola-georgiev/JshyX/",
+    "https://www.yugiohmeta.com/top-decks/centurion-november-2026-regional/rokket/aidan-gunning/YZ4ur/",
+    "https://www.yugiohmeta.com/top-decks/uk-open-london-2027/angelechy/leonardo-s./K8xvX/",
+    "https://www.yugiohmeta.com/top-decks/uk-open-london-2027/unchained/jordan-gallacher/W3tE3/",
+    "https://www.yugiohmeta.com/top-decks/uk-open-london-2027/angelechy/charles-shipsides/XmW1B/",
+    "https://www.yugiohmeta.com/top-decks/uk-open-london-2027/elfnote/amy-d./NzuKI/",
+    "https://www.yugiohmeta.com/top-decks/sofia-november-2026-regional/magistus-fairy-tail/momchil-eftimov/fvOin/",
+    "https://www.yugiohmeta.com/top-decks/sofia-november-2026-regional/elfnote/krasimir-krastanov/zAXxj/",
+    "https://www.yugiohmeta.com/top-decks/sofia-november-2026-regional/ars-magna-chaos-ritual/zdravko-kaishev/5Plbq/",
+    "https://www.yugiohmeta.com/top-decks/centurion-november-2026-regional/blue-eyes/eric-knight/Myp7T/",
+    "https://www.yugiohmeta.com/top-decks/doha-november-2026-regional/angelechy/abdulrahman-alsubeay/iPu0f/",
+    "https://www.yugiohmeta.com/top-decks/doha-november-2026-regional/toon/jorge-tapicha/bf2E5/",
+    "https://www.yugiohmeta.com/top-decks/doha-november-2026-regional/elfnote/khalil-yehia/p8LUh/",
+    "https://www.yugiohmeta.com/top-decks/doha-november-2026-regional/ars-magna-chaos-ritual/abdulrahman-al-saleh/eQvnT/",
+    "https://www.yugiohmeta.com/top-decks/zoetermeer-november-2026-regional/magistus-fairy-tail/robin-de-meijer/TmJNH/",
+    "https://www.yugiohmeta.com/top-decks/zoetermeer-november-2026-regional/angelechy/charalampos-mavidis/DObHI/",
+    "https://www.yugiohmeta.com/top-decks/zoetermeer-november-2026-regional/witchcrafter/aryaman/Qqbas/",
+    "https://www.yugiohmeta.com/top-decks/zoetermeer-november-2026-regional/blitzclique/tuğrul-a./sPfDK/",
+    "https://www.yugiohmeta.com/top-decks/zoetermeer-november-2026-regional/artmage/dave-vecht/FWONe/",
+    "https://www.yugiohmeta.com/top-decks/zoetermeer-november-2026-regional/unchained/bas-spitzenberger/9GmLc/",
+    "https://www.yugiohmeta.com/top-decks/zoetermeer-november-2026-regional/angelechy/enzo-vicento/8E9nV/",
+    "https://www.yugiohmeta.com/top-decks/roeselare-november-2026-regional/destiny-hero/ryan-de-cloedt/L7tYP/",
+    "https://www.yugiohmeta.com/top-decks/roeselare-november-2026-regional/dark-time-wizard/laurens-steel/hhLWp/",
+    "https://www.yugiohmeta.com/top-decks/roeselare-november-2026-regional/angelechy/denis-galla-peeters/MzEda/",
+    "https://www.yugiohmeta.com/top-decks/roeselare-november-2026-regional/witchcrafter/mathias-de-moor/o9JMy/",
+    "https://www.yugiohmeta.com/top-decks/roeselare-november-2026-regional/angelechy/marcus-marks/nu_LJ/",
+    "https://www.yugiohmeta.com/top-decks/duluth-november-2026-regional/elfnote/mohamed-haji/hMgb4/",
+    "https://www.yugiohmeta.com/top-decks/duluth-november-2026-regional/blitzclique/vijay-panthayi/dPfMH/",
+    "https://www.yugiohmeta.com/top-decks/duluth-november-2026-regional/toon-tri-brigade/kevin-gao/LXhGD/",
+    "https://www.yugiohmeta.com/top-decks/duluth-november-2026-regional/elfnote/jarvis-alex/RRKAy/",
+    "https://www.yugiohmeta.com/top-decks/the-side-deck-november-15th-2026-remote-duel-regional/angelechy/james-woodman/SBBuU/",
+    "https://www.yugiohmeta.com/top-decks/the-side-deck-november-15th-2026-remote-duel-regional/gem-knights/brandon-hawke/961JO/",
+    "https://www.yugiohmeta.com/top-decks/the-side-deck-november-15th-2026-remote-duel-regional/elfnote/tobie-pickell/QZ_qD/",
+    "https://www.yugiohmeta.com/top-decks/the-side-deck-november-15th-2026-remote-duel-regional/rokket/sean-pittman/rbDU0/",
+    "https://www.yugiohmeta.com/top-decks/the-side-deck-november-15th-2026-remote-duel-regional/toon/brian-diaz/xs3eW/",
+    "https://www.yugiohmeta.com/top-decks/bonn-november-2026-regional/sacred-beast/yannick-ackermann/RSrfP/",
+    "https://www.yugiohmeta.com/top-decks/bonn-november-2026-regional/branded/enes/5Sc0f/",
+    "https://www.yugiohmeta.com/top-decks/bonn-november-2026-regional/ars-magna-chaos-ritual/viet-hoang-dang-khac/UpN0m/",
+    "https://www.yugiohmeta.com/top-decks/bonn-november-2026-regional/radiant-typhoon/marvin-kammerer/m_7yL/",
+    "https://www.yugiohmeta.com/top-decks/bonn-november-2026-regional/artmage/joshua-lenz/D-kXk/",
+    "https://www.yugiohmeta.com/top-decks/bonn-november-2026-regional/angelechy/alexander-siebert/wORUk/",
+    "https://www.yugiohmeta.com/top-decks/bonn-november-2026-regional/sacred-beast/jonas-marquardt/XBw1R/",
+    "https://www.yugiohmeta.com/top-decks/heredia-november-2026-regional/angelechy/claudio-andrade/foWpJ/",
+    "https://www.yugiohmeta.com/top-decks/heredia-november-2026-regional/artmage/juan-diego-gonzalez-viquez/a5NWu/",
+    "https://www.yugiohmeta.com/top-decks/heredia-november-2026-regional/artmage/esteban-jesus-mena-campos/leIyJ/",
+    "https://www.yugiohmeta.com/top-decks/heredia-november-2026-regional/power-patron/kevin-martinez/8I83V/",
+    "https://www.yugiohmeta.com/top-decks/lima-november-2026-regional/unchained/cesar-davila/fiLqu/",
+    "https://www.yugiohmeta.com/top-decks/lima-november-2026-regional/sky-striker/mauricio-castañeda-celis/teb2t/",
+    "https://www.yugiohmeta.com/top-decks/lima-november-2026-regional/elfnote/renzo-agustin-vasquez-tarrillo/qtzSt/",
+    "https://www.yugiohmeta.com/top-decks/lima-november-2026-regional/elfnote/francisco-christiansen-cafiero/u3uOy/",
+    "https://www.yugiohmeta.com/top-decks/lima-november-2026-regional/toon/santiago-sturmo/z7XBr/",
+    "https://www.yugiohmeta.com/top-decks/lima-november-2026-regional/artmage/moisses-david-salas-ramones/V7456/",
+    "https://www.yugiohmeta.com/top-decks/lima-november-2026-regional/angelechy/kenji-okujama-diaz/kctJQ/",
+    "https://www.yugiohmeta.com/top-decks/lima-november-2026-regional/angelechy/ryusei-mauricio-sebastian-uenishi/Mf1XK/",
+    "https://www.yugiohmeta.com/top-decks/toronto-november-2026-regional/doomz/arash-moradi/qVvL6/",
+    "https://www.yugiohmeta.com/top-decks/toronto-november-2026-regional/ars-magna-chaos-ritual/yasein-hussein/gPZfE/",
+    "https://www.yugiohmeta.com/top-decks/toronto-november-2026-regional/pendulum-magician/jackedygo/a7Gpo/",
+    "https://www.yugiohmeta.com/top-decks/toronto-november-2026-regional/dracotail/kareem-sahib/sw81H/",
+    "https://www.yugiohmeta.com/top-decks/toronto-november-2026-regional/radiant-typhoon/anil-gangapersaud/CNgbf/",
+    "https://www.yugiohmeta.com/top-decks/toronto-november-2026-regional/angelechy/luka-kovac/mCqrl/",
+    "https://www.yugiohmeta.com/top-decks/caracas-november-2026-regional/destiny-hero/moises-peñalver/e7-di/",
+    "https://www.yugiohmeta.com/top-decks/caracas-november-2026-regional/elfnote/sebastian-bueno-/h7sPX/"
+  ],
+  "list_ids": [
+    "6b08fce3490b79a4336eb1a1",
+    "6b06ca31d237e4e1b208ec06",
+    "6b06ca31d237e4e1b208ec05",
+    "6b06ca31d237e4e1b208ec04",
+    "6b06c9dc490b79a4334ed65f",
+    "6b06c9dc490b79a4334ed65e",
+    "6b06c9dc490b79a4334ed65d",
+    "6b05c063cde72cc6c7a3a7a5",
+    "6b05c063cde72cc6c7a3a7a4",
+    "6b05c0176479864bfedddccd",
+    "6b05bfea490b79a4334091ba",
+    "6b06caa07b58e77c5c654fa8",
+    "6b06ca6ca535b5f6966c83c3",
+    "6b06c95d539550259d402b38",
+    "6b06c95d539550259d402b37",
+    "6b06c95d539550259d402b36",
+    "6b06c95d539550259d402b32",
+    "6b08fddf9e8b7a3a8ed6504d",
+    "6b08fddf9e8b7a3a8ed6504c",
+    "6b08fddf9e8b7a3a8ed6504b",
+    "6b08fddf9e8b7a3a8ed6504a",
+    "6b05bea8725451a63d316bda",
+    "6b05bea8725451a63d316bd9",
+    "6b05bea8725451a63d316bd8",
+    "6b08fc2cc95c0f54ab0a2f3f",
+    "6b0381cccb9b72561e5314c3",
+    "6b03819fd237e4e1b2de71ff",
+    "6b031069a535b5f6963b0bca",
+    "6b030ff86479864bfebb5a77",
+    "6b030ff86479864bfebb5a75",
+    "6b030f9b7b58e77c5c335d74",
+    "6b030f9b7b58e77c5c335d73",
+    "6b030f9b7b58e77c5c335d72",
+    "6b030f9b7b58e77c5c335d71",
+    "6b030f9b7b58e77c5c335d70",
+    "6b030f9b7b58e77c5c335d6f",
+    "6b030f9b7b58e77c5c335d6e",
+    "6b030ed3cde72cc6c77e67ef",
+    "6b08fc8ea535b5f69688f289",
+    "6b08fc60490b79a4336d9209",
+    "6b038368a535b5f69642e464",
+    "6b038368a535b5f69642e462",
+    "6b038368a535b5f69642e45f",
+    "6b038368a535b5f69642e45d",
+    "6b0382647b58e77c5c3aa7c2",
+    "6b0382647b58e77c5c3aa7c1",
+    "6b0382647b58e77c5c3aa7c0",
+    "6b038206cde72cc6c7858dc5",
+    "6b038177cb9b72561e51f3ea",
+    "6b038177cb9b72561e51f3e9",
+    "6b031103a535b5f6963c308c",
+    "6b031103a535b5f6963c308b",
+    "6afced3fae720ef44b67840f",
+    "6afbae76ae720ef44b56d8b9",
+    "6afafd1adcd189ce458c34c9",
+    "6afafd1adcd189ce458c34c8",
+    "6afafd1adcd189ce458c34c6",
+    "6afafd1adcd189ce458c34c5",
+    "6afafd1adcd189ce458c34c4",
+    "6afafca3490b79a433ba09c2",
+    "6afafca3490b79a433ba09c1",
+    "6afafca3490b79a433ba09c0",
+    "6afafca3490b79a433ba09bf",
+    "6afafca3490b79a433ba09be",
+    "6afc4c0d9e8b7a3a8e32de80",
+    "6afc4c0d9e8b7a3a8e32de7f",
+    "6afc4c0d9e8b7a3a8e32de7a",
+    "6afc4c0d9e8b7a3a8e32de79",
+    "6afc4b6d1cf1bef826658748",
+    "6afc4b6d1cf1bef826658747",
+    "6afc4b6d1cf1bef826658746",
+    "6afc4b6d1cf1bef826658742",
+    "6afc4b6d1cf1bef826658741",
+    "6afefa9aa535b5f69606cf3b",
+    "6afcedd4d237e4e1b2895f49",
+    "6afcedd4d237e4e1b2895f48",
+    "6afcedd4d237e4e1b2895f47",
+    "6afbadc5cb9b72561eeb88b2",
+    "6afbadc5cb9b72561eeb88b1",
+    "6afbadc5cb9b72561eeb88b0",
+    "6afbad439e8b7a3a8e2ae6b5",
+    "6afbad439e8b7a3a8e2ae6b4",
+    "6afbad439e8b7a3a8e2ae6b2",
+    "6afbad439e8b7a3a8e2ae6b0",
+    "6afbac889e8b7a3a8e29c4c0",
+    "6afbac889e8b7a3a8e29c4bf",
+    "6afbac889e8b7a3a8e29c4be",
+    "6afbac889e8b7a3a8e29c4bd",
+    "6afbac889e8b7a3a8e29c4bc",
+    "6afbac889e8b7a3a8e29c4bb",
+    "6afbac889e8b7a3a8e29c4ba",
+    "6afbac889e8b7a3a8e29c4b9",
+    "6b019fbf9e8b7a3a8e768910",
+    "6b019fbf9e8b7a3a8e76890f",
+    "6afcebffcde72cc6c731d973",
+    "6afba9e6dcd189ce4596061c",
+    "6afba9e6dcd189ce4596061b",
+    "6afa3d59cde72cc6c70e175c",
+    "6afefbf39e8b7a3a8e56b659",
+    "6afefbf39e8b7a3a8e56b658"
+  ],
+  "counts": [
+    {
+      "id": 8233522,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 34267821,
+      "main": 0,
+      "side": 20,
+      "either": 20
+    },
+    {
+      "id": 14558127,
+      "main": 91,
+      "side": 8,
+      "either": 99
+    },
+    {
+      "id": 72656408,
+      "main": 1,
+      "side": 0,
+      "either": 1
+    },
+    {
+      "id": 6637331,
+      "main": 1,
+      "side": 0,
+      "either": 1
+    },
+    {
+      "id": 33854624,
+      "main": 3,
+      "side": 0,
+      "either": 3
+    },
+    {
+      "id": 60242223,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 15721123,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 87170768,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 24508238,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 49109013,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 94145021,
+      "main": 96,
+      "side": 3,
+      "either": 99
+    },
+    {
+      "id": 97268402,
+      "main": 50,
+      "side": 7,
+      "either": 55
+    },
+    {
+      "id": 50078320,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 78661358,
+      "main": 2,
+      "side": 0,
+      "either": 2
+    },
+    {
+      "id": 80978111,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 70088809,
+      "main": 3,
+      "side": 0,
+      "either": 3
+    },
+    {
+      "id": 67688478,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 73642296,
+      "main": 0,
+      "side": 1,
+      "either": 1
+    },
+    {
+      "id": 52038441,
+      "main": 0,
+      "side": 2,
+      "either": 2
+    },
+    {
+      "id": 59438930,
+      "main": 86,
+      "side": 11,
+      "either": 95
+    },
+    {
+      "id": 62015408,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 60643553,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 58655504,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 26084285,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 17063599,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 21074344,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 17266660,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 94689635,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 42141493,
+      "main": 90,
+      "side": 9,
+      "either": 99
+    },
+    {
+      "id": 87126721,
+      "main": 0,
+      "side": 2,
+      "either": 2
+    },
+    {
+      "id": 84192580,
+      "main": 15,
+      "side": 73,
+      "either": 83
+    },
+    {
+      "id": 27204311,
+      "main": 8,
+      "side": 34,
+      "either": 41
+    },
+    {
+      "id": 75425043,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 2810642,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 74203495,
+      "main": 0,
+      "side": 7,
+      "either": 7
+    },
+    {
+      "id": 1697104,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 38814750,
+      "main": 0,
+      "side": 8,
+      "either": 8
+    },
+    {
+      "id": 46502744,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 4810828,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 67750322,
+      "main": 4,
+      "side": 38,
+      "either": 40
+    },
+    {
+      "id": 25137581,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 88392300,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 72930878,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 80254726,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 69973414,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 59839761,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 40366667,
+      "main": 37,
+      "side": 4,
+      "either": 41
+    },
+    {
+      "id": 97045737,
+      "main": 29,
+      "side": 0,
+      "either": 29
+    },
+    {
+      "id": 6325660,
+      "main": 10,
+      "side": 5,
+      "either": 15
+    },
+    {
+      "id": 42091632,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 15693423,
+      "main": 1,
+      "side": 5,
+      "either": 6
+    },
+    {
+      "id": 10045474,
+      "main": 33,
+      "side": 4,
+      "either": 37
+    },
+    {
+      "id": 27012990,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 83723605,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 84430165,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 52945066,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 74414885,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 97795930,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 34302287,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 61397885,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 58053438,
+      "main": 2,
+      "side": 1,
+      "either": 2
+    },
+    {
+      "id": 89789152,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 8038143,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 14883228,
+      "main": 11,
+      "side": 56,
+      "either": 64
+    },
+    {
+      "id": 96073342,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 52927340,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 42790071,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 73602965,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 58916810,
+      "main": 3,
+      "side": 0,
+      "either": 3
+    },
+    {
+      "id": 69680031,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 73355772,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 29280589,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 56651978,
+      "main": 16,
+      "side": 1,
+      "either": 16
+    },
+    {
+      "id": 2526224,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 68144894,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 60880471,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 42198835,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 92248362,
+      "main": 1,
+      "side": 0,
+      "either": 1
+    },
+    {
+      "id": 43904702,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 14965712,
+      "main": 6,
+      "side": 1,
+      "either": 7
+    },
+    {
+      "id": 37629703,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 2511,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 74018812,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 81497285,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 25726386,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 17943271,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 81945676,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 89785779,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 38572779,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 24027078,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 88240999,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 74122412,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 21105106,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 52068432,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 25857246,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 65734501,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 38339996,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 91222209,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 51852507,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 57357130,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 39522887,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 74762582,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 29913783,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 29884951,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 37961969,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 4928565,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 82489470,
+      "main": 1,
+      "side": 0,
+      "either": 1
+    },
+    {
+      "id": 56713174,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 20318029,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 19096726,
+      "main": 2,
+      "side": 0,
+      "either": 2
+    },
+    {
+      "id": 91073013,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 92895501,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 93156774,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 9091064,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 55688914,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 85523502,
+      "main": 3,
+      "side": 0,
+      "either": 3
+    },
+    {
+      "id": 595626,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 5846183,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 60953118,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 89127526,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 19665973,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 4549095,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 24184846,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 13313278,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 26775203,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 87390067,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 85215458,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 27352108,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 99902789,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 46613515,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 34475451,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 50613779,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 26914168,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 88234365,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 55461064,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 37780349,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 14124483,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 13256226,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 38695361,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 32391566,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 46261704,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 53408006,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 72589042,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 44330098,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 71555408,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 85008676,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 55762976,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 20450925,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 59042331,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 52370835,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 37742478,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 68120130,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 38491199,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 59546797,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 82627406,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 34419588,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 40640057,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 78355370,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 7021574,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 35112613,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 76214441,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 545781,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 25727454,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 42352091,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 68819554,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 19050066,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 71985676,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 69181753,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 7268133,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 16617334,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 39732186,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 63009228,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 36736723,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 41767843,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 33883834,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 28427869,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 33245030,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 23535429,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 44891812,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 35800511,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 4786063,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 18964575,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 64605089,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 73625877,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 98777036,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 6039967,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 46647144,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 25244515,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 1966438,
+      "main": 5,
+      "side": 0,
+      "either": 5
+    },
+    {
+      "id": 78310590,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 62476197,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 33656832,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 86120751,
+      "main": 1,
+      "side": 0,
+      "either": 1
+    },
+    {
+      "id": 45154513,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 27132400,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 94821366,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 60033398,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 40663548,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 16759958,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 47863787,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 69304426,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 76794549,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 4472318,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 78564023,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 49460512,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 53678698,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 68601507,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 89662736,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 10860121,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 11958188,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 62850093,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 9028399,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 19420830,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 39505816,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 50412166,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 94136469,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 12289247,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 24506253,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 58383100,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 36795102,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 14469229,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 39439590,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 72181263,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 74605254,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 92536468,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 66192538,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 28593329,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 90724272,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 50383626,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 22804410,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 76728982,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 90179822,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 72192100,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 11755663,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 13694209,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 14146794,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 76782778,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 42055234,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 11759079,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 4192696,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 11895663,
+      "main": 3,
+      "side": 0,
+      "either": 3
+    },
+    {
+      "id": 7407724,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 81109178,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 69000994,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 54149433,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 96594609,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 66413481,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 10851853,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 12423762,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 24658418,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 54635862,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 98707192,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 81907872,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 90361289,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 67385964,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 88996322,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 99581584,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 18175985,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 15771991,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 43411769,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 86277379,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 9627468,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 39078434,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 25206027,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 2414188,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 46247282,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 3137279,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 16111820,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 9794980,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 80839052,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 48745395,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 37310367,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 9822220,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 86993168,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 35191415,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 31699677,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 92332424,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 100000061,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 100000056,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 100000050,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 34800281,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 46955132,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 34198387,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 71133680,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 99748883,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 5130393,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 61845881,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 15613529,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 43709490,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 98437424,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 70333910,
+      "main": 0,
+      "side": 2,
+      "either": 2
+    },
+    {
+      "id": 170000167,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 76589546,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 71278040,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 17988746,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 73640163,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 46136942,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 49879995,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 53819028,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 49729312,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 8129306,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 84339249,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 43266605,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 15001619,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 8836329,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 10194329,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 73977033,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 97219708,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 28651400,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 72318602,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 8706701,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 6556909,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 42090294,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 64612053,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 90000652,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 29177818,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 26889158,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 59577547,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 53490455,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 78534861,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 90241276,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 24731453,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 12950294,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 70939418,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 35494107,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 90829280,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 63184227,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 95218695,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 1151281,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 47556396,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 78202553,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 65976795,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 92970404,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 42713844,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 21607304,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 53618293,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 7864030,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 27756115,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 10530913,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 66733743,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 293542,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 14677495,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 23657016,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 62849088,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 36704180,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 84813516,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 75416738,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 68406755,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 98169343,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 91505214,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 12275533,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 27769400,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 8700633,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 24857466,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 27015862,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 10642488,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 3248469,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 33776734,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 10132124,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 42388271,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 83477829,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 5852388,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    },
+    {
+      "id": 24689197,
+      "main": 0,
+      "side": 0,
+      "either": 0
+    }
+  ]
+}

@@ -1,0 +1,505 @@
+{
+  "id": "lucina-to-theorealized-medius",
+  "guide_id": "trif-medius",
+  "combo_id": "lucina-to-theorealized-medius",
+  "title": "Lucina alone \u2192 Theorealized Medius",
+  "coverage": "Verified opening segment only \u00b7 Lesson 54 \u00b7 not a full endboard or documented handtrap recovery",
+  "sources": [
+    "post-october-lesson-54",
+    "replay-text-check"
+  ],
+  "opening": {
+    "instances": [
+      {
+        "id": "lucina",
+        "card_id": 13597785,
+        "zone": "player:hand"
+      },
+      {
+        "id": "peacock",
+        "card_id": 12375297,
+        "zone": "player:deck"
+      },
+      {
+        "id": "fortuna",
+        "card_id": 85976588,
+        "zone": "player:deck"
+      },
+      {
+        "id": "strelitzia",
+        "card_id": 42302563,
+        "zone": "player:extra"
+      },
+      {
+        "id": "rhapsodia",
+        "card_id": 24092792,
+        "zone": "player:deck"
+      },
+      {
+        "id": "purification",
+        "card_id": 31822037,
+        "zone": "player:extra"
+      },
+      {
+        "id": "theo",
+        "card_id": 90875418,
+        "zone": "player:deck"
+      },
+      {
+        "id": "unknown-0",
+        "zone": "player:hand"
+      },
+      {
+        "id": "unknown-1",
+        "zone": "player:hand"
+      },
+      {
+        "id": "unknown-2",
+        "zone": "player:hand"
+      },
+      {
+        "id": "unknown-3",
+        "zone": "player:hand"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "s1",
+      "conditions": [
+        {
+          "card_id": 13597785,
+          "zone": "player:m3"
+        },
+        {
+          "card_id": 12375297,
+          "zone": "player:hand"
+        },
+        {
+          "fact": "lucina:searched"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "conditions": [
+        {
+          "card_id": 42302563,
+          "zone": "player:m"
+        },
+        {
+          "card_id": 85976588,
+          "zone": "player:hand"
+        },
+        {
+          "fact": "normal-spent"
+        },
+        {
+          "fact": "peacock:searched"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "conditions": [
+        {
+          "card_id": 85976588,
+          "zone": "player:m3"
+        },
+        {
+          "card_id": 24092792,
+          "zone": "player:s",
+          "position": "faceup"
+        },
+        {
+          "fact": "fortuna:placed"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "conditions": [
+        {
+          "card_id": 31822037,
+          "zone": "emz:1"
+        },
+        {
+          "fact": "purification:link-summoned"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "conditions": [
+        {
+          "card_id": 31822037,
+          "zone": "emz:1"
+        },
+        {
+          "card_id": 24092792,
+          "zone": "player:s",
+          "position": "faceup"
+        },
+        {
+          "card_id": 12375297,
+          "zone": "player:gy"
+        },
+        {
+          "card_id": 90875418,
+          "zone": "player:hand"
+        },
+        {
+          "fact": "normal-spent"
+        },
+        {
+          "fact": "purification:searched"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "opening",
+      "source": "start",
+      "target": "s1",
+      "actions": [
+        {
+          "id": "summon-lucina",
+          "label": "Special Summon Lucina to center",
+          "kind": "move",
+          "moves": [
+            {
+              "instance": "lucina",
+              "zone": "player:m3",
+              "position": "attack"
+            }
+          ],
+          "conditions": [
+            {
+              "card_id": 13597785,
+              "zone": "player:hand"
+            },
+            {
+              "fact": "summoned:lucina",
+              "absent": true
+            }
+          ],
+          "facts": [
+            "summoned:lucina"
+          ],
+          "actor": "lucina"
+        },
+        {
+          "id": "lucina-search",
+          "label": "Lucina searches Peacock",
+          "kind": "activate",
+          "conditions": [
+            {
+              "card_id": 13597785,
+              "zone": "player:m"
+            },
+            {
+              "card_id": 12375297,
+              "zone": "player:deck"
+            }
+          ],
+          "effect": {
+            "id": "lucina-search",
+            "label": "Lucina searches Peacock",
+            "kind": "search",
+            "moves": [
+              {
+                "instance": "peacock",
+                "zone": "player:hand"
+              }
+            ],
+            "facts": [
+              "lucina:searched"
+            ]
+          },
+          "actor": "lucina"
+        },
+        {
+          "id": "lucina-search-resolve",
+          "label": "Resolve Lucina searches Peacock",
+          "kind": "resolve"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "source": "s1",
+      "target": "s2",
+      "actions": [
+        {
+          "id": "normal-peacock",
+          "label": "Normal Summon Peacock; do not change Levels",
+          "kind": "move",
+          "moves": [
+            {
+              "instance": "peacock",
+              "zone": "player:m1",
+              "position": "attack"
+            }
+          ],
+          "conditions": [
+            {
+              "card_id": 12375297,
+              "zone": "player:hand"
+            },
+            {
+              "fact": "normal-spent",
+              "absent": true
+            }
+          ],
+          "facts": [
+            "normal-spent"
+          ],
+          "actor": "peacock"
+        },
+        {
+          "id": "synchro",
+          "label": "Synchro Lucina + Peacock into Strelitzia",
+          "kind": "move",
+          "moves": [
+            {
+              "instance": "lucina",
+              "zone": "player:gy"
+            },
+            {
+              "instance": "peacock",
+              "zone": "player:gy"
+            },
+            {
+              "instance": "strelitzia",
+              "zone": "player:m2",
+              "position": "attack"
+            }
+          ],
+          "conditions": [
+            {
+              "card_id": 13597785,
+              "zone": "player:m"
+            },
+            {
+              "card_id": 12375297,
+              "zone": "player:m"
+            },
+            {
+              "card_id": 42302563,
+              "zone": "player:extra"
+            }
+          ],
+          "facts": [
+            "peacock:synchro-material"
+          ],
+          "actor": "peacock"
+        },
+        {
+          "id": "peacock-search",
+          "label": "Peacock searches Fortuna",
+          "kind": "activate",
+          "conditions": [
+            {
+              "card_id": 12375297,
+              "zone": "player:gy"
+            },
+            {
+              "fact": "peacock:synchro-material"
+            },
+            {
+              "card_id": 85976588,
+              "zone": "player:deck"
+            }
+          ],
+          "effect": {
+            "id": "peacock-search",
+            "label": "Peacock searches Fortuna",
+            "kind": "search",
+            "moves": [
+              {
+                "instance": "fortuna",
+                "zone": "player:hand"
+              }
+            ],
+            "facts": [
+              "peacock:searched"
+            ]
+          },
+          "actor": "peacock"
+        },
+        {
+          "id": "peacock-search-resolve",
+          "label": "Resolve Peacock searches Fortuna",
+          "kind": "resolve"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "source": "s2",
+      "target": "s3",
+      "actions": [
+        {
+          "id": "summon-fortuna",
+          "label": "Special Summon Fortuna to center",
+          "kind": "move",
+          "moves": [
+            {
+              "instance": "fortuna",
+              "zone": "player:m3",
+              "position": "attack"
+            }
+          ],
+          "conditions": [
+            {
+              "card_id": 85976588,
+              "zone": "player:hand"
+            },
+            {
+              "fact": "summoned:fortuna",
+              "absent": true
+            }
+          ],
+          "facts": [
+            "summoned:fortuna"
+          ],
+          "actor": "fortuna"
+        },
+        {
+          "id": "fortuna-place",
+          "label": "Fortuna places Rhapsodia face-up",
+          "kind": "activate",
+          "conditions": [
+            {
+              "card_id": 85976588,
+              "zone": "player:m"
+            },
+            {
+              "card_id": 24092792,
+              "zone": "player:deck"
+            }
+          ],
+          "effect": {
+            "id": "fortuna-place",
+            "label": "Place Rhapsodia (not a search)",
+            "kind": "place",
+            "moves": [
+              {
+                "instance": "rhapsodia",
+                "zone": "player:s2"
+              }
+            ],
+            "facts": [
+              "fortuna:placed"
+            ]
+          },
+          "actor": "fortuna"
+        },
+        {
+          "id": "fortuna-resolve",
+          "label": "Resolve Fortuna placement",
+          "kind": "resolve"
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "source": "s3",
+      "target": "s4",
+      "actions": [
+        {
+          "id": "link",
+          "label": "Link Strelitzia + Fortuna into Purification",
+          "kind": "move",
+          "moves": [
+            {
+              "instance": "strelitzia",
+              "zone": "player:gy"
+            },
+            {
+              "instance": "fortuna",
+              "zone": "player:gy"
+            },
+            {
+              "instance": "purification",
+              "zone": "emz:1",
+              "position": "attack"
+            }
+          ],
+          "conditions": [
+            {
+              "card_id": 42302563,
+              "zone": "player:m"
+            },
+            {
+              "card_id": 85976588,
+              "zone": "player:m"
+            },
+            {
+              "card_id": 31822037,
+              "zone": "player:extra"
+            },
+            {
+              "fact": "synchro-only",
+              "absent": true
+            }
+          ],
+          "facts": [
+            "purification:link-summoned"
+          ],
+          "actor": "strelitzia"
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "source": "s4",
+      "target": "s5",
+      "actions": [
+        {
+          "id": "purification-search",
+          "label": "Purification searches Theorealized Medius",
+          "kind": "activate",
+          "conditions": [
+            {
+              "card_id": 31822037,
+              "zone": "emz:1"
+            },
+            {
+              "card_id": 12375297,
+              "zone": "player:gy"
+            },
+            {
+              "card_id": 90875418,
+              "zone": "player:deck"
+            },
+            {
+              "fact": "purification:link-summoned"
+            }
+          ],
+          "effect": {
+            "id": "purification-search",
+            "label": "Purification searches Theorealized Medius",
+            "kind": "search",
+            "moves": [
+              {
+                "instance": "theo",
+                "zone": "player:hand"
+              }
+            ],
+            "facts": [
+              "purification:searched"
+            ]
+          },
+          "actor": "purification"
+        },
+        {
+          "id": "purification-search-resolve",
+          "label": "Resolve Purification searches Theorealized Medius",
+          "kind": "resolve"
+        }
+      ]
+    }
+  ]
+}

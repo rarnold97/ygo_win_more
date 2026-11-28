@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "preview": "vite preview --host 127.0.0.1",
-    "types": "json2ts -i public/generated/schema.json -o src/generated/content.ts --additionalProperties false",
+    "types": "json2ts -i public/generated/schema.json -o src/generated/content.ts --additionalProperties false && json2ts -i public/generated/replay-schema.json -o src/generated/replay.ts --additionalProperties false",
     "test": "vitest",
-    "build": "npm run types && tsc --noEmit && vite build",
+    "validate:replays": "node --experimental-strip-types scripts/validate-replays.mjs",
+    "build": "npm run types && tsc --noEmit && npm run validate:replays && vite build",
     "test:e2e": "playwright test"
   },
   "dependencies": {

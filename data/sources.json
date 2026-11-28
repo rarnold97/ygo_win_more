@@ -514,5 +514,13 @@
     "start_line": 565,
     "end_line": 596,
     "retrieved": "2026-11-27"
+  },
+  {
+    "id": "replay-text-check",
+    "title": "Replay card-text verification — Konami English database",
+    "kind": "official",
+    "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&keyword=Elfnote&stype=1&request_locale=en",
+    "source_date": "2026-11-27",
+    "notes": "Checked Elfnote search results, Rhapsodia, Purification, Theorealized Medius, Ash and Droll on 2026-11-27. TCG release corroboration: Yugiohmeta card pages; Elfnote package February 6, Purification July 2, Theorealized Medius October 8, 2026. Detailed links and rule scope in docs/replay-evidence.md."
   }
 ]

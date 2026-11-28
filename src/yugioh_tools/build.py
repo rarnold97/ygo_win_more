@@ -1,5 +1,6 @@
 import json
 import shutil
+import subprocess
 import tempfile
 from datetime import date
 from pathlib import Path
@@ -17,6 +18,7 @@ from yugioh_tools.models import (
     Guide,
 )
 from yugioh_tools.research import deduplicate_decks
+from yugioh_tools.replays import ReplayBundle
 from yugioh_tools.workbooks import export_csv, export_workbook
 
 
@@ -106,7 +108,11 @@ def validate_dataset(dataset: Dataset, banlist_path: Path) -> list[Finding]:
 
 
 def build_dataset(
-    dataset: Dataset, destination: Path, findings: list[Finding] | None = None
+    dataset: Dataset,
+    destination: Path,
+    findings: list[Finding] | None = None,
+    *,
+    replays: ReplayBundle | None = None,
 ) -> None:
     dataset = Dataset.model_validate(dataset.model_dump())
     dataset.decks = deduplicate_decks(dataset.decks)
@@ -133,6 +139,32 @@ def build_dataset(
         (staging / "findings.json").write_text(
             json.dumps([finding.model_dump() for finding in findings or []], indent=2),
             encoding="utf-8",
+        )
+        replay_path: Path = staging / "replays.json"
+        replay_path.write_text((replays or ReplayBundle()).model_dump_json(indent=2))
+        if replays and replays.replays:
+            web: Path = Path(__file__).resolve().parents[2] / "web"
+            node: str | None = shutil.which("node")
+            if node is None:
+                raise ValueError("Validating authored replays requires Node.js 22.12+")
+            validation: subprocess.CompletedProcess[str] = subprocess.run(
+                [
+                    node,
+                    "--experimental-strip-types",
+                    "scripts/validate-replays.mjs",
+                    str(replay_path.resolve()),
+                ],
+                cwd=web,
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            if validation.returncode:
+                raise ValueError(
+                    f"Authored replay validation failed: {validation.stderr.strip()}"
+                )
+        (staging / "replay-schema.json").write_text(
+            json.dumps(ReplayBundle.model_json_schema(), indent=2)
         )
         export_workbook(dataset, staging / "combos.xlsx")
         export_csv(dataset, staging / "csv")

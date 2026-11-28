@@ -1,19 +1,30 @@
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
-test("post-banlist guide and deck import", async ({
-  page,
-}) => {
+test("post-banlist guide and deck import", async ({ page }) => {
   await page.goto("/");
   await expect(
     page.getByRole("heading", { name: "Medius / Power Patron", exact: true }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Post-banlist strategy", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Post-banlist strategy.*October 19/ })).toBeVisible();
+  await page
+    .getByRole("link", { name: "Post-banlist strategy", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: /Post-banlist strategy.*October 19/ }),
+  ).toBeVisible();
   await page.getByRole("link", { name: "Combo lab", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "No verified post-banlist combo routes yet." })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Historical study", exact: true })).toHaveCount(0);
-  await expect(page.locator(".react-flow__node")).toHaveCount(0);
+  await expect(
+    page
+      .getByRole("heading", {
+        name: "Lucina alone → Theorealized Medius",
+        exact: true,
+      })
+      .first(),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Historical study", exact: true }),
+  ).toHaveCount(0);
+  await expect(page.locator(".react-flow__node").first()).toBeVisible();
   await page.getByRole("link", { name: "Decklists", exact: true }).click();
   await page.getByLabel("Paste YDK or YDKE").fill("ydke://AQAAAA==!!!");
   await page.getByRole("button", { name: "Import deck", exact: true }).click();
@@ -25,13 +36,18 @@ test("post-banlist guide and deck import", async ({
   await expect(page.getByRole("alert").last()).toContainText("four bytes");
 });
 
-test("mobile shows the dated guide without page overflow", async ({
-  page,
-}) => {
+test("mobile shows the dated guide without page overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.getByRole("link", { name: "Combo lab", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "No verified post-banlist combo routes yet." })).toBeVisible();
+  await expect(
+    page
+      .getByRole("heading", {
+        name: "Lucina alone → Theorealized Medius",
+        exact: true,
+      })
+      .first(),
+  ).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -92,4 +108,28 @@ test("card details are keyboard-modal", async ({ page }) => {
   await expect(page.locator("dialog:modal")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+// A guide without reviewed combos must not inherit the launch tutorial.
+test("empty guide keeps its explicit empty state", async ({ page }) => {
+  const content = JSON.parse(
+    await readFile("public/generated/content.json", "utf8"),
+  );
+  content.guides[0].combos = [];
+  await page.route("**/generated/content.json", (r) =>
+    r.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify(content),
+    }),
+  );
+  await page.goto("/");
+  await page.getByRole("link", { name: "Combo lab", exact: true }).click();
+  await expect(
+    page.getByRole("heading", {
+      name: "No verified post-banlist combo routes yet.",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Interactive combo replay" }),
+  ).toHaveCount(0);
 });

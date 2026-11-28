@@ -1,8 +1,10 @@
 import argparse
 import json
+from datetime import date
 from pathlib import Path
 from yugioh_tools.build import build_dataset, load_dataset, validate_dataset
-from yugioh_tools.models import Dataset, Finding
+from yugioh_tools.replays import load_replays
+from yugioh_tools.models import Dataset, Finding, BanlistSnapshot
 from yugioh_tools.omega import OmegaConfig, export_art
 from yugioh_tools.workbooks import import_workbook
 
@@ -11,7 +13,14 @@ parser: argparse.ArgumentParser = argparse.ArgumentParser(
 )
 parser.add_argument(
     "command",
-    choices=["validate", "build", "import-workbook", "export-schema", "extract-art"],
+    choices=[
+        "validate",
+        "build",
+        "import-workbook",
+        "export-schema",
+        "extract-art",
+        "refresh-handtrap-usage",
+    ],
 )
 parser.add_argument("input", nargs="?")
 parser.add_argument("--data", type=Path, default=Path("data"))
@@ -34,7 +43,20 @@ parser.add_argument(
     else Path("config.example.json"),
 )
 args: argparse.Namespace = parser.parse_args()
-if args.command == "import-workbook":
+if args.command == "refresh-handtrap-usage":
+    from yugioh_tools.handtraps import active_banlist, load_handtraps
+    from yugioh_tools.handtrap_usage import refresh_usage
+
+    snapshot: BanlistSnapshot = active_banlist(args.data, date.today())
+    print(
+        refresh_usage(
+            args.data,
+            load_handtraps(args.data, snapshot, date.today()),
+            snapshot.effective,
+            date.today(),
+        ).model_dump_json(indent=2)
+    )
+elif args.command == "import-workbook":
     if not args.input or not args.output:
         parser.error("import-workbook requires INPUT --output OUTPUT")
     imported: Dataset = import_workbook(Path(args.input))
@@ -53,7 +75,12 @@ else:
         config: OmegaConfig = OmegaConfig.model_validate_json(args.config.read_text())
         art_findings: list[Finding] = export_art(
             config.bundles,
-            {card.id for card in dataset.cards},
+            {card.id for card in dataset.cards}
+            | (
+                {c.id for c in load_replays(args.data, dataset).catalogue}
+                if not args.dataset
+                else set()
+            ),
             args.output or Path("web/public/generated/art"),
         )
         print(json.dumps([finding.model_dump() for finding in art_findings], indent=2))
@@ -62,7 +89,12 @@ else:
         dataset, args.banlist or args.data / "TCG_banlists/2026-10-19.md"
     )
     if args.command == "build":
-        build_dataset(dataset, args.output or Path("web/public/generated"), findings)
+        build_dataset(
+            dataset,
+            args.output or Path("web/public/generated"),
+            findings,
+            replays=None if args.dataset else load_replays(args.data, dataset),
+        )
     print(
         json.dumps(
             {

@@ -27,7 +27,7 @@
   "banlist": "2026-10-19",
   "warnings": [
     "TCG Advanced · October 19, 2026 banlist. This is dated strategy, not a live legality check.",
-    "No playable routes have been verified for publication. The notes describe creator recommendations, not certified sequences."
+    "One bounded Lucina opening has been card-text checked for interactive practice. The remaining notes describe creator recommendations, not certified complete sequences."
   ],
   "sections": [
     {
@@ -109,5 +109,153 @@
       ]
     }
   ],
-  "combos": []
+  "combos": [
+    {
+      "id": "lucina-to-theorealized-medius",
+      "title": "Lucina alone → Theorealized Medius",
+      "variant": "Elfnote Power Patron",
+      "starters": [
+        13597785
+      ],
+      "entry": "s1",
+      "requirements": [],
+      "deck_targets": [
+        12375297,
+        85976588,
+        24092792,
+        90875418
+      ],
+      "assumptions": [
+        "Your Main Phase, no prior summons or effect use, empty field.",
+        "Four unspecified non-engine hand cards; required targets remain in a partial Deck and Extra Deck.",
+        "No opponent response in the demonstrated line."
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "action": "Special Summon Lucina to center; Lucina searches Peacock",
+          "cards": [
+            13597785,
+            12375297
+          ],
+          "explanation": "Lesson 54 lines 299–308; card text supplies exact placement, material and restriction details.",
+          "citations": [
+            "post-october-lesson-54",
+            "replay-text-check"
+          ]
+        },
+        {
+          "id": "s2",
+          "action": "Normal Summon Peacock; do not change Levels; Synchro Lucina + Peacock into Strelitzia; Peacock searches Fortuna",
+          "cards": [
+            12375297,
+            42302563,
+            85976588
+          ],
+          "explanation": "Lesson 54 lines 299–308; card text supplies exact placement, material and restriction details.",
+          "citations": [
+            "post-october-lesson-54",
+            "replay-text-check"
+          ]
+        },
+        {
+          "id": "s3",
+          "action": "Special Summon Fortuna to center; Fortuna places Rhapsodia face-up",
+          "cards": [
+            85976588,
+            24092792
+          ],
+          "explanation": "Lesson 54 lines 299–308; card text supplies exact placement, material and restriction details.",
+          "citations": [
+            "post-october-lesson-54",
+            "replay-text-check"
+          ]
+        },
+        {
+          "id": "s4",
+          "action": "Link Strelitzia + Fortuna into Purification",
+          "cards": [
+            42302563,
+            85976588,
+            31822037
+          ],
+          "explanation": "Lesson 54 lines 299–308; card text supplies exact placement, material and restriction details.",
+          "citations": [
+            "post-october-lesson-54",
+            "replay-text-check"
+          ]
+        },
+        {
+          "id": "s5",
+          "action": "Purification searches Theorealized Medius",
+          "cards": [
+            13597785,
+            12375297,
+            85976588,
+            42302563,
+            24092792,
+            31822037,
+            90875418
+          ],
+          "explanation": "Lesson 54 lines 299–308; card text supplies exact placement, material and restriction details.",
+          "citations": [
+            "post-october-lesson-54",
+            "replay-text-check"
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "e1",
+          "source": "s1",
+          "target": "s2",
+          "condition": "Continue without interruption"
+        },
+        {
+          "id": "e2",
+          "source": "s2",
+          "target": "s3",
+          "condition": "Continue without interruption"
+        },
+        {
+          "id": "e3",
+          "source": "s3",
+          "target": "s4",
+          "condition": "Continue without interruption"
+        },
+        {
+          "id": "e4",
+          "source": "s4",
+          "target": "s5",
+          "condition": "Continue without interruption"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "opening-bridge",
+          "step": "s5",
+          "board": [
+            31822037,
+            24092792
+          ],
+          "resources": [
+            "Theorealized Medius in hand; Peacock in GY; Normal Summon spent"
+          ],
+          "usage": "Stop at the completed Purification search; this is an opening bridge, not a full endboard.",
+          "follow_up": "The rest of Lesson 54 is outside this replay segment."
+        }
+      ],
+      "citations": [
+        "post-october-lesson-54",
+        "replay-text-check"
+      ],
+      "review": "card-text-checked",
+      "review_notes": "Transcript sequence checked against Konami English card search and Omega text on 2026-11-27. Fortuna self-summon, face-up placement and Link materials supplied by card text/board; no Strelitzia revival. TCG release dates cross-checked on Yugiohmeta; all seven released by October 8, 2026. Not judge-certified.",
+      "legality": "current",
+      "warnings": [
+        "No documented recovery through Ash or Droll is asserted.",
+        "Do not activate Strelitzia revival before the Link Summon."
+      ]
+    }
+  ]
 }

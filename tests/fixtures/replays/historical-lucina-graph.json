@@ -1,0 +1,721 @@
+{
+  "id": "lucina-last-resort",
+  "title": "Lucina alone · the full relay",
+  "variant": "Trif · Elfnote / Ars Magna / Power Patron",
+  "direction": "first",
+  "starters": [
+    13597785
+  ],
+  "requirements": [],
+  "deck_requirements": {
+    "main": [
+      10266279,
+      12375297,
+      13597785,
+      24092792,
+      36270527,
+      36709484,
+      37279096,
+      56651978,
+      59581480,
+      62368221,
+      64491754,
+      70488851,
+      85976588,
+      90875418,
+      97556336,
+      99753860,
+      12375297
+    ],
+    "extra": [
+      4063756,
+      5559570,
+      8165596,
+      29301450,
+      31822037,
+      33158448,
+      42302563,
+      50954680
+    ]
+  },
+  "deck_targets": [
+    10266279,
+    12375297,
+    12375297,
+    24092792,
+    36270527,
+    36709484,
+    37279096,
+    56651978,
+    59581480,
+    62368221,
+    64491754,
+    70488851,
+    85976588,
+    90875418,
+    97556336,
+    99753860
+  ],
+  "assumptions": [
+    "No unlisted interaction unless a branch explicitly says otherwise.",
+    "Starting Deck contains the cards named in the steps; hard-drawn one-of targets may require a different line.",
+    "Bridge/tactical endpoints are labeled and do not assert the full solitaire endboard."
+  ],
+  "entry": "s1",
+  "steps": [
+    {
+      "id": "s1",
+      "action": "Special Summon Lucina to center; search Peacock",
+      "cards": [
+        13597785,
+        12375297
+      ],
+      "phase": "Opening",
+      "explanation": "Last-resort isolated starter; Trif normally searches Tinia or Regina instead.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": "Center Main Monster Zone",
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s2",
+      "action": "Normal Summon Peacock; raise Lucina by 3; make June Pride",
+      "cards": [
+        12375297,
+        13597785,
+        5559570
+      ],
+      "phase": "Opening",
+      "explanation": "Peacock searches Regina as Synchro Material.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s3",
+      "action": "June Pride summons Tinia + Lucina; place Welcome Home",
+      "cards": [
+        5559570,
+        59581480,
+        13597785,
+        64491754
+      ],
+      "phase": "Opening",
+      "explanation": "Keep Welcome Home’s summon effect unused.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s4",
+      "action": "Link Tinia + Lucina into Purification; add Theorealized Medius",
+      "cards": [
+        59581480,
+        13597785,
+        31822037,
+        90875418
+      ],
+      "phase": "Relay",
+      "explanation": "Peacock is already in the GY, enabling Purification.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s5",
+      "action": "Summon Theorealized Medius; add Past Lull",
+      "cards": [
+        90875418,
+        36709484
+      ],
+      "phase": "Relay",
+      "explanation": "The Power Patron on the field enables the hand effect.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s6",
+      "action": "Past Lull summons Medius; add Vidolium",
+      "cards": [
+        36709484,
+        97556336,
+        70488851
+      ],
+      "phase": "Relay",
+      "explanation": "Preserve the original Medius in the GY where available.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s7",
+      "action": "Link Purification + Medius into S:P; banish Purification",
+      "cards": [
+        31822037,
+        97556336,
+        29301450
+      ],
+      "phase": "Relay",
+      "explanation": "An Extra Deck monster was used as material, enabling the on-summon banish.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s8",
+      "action": "Theorealized Medius adds Earth",
+      "cards": [
+        90875418,
+        36270527
+      ],
+      "phase": "Relay",
+      "explanation": "The face-up monster banish enables this search.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s9",
+      "action": "Banish Earth → Wind → Citrinitas; activate it to add Fire",
+      "cards": [
+        36270527,
+        62368221,
+        37279096,
+        99753860
+      ],
+      "phase": "Relay",
+      "explanation": "Separate named effects and search windows; this is not Droll-safe.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s10",
+      "action": "Banish Fire to summon Wind; Link S:P + Wind into Mediclius",
+      "cards": [
+        99753860,
+        62368221,
+        29301450,
+        4063756
+      ],
+      "phase": "Relay",
+      "explanation": "Earth and Fire trigger from banishment after the Link Summon.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s11",
+      "action": "Fire banishes Wind from GY; draw one",
+      "cards": [
+        99753860,
+        62368221
+      ],
+      "phase": "Relay",
+      "explanation": "Do not assume the random draw is a particular extender.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s12",
+      "action": "Overlay Earth + Fire into Photon Lord; Wind revives",
+      "cards": [
+        36270527,
+        99753860,
+        8165596,
+        62368221
+      ],
+      "phase": "Relay",
+      "explanation": "Number 90 is insulation against later monster interaction, not protection for earlier summons.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s13",
+      "action": "Welcome Home sends Wind; summon Fortuna; place Rhapsodia",
+      "cards": [
+        64491754,
+        62368221,
+        85976588,
+        24092792
+      ],
+      "phase": "Relay",
+      "explanation": "Using the summon effect commits the Synchro-only Extra Deck restriction.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [
+        "Synchro-only Extra Deck restriction: check the resolving effect before continuing."
+      ],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s14",
+      "action": "Vidolium revives Peacock; search and scale Junoldo",
+      "cards": [
+        70488851,
+        12375297,
+        10266279
+      ],
+      "phase": "Relay",
+      "explanation": "The Pendulum effect and face-up Extra Deck trigger are different effects.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s15",
+      "action": "Synchro Peacock + Fortuna into Strelitzia",
+      "cards": [
+        12375297,
+        85976588,
+        42302563
+      ],
+      "phase": "Relay",
+      "explanation": "Save Regina until the last push.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s16",
+      "action": "Strelitzia revives Peacock; Synchro into Crystal Wing",
+      "cards": [
+        42302563,
+        12375297,
+        50954680
+      ],
+      "phase": "Finish",
+      "explanation": "Strelitzia’s revival also imposes the Synchro restriction.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [
+        "Synchro-only Extra Deck restriction: check the resolving effect before continuing."
+      ],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s17",
+      "action": "Regina sends Citrinitas; summon Regina and a second Peacock",
+      "cards": [
+        56651978,
+        37279096,
+        12375297
+      ],
+      "phase": "Finish",
+      "explanation": "Requires another Peacock remaining in Deck.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s18",
+      "action": "Junoldo draws two/discards one; recover Vidolium",
+      "cards": [
+        10266279,
+        70488851
+      ],
+      "phase": "Finish",
+      "explanation": "No specific drawn card is assumed.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "s19",
+      "action": "Synchro Regina + Peacock into Dawn Dragster; recover Regina",
+      "cards": [
+        56651978,
+        12375297,
+        33158448
+      ],
+      "phase": "Finish",
+      "explanation": "Keep room for the opponent-turn Elfnote rotation.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    },
+    {
+      "id": "b1",
+      "action": "Stop the search relay; this isolated Peacock search is specifically weak to Droll. Do not advertise a guaranteed recovery.",
+      "cards": [
+        94145021
+      ],
+      "phase": "Interaction",
+      "explanation": "Tactical response endpoint; the normal route does not automatically resume. Re-evaluate unused effects, zones and materials.",
+      "costs": [],
+      "effects_used": [],
+      "locks_added": [],
+      "locks_removed": [],
+      "zone": null,
+      "from_zone": null,
+      "summon_events": null,
+      "monsters_summoned": null,
+      "state": null,
+      "citations": [
+        "route-lucina-last-resort"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "id": "e1",
+      "source": "s1",
+      "target": "s2",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e2",
+      "source": "s2",
+      "target": "s3",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e3",
+      "source": "s3",
+      "target": "s4",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e4",
+      "source": "s4",
+      "target": "s5",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e5",
+      "source": "s5",
+      "target": "s6",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e6",
+      "source": "s6",
+      "target": "s7",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e7",
+      "source": "s7",
+      "target": "s8",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e8",
+      "source": "s8",
+      "target": "s9",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e9",
+      "source": "s9",
+      "target": "s10",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e10",
+      "source": "s10",
+      "target": "s11",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e11",
+      "source": "s11",
+      "target": "s12",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e12",
+      "source": "s12",
+      "target": "s13",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e13",
+      "source": "s13",
+      "target": "s14",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e14",
+      "source": "s14",
+      "target": "s15",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e15",
+      "source": "s15",
+      "target": "s16",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e16",
+      "source": "s16",
+      "target": "s17",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e17",
+      "source": "s17",
+      "target": "s18",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "e18",
+      "source": "s18",
+      "target": "s19",
+      "condition": "Continue",
+      "category": "continue",
+      "requirements": []
+    },
+    {
+      "id": "branch1",
+      "source": "s1",
+      "target": "b1",
+      "condition": "If Droll follows this search",
+      "category": "interruption",
+      "requirements": []
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "main",
+      "step": "s19",
+      "board": [
+        4063756,
+        8165596,
+        50954680,
+        33158448,
+        90875418
+      ],
+      "resources": [
+        "Read the final steps for exact retained resources; random draws are unknown."
+      ],
+      "locks": [],
+      "usage": "Use Dragster before sending its center-zone body with Rhapsodia. Mediclius banishes first, then Theorealized Medius can become Diactorus to free space. June Pride needs open Main Monster Zones.",
+      "follow_up": "Regina and Vidolium in hand; Medius in GY. Preserve Welcome Home/Rhapsodia. Vidolium later needs Fusion + Synchro + Xyz to return."
+    },
+    {
+      "id": "fallback1",
+      "step": "b1",
+      "board": [],
+      "resources": [],
+      "locks": [],
+      "usage": "No fixed endboard asserted for this conditional response.",
+      "follow_up": "Continue only after checking the explicitly described requirements."
+    }
+  ],
+  "citations": [
+    "route-lucina-last-resort"
+  ],
+  "review": "source-checked",
+  "review_notes": "Actions and conditions summarized from cited lines. Card text is available for inspection; no simulator or judge certification.",
+  "legality": "historical",
+  "warnings": [
+    "Historical teaching: incompatible Forbidden cards or unverified current card availability. Not a current-format tournament recommendation."
+  ]
+}

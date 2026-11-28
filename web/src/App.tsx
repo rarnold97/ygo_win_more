@@ -8,6 +8,8 @@ import type {
   Source,
 } from "./generated/content";
 import { CardTile } from "./CardTile";
+import type { ReplayBundle } from "./generated/replay";
+import { ReplayView } from "./replay/ReplayView";
 import { ComboView } from "./ComboView";
 import { DeckView } from "./DeckView";
 import { matchCombos } from "./matching";
@@ -24,6 +26,7 @@ const nav = [
 ] as const;
 export default function App() {
   const [data, setData] = useState<Dataset | null>(null);
+  const [replayBundle, setReplayBundle] = useState<ReplayBundle>({ replays: [] });
   const [findings, setFindings] = useState<Finding[]>([]);
   const [loadError, setLoadError] = useState("");
   const [selectedCard, setSelectedCard] = useState<Card | null>(null);
@@ -38,6 +41,10 @@ export default function App() {
   const [deck, setDeck] = useState<Deck | null>(null);
   const [direction, setDirection] = useState("all");
   useEffect(() => {
+    fetch("/generated/replays.json")
+      .then((r) => r.ok ? r.json() : { replays: [] })
+      .then(setReplayBundle)
+      .catch(() => setReplayBundle({ replays: [] }));
     Promise.all([
       fetch("/generated/content.json").then((r) => {
         if (!r.ok) throw Error("Guide data missing; run the Python build.");
@@ -451,6 +458,11 @@ export default function App() {
                             {selectedMatch.unmetRequirements.join("; ")}
                           </p>
                         )}
+                      {(replayBundle.replays ?? [])
+                        .filter((r) => r.guide_id === guide.id && r.combo_id === combo.id)
+                        .map((replay) => (
+                          <ReplayView key={replay.id} replay={replay} cards={cards} bundle={replayBundle} />
+                        ))}
                       <ComboView
                         key={`${guide.version}:${combo.id}`}
                         combo={combo}
