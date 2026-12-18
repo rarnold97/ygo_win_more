@@ -21,13 +21,13 @@
     "YGOPRODeck corroboration is unavailable (HTTP 403). Three lists from one database, three distinct variant cohorts (n=1 each).",
     "Published list legality conflicts are retained as findings, not silently repaired."
   ],
-  "version": "2",
+  "version": "3",
   "format": "TCG Advanced",
   "as_of": "2026-10-28",
   "banlist": "2026-10-19",
   "warnings": [
     "TCG Advanced · October 19, 2026 banlist. This is dated strategy, not a live legality check.",
-    "One bounded Lucina opening has been card-text checked for interactive practice. The remaining notes describe creator recommendations, not certified complete sequences."
+    "The Lucina replay covers the opening search. The separate YouTube study line continues to Number 90; neither route promises a fixed interruption count."
   ],
   "sections": [
     {
@@ -256,6 +256,346 @@
         "No documented recovery through Ash or Droll is asserted.",
         "Do not activate Strelitzia revival before the Link Summon."
       ]
+    },
+    {
+      "id": "lucina-to-photon-lord",
+      "title": "Lucina → S:P → Number 90 before June Pride",
+      "variant": "Elfnote Power Patron",
+      "starters": [
+        13597785
+      ],
+      "entry": "s1",
+      "requirements": [],
+      "deck_targets": [
+        12375297,
+        85976588,
+        24092792,
+        90875418,
+        36709484,
+        97556336,
+        70488851,
+        36270527,
+        62368221,
+        37279096,
+        99753860
+      ],
+      "assumptions": [
+        "Going first, empty field and Graveyard, no effects or Normal Summon used. Other hand cards are not spent. All searched or summoned Deck targets remain available.",
+        "Do not use Peacock’s Level change or Strelitzia’s revival during the opening. Leave the center clear for Fortuna and keep Rhapsodia face-up for Past Lull."
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "action": "Special Summon Lucina to center; Lucina searches Peacock",
+          "cards": [
+            13597785,
+            12375297
+          ],
+          "explanation": "Lesson 54 lines 299–308; card text supplies exact placement, material and restriction details.",
+          "citations": [
+            "post-october-lesson-54",
+            "replay-text-check",
+            "trif-yt-lucina"
+          ]
+        },
+        {
+          "id": "s2",
+          "action": "Normal Summon Peacock; do not change Levels; Synchro Lucina + Peacock into Strelitzia; Peacock searches Fortuna",
+          "cards": [
+            12375297,
+            42302563,
+            85976588
+          ],
+          "explanation": "Lesson 54 lines 299–308; card text supplies exact placement, material and restriction details.",
+          "citations": [
+            "post-october-lesson-54",
+            "replay-text-check",
+            "trif-yt-lucina"
+          ]
+        },
+        {
+          "id": "s3",
+          "action": "Special Summon Fortuna to center; Fortuna places Rhapsodia face-up",
+          "cards": [
+            85976588,
+            24092792
+          ],
+          "explanation": "Lesson 54 lines 299–308; card text supplies exact placement, material and restriction details.",
+          "citations": [
+            "post-october-lesson-54",
+            "replay-text-check",
+            "trif-yt-lucina"
+          ]
+        },
+        {
+          "id": "s4",
+          "action": "Link Strelitzia + Fortuna into Purification",
+          "cards": [
+            42302563,
+            85976588,
+            31822037
+          ],
+          "explanation": "Lesson 54 lines 299–308; card text supplies exact placement, material and restriction details.",
+          "citations": [
+            "post-october-lesson-54",
+            "replay-text-check",
+            "trif-yt-lucina"
+          ]
+        },
+        {
+          "id": "s5",
+          "action": "Purification searches Theorealized Medius",
+          "cards": [
+            13597785,
+            12375297,
+            85976588,
+            42302563,
+            24092792,
+            31822037,
+            90875418
+          ],
+          "explanation": "Lesson 54 lines 299–308; card text supplies exact placement, material and restriction details.",
+          "citations": [
+            "post-october-lesson-54",
+            "replay-text-check",
+            "trif-yt-lucina"
+          ]
+        },
+        {
+          "id": "s6",
+          "action": "Special Summon Theorealized Medius and add Theorealize Past Lull.",
+          "cards": [
+            31822037,
+            90875418,
+            36709484
+          ],
+          "explanation": "Purification is a Power Patron on the field, so the hand effect is live.",
+          "phase": "Ars Magna pivot",
+          "citations": [
+            "post-october-lesson-54",
+            "omega"
+          ]
+        },
+        {
+          "id": "s7",
+          "action": "Activate Past Lull; summon Medius the Pure from Deck. On summon, add Vidolium to hand.",
+          "cards": [
+            24092792,
+            36709484,
+            97556336,
+            70488851
+          ],
+          "explanation": "Face-up Rhapsodia meets Past Lull’s Elfnote condition. Hold Vidolium rather than occupying a zone now.",
+          "phase": "Ars Magna pivot",
+          "citations": [
+            "trif-yt-ars-magna",
+            "post-october-lesson-54",
+            "omega"
+          ]
+        },
+        {
+          "id": "s8",
+          "action": "Link Purification and Medius the Pure into S:P Little Knight. Target the spent Purification in your GY and banish it face-up.",
+          "cards": [
+            31822037,
+            97556336,
+            29301450
+          ],
+          "explanation": "Count Purification as one material. Using a Link Monster enables S:P’s on-summon effect. This target preserves Peacock in the GY and leaves Theorealized Medius on the field.",
+          "phase": "Ars Magna pivot",
+          "citations": [
+            "trif-yt-ars-magna",
+            "omega"
+          ]
+        },
+        {
+          "id": "s9",
+          "action": "Trigger Theorealized Medius to add Ars Magna the Finite and the Infinite. Banish the searched monster from hand to add the Corruption and the Purification.",
+          "cards": [
+            90875418,
+            36270527,
+            62368221
+          ],
+          "explanation": "Choose the search effect, not the Diactorus summon. The WIND monster is a legal non-Warrior search.",
+          "phase": "Ars Magna pivot",
+          "citations": [
+            "trif-yt-ars-magna",
+            "omega"
+          ]
+        },
+        {
+          "id": "s10",
+          "action": "Banish Corruption from hand to add Citrinitas. Activate Citrinitas and search the Division and the Union.",
+          "cards": [
+            62368221,
+            37279096,
+            99753860
+          ],
+          "explanation": "The Field Spell searches once while face-up. Keep Rhapsodia on the field.",
+          "phase": "Ars Magna pivot",
+          "citations": [
+            "trif-yt-ars-magna",
+            "omega"
+          ]
+        },
+        {
+          "id": "s11",
+          "action": "Banish Division from hand to summon the banished Corruption. Link S:P and Theorealized Medius into Mediclius.",
+          "cards": [
+            99753860,
+            62368221,
+            29301450,
+            90875418,
+            4063756
+          ],
+          "explanation": "Corruption is not a Spellcaster. S:P contributes Link Rating 2 and meets Mediclius’s Extra Deck material condition.",
+          "phase": "Ars Magna pivot",
+          "citations": [
+            "trif-yt-ars-magna",
+            "omega"
+          ]
+        },
+        {
+          "id": "s12",
+          "action": "On the Link Summon, activate the banished Finite and Division effects to Special Summon both. Overlay Finite and Corruption for Number 90: Galaxy-Eyes Photon Lord.",
+          "cards": [
+            36270527,
+            99753860,
+            62368221,
+            8165596
+          ],
+          "explanation": "Both materials are Level 8. Leave Division on field; the endpoint does not depend on a random draw or on any later Elfnote revival.",
+          "phase": "Ars Magna pivot",
+          "citations": [
+            "trif-yt-ars-magna",
+            "trif-yt-resource-management",
+            "omega"
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "e1",
+          "source": "s1",
+          "target": "s2",
+          "condition": "Continue without interruption"
+        },
+        {
+          "id": "e2",
+          "source": "s2",
+          "target": "s3",
+          "condition": "Continue without interruption"
+        },
+        {
+          "id": "e3",
+          "source": "s3",
+          "target": "s4",
+          "condition": "Continue without interruption"
+        },
+        {
+          "id": "e4",
+          "source": "s4",
+          "target": "s5",
+          "condition": "Continue without interruption"
+        },
+        {
+          "id": "e5",
+          "source": "s5",
+          "target": "s6",
+          "condition": "Continue without interruption"
+        },
+        {
+          "id": "e6",
+          "source": "s6",
+          "target": "s7",
+          "condition": "Continue without interruption"
+        },
+        {
+          "id": "e7",
+          "source": "s7",
+          "target": "s8",
+          "condition": "Continue without interruption"
+        },
+        {
+          "id": "e8",
+          "source": "s8",
+          "target": "s9",
+          "condition": "Continue without interruption"
+        },
+        {
+          "id": "e9",
+          "source": "s9",
+          "target": "s10",
+          "condition": "Continue without interruption"
+        },
+        {
+          "id": "e10",
+          "source": "s10",
+          "target": "s11",
+          "condition": "Continue without interruption"
+        },
+        {
+          "id": "e11",
+          "source": "s11",
+          "target": "s12",
+          "condition": "Continue without interruption"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "rank-eight",
+          "step": "s12",
+          "board": [
+            4063756,
+            8165596,
+            99753860,
+            24092792,
+            37279096
+          ],
+          "resources": [
+            "Vidolium in hand; Peacock and Medius the Pure in GY."
+          ],
+          "usage": "Number 90 can detach to negate an opposing monster effect. Neither material is Galaxy or Photon: do not also claim destruction or card-effect destruction protection.",
+          "follow_up": "At 14:18–14:57 Trif prioritizes bringing back Peacock with Vidolium before committing space to Strelitzia and June Pride. Recount zones and available targets first. The later opponent-turn board is not part of this route."
+        }
+      ],
+      "citations": [
+        "trif-yt-lucina",
+        "trif-yt-ars-magna",
+        "trif-yt-resource-management",
+        "post-october-lesson-54",
+        "omega",
+        "banlist"
+      ],
+      "review": "card-text-checked",
+      "review_notes": "Opening follows the checked Lucina replay. Lesson 54 supplies the Past Lull bridge skipped in the YouTube narration. Material, banish-target and Xyz choices below are a card-text reconstruction, not a claim about unseen video frames. Additional cards appear in the dated October 25 Hank list and were checked against the October 19 Advanced list.",
+      "legality": "current",
+      "warnings": [
+        "Uninterrupted line for the Number 90 build only. No guaranteed Nibiru recovery, draw or interruption count."
+      ],
+      "deck_requirements": {
+        "main": [
+          13597785,
+          12375297,
+          85976588,
+          24092792,
+          90875418,
+          36709484,
+          97556336,
+          70488851,
+          36270527,
+          62368221,
+          37279096,
+          99753860
+        ],
+        "extra": [
+          42302563,
+          31822037,
+          29301450,
+          4063756,
+          8165596
+        ]
+      }
     }
   ]
 }

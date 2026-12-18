@@ -522,5 +522,38 @@
     "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&keyword=Elfnote&stype=1&request_locale=en",
     "source_date": "2026-11-27",
     "notes": "Checked Elfnote search results, Rhapsodia, Purification, Theorealized Medius, Ash and Droll on 2026-11-27. TCG release corroboration: Yugiohmeta card pages; Elfnote package February 6, Purification July 2, Theorealized Medius October 8, 2026. Detailed links and rule scope in docs/replay-evidence.md."
+  },
+  {
+    "id": "trif-yt-lucina",
+    "title": "Trif Gaming · post-banlist YouTube demonstration: Lucina, Peacock and the Link pivot (3:13–7:01)",
+    "kind": "creator",
+    "path": "video_transcripts/trif_gaming_post_banlist_yt_transcript.md",
+    "start_line": 28,
+    "end_line": 59,
+    "sha256": "a9850db0da4aa8731d2c35ab6d881008ab42483dec3381fe7a1c7dc0d2f1450e",
+    "retrieved": "2026-12-17",
+    "notes": "Local timestamped transcript; names normalized against card text. No video URL supplied."
+  },
+  {
+    "id": "trif-yt-ars-magna",
+    "title": "Trif Gaming · post-banlist YouTube demonstration: S:P banish and the Ars Magna conversion (8:33–12:15)",
+    "kind": "creator",
+    "path": "video_transcripts/trif_gaming_post_banlist_yt_transcript.md",
+    "start_line": 72,
+    "end_line": 103,
+    "sha256": "a9850db0da4aa8731d2c35ab6d881008ab42483dec3381fe7a1c7dc0d2f1450e",
+    "retrieved": "2026-12-17",
+    "notes": "Local timestamped transcript; names normalized against card text. No video URL supplied."
+  },
+  {
+    "id": "trif-yt-resource-management",
+    "title": "Trif Gaming · post-banlist YouTube demonstration: Zone management and opponent-turn options (14:02–22:11)",
+    "kind": "creator",
+    "path": "video_transcripts/trif_gaming_post_banlist_yt_transcript.md",
+    "start_line": 119,
+    "end_line": 185,
+    "sha256": "a9850db0da4aa8731d2c35ab6d881008ab42483dec3381fe7a1c7dc0d2f1450e",
+    "retrieved": "2026-12-17",
+    "notes": "Local timestamped transcript; names normalized against card text. No video URL supplied."
   }
 ]

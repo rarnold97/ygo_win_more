@@ -526,7 +526,16 @@
         "status": "strategy notes"
       }
     ],
-    "verified_playable_routes": 0,
-    "note": "Lucina and Medius demonstrations reuse earlier sequencing and omit intermediate state. The Elfnote halfboard starts from an assumed board; opponent-turn timing, exact resources and TCG card availability were not independently established for publication."
+    "verified_playable_routes": 2,
+    "note": "One interactive Lucina opening and one longer Number 90 study line sharing that opening. Neither is an independent starter or a complete opponent-turn replay.",
+    "youtube_route": {
+      "id": "lucina-to-photon-lord",
+      "sources": [
+        "trif-yt-lucina",
+        "trif-yt-ars-magna",
+        "trif-yt-resource-management"
+      ],
+      "deferred": "Nibiru recovery, unspecified visual targets, random draws, and the later fully occupied endboard are not unconditional steps."
+    }
   }
 }

@@ -176,3 +176,23 @@ def test_current_route_rejects_forbidden_branch_material(dataset: Dataset) -> No
     )
     with pytest.raises(ValueError, match="Elfnote Tinia"):
         validate_dataset(dataset, Path("data/TCG_banlists/2026-10-19.md"))
+
+
+def test_youtube_lucina_route_preserves_replay_and_exports(tmp_path: Path) -> None:
+    from yugioh_tools.build import load_dataset
+    from yugioh_tools.models import Combo
+
+    dataset: Dataset = load_dataset(Path("data"))
+    routes: dict[str, Combo] = {c.id: c for c in dataset.guides[0].combos}
+    assert "lucina-to-theorealized-medius" in routes
+    assert "lucina-to-photon-lord" in routes
+    route: Combo = routes["lucina-to-photon-lord"]
+    assert route.starters == [13597785] and route.legality == "current"
+    assert {29301450, 4063756, 8165596} <= set(route.deck_requirements["extra"])
+    assert 8165596 in route.outcomes[0].board
+    assert "trif-yt-ars-magna" in route.citations
+    build_dataset(dataset, tmp_path)
+    assert (
+        import_workbook(tmp_path / "combos.xlsx").guides[0].combos
+        == dataset.guides[0].combos
+    )
