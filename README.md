@@ -55,6 +55,8 @@ uv run python -m yugioh_tools build --dataset reviewed-dataset.json
 # uv run python -m yugioh_tools build --banlist data/TCG_banlists/YYYY-MM-DD.md
 ```
 
+To preview a standalone dataset locally after `build --dataset`, run `npm run dev` in `web/` and open the displayed URL. Extra Deck cards without curated glossary notes remain visible with their original text and **Summary pending**. This preview does not relax release checks: add notes before running `npm run validate:glossary` or `npm run build` in `web/` for release.
+
 Run `npm run build` again in `web/` after content changes; TypeScript contracts are regenerated from Pydantic’s schema. `web/public/generated/combos.xlsx` contains Metadata, Cards, Sources, Decks, Guides, Combos, Steps, Branches, and Outcomes; matching CSVs are under `web/public/generated/csv/`. YDK/YDKE downloads are generated per reference deck.
 
 `scripts/prepare_content.py` is the **explicit first-guide authoring/import recipe**, not the normal build and not an autonomous transcript understanding engine. It reads the supplied transcript, local Omega, and the three saved HTML caches to recreate the curated canonical files. Do not rerun it over manual content edits without reviewing the consequences. Normal builds need none of those source caches.

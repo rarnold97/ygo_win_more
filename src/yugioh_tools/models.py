@@ -43,6 +43,7 @@ class Card(Record):
     card_type: str = ""
     attribute: str | None = None
     level: int | None = None
+    stat_kind: Literal["level", "rank", "link"] | None = None
     art: str | None = None
     resolution: Literal["resolved", "unknown"] = "resolved"
     sources: list[str] = Field(default_factory=list)

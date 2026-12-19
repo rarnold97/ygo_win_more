@@ -1240,13 +1240,16 @@ footer small {
   background: #050e0cd9;
   backdrop-filter: blur(7px);
 }
-.dialog-content {
+.dialog-shell {
   position: relative;
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 30px;
-  max-width: 850px;
+  max-width: 1000px;
   width: 90vw;
+}
+.dialog-content {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 30px;
+  width: 100%;
   padding: 38px;
   background: #1b3027;
   border: 1px solid #667c57;
@@ -1255,9 +1258,15 @@ footer small {
   overflow-y: auto;
   box-shadow: 0 20px 100px #0008;
 }
-.dialog-content > .card-tile {
-  width: 180px;
-  cursor: default;
+.dialog-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.dialog-art img[hidden], .dialog-art .card-placeholder[hidden] {
+  display: none;
 }
 .dialog-content h2 {
   font-size: 25px;
@@ -1277,6 +1286,7 @@ footer small {
   position: absolute;
   right: 10px;
   top: 6px;
+  z-index: 1;
   font-size: 23px;
   border: 0;
   background: none;
@@ -1752,14 +1762,16 @@ section[id] {
   .downloads a {
     width: 100%;
   }
+  .dialog-shell {
+    width: 94vw;
+  }
   .dialog-content {
     display: block;
-    width: 94vw;
     padding: 24px;
     max-height: 90vh;
   }
-  .dialog-content > .card-tile {
-    width: 130px;
+  .dialog-art {
+    width: 100%;
     margin: 0 auto 24px;
   }
   .dialog-content h2 {
@@ -2125,4 +2137,99 @@ section[id] {
 }
 .replay-controls label {
   flex: 1 1 180px;
+}
+
+/* Card glossary */
+.glossary {
+  padding: clamp(24px, 4vw, 56px);
+}
+.glossary-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+  margin: 28px 0 16px;
+}
+.glossary-filters label {
+  display: grid;
+  gap: 6px;
+}
+.glossary-filters label input,
+.glossary-filters label select {
+  margin: 0;
+}
+.glossary-count {
+  color: var(--muted);
+  font-size: 13px;
+}
+.glossary-rows {
+  display: grid;
+  gap: 18px;
+}
+.glossary-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.glossary-original, .glossary-notes, .glossary-card-details > div {
+  min-width: 0;
+}
+.glossary-card-details {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.glossary-card-details .card-tile {
+  flex: 0 0 110px;
+}
+.glossary-card-details .card-tile.has-art {
+  cursor: zoom-in;
+}
+.glossary-card-details .card-tile.has-art::after {
+  content: "⌕ Expand artwork";
+  color: var(--accent);
+  font-size: 11px;
+  margin-top: 4px;
+}
+.glossary-meta {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.glossary-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.glossary-category + .glossary-category {
+  margin-top: 20px;
+}
+.glossary-category h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.glossary-category ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.glossary-category li + li {
+  margin-top: 6px;
+}
+.glossary-category-frequency h4 { color: #f4d67e; }
+.glossary-category-cost h4 { color: #f0ae71; }
+.glossary-category-resource h4 { color: #a9d6a4; }
+.glossary-category-disruption h4 { color: #f19d9d; }
+.glossary-category-continuous h4 { color: #a6c9ef; }
+.glossary-category-other h4 { color: #d2b2ee; }
+.glossary-limit { font-weight: 650; }
+@media (max-width: 800px) {
+  .glossary-row { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 420px) {
+  .glossary-card-details { flex-direction: column; }
+  .glossary-card-details .card-tile { flex-basis: auto; width: 110px; }
+  .glossary-filters label { width: 100%; }
 }

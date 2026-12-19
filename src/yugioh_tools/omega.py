@@ -1,6 +1,6 @@
 from pathlib import Path
 import sqlite3
-from typing import Any
+from typing import Any, Literal
 import UnityPy
 from pydantic import DirectoryPath, FilePath
 from yugioh_tools.models import Card, Finding, Record
@@ -23,6 +23,12 @@ def load_cards(database: Path, ids: set[int]) -> dict[int, Card]:
         ):
             if row[0] not in ids:
                 continue
+            stat: int = row[5] & 255
+            stat_kind: Literal["level", "rank", "link"] | None = (
+                ("link" if row[3] & 0x4000000 else "rank" if row[3] & 0x800000 else "level")
+                if row[3] & 1 and stat > 0
+                else None
+            )
             cards[row[0]] = Card(
                 id=row[0],
                 name=row[1],
@@ -41,7 +47,8 @@ def load_cards(database: Path, ids: set[int]) -> dict[int, Card]:
                     32: "DARK",
                     64: "DIVINE",
                 }.get(row[4]),
-                level=row[5] & 255,
+                level=stat if stat_kind else None,
+                stat_kind=stat_kind,
                 sources=["omega"],
             )
     connection.close()

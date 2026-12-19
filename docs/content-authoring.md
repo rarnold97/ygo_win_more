@@ -4,6 +4,10 @@ Canonical content is validated JSON in `data/`. `uv run python -m yugioh_tools v
 
 `uv run python -m yugioh_tools import-workbook guide.xlsx --output reviewed-dataset.json` validates the documented workbook template and produces a complete candidate Dataset. Review/diff it before updating canonical files. It does not overwrite them automatically. Arbitrary spreadsheet layouts need mapping to this template.
 
+## Worktree artwork setup
+
+Generated artwork is local to each worktree. Before building the frontend in a new worktree, run `uv run python -m yugioh_tools build` and, if local YGO Omega artwork is available, `uv run python -m yugioh_tools extract-art` from that worktree's root. Extraction is optional; without it the site uses named placeholders. Extracted artwork is third-party material: do not publish it without a rights review.
+
 ## Workbook v1
 
 Sheets: Metadata, Cards, Sources, Decks, Guides, Combos, Steps, Branches, Outcomes. Headers are field names; every data cell is JSON, including strings (`"Summon Medius"`), arrays and null. This intentionally makes the representation reversible and ensures source strings such as `=SUM(...)` are literal, not formulas. The same rule applies to CSV cells, with normal CSV quoting layered outside JSON. Decode JSON to recover the original value. Do not remove the JSON string quotation marks when editing. Increment `Guide.version` when revising study content so local practice progress resets. Formula cells, orphan records, graph errors and unsupported fields are rejected. XLSX is limited to 10 MiB compressed/50 MiB expanded. Excel temporary files are rejected.
@@ -31,3 +35,9 @@ Conditions can require a card/count in a zone group, exact slot, position/materi
 An opening instance without `card_id` is an **unspecified non-engine** card, not an invented extender: it can pay a generic discard, never a typed cost or a named-card condition. Decks/Extra Decks in the pilot are partial scenarios, not claimed complete decklists. Define provenance and a bounded endpoint; unresolved material ambiguity blocks publishing. Keep historical graphs in test fixtures, never quietly reinsert them in a current guide. See [replay evidence](replay-evidence.md).
 
 Manual declarations preserve the label **Manually resolved** even if their resulting facts match a checkpoint. They are user assertions, not rule verification. Do not introduce an automated effect handler without tests for its activation conditions, cost, reverse chain resolution, interrupted outcome, usage/locks and full rewind.
+
+## Card glossary notes
+
+The glossary roster is derived from the generated guide card catalogue: names containing Elfnote, Ars Magna, Medius or Power Patron, plus every published deck's Extra Deck IDs. When a new card qualifies, add its curated entry keyed by passcode to `web/src/glossaryNotes.ts`; do not edit generated content. Read the complete printed text and split mixed effects across the ordered categories, distinguishing activation costs from targets and preserving conditions, optionality, duration and the scope of each usage limit. Run `npm run validate:glossary` in `web/` after generating content. Missing Extra Deck IDs, missing summaries, invalid categories and empty bullets fail validation; unrecognized cards remain in the roster with no summary pending authoring.
+
+Frequency is the first glossary category: write one bullet per activated effect, plus relevant summon procedures. Use HOPT for named once-per-turn limits across copies and SOPT for per-instance limits; distinguish activation from use, shared versus separate limits, and any once-while-face-up or conditional timing. Mark Quick Effect as timing alongside its limit. Use Unrestricted only for activated effects with no explicit usage cap, not passive effects; retain meaningful semantic notes in other categories. Release validation requires populated frequency notes for every glossary card.

@@ -14,6 +14,7 @@ export type Aliases = string[];
 export type CardType = string;
 export type Attribute = string | null;
 export type Level = number | null;
+export type StatKind = ("level" | "rank" | "link") | null;
 export type Art = string | null;
 export type Resolution = "resolved" | "unknown";
 export type Sources = string[];
@@ -142,6 +143,7 @@ export interface Card {
   card_type?: CardType;
   attribute?: Attribute;
   level?: Level;
+  stat_kind?: StatKind;
   art?: Art;
   resolution?: Resolution;
   sources?: Sources;

@@ -12,6 +12,7 @@ import type { ReplayBundle } from "./generated/replay";
 import { ReplayView } from "./replay/ReplayView";
 import { ComboView } from "./ComboView";
 import { DeckView } from "./DeckView";
+import { cardStat, Glossary } from "./Glossary.tsx";
 import { matchCombos } from "./matching";
 const nav = [
   ["overview", "Field notes"],
@@ -25,6 +26,10 @@ const nav = [
   ["sources", "Sources"],
 ] as const;
 export default function App() {
+  const traversing = useRef(false);
+  const sidebarNavigation = useRef(false);
+  const previousHash = useRef(window.location.hash);
+  const [hash, setHash] = useState(() => window.location.hash);
   const [data, setData] = useState<Dataset | null>(null);
   const [replayBundle, setReplayBundle] = useState<ReplayBundle>({ replays: [] });
   const [findings, setFindings] = useState<Finding[]>([]);
@@ -40,6 +45,25 @@ export default function App() {
   const [hand, setHand] = useState<number[]>([]);
   const [deck, setDeck] = useState<Deck | null>(null);
   const [direction, setDirection] = useState("all");
+  useEffect(() => {
+    const syncHash = () => { setHash(window.location.hash); sidebarNavigation.current = false; };
+    const onPopState = () => { traversing.current = !sidebarNavigation.current; };
+    window.addEventListener("hashchange", syncHash);
+    window.addEventListener("popstate", onPopState);
+    return () => { window.removeEventListener("hashchange", syncHash); window.removeEventListener("popstate", onPopState); };
+  }, []);
+  useEffect(() => {
+    if (!data) return;
+    if (hash === "#glossary") {
+      document.getElementById("glossary-title")?.scrollIntoView({ behavior: "instant", block: "start" });
+    } else if (traversing.current && previousHash.current === "#glossary" && typeof history.state?.guideScrollY === "number") {
+      window.scrollTo({ top: history.state.guideScrollY, behavior: "instant" });
+    } else if ((previousHash.current === hash || previousHash.current === "#glossary") && hash && hash !== "#main-content") {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant", block: "start" });
+    }
+    previousHash.current = hash;
+    traversing.current = false;
+  }, [hash, data]);
   useEffect(() => {
     fetch("/generated/replays.json")
       .then((r) => r.ok ? r.json() : { replays: [] })
@@ -63,7 +87,9 @@ export default function App() {
   }, []);
   useEffect(() => {
     if (!selectedCard) return;
-    dialogRef.current?.showModal();
+    const dialog = dialogRef.current;
+    dialog?.showModal();
+    return () => dialog?.close();
   }, [selectedCard]);
   if (loadError)
     return (
@@ -104,7 +130,7 @@ export default function App() {
   const section = (id: string) => guide.sections?.find((s) => s.id === id);
   return (
     <div className="app-shell">
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); document.getElementById("main-content")?.focus(); }}>
         Skip to content
       </a>
       <aside className="sidebar">
@@ -117,13 +143,17 @@ export default function App() {
           </span>
         </a>
         <div className="sidebar-label">COMPETITIVE STUDY / 001</div>
-        <nav aria-label="Guide sections">
+        <nav aria-label="Guide sections" onClickCapture={(event) => {
+          const link = (event.target as Element).closest("a");
+          if (link && link.hash !== window.location.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) sidebarNavigation.current = true;
+        }}>
           {nav.filter(([id]) => id !== "post-banlist" || postBanlist).map(([id, label], i) => (
             <a href={`#${id}`} key={id}>
               <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               {label}
             </a>
           ))}
+          <a href="#glossary" onClick={() => { if (hash !== "#glossary") history.replaceState({ ...history.state, guideScrollY: window.scrollY }, ""); }}><span aria-hidden="true">↗</span>Card Glossary</a>
         </nav>
         <div className="sidebar-bottom">
           <span className="status-dot" /> TCG ADVANCED ONLY
@@ -135,7 +165,8 @@ export default function App() {
           </small>
         </div>
       </aside>
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
+        <div hidden={hash === "#glossary"}>
         <div className="topline">
           <span>DECK ARCHIVE / {guide.title}</span>
           {(data.guides?.length ?? 0) > 1 && (
@@ -595,35 +626,43 @@ export default function App() {
             certification.
           </small>
         </footer>
+        </div>
+        {hash === "#glossary" && <Glossary cards={cards} decks={data.decks ?? []} onCard={onCard} />}
       </main>
       {selectedCard && (
         <dialog
           ref={dialogRef}
-          onCancel={() => setSelectedCard(null)}
+          onCancel={(event) => { event.preventDefault(); dialogRef.current?.close(); setSelectedCard(null); }}
           className="card-dialog"
           aria-label={selectedCard.name}
         >
           <div
             className="dialog-backdrop"
-            onClick={() => setSelectedCard(null)}
+            onClick={() => { dialogRef.current?.close(); setSelectedCard(null); }}
           />
-          <div className="dialog-content">
+          <div className="dialog-shell">
             <button
-              autoFocus
               className="dialog-close"
               aria-label="Close card details"
-              onClick={() => setSelectedCard(null)}
+              onClick={() => { dialogRef.current?.close(); setSelectedCard(null); }}
             >
               ×
             </button>
-            <CardTile card={selectedCard} />
+            <div className="dialog-content">
+            <div className="dialog-art">
+              {selectedCard.art && <img src={selectedCard.art} alt={selectedCard.name} onError={(event) => {
+                event.currentTarget.hidden = true;
+                event.currentTarget.nextElementSibling?.removeAttribute("hidden");
+              }} />}
+              <span className="card-placeholder" hidden={!!selectedCard.art}>{selectedCard.name}</span>
+            </div>
             <div>
               <div className="eyebrow">LOCAL OMEGA TEXT · NOT A RULING</div>
               <h2>{selectedCard.name}</h2>
               <p className="muted">
                 {selectedCard.id} · {selectedCard.card_type} ·{" "}
                 {selectedCard.attribute}{" "}
-                {selectedCard.level ? `· Level/Rank ${selectedCard.level}` : ""}
+                {cardStat(selectedCard, true) && `· ${cardStat(selectedCard, true)}`}
               </p>
               <p className="card-effect">
                 {selectedCard.text ||
@@ -633,6 +672,7 @@ export default function App() {
                 Check current official TCG text, card availability and the
                 Forbidden & Limited list before tournament use.
               </p>
+            </div>
             </div>
           </div>
         </dialog>

@@ -40,6 +40,7 @@
     "card_type": "Monster",
     "attribute": "WATER",
     "level": 3,
+    "stat_kind": "link",
     "art": "/generated/art/4063756.jpg",
     "resolution": "resolved",
     "sources": [
@@ -57,6 +58,7 @@
     "card_type": "Monster",
     "attribute": "LIGHT",
     "level": 10,
+    "stat_kind": "level",
     "art": "/generated/art/5559570.jpg",
     "resolution": "resolved",
     "sources": [
@@ -72,6 +74,7 @@
     "card_type": "Monster",
     "attribute": "FIRE",
     "level": 10,
+    "stat_kind": "level",
     "art": "/generated/art/5914858.jpg",
     "resolution": "resolved",
     "sources": [
@@ -89,6 +92,7 @@
     "card_type": "Monster",
     "attribute": "LIGHT",
     "level": 8,
+    "stat_kind": "rank",
     "art": "/generated/art/8165596.jpg",
     "resolution": "resolved",
     "sources": [
@@ -106,6 +110,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 2,
+    "stat_kind": "link",
     "art": "/generated/art/8264361.jpg",
     "resolution": "resolved",
     "sources": [
@@ -121,6 +126,7 @@
     "card_type": "Monster",
     "attribute": "WATER",
     "level": 8,
+    "stat_kind": "level",
     "art": "/generated/art/9464441.jpg",
     "resolution": "resolved",
     "sources": [
@@ -151,6 +157,7 @@
     "card_type": "Monster",
     "attribute": "WATER",
     "level": 2,
+    "stat_kind": "link",
     "art": "/generated/art/9763474.jpg",
     "resolution": "resolved",
     "sources": [
@@ -185,6 +192,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 10,
+    "stat_kind": "level",
     "art": "/generated/art/10266279.jpg",
     "resolution": "resolved",
     "sources": [
@@ -202,6 +210,7 @@
     "card_type": "Monster",
     "attribute": "FIRE",
     "level": 1,
+    "stat_kind": "level",
     "art": "/generated/art/12375297.jpg",
     "resolution": "resolved",
     "sources": [
@@ -219,6 +228,7 @@
     "card_type": "Monster",
     "attribute": "FIRE",
     "level": 6,
+    "stat_kind": "level",
     "art": "/generated/art/13597785.jpg",
     "resolution": "resolved",
     "sources": [
@@ -283,6 +293,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 10,
+    "stat_kind": "level",
     "art": "/generated/art/17473466.jpg",
     "resolution": "resolved",
     "sources": [
@@ -313,6 +324,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 2,
+    "stat_kind": "link",
     "art": "/generated/art/22125101.jpg",
     "resolution": "resolved",
     "sources": [
@@ -328,6 +340,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 10,
+    "stat_kind": "level",
     "art": "/generated/art/22850702.jpg",
     "resolution": "resolved",
     "sources": [
@@ -358,6 +371,7 @@
     "card_type": "Monster",
     "attribute": "EARTH",
     "level": 1,
+    "stat_kind": "level",
     "art": "/generated/art/23829452.jpg",
     "resolution": "resolved",
     "sources": [
@@ -441,6 +455,7 @@
     "card_type": "Monster",
     "attribute": "LIGHT",
     "level": 8,
+    "stat_kind": "level",
     "art": "/generated/art/27184601.jpg",
     "resolution": "resolved",
     "sources": [
@@ -475,6 +490,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 2,
+    "stat_kind": "link",
     "art": "/generated/art/29301450.jpg",
     "resolution": "resolved",
     "sources": [
@@ -492,6 +508,7 @@
     "card_type": "Monster",
     "attribute": "WIND",
     "level": 8,
+    "stat_kind": "level",
     "art": "/generated/art/30983281.jpg",
     "resolution": "resolved",
     "sources": [
@@ -509,6 +526,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 2,
+    "stat_kind": "link",
     "art": "/generated/art/31822037.jpg",
     "resolution": "resolved",
     "sources": [
@@ -588,6 +606,7 @@
     "card_type": "Monster",
     "attribute": "EARTH",
     "level": 8,
+    "stat_kind": "level",
     "art": "/generated/art/36270527.jpg",
     "resolution": "resolved",
     "sources": [
@@ -637,6 +656,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 5,
+    "stat_kind": "level",
     "art": "/generated/art/37675907.jpg",
     "resolution": "resolved",
     "sources": [
@@ -652,6 +672,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 5,
+    "stat_kind": "level",
     "art": "/generated/art/37706769.jpg",
     "resolution": "resolved",
     "sources": [
@@ -682,6 +703,7 @@
     "card_type": "Monster",
     "attribute": "EARTH",
     "level": 1,
+    "stat_kind": "link",
     "art": "/generated/art/41739381.jpg",
     "resolution": "resolved",
     "sources": [
@@ -716,6 +738,7 @@
     "card_type": "Monster",
     "attribute": "FIRE",
     "level": 7,
+    "stat_kind": "level",
     "art": "/generated/art/42302563.jpg",
     "resolution": "resolved",
     "sources": [
@@ -731,6 +754,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 10,
+    "stat_kind": "level",
     "art": "/generated/art/43871165.jpg",
     "resolution": "resolved",
     "sources": [
@@ -842,6 +866,7 @@
     "card_type": "Monster",
     "attribute": "EARTH",
     "level": 10,
+    "stat_kind": "level",
     "art": "/generated/art/53589300.jpg",
     "resolution": "resolved",
     "sources": [
@@ -857,6 +882,7 @@
     "card_type": "Monster",
     "attribute": "WATER",
     "level": 4,
+    "stat_kind": "level",
     "art": "/generated/art/54757758.jpg",
     "resolution": "resolved",
     "sources": [
@@ -874,6 +900,7 @@
     "card_type": "Monster",
     "attribute": "WIND",
     "level": 6,
+    "stat_kind": "level",
     "art": "/generated/art/56651978.jpg",
     "resolution": "resolved",
     "sources": [
@@ -889,6 +916,7 @@
     "card_type": "Monster",
     "attribute": "EARTH",
     "level": 10,
+    "stat_kind": "rank",
     "art": "/generated/art/56910167.jpg",
     "resolution": "resolved",
     "sources": [
@@ -921,6 +949,7 @@
     "card_type": "Monster",
     "attribute": "WATER",
     "level": 6,
+    "stat_kind": "level",
     "art": "/generated/art/59581480.jpg",
     "resolution": "resolved",
     "sources": [
@@ -936,6 +965,7 @@
     "card_type": "Monster",
     "attribute": "LIGHT",
     "level": 11,
+    "stat_kind": "level",
     "art": "/generated/art/60465049.jpg",
     "resolution": "resolved",
     "sources": [
@@ -966,6 +996,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 10,
+    "stat_kind": "level",
     "art": "/generated/art/61775475.jpg",
     "resolution": "resolved",
     "sources": [
@@ -983,6 +1014,7 @@
     "card_type": "Monster",
     "attribute": "WIND",
     "level": 8,
+    "stat_kind": "level",
     "art": "/generated/art/62368221.jpg",
     "resolution": "resolved",
     "sources": [
@@ -998,6 +1030,7 @@
     "card_type": "Monster",
     "attribute": "LIGHT",
     "level": 8,
+    "stat_kind": "rank",
     "art": "/generated/art/63767246.jpg",
     "resolution": "resolved",
     "sources": [
@@ -1030,6 +1063,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 7,
+    "stat_kind": "level",
     "art": "/generated/art/66122213.jpg",
     "resolution": "resolved",
     "sources": [
@@ -1060,6 +1094,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 8,
+    "stat_kind": "level",
     "art": "/generated/art/69946549.jpg",
     "resolution": "resolved",
     "sources": [
@@ -1077,6 +1112,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 12,
+    "stat_kind": "level",
     "art": "/generated/art/70488851.jpg",
     "resolution": "resolved",
     "sources": [
@@ -1092,6 +1128,7 @@
     "card_type": "Monster",
     "attribute": "FIRE",
     "level": 7,
+    "stat_kind": "level",
     "art": "/generated/art/73580471.jpg",
     "resolution": "resolved",
     "sources": [
@@ -1139,6 +1176,7 @@
     "card_type": "Monster",
     "attribute": "EARTH",
     "level": 7,
+    "stat_kind": "level",
     "art": "/generated/art/74631897.jpg",
     "resolution": "resolved",
     "sources": [
@@ -1233,6 +1271,7 @@
     "card_type": "Monster",
     "attribute": "LIGHT",
     "level": 6,
+    "stat_kind": "level",
     "art": "/generated/art/85976588.jpg",
     "resolution": "resolved",
     "sources": [
@@ -1267,6 +1306,7 @@
     "card_type": "Monster",
     "attribute": "WATER",
     "level": 9,
+    "stat_kind": "level",
     "art": "/generated/art/87188910.jpg",
     "resolution": "resolved",
     "sources": [
@@ -1299,6 +1339,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 4,
+    "stat_kind": "level",
     "art": "/generated/art/90875418.jpg",
     "resolution": "resolved",
     "sources": [
@@ -1314,6 +1355,7 @@
     "card_type": "Monster",
     "attribute": "EARTH",
     "level": 10,
+    "stat_kind": "rank",
     "art": "/generated/art/92359409.jpg",
     "resolution": "resolved",
     "sources": [
@@ -1393,6 +1435,7 @@
     "card_type": "Monster",
     "attribute": "DARK",
     "level": 4,
+    "stat_kind": "level",
     "art": "/generated/art/97556336.jpg",
     "resolution": "resolved",
     "sources": [
@@ -1423,6 +1466,7 @@
     "card_type": "Monster",
     "attribute": "EARTH",
     "level": 1,
+    "stat_kind": "link",
     "art": "/generated/art/98978921.jpg",
     "resolution": "resolved",
     "sources": [
@@ -1440,6 +1484,7 @@
     "card_type": "Monster",
     "attribute": "FIRE",
     "level": 8,
+    "stat_kind": "level",
     "art": "/generated/art/99753860.jpg",
     "resolution": "resolved",
     "sources": [

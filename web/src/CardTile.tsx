@@ -13,7 +13,7 @@ export function CardTile({
   return (
     <button
       type="button"
-      className={`card-tile ${small ? "small" : ""}`}
+      className={`card-tile ${small ? "small" : ""} ${card.art && !failed ? "has-art" : ""}`}
       onClick={() => onCard?.(card)}
       title={card.name}
       aria-label={`View ${card.name}`}
