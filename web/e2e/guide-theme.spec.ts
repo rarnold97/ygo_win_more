@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
 
-test("hero keeps the folio palette and actions in view", async ({ page }, testInfo) => {
-  for (const [width, height] of [[1440, 900], [850, 900], [390, 844]]) {
+for (const [width, height] of [[1440, 900], [850, 900], [390, 844]]) {
+  test(`hero keeps the folio palette and actions in view at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height });
-    await page.goto("/");
+    await page.goto("/#guide/trif-medius/overview");
     await expect(page.locator(".hero h1")).toBeVisible();
     await expect(page.locator("html")).toHaveCSS("background-color", "rgb(13, 14, 20)");
     const action = page.locator(".hero-actions .primary");
@@ -29,8 +29,8 @@ test("hero keeps the folio palette and actions in view", async ({ page }, testIn
     }
     await action.hover();
     await expect(action).toHaveCSS("background-color", "rgb(106, 76, 147)");
-  }
-});
+  });
+}
 
 test("spell accent survives missing artwork", async ({ page }) => {
   await page.route("**/generated/art/**", (route) => route.abort());
@@ -47,7 +47,7 @@ test("spell accent survives missing artwork", async ({ page }) => {
 
 test("combo controls retain selected and keyboard focus cues", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/#overview");
   await page.getByRole("link", { name: "Combo lab", exact: true }).click();
   const route = page.locator('.route-index button[aria-pressed="true"]').first();
   await page.keyboard.press("Tab");
@@ -64,4 +64,12 @@ test("combo controls retain selected and keyboard focus cues", async ({ page }) 
   await page.getByRole("button", { name: "Card flow", exact: true }).click();
   const control = page.locator(".react-flow__controls-button").first();
   await expect(control).toHaveCSS("background-color", "rgb(24, 26, 38)");
+});
+
+test("library tiles inherit the Shadow Realm palette", async ({ page }) => {
+  await page.goto("/");
+  const tile = page.locator(".playbook-tile").first();
+  await expect(tile).toHaveCSS("background-color", "rgb(24, 26, 38)");
+  await expect(tile.locator(".tile-action")).toHaveCSS("color", "rgb(212, 175, 55)");
+  await expect(tile.locator(".ace-art")).toHaveCSS("background-image", /rgb\(106, 76, 147\)/);
 });
