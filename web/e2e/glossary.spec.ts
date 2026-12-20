@@ -18,7 +18,7 @@ test("opens the glossary directly", async ({ page }) => {
 });
 
 test('returns to pending search and sidebar sections', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#overview');
   await page.getByRole('link', { name: 'Combo lab', exact: true }).click();
   const replay = page.getByRole('region', { name: 'Interactive combo replay' });
   await replay.getByRole('button', { name: 'Practice', exact: true }).click();
@@ -73,7 +73,10 @@ test('restores each guide entry after repeated glossary visits', async ({ page }
   await page.goto('/#overview');
   await page.evaluate(() => history.replaceState({ existing: 'preserved' }, '', location.href));
   await page.locator('#combos').scrollIntoViewIfNeeded();
-  const originalScroll = await page.evaluate(() => window.scrollY);
+  // Capture the departure position, after lazy content has had a chance to shift the viewport.
+  const departure = page.evaluate(() => new Promise<number>(resolve => {
+    window.addEventListener('click', () => resolve(window.scrollY), { capture: true, once: true });
+  }));
   await page.getByRole('link', { name: 'Card Glossary', exact: true }).click();
   await page.getByRole('link', { name: 'Decklists', exact: true }).click();
   await expect(page.locator('#decklists')).toBeInViewport();
@@ -84,6 +87,7 @@ test('restores each guide entry after repeated glossary visits', async ({ page }
   await expect(page.getByRole('heading', { name: 'Card Glossary' })).toBeInViewport();
   await page.goBack();
   await expect(page).toHaveURL(/#overview$/);
+  const originalScroll = await departure;
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeCloseTo(originalScroll, -1);
   expect(await page.evaluate(() => history.state.existing)).toBe('preserved');
 });

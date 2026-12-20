@@ -53,14 +53,18 @@ function StepCard({ data }: NodeProps<StepNode>) {
 const nodeTypes = { step: StepCard };
 export function ComboView({
   combo,
+  guideId,
   cards,
+  sectionHref,
   sources,
   onCard,
   version = "1",
   selectedMatch,
 }: {
+  guideId: string;
   combo: Combo;
   cards: Card[];
+  sectionHref: (section: string) => string;
   sources: Source[];
   onCard?: (card: Card) => void;
   version?: string;
@@ -79,10 +83,10 @@ export function ComboView({
       : (combo.steps[0]?.phase ?? "Engine"),
   );
   const [error, setError] = useState("");
-  const key = `practice:${version}:${combo.id}`;
+  const key = `practice:${guideId}:${version}:${combo.id}`;
   const [practised, setPractised] = useState<string[]>(() => {
     try {
-      const stored = JSON.parse(localStorage.getItem(key) ?? "[]");
+      const stored = JSON.parse(localStorage.getItem(key) ?? (guideId === "trif-medius" ? localStorage.getItem(`practice:${version}:${combo.id}`) : null) ?? "[]");
       return Array.isArray(stored)
         ? stored.filter((id: unknown) => typeof id === "string")
         : [];
@@ -310,7 +314,7 @@ export function ComboView({
                         {(step.citations ?? []).map((id) => {
                           const s = sources.find((s) => s.id === id);
                           return (
-                            <a key={id} href={`#source-${id}`}>
+                            <a key={id} href={sectionHref(`source-${id}`)}>
                               {s ? `lines ${s.start_line}–${s.end_line}` : id}
                             </a>
                           );

@@ -4,7 +4,7 @@ for (const width of [1280, 390])
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
+    await page.goto("/#overview");
     await page.getByRole("link", { name: "Combo lab", exact: true }).click();
     const replay = page.getByRole("region", {
       name: "Interactive combo replay",
@@ -77,7 +77,7 @@ for (const width of [1280, 390])
 test("practice goes off-line and rejoins at the next checkpoint without rewinding", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#overview");
   await page.getByRole("link", { name: "Combo lab", exact: true }).click();
   const replay = page.getByRole("region", { name: "Interactive combo replay" });
   await expect(
@@ -162,7 +162,7 @@ test("practice goes off-line and rejoins at the next checkpoint without rewindin
 });
 
 test("choose opponent hand, add Ash to chain and undo", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#overview");
   await page.getByRole("link", { name: "Combo lab", exact: true }).click();
   const replay = page.getByRole("region", { name: "Interactive combo replay" });
   await replay
@@ -194,7 +194,7 @@ test("mobile manual handtrap stages cost and outcome then preserves provenance",
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/#overview");
   await page.getByRole("link", { name: "Combo lab", exact: true }).click();
   const replay = page.getByRole("region", { name: "Interactive combo replay" });
   await replay

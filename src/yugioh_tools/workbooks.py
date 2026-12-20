@@ -182,8 +182,20 @@ def export_workbook(dataset: Dataset, path: Path) -> None:
                 cards.get(card, f"Unknown card {card}") for card in combo.starters
             ),
             "\n".join(
-                readable_requirement(requirement, cards)
-                for requirement in combo.requirements
+                [readable_requirement(req, cards) for req in combo.requirements]
+                + [
+                    section.title() + " Deck: " + ", ".join(cards[cid] for cid in ids)
+                    for section, ids in combo.deck_requirements.items()
+                    if ids
+                ]
+                + (
+                    [
+                        "Still in Deck: "
+                        + ", ".join(cards[cid] for cid in combo.deck_targets)
+                    ]
+                    if combo.deck_targets
+                    else []
+                )
             ),
             "\n".join(combo.assumptions),
             *steps,

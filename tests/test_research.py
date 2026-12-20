@@ -25,6 +25,28 @@ def test_mirrors_and_different_lists() -> None:
     assert a.sources == ["one"]
 
 
+def test_optional_variant_does_not_split_mirror_evidence() -> None:
+    original: Deck = Deck(
+        id="original",
+        event="Regional",
+        player="Alice",
+        event_date=date(2026, 10, 25),
+        main=[1],
+        format="TCG Advanced",
+        variant="Power Patron",
+    )
+    mirror: Deck = original.model_copy(
+        update={"id": "mirror", "variant_id": "power-patron"}
+    )
+    decks: list[Deck] = [original, mirror]
+    redirects: dict[str, str] = {}
+    deduplicate_decks(decks, redirects=redirects)
+    usage: UsageReport = summarize_usage(decks)
+    assert redirects == {"mirror": "original"}
+    assert usage.denominator == 1
+    assert usage.rows[0].decks == 1
+
+
 def test_usage_and_empty() -> None:
     decks: list[Deck] = [
         Deck(
@@ -121,3 +143,30 @@ def test_multiple_cards_in_rendered_container() -> None:
         {"A": [1], "B": [2]},
     )
     assert deck.main == [1, 1, 2]
+
+
+def test_variant_labels_do_not_split_mirrors_or_pool_usage() -> None:
+    first: Deck = Deck(
+        id="a",
+        event="Regional",
+        player="Alice",
+        event_date=date(2026, 10, 19),
+        variant="One",
+        main=[1],
+    )
+    second: Deck = first.model_copy(update={"id": "b", "variant": "Two"})
+    import pytest
+
+    second.event = "  REGIONAL "
+    first.player = "Alice Smith"
+    second.player = "alice   smith"
+    assert len(deduplicate_decks([first, second])) == 1
+    with pytest.raises(ValueError, match="cohort"):
+        summarize_usage([first, second])
+
+
+def test_conflicting_variant_ids_do_not_pool_usage() -> None:
+    import pytest
+
+    with pytest.raises(ValueError, match="cohort"):
+        summarize_usage([Deck(variant_id="pure"), Deck(variant_id="tri")])

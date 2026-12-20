@@ -3,18 +3,25 @@
 import json
 from datetime import date
 from pathlib import Path
+
 from yugioh_tools.banlists import normalized_name, read_banlist
 from yugioh_tools.models import BanlistSnapshot
 from yugioh_tools.replays import HandtrapEntry
 
 
+class NoEffectiveBanlist(ValueError):
+    """No checked-in snapshot covers the requested date."""
+
+
 def active_banlist(root: Path, on_date: date) -> BanlistSnapshot:
-    snapshots: list[BanlistSnapshot] = [
-        read_banlist(p) for p in (root / "TCG_banlists").glob("*.md")
-    ]
-    return max(
-        (s for s in snapshots if s.effective <= on_date), key=lambda s: s.effective
+    directory: Path = (
+        root / "TCG_banlists" if (root / "TCG_banlists").is_dir() else root
     )
+    snapshots: list[BanlistSnapshot] = [read_banlist(p) for p in directory.glob("*.md")]
+    applicable: list[BanlistSnapshot] = [s for s in snapshots if s.effective <= on_date]
+    if not applicable:
+        raise NoEffectiveBanlist(f"No verified banlist effective on {on_date}")
+    return max(applicable, key=lambda s: s.effective)
 
 
 def load_handtraps(

@@ -1,14 +1,38 @@
-from pathlib import Path
+import logging
 import sqlite3
+from contextlib import closing
+from pathlib import Path
 from typing import Any, Literal
+
 import UnityPy
 from pydantic import DirectoryPath, FilePath
+
 from yugioh_tools.models import Card, Finding, Record
 
 
 class OmegaConfig(Record):
     database: FilePath
     bundles: DirectoryPath
+
+
+def omega_index(database: Path) -> tuple[dict[str, list[int]], dict[int, list[int]]]:
+    names: dict[str, list[int]] = {}
+    memberships: dict[int, list[int]] = {}
+    with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as connection:
+        cid: int
+        name: str
+        blob: bytes | None
+        for cid, name, blob in connection.execute(
+            "SELECT t.id,t.name,d.setcode FROM texts t JOIN datas d ON d.id=t.id WHERE (d.ot & 2) != 0 ORDER BY t.id"
+        ):
+            names.setdefault(name, []).append(cid)
+            if blob is None:
+                memberships[cid] = []
+            elif isinstance(blob, bytes) and len(blob) % 2 == 0:
+                memberships[cid] = [int.from_bytes(blob[i:i+2], "little") for i in range(0, len(blob), 2)]
+            else:
+                logging.getLogger(__name__).warning("Ignoring malformed Omega setcode for card %d", cid)
+    return names, memberships
 
 
 def load_cards(database: Path, ids: set[int]) -> dict[int, Card]:

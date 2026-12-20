@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "preview": "vite preview --host 127.0.0.1",
-    "types": "json2ts -i public/generated/schema.json -o src/generated/content.ts --additionalProperties false && json2ts -i public/generated/replay-schema.json -o src/generated/replay.ts --additionalProperties false",
+    "types": "json2ts -i public/generated/schema.json -o src/generated/content.ts --additionalProperties false && json2ts -i public/generated/replay-schema.json -o src/generated/replay.ts --additionalProperties false && json2ts -i public/generated/study-schema.json -o src/generated/study.ts --additionalProperties false && json2ts -i public/generated/meta-index-schema.json -o src/generated/metaIndex.ts --additionalProperties false && json2ts -i public/generated/meta-edition-schema.json -o src/generated/metaEdition.ts --additionalProperties false",
     "test": "vitest",
     "validate:replays": "node --experimental-strip-types scripts/validate-replays.mjs",
     "build": "npm run types && tsc --noEmit && npm run validate:replays && npm run validate:glossary && vite build",

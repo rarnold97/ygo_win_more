@@ -7,7 +7,9 @@ from urllib.parse import unquote
 from yugioh_tools.models import Deck, UsageReport, UsageRow
 
 
-def deduplicate_decks(decks: list[Deck]) -> list[Deck]:
+def deduplicate_decks(
+    decks: list[Deck], *, redirects: dict[str, str] | None = None
+) -> list[Deck]:
     unique: dict[tuple, Deck] = {}
     deck: Deck
     index: int
@@ -15,21 +17,26 @@ def deduplicate_decks(decks: list[Deck]) -> list[Deck]:
         # Without event/player/date provenance identical lists cannot prove a mirror.
         key: tuple = (
             (
-                deck.event.casefold().strip(),
-                deck.player.casefold().strip(),
+                " ".join(deck.event.casefold().split()),
+                " ".join(deck.player.casefold().split()),
                 deck.event_date,
                 deck.format,
-                deck.variant,
                 tuple(sorted(deck.main)),
                 tuple(sorted(deck.extra)),
                 tuple(sorted(deck.side)),
             )
-            if deck.event and deck.player and deck.event_date
+            if (deck.event or "").strip()
+            and (deck.player or "").strip()
+            and deck.event_date
             else ("unverified", index)
         )
         if key not in unique:
             unique[key] = deck.model_copy(deep=True)
         else:
+            if unique[key].variant_id != deck.variant_id:
+                unique[key].variant_id = None
+            if redirects is not None:
+                redirects[deck.id] = unique[key].id
             unique[key].sources = list(
                 dict.fromkeys(unique[key].sources + deck.sources)
             )
@@ -37,9 +44,12 @@ def deduplicate_decks(decks: list[Deck]) -> list[Deck]:
 
 
 def summarize_usage(decks: list[Deck]) -> UsageReport:
-    decks = deduplicate_decks(decks)
-    if len({(deck.format, deck.variant, deck.banlist) for deck in decks}) > 1:
+    if (
+        len({(deck.format, deck.variant, deck.banlist) for deck in decks}) > 1
+        or len({deck.variant_id for deck in decks if deck.variant_id}) > 1
+    ):
         raise ValueError("Usage requires a single format, variant and banlist cohort")
+    decks = deduplicate_decks(decks)
     counts: list[Counter[int]] = [
         Counter(deck.main + deck.extra + deck.side) for deck in decks
     ]
