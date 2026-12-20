@@ -4,31 +4,31 @@ import { CardTile } from "./CardTile";
 import { parseDeck, serializeDeck, validateImportedDeck } from "./decks";
 import { downloadFile } from "./diagram";
 export function DeckView({
+  selected,
   decks,
+  comparisonDecks = decks,
+  showListUsage = true,
   cards,
+  sectionHref,
   sources,
   findings,
   evidenceNotes,
   onCard,
   onDeck,
 }: {
+  selected: Deck | null;
   decks: Deck[];
+  comparisonDecks?: Deck[];
+  showListUsage?: boolean;
   cards: Card[];
+  sectionHref: (section: string) => string;
   sources: Source[];
   findings: Finding[];
   evidenceNotes: string[];
   onCard: (card: Card) => void;
   onDeck: (deck: Deck) => void;
 }) {
-  const [selected, setSelected] = useState<Deck>(
-    decks[0] ?? {
-      id: "empty",
-      title: "No reference lists",
-      main: [],
-      extra: [],
-      side: [],
-    },
-  );
+
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
   const [compare, setCompare] = useState("");
@@ -46,7 +46,7 @@ export function DeckView({
       ),
     [selected],
   );
-  const other = decks.find((d) => d.id === compare);
+  const other = comparisonDecks.find((d) => d.id === compare);
   const comparison = new Map<number, number>();
   for (const id of [
     ...(other?.main ?? []),
@@ -56,6 +56,7 @@ export function DeckView({
     comparison.set(id, (comparison.get(id) ?? 0) + 1);
   return (
     <div className="deck-workspace">
+      {!selected ? <p>No reference lists for this playbook selection. Import a deck below.</p> : <>
       <div className="deck-picker">
         <label>
           Reference list
@@ -63,9 +64,8 @@ export function DeckView({
             aria-label="Reference list"
             value={selected?.id ?? ""}
             onChange={(e) => {
-              const deck = decks.find((d) => d.id === e.target.value)!;
-              setSelected(deck);
-              onDeck(deck);
+              const deck = decks.find((d) => d.id === e.target.value);
+              if (deck) onDeck(deck);
             }}
           >
             {decks.map((deck) => (
@@ -82,7 +82,7 @@ export function DeckView({
           Compare against
           <select value={compare} onChange={(e) => setCompare(e.target.value)}>
             <option value="">No comparison</option>
-            {decks.map((d) => (
+            {comparisonDecks.map((d) => (
               <option key={d.id} value={d.id}>
                 {d.title}
               </option>
@@ -94,13 +94,13 @@ export function DeckView({
         <div>
           <h3>{selected?.title}</h3>
           <p>
-            {selected?.event ?? "User import"} {selected?.event_date ?? ""} ·
+            {selected.event ?? (selected.id === 'imported' ? 'User import' : 'Reference example')} {selected?.event_date ?? ""} ·
             TCG Advanced
           </p>
           <p>{selected?.notes}</p>
           <p>
             {selected?.sources?.map((id) => (
-              <a key={id} href={`#source-${id}`}>
+              <a key={id} href={sectionHref(`source-${id}`)}>
                 {sources.find((s) => s.id === id)?.title}
               </a>
             ))}
@@ -136,7 +136,7 @@ export function DeckView({
         </p>
         <ul>
           {findings
-            .filter((f) => f.record_id === selected?.id)
+            .filter((f) => f.guide_id == null && f.record_id === selected.id)
             .map((f, i) => (
               <li key={i}>{f.message}</li>
             ))}
@@ -188,7 +188,7 @@ export function DeckView({
           .
         </p>
       )}
-      <details className="usage-report">
+      {showListUsage && <details className="usage-report">
         <summary>Card-usage evidence & sample limits</summary>
         <p>
           Each list remains a separate variant sample. User imports and
@@ -226,10 +226,11 @@ export function DeckView({
           Describes only the selected list, not tournament participation, win
           rate, or a recommendation.{" "}
         </p>
-        {evidenceNotes.map((note) => (
-          <p key={note}>{note}</p>
-        ))}
-      </details>
+      </details>}
+      {evidenceNotes.map((note) => (
+        <p key={note}>{note}</p>
+      ))}
+      </>}
       <div className="import-panel">
         <div>
           <div className="eyebrow">Bring your own list</div>
@@ -253,7 +254,6 @@ export function DeckView({
             onClick={() => {
               try {
                 const deck = parseDeck(input);
-                setSelected(deck);
                 onDeck(deck);
                 setError("");
               } catch (reason) {

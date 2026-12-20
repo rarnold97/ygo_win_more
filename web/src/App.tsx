@@ -1,3 +1,4 @@
+import { Library } from "./duelingbook/Library";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   Card,
@@ -11,57 +12,104 @@ import { CardTile } from "./CardTile";
 import type { ReplayBundle } from "./generated/replay";
 import { ReplayView } from "./replay/ReplayView";
 import { ComboView } from "./ComboView";
+import { Variants } from './Variants';
+import type { StudyBundle } from './generated/study';
 import { DeckView } from "./DeckView";
 import { cardStat, Glossary } from "./Glossary.tsx";
 import { matchCombos } from "./matching";
-const nav = [
-  ["overview", "Field notes"],
-  ["post-banlist", "Post-banlist strategy"],
-  ["engines", "The engines"],
-  ["combos", "Combo lab"],
-  ["interaction", "Through interaction"],
-  ["endboard", "Your endboard"],
-  ["second", "Going second"],
-  ["decklists", "Decklists"],
-  ["sources", "Sources"],
-] as const;
+import { guideHref, guideNav, parseRoute } from './navigation';
+import { guideScope } from './guideScope';
+import { PlaybookLibrary } from './PlaybookLibrary';
+import { MetaGuide, focusMeta, publicLink } from "./MetaGuide";
+import type {MetaIndex} from './generated/metaIndex';
+import {editionPattern,metaHref} from './navigation';
+const builtInSections = ['overview','engines','combos','decklists','sources'];
 export default function App() {
   const traversing = useRef(false);
-  const sidebarNavigation = useRef(false);
-  const previousHash = useRef(window.location.hash);
+  const forwardNavigation = useRef(false);
   const [hash, setHash] = useState(() => window.location.hash);
   const [data, setData] = useState<Dataset | null>(null);
   const [replayBundle, setReplayBundle] = useState<ReplayBundle>({ replays: [] });
+  const [bundle, setBundle] = useState<StudyBundle>({});
   const [findings, setFindings] = useState<Finding[]>([]);
   const [loadError, setLoadError] = useState("");
   const [selectedCard, setSelectedCard] = useState<Card | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const onCard = useCallback((card: Card) => setSelectedCard(card), []);
-  const [selectedGuideId, setSelectedGuideId] = useState("");
-  const [comboId, setComboId] = useState("");
-  const [mode, setMode] = useState<"current" | "historical">("historical");
-  const [search, setSearch] = useState("");
-  const [cardSearch, setCardSearch] = useState("");
-  const [hand, setHand] = useState<number[]>([]);
-  const [deck, setDeck] = useState<Deck | null>(null);
-  const [direction, setDirection] = useState("all");
+  function saveDeparture() {
+    forwardNavigation.current = true;
+    history.replaceState({ ...history.state, guideScrollY: window.scrollY }, "");
+  }
+  const [index, setIndex] = useState<MetaIndex | null | undefined>();
   useEffect(() => {
-    const syncHash = () => { setHash(window.location.hash); sidebarNavigation.current = false; };
-    const onPopState = () => { traversing.current = !sidebarNavigation.current; };
+    const controller = new AbortController();
+    fetch("/generated/meta/index.json", { signal: controller.signal })
+      .then(async (r) => {
+        if (!r.ok) throw Error();
+        const value: MetaIndex = await r.json();
+        if (
+          !Array.isArray(value.editions) ||
+          !value.editions.every(
+            (e) =>
+              e &&
+              typeof e.id === "string" &&
+              editionPattern.test(e.id) &&
+              [
+                e.effective,
+                e.cutoff,
+                e.published_at,
+                e.changes,
+                e.digest,
+              ].every((v) => typeof v === "string") &&
+              e.id === `${e.effective}--${e.cutoff}--r${e.revision}` &&
+              Number.isSafeInteger(e.revision) &&
+              ["release", "correction", "backfill"].includes(e.kind),
+          ) ||
+          (value.stale !== undefined && typeof value.stale !== "boolean") ||
+          (value.current_id != null &&
+            !value.editions.some((e) => e.id === value.current_id)) ||
+          new Set(value.editions.map((e) => e.id)).size !==
+            value.editions.length
+        )
+          throw Error();
+        setIndex(value);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setIndex(null);
+      });
+    return () => controller.abort();
+  }, []);
+  const route = parseRoute(hash);
+  const ownerHash = route.kind === 'guide' ? hash : history.state?.studyOwner;
+  const owner = parseRoute(ownerHash ?? '');
+  const pendingOwner = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    const syncHash = () => {
+      if (forwardNavigation.current && pendingOwner.current) {
+        history.replaceState({ ...history.state, studyOwner: pendingOwner.current }, '');
+      }
+      pendingOwner.current = undefined;
+      setSelectedCard(null);
+      setHash(window.location.hash);
+      forwardNavigation.current = false;
+    };
+    const onPopState = () => { traversing.current = !forwardNavigation.current; };
     window.addEventListener("hashchange", syncHash);
     window.addEventListener("popstate", onPopState);
     return () => { window.removeEventListener("hashchange", syncHash); window.removeEventListener("popstate", onPopState); };
   }, []);
   useEffect(() => {
-    if (!data) return;
+    if (!data || hash.startsWith("#meta/")) return;
+    const target = parseRoute(hash);
     if (hash === "#glossary") {
       document.getElementById("glossary-title")?.scrollIntoView({ behavior: "instant", block: "start" });
-    } else if (traversing.current && previousHash.current === "#glossary" && typeof history.state?.guideScrollY === "number") {
+    } else if (traversing.current && typeof history.state?.guideScrollY === "number") {
       window.scrollTo({ top: history.state.guideScrollY, behavior: "instant" });
-    } else if ((previousHash.current === hash || previousHash.current === "#glossary") && hash && hash !== "#main-content") {
-      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant", block: "start" });
+    } else if (target.kind === "guide") {
+      document.getElementById(target.section)?.scrollIntoView({ behavior: "instant", block: "start" });
+    } else if (target.kind === "library" || target.kind === "missing") {
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
-    previousHash.current = hash;
     traversing.current = false;
   }, [hash, data]);
   useEffect(() => {
@@ -78,8 +126,13 @@ export default function App() {
         if (!r.ok) throw Error("Findings report missing; rebuild the guide.");
         return r.json();
       }),
+      fetch('/generated/study.json').then(r => {
+        if (!r.ok) throw Error('Study data missing; rebuild the guide.');
+        return r.json();
+      }),
     ])
-      .then(([content, report]) => {
+      .then(([content, report, projection]) => {
+        setBundle(projection);
         setData(content);
         setFindings(report);
       })
@@ -91,27 +144,211 @@ export default function App() {
     dialog?.showModal();
     return () => dialog?.close();
   }, [selectedCard]);
+  const latest = index?.editions?.find((e) => e.id === index.current_id);
+  const metaEntry = (
+    <section aria-label="Meta counter guide">
+      <a href={metaHref("current")}>Meta</a>
+      <p>
+        TCG Advanced ·{" "}
+        {latest
+          ? (index?.stale ? "Outdated · " : "") + "Evidence cutoff " + latest.cutoff
+          : index === undefined
+            ? "Loading editions…"
+            : "Current edition unavailable"}
+      </p>
+    </section>
+  );
+  if (
+    route.kind === "meta" ||
+    (route.kind === "missing" && hash.startsWith("#meta/"))
+  )
+    return (
+      <main className="meta-guide">
+        <a href="#library">Back to library</a>
+        {route.kind !== "meta" ? (
+          <p key={hash} ref={focusMeta} tabIndex={-1} role="alert">
+            Invalid meta link.
+          </p>
+        ) : index ? (
+          <MetaGuide
+            key={hash}
+            index={index}
+            editionId={route.editionId}
+            matchupId={route.matchupId}
+          />
+        ) : (
+          <p
+            key={hash}
+            ref={index === null ? focusMeta : undefined}
+            tabIndex={-1}
+            role={index === null ? "alert" : "status"}
+          >
+            {index === null ? "Meta index unavailable." : "Loading editions…"}
+          </p>
+        )}
+      </main>
+    );
   if (loadError)
     return (
       <main className="load-error">
-        <h1>Guide unavailable</h1>
+        <h1>Guide unavailable</h1>{metaEntry}
         <p role="alert">{loadError}</p>
       </main>
     );
   if (!data)
     return (
       <main className="load-error">
-        <p>Opening your field guide…</p>
+        <p>Opening your field guide…</p>{metaEntry}
       </main>
     );
   const cards = data.cards ?? [],
-    sources = data.sources ?? [],
-    guide: Guide | undefined =
-      data.guides?.find((g) => g.id === selectedGuideId) ?? data.guides?.[0];
-  if (!guide) return <main>No guides generated.</main>;
+    guides = data.guides ?? [];
+  const guide = owner.kind === 'guide' ? guides.find(g => g.id === owner.id) : undefined;
+  const variant = owner.kind === 'guide' ? owner.variantId : undefined;
+  const study = guide && variant ? { ...guide, combos: guide.combos?.filter(c => !c.variant_ids?.length || c.variant_ids.includes(variant)) } : guide;
+  const scope = study && guideScope(data, study, findings, variant);
+  const advice = bundle.advice?.filter(a => guide?.advice_ids?.includes(a.id) &&
+    (!variant || ((!a.player_variant_id || a.player_variant_id === variant) &&
+      (a.opponent_id !== guide.id || !a.opponent_variant_id || a.opponent_variant_id === variant))));
+  const citations = new Set([
+    ...(advice ?? []).flatMap(a => [...a.citations, ...(a.review?.citations ?? [])]),
+    ...(scope?.decks ?? []).flatMap(d => bundle.classifications?.[d.id!]?.override?.citations ?? []),
+  ]);
+  const sources = [...(scope?.sources ?? []), ...(data.sources ?? []).filter(s => citations.has(s.id) && !scope?.sources.includes(s))];
+  const sections = new Set([...builtInSections, ...(guide?.sections ?? []).map(s => s.id), ...sources.map(s => 'source-'+s.id)]);
+  if (guide?.variants?.length) sections.add('variants');
+  const validGuide = route.kind === 'guide' && guide && sections.has(route.section) &&
+    (!route.variantId || guide.variants?.some(v => v.id === route.variantId));
+  const globalTool = route.kind === 'glossary' || route.kind === 'duelingbook';
+  const replayUrl = new URL(window.location.href);
+  replayUrl.hash = "duelingbook";
+  replayUrl.searchParams.delete("demo");
+  const replayHome = replayUrl.href;
+  replayUrl.searchParams.set("demo", "toon");
+  const replayDemo = replayUrl.href;
+  return (
+    <div className="app-shell" onClickCapture={event => {
+      const link = (event.target as Element).closest('a');
+      if (!link || !link.hash || link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search || link.classList.contains('skip-link') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (link.hash !== location.hash) {
+        if (link.hash === '#glossary' || link.hash === '#duelingbook') pendingOwner.current = validGuide || globalTool ? ownerHash : undefined;
+        saveDeparture();
+      } else if (route.kind === 'guide') {
+        event.preventDefault();
+        document.getElementById(route.section)?.scrollIntoView({ behavior: 'instant' });
+      }
+    }}>
+      <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); document.getElementById("main-content")?.focus(); }}>
+        Skip to content
+      </a>
+      <aside className="sidebar">
+        <a className="brand" href="#library" aria-label="Playbook library">
+          <span className="brand-mark">↗</span>
+          <span>
+            THE
+            <br />
+            FIELD GUIDE
+          </span>
+        </a>
+        <div className="sidebar-label">COMPETITIVE STUDY / 001</div>
+        <nav aria-label="Guide sections">
+          {guide && (validGuide || globalTool) && guideNav.filter(([id]) => sections.has(id)).map(([id, label], i) => (
+            <a href={guideHref(guide.id,id,variant)} key={id}>
+              <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              {label}
+            </a>
+          ))}
+          {!!guide?.variants?.length && (validGuide || globalTool) && <a href={guideHref(guide.id,'variants',variant)}>Variants</a>}
+          <a href={replayHome}><span aria-hidden="true">↗</span>Toon replays</a>
+          <a href="#glossary"><span aria-hidden="true">↗</span>Card Glossary</a>
+        </nav>
+        <div className="sidebar-bottom">
+          <span className="status-dot" /> TCG ADVANCED ONLY
+          <br />
+          <small>
+            Playbook library
+            <br />
+            Source-linked. Practice-focused.
+          </small>
+        </div>
+      </aside>
+      <main id="main-content" tabIndex={-1}>
+        {route.kind === 'library' && <PlaybookLibrary metaEntry={metaEntry} guides={guides} cards={cards}/>}
+        {!globalTool && !validGuide && route.kind !== 'library' && <section><h1>Playbook page not found</h1><a href="#library">Back to library</a></section>}
+        {study && scope && (validGuide || globalTool) && <div hidden={globalTool}><GuidePage key={JSON.stringify([study.id,variant])} guide={study} {...scope} sources={sources} bundle={{...bundle, advice}} {...{data, cards, onCard, replayBundle, variant, saveDeparture}}/></div>}
+        {hash === "#duelingbook" && <Library cards={cards} onCard={onCard} homeHref={replayHome} demoHref={replayDemo} />}
+        {hash === "#glossary" && <Glossary cards={cards} decks={data.decks ?? []} onCard={onCard} />}
+      </main>
+      {selectedCard && (
+        <dialog
+          ref={dialogRef}
+          onCancel={(event) => { event.preventDefault(); dialogRef.current?.close(); setSelectedCard(null); }}
+          className="card-dialog"
+          id="card-details"
+          aria-label={selectedCard.name}
+        >
+          <div
+            className="dialog-backdrop"
+            onClick={() => { dialogRef.current?.close(); setSelectedCard(null); }}
+          />
+          <div className="dialog-shell">
+            <button
+              className="dialog-close"
+              aria-label="Close card details"
+              onClick={() => { dialogRef.current?.close(); setSelectedCard(null); }}
+            >
+              ×
+            </button>
+            <div className="dialog-content">
+            <div className="dialog-art">
+              {selectedCard.art && <img src={selectedCard.art} alt={selectedCard.name} onError={(event) => {
+                event.currentTarget.hidden = true;
+                event.currentTarget.nextElementSibling?.removeAttribute("hidden");
+              }} />}
+              <span className="card-placeholder" hidden={!!selectedCard.art}>{selectedCard.name}</span>
+            </div>
+            <div>
+              <div className="eyebrow">LOCAL OMEGA TEXT · NOT A RULING</div>
+              <h2>{selectedCard.name}</h2>
+              <p className="muted">
+                {selectedCard.id} · {selectedCard.card_type} ·{" "}
+                {selectedCard.attribute}{" "}
+                {cardStat(selectedCard, true) && `· ${cardStat(selectedCard, true)}`}
+              </p>
+              <p className="card-effect">
+                {selectedCard.text ||
+                  "Card text unavailable. Unknown passcode preserved; no card identity guessed."}
+              </p>
+              <p className="note">
+                Check current official TCG text, card availability and the
+                Forbidden & Limited list before tournament use.
+              </p>
+            </div>
+            </div>
+          </div>
+        </dialog>
+      )}
+    </div>
+  );
+}
+
+function GuidePage({guide, bundle, data, cards, decks, tournamentCount, sources, findings, onCard, replayBundle, variant, saveDeparture}: {
+  bundle: StudyBundle; decks: Deck[]; tournamentCount: number; guide: Guide; data: Dataset; cards: Card[]; sources: Source[]; findings: Finding[];
+  onCard: (card: Card) => void; replayBundle: ReplayBundle; variant?: string; saveDeparture: () => void;
+}) {
+  const href = (section: string) => guideHref(guide.id, section, variant);
+  const [comboId, setComboId] = useState("");
+  const [mode, setMode] = useState<"current" | "historical">("historical");
+  const [search, setSearch] = useState("");
+  const [cardSearch, setCardSearch] = useState("");
+  const [hand, setHand] = useState<number[]>([]);
+  const [selection, setSelection] = useState<Deck>();
+  const deck = selection ?? decks[0] ?? null;
+  const [direction, setDirection] = useState("all");
   const postBanlist = Boolean(guide.sections?.some((s) => s.id === "post-banlist"));
-  const activeMode = postBanlist ? "current" : mode;
-  const matches = matchCombos(hand, deck, guide, activeMode, cards);
+  const currentOnly = postBanlist || !!guide.variants?.length;
+  const activeMode = currentOnly ? "current" : mode;
+  const matches = matchCombos(hand, deck, guide, activeMode, cards, variant);
   const available = (guide.combos ?? []).filter(
     (c) => activeMode === "historical" || matches.some((m) => m.comboId === c.id),
   );
@@ -128,45 +365,7 @@ export default function App() {
   const portrait = cards.find((c) => c.id === guide.hero_cards?.[0]);
   const background = cards.find((c) => c.id === guide.hero_cards?.[1]);
   const section = (id: string) => guide.sections?.find((s) => s.id === id);
-  return (
-    <div className="app-shell">
-      <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); document.getElementById("main-content")?.focus(); }}>
-        Skip to content
-      </a>
-      <aside className="sidebar">
-        <a className="brand" href="#overview">
-          <span className="brand-mark">↗</span>
-          <span>
-            THE
-            <br />
-            FIELD GUIDE
-          </span>
-        </a>
-        <div className="sidebar-label">COMPETITIVE STUDY / 001</div>
-        <nav aria-label="Guide sections" onClickCapture={(event) => {
-          const link = (event.target as Element).closest("a");
-          if (link && link.hash !== window.location.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) sidebarNavigation.current = true;
-        }}>
-          {nav.filter(([id]) => id !== "post-banlist" || postBanlist).map(([id, label], i) => (
-            <a href={`#${id}`} key={id}>
-              <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              {label}
-            </a>
-          ))}
-          <a href="#glossary" onClick={() => { if (hash !== "#glossary") history.replaceState({ ...history.state, guideScrollY: window.scrollY }, ""); }}><span aria-hidden="true">↗</span>Card Glossary</a>
-        </nav>
-        <div className="sidebar-bottom">
-          <span className="status-dot" /> TCG ADVANCED ONLY
-          <br />
-          <small>
-            Snapshot · 28 OCT 2026
-            <br />
-            Source-linked. Practice-focused.
-          </small>
-        </div>
-      </aside>
-      <main id="main-content" tabIndex={-1}>
-        <div hidden={hash === "#glossary"}>
+  return <>
         <div className="topline">
           <span>DECK ARCHIVE / {guide.title}</span>
           {(data.guides?.length ?? 0) > 1 && (
@@ -174,10 +373,8 @@ export default function App() {
               aria-label="Select guide"
               value={guide.id}
               onChange={(e) => {
-                setSelectedGuideId(e.target.value);
-                setComboId("");
-                setHand([]);
-                setDeck(null);
+                saveDeparture();
+                window.location.hash = guideHref(e.target.value,'overview');
               }}
             >
               {data.guides?.map((g) => (
@@ -188,16 +385,20 @@ export default function App() {
             </select>
           )}
           <a href="/generated/combos.xlsx" download>
-            ↓ Combo workbook
+            ↓ Combo workbook · All guides
           </a>
         </div>
         <section id="overview" className="hero">
           <div className="hero-copy">
             <div className="eyebrow">
               <span className="pill">FIELD GUIDE 001</span> TCG ADVANCED ·
-              {postBanlist ? "POST-BANLIST STRATEGY" : "HISTORICAL STUDY"}
+              {currentOnly ? "POST-BANLIST STRATEGY" : "HISTORICAL STUDY"}
             </div>
             <h1>{guide.title}</h1>
+            <p className="muted">
+              {guide.as_of && <>Snapshot · <time dateTime={guide.as_of}>{guide.as_of}</time></>}
+              {guide.banlist && <> · Banlist <time dateTime={guide.banlist}>{guide.banlist}</time></>}
+            </p>
             <p className="hero-subtitle">
               Start with a plan.
               <br />
@@ -205,10 +406,10 @@ export default function App() {
             </p>
             <p className="hero-description">{guide.intro}</p>
             <div className="hero-actions">
-              <a className="primary" href="#combos">
+              <a className="primary" href={href("combos")}>
                 Enter the combo lab <span>↗</span>
               </a>
-              <a className="quiet-link" href="#decklists">
+              <a className="quiet-link" href={href("decklists")}>
                 Explore the decklists →
               </a>
             </div>
@@ -232,15 +433,7 @@ export default function App() {
               </div>
               <div>
                 <strong>
-                  {String(
-                    (data.decks ?? []).filter((d) =>
-                      d.sources?.some(
-                        (id) =>
-                          sources.find((s) => s.id === id)?.kind ===
-                          "tournament",
-                      ),
-                    ).length,
-                  ).padStart(2, "0")}
+                  {String(tournamentCount).padStart(2, "0")}
                 </strong>
                 <span>tournament lists</span>
               </div>
@@ -272,7 +465,7 @@ export default function App() {
                 guide.warnings?.[0] ??
                 "Source-linked teaching is not gameplay or legality certification."}
             </p>
-            <a href="#source-banlist">Read the official restriction source →</a>
+            {sources.some(s=>s.id==='banlist') && <a href={href('source-banlist')}>Read the official restriction source →</a>}
           </div>
         </div>
         <section className="section-block">
@@ -289,6 +482,7 @@ export default function App() {
             ))}
           </div>
         </section>
+        {!!guide.variants?.length && <Variants guide={guide} study={bundle} variantId={variant} cards={cards} decks={decks} sources={sources} />}
         <section id="engines" className="section-block">
           <div className="section-heading">
             <div>
@@ -324,7 +518,7 @@ export default function App() {
               <h2>Find the line. Understand the fork.</h2>
             </div>
             <a href="/generated/combos.xlsx" download>
-              ↓ XLSX
+              ↓ XLSX · All guides
             </a>
           </div>
           <p>
@@ -332,7 +526,7 @@ export default function App() {
             bridge endpoints are labeled. Source-checked does not mean
             judge-certified.
           </p>
-          {!postBanlist && <div className="segmented scope-switch">
+          {!currentOnly && <div className="segmented scope-switch">
             <button
               aria-pressed={mode === "historical"}
               onClick={() => setMode("historical")}
@@ -351,7 +545,7 @@ export default function App() {
               Opening-hand helper <span>{hand.length} selected</span>
             </summary>
             <p>
-              Select copies to test authored requirements.{" "}
+              {guide.variants?.length && !variant ? "Browsing all routes. " : ""}Select copies to test authored requirements.{" "}
               {deck
                 ? `Checking against ${deck.title}.`
                 : "No deck selected: matches are provisional until Deck/Extra prerequisites are checked."}
@@ -420,10 +614,14 @@ export default function App() {
               </div>
             )}
           </details>
-          {postBanlist && available.length === 0 ? (
+          {guide.variants?.length && !available.length ? (
+            <div className="empty-state"><h3>No reviewed route for this variant.</h3>
+              <a href={href('sources')}>Review the list sources and limits →</a>
+            </div>
+          ) : postBanlist && available.length === 0 ? (
             <div className="empty-state">
               <h3>No verified post-banlist combo routes yet.</h3>
-              <p>See the <a href="#post-banlist">dated strategy notes</a> for the updated lines and their limitations.</p>
+              <p>See the <a href={href("post-banlist")}>dated strategy notes</a> for the updated lines and their limitations.</p>
             </div>
           ) : mode === "current" && filtered.length === 0 ? (
             <div className="empty-state">
@@ -481,6 +679,18 @@ export default function App() {
                 <div>
                   {combo && (
                     <>
+                      {!hand.length && selectedMatch && selectedMatch.deckWarnings.length > 0 && (
+                        <p className="route-warning">
+                          {selectedMatch.deckWarnings.join('; ')}
+                        </p>
+                      )}
+                      {Object.entries(combo.deck_requirements ?? {}).map(([zone, ids]) => ids.length > 0 && (
+                        <p className="note" key={zone}>
+                          Required {zone}: {[...new Set(ids)].map(id =>
+                            (cards.find(c => c.id === id)?.name ?? id) + ' ×' + ids.filter(x => x === id).length
+                          ).join(', ')}
+                        </p>
+                      ))}
                       {hand.length > 0 &&
                         selectedMatch &&
                         !selectedMatch.eligible && (
@@ -489,13 +699,16 @@ export default function App() {
                             {selectedMatch.unmetRequirements.join("; ")}
                           </p>
                         )}
+                      {findings.filter(f => f.guide_id === guide.id && f.record_id === combo.id).map((finding, i) => (
+                        <p className="route-warning" key={i}>{finding.message}</p>
+                      ))}
                       {(replayBundle.replays ?? [])
                         .filter((r) => r.guide_id === guide.id && r.combo_id === combo.id)
                         .map((replay) => (
-                          <ReplayView key={replay.id} replay={replay} cards={cards} bundle={replayBundle} />
+                          <ReplayView key={`${guide.id}:${combo.id}:${replay.id}`} replay={replay} cards={cards} bundle={replayBundle} />
                         ))}
-                      <ComboView
-                        key={`${guide.version}:${combo.id}`}
+                      <ComboView guideId={guide.id} sectionHref={href}
+                        key={`${guide.id}:${guide.version}:${combo.id}`}
                         combo={combo}
                         cards={cards}
                         sources={sources}
@@ -511,7 +724,7 @@ export default function App() {
             </>
           )}
         </section>
-        {["post-banlist", "interaction", "endboard", "second", "post-banlist-chess", "post-banlist-mirror", "follow-up", "variants"].map(
+        {(guide.sections ?? []).map(s => s.id).filter(id => !builtInSections.includes(id)).map(
           (id, i) => {
             const s = section(id);
             return s ? (
@@ -528,7 +741,7 @@ export default function App() {
                   <p>{s.body}</p>
                   <div className="citation-line">
                     {s.citations?.map((id) => (
-                      <a key={id} href={`#source-${id}`}>
+                      <a key={id} href={href(`source-${id}`)}>
                         Source:{" "}
                         {sources.find((source) => source.id === id)?.title} ↗
                       </a>
@@ -550,20 +763,23 @@ export default function App() {
         )}
         <section id="decklists" className="section-block">
           <div className="section-kicker">09 / INDEPENDENT EVIDENCE</div>
-          <h2>Compare lists. Don’t confuse variants.</h2>
+          <h2>{guide.variants?.length ? 'Compare reference lists' : 'Compare lists. Don’t confuse variants.'}</h2>
           <p>
             Published tournament evidence supplements the guide; it does not
             silently rewrite source teaching. TCG Advanced only, with known
             legality conflicts exposed.
           </p>
-          <DeckView
-            decks={data.decks ?? []}
+          <DeckView key={variant ?? ""} sectionHref={href}
+            selected={deck}
+            decks={decks}
+            comparisonDecks={variant ? guideScope(data, guide, findings).decks : decks}
+            showListUsage={!guide.variants?.length}
             cards={cards}
             sources={sources}
             findings={findings}
             evidenceNotes={guide.evidence_notes ?? []}
             onCard={onCard}
-            onDeck={setDeck}
+            onDeck={next => { setSelection(next); setHand([]); }}
           />
         </section>
         <section id="sources" className="section-block">
@@ -576,13 +792,13 @@ export default function App() {
           </p>
           <div className="downloads">
             <a href="/generated/combos.xlsx" download>
-              Combo workbook (.xlsx) ↓
+              Combo workbook (.xlsx) · All guides ↓
             </a>
             <a href="/generated/csv/Steps.csv" download>
-              Steps (.csv) ↓
+              Steps (.csv) · All guides ↓
             </a>
             <a href="/generated/content.json" download>
-              Canonical guide (.json) ↓
+              Public guide (.json) ↓
             </a>
           </div>
           <div className="source-list">
@@ -593,12 +809,12 @@ export default function App() {
                   {s.title}
                 </summary>
                 <p>
-                  {s.url ? (
+                  {publicLink(s.url) ? (
                     <a href={s.url} target="_blank" rel="noreferrer">
                       {s.url} ↗
                     </a>
                   ) : (
-                    <code>{s.path}</code>
+                    <span>Source ID: {s.id}</span>
                   )}
                 </p>
                 {s.start_line && (
@@ -626,57 +842,5 @@ export default function App() {
             certification.
           </small>
         </footer>
-        </div>
-        {hash === "#glossary" && <Glossary cards={cards} decks={data.decks ?? []} onCard={onCard} />}
-      </main>
-      {selectedCard && (
-        <dialog
-          ref={dialogRef}
-          onCancel={(event) => { event.preventDefault(); dialogRef.current?.close(); setSelectedCard(null); }}
-          className="card-dialog"
-          aria-label={selectedCard.name}
-        >
-          <div
-            className="dialog-backdrop"
-            onClick={() => { dialogRef.current?.close(); setSelectedCard(null); }}
-          />
-          <div className="dialog-shell">
-            <button
-              className="dialog-close"
-              aria-label="Close card details"
-              onClick={() => { dialogRef.current?.close(); setSelectedCard(null); }}
-            >
-              ×
-            </button>
-            <div className="dialog-content">
-            <div className="dialog-art">
-              {selectedCard.art && <img src={selectedCard.art} alt={selectedCard.name} onError={(event) => {
-                event.currentTarget.hidden = true;
-                event.currentTarget.nextElementSibling?.removeAttribute("hidden");
-              }} />}
-              <span className="card-placeholder" hidden={!!selectedCard.art}>{selectedCard.name}</span>
-            </div>
-            <div>
-              <div className="eyebrow">LOCAL OMEGA TEXT · NOT A RULING</div>
-              <h2>{selectedCard.name}</h2>
-              <p className="muted">
-                {selectedCard.id} · {selectedCard.card_type} ·{" "}
-                {selectedCard.attribute}{" "}
-                {cardStat(selectedCard, true) && `· ${cardStat(selectedCard, true)}`}
-              </p>
-              <p className="card-effect">
-                {selectedCard.text ||
-                  "Card text unavailable. Unknown passcode preserved; no card identity guessed."}
-              </p>
-              <p className="note">
-                Check current official TCG text, card availability and the
-                Forbidden & Limited list before tournament use.
-              </p>
-            </div>
-            </div>
-          </div>
-        </dialog>
-      )}
-    </div>
-  );
+  </>;
 }

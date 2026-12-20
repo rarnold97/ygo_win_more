@@ -1,0 +1,88 @@
+{
+  "plays": [
+    { "play": "Start turn", "username": "Toon", "seconds": 0 },
+    {
+      "play": "Activate ST",
+      "username": "Toon",
+      "card": { "name": "Toon Bookmark" },
+      "seconds": 3
+    },
+    {
+      "play": "Declare",
+      "username": "Opponent",
+      "card": { "name": "Ash Blossom & Joyous Spring" },
+      "seconds": 5
+    },
+    {
+      "play": "Activate ST",
+      "username": "Toon",
+      "card": { "name": "Called by the Grave" },
+      "seconds": 7
+    },
+    {
+      "play": "Banish",
+      "username": "Toon",
+      "card": { "name": "Ash Blossom & Joyous Spring" },
+      "seconds": 9
+    },
+    {
+      "play": "Add to hand",
+      "username": "Toon",
+      "card": { "name": "Toon Kingdom" },
+      "seconds": 11
+    },
+    {
+      "play": "Activate ST",
+      "username": "Toon",
+      "card": { "name": "Toon Kingdom" },
+      "seconds": 14
+    },
+    { "play": "Banish 3 face-down", "username": "Toon", "seconds": 16 },
+    {
+      "play": "Normal Summon",
+      "username": "Toon",
+      "card": { "name": "Toon Gemini Elf" },
+      "seconds": 19
+    },
+    { "play": "Back to RPS" },
+    { "play": "Start turn", "username": "Toon", "seconds": 0 },
+    {
+      "play": "Activate ST",
+      "username": "Toon",
+      "card": { "name": "Toon Bookmark" },
+      "seconds": 2
+    },
+    {
+      "play": "Declare",
+      "username": "Opponent",
+      "card": { "name": "Ash Blossom & Joyous Spring" },
+      "seconds": 4
+    },
+    {
+      "play": "Activate ST",
+      "username": "Toon",
+      "card": { "name": "Toon Table of Contents" },
+      "seconds": 7
+    },
+    {
+      "play": "Add to hand",
+      "username": "Toon",
+      "card": { "name": "Toon Kingdom" },
+      "seconds": 9
+    },
+    {
+      "play": "Activate ST",
+      "username": "Toon",
+      "card": { "name": "Toon Kingdom" },
+      "seconds": 12
+    },
+    { "play": "Banish 3 face-down", "username": "Toon", "seconds": 14 },
+    {
+      "play": "Set",
+      "username": "Toon",
+      "card": { "name": "Toon Terror" },
+      "seconds": 16
+    },
+    { "play": "End turn", "username": "Toon", "seconds": 18 }
+  ]
+}

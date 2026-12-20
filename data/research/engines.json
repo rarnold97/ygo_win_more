@@ -1,0 +1,268 @@
+{
+  "version": "2026-12-19.1",
+  "cores": {
+    "toon": {
+      "citation": "Trif Gaming Toon Master Class, lesson 17",
+      "anchor_zone": "main",
+      "anchors": [
+        45536531
+      ],
+      "corroboration": [
+        {
+          "zone": "main",
+          "cards": [
+            7293697
+          ],
+          "minimum": 1
+        }
+      ],
+      "exclude": []
+    }
+  },
+  "packages": {
+    "tri-brigade": {
+      "citation": "Trif Gaming Toon Master Class, lesson 17",
+      "anchor_zone": "main",
+      "anchors": [
+        56196385
+      ],
+      "corroboration": [
+        {
+          "zone": "main",
+          "cards": [
+            14816857,
+            87209160
+          ],
+          "minimum": 2
+        },
+        {
+          "zone": "extra",
+          "cards": [
+            26847978
+          ],
+          "minimum": 1
+        }
+      ],
+      "exclude": []
+    },
+    "ryzeal": {
+      "citation": "Trif Gaming Toon Master Class, lesson 46",
+      "anchor_zone": "main",
+      "anchors": [
+        8633261
+      ],
+      "corroboration": [
+        {
+          "zone": "main",
+          "cards": [
+            34022970
+          ],
+          "minimum": 1
+        },
+        {
+          "zone": "extra",
+          "cards": [
+            7511613
+          ],
+          "minimum": 1
+        }
+      ],
+      "exclude": []
+    },
+    "yummy": {
+      "citation": "Trif Gaming Toon Master Class, lesson 50",
+      "anchor_zone": "main",
+      "anchors": [
+        10966439
+      ],
+      "corroboration": [
+        {
+          "zone": "main",
+          "cards": [
+            31425736,
+            68810435
+          ],
+          "minimum": 1
+        },
+        {
+          "zone": "extra",
+          "cards": [
+            30581601,
+            67098897
+          ],
+          "minimum": 1,
+          "memberships": [
+            458
+          ]
+        }
+      ],
+      "exclude": []
+    },
+    "ftk": {
+      "citation": "Trif Gaming Toon Master Class, lesson 48",
+      "anchor_zone": "main",
+      "anchors": [
+        79875176,
+        29436665,
+        21296502
+      ],
+      "corroboration": [
+        {
+          "zone": "main",
+          "cards": [
+            53183600,
+            53183620
+          ],
+          "minimum": 1
+        },
+        {
+          "zone": "main",
+          "cards": [
+            90960358,
+            90960378
+          ],
+          "minimum": 1
+        },
+        {
+          "zone": "extra",
+          "cards": [
+            71808988
+          ],
+          "minimum": 1
+        }
+      ],
+      "exclude": []
+    },
+    "combo-blue-eyes": {
+      "citation": "Trif Gaming Toon Master Class, lesson 47",
+      "anchor_zone": "main",
+      "anchors": [
+        21296502
+      ],
+      "corroboration": [
+        {
+          "zone": "main",
+          "cards": [
+            53183600,
+            53183620
+          ],
+          "minimum": 1
+        },
+        {
+          "zone": "extra",
+          "cards": [
+            71808988
+          ],
+          "minimum": 1
+        }
+      ],
+      "exclude": [
+        79875176,
+        29436665
+      ]
+    },
+    "ars-magna": {
+      "citation": "Trif Gaming Toon Master Class, lesson 49",
+      "anchor_zone": "main",
+      "anchors": [
+        36270527
+      ],
+      "corroboration": [
+        {
+          "zone": "main",
+          "cards": [
+            62368221,
+            99753860,
+            37279096
+          ],
+          "minimum": 3
+        }
+      ],
+      "exclude": []
+    }
+  },
+  "variants": {
+    "toon": {
+      "tri-brigade": "tri-brigade",
+      "ryzeal": "ryzeal",
+      "ftk": "ftk",
+      "combo-blue-eyes": "combo-blue-eyes",
+      "ars-magna": "ars-magna",
+      "tri-brigade+yummy": "yummy-tri-brigade"
+    }
+  },
+  "overrides": [
+    {
+      "parent_id": "toon",
+      "variant_id": "pure",
+      "main": [
+        7293697,
+        7293697,
+        7293697,
+        32236916,
+        32236916,
+        32236916,
+        73628505,
+        89997728,
+        91500017,
+        84211599,
+        45536531,
+        45536531,
+        45536531,
+        72921536,
+        72921536,
+        72921536,
+        33907039,
+        33907039,
+        34314989,
+        8915275,
+        14558127,
+        14558127,
+        14558127,
+        97268402,
+        97268402,
+        97268402,
+        59438930,
+        59438930,
+        59438930,
+        34298391,
+        40366667,
+        40366667,
+        40366667,
+        10045474,
+        10045474,
+        10045474,
+        14883228,
+        14883228,
+        14883228,
+        53094821
+      ],
+      "extra": [
+        65741786,
+        29301450,
+        94259633,
+        8264361,
+        98462037,
+        22850702,
+        15982593,
+        93483212,
+        90091224,
+        91279700,
+        77675029,
+        76504386,
+        46772449,
+        90448279,
+        93039339
+      ],
+      "review": {
+        "reviewer": "Zed coding agent",
+        "checked": "2026-12-19",
+        "citations": [
+          "Trif Gaming Toon Master Class, lesson 51, The List",
+          "Omega TCG card catalogue"
+        ],
+        "reason": "Exact Main and Extra multisets from the creator’s Pure list; absence of a detected package alone is insufficient."
+      }
+    }
+  ]
+}

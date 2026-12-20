@@ -25,6 +25,7 @@ export type Kind = "creator" | "tournament" | "card-text" | "official" | "refere
 export type Url = string | null;
 export type Path = string | null;
 export type Retrieved = string;
+export type CreatorId = string | null;
 export type SourceDate = string | null;
 export type Sha256 = string | null;
 export type StartLine = number | null;
@@ -37,25 +38,37 @@ export type Main = number[];
 export type Extra = number[];
 export type Side = number[];
 export type Sources2 = string[];
+export type VariantId = string | null;
 export type Variant = string;
 export type Format = "TCG Advanced" | "unverified";
 export type Event = string | null;
 export type Player = string | null;
+export type Region = string;
 export type EventDate = string | null;
 export type Banlist = string | null;
 export type Notes1 = string;
 export type Severity = "warning" | "error";
 export type Code = string;
+export type GuideId = string | null;
 export type RecordId = string;
 export type Message = string;
 export type Findings = Finding[];
 export type Decks = Deck[];
 export type Id3 = string;
+export type Region1 = string;
+export type AdviceIds = string[];
+export type DeckIds = string[] | null;
+export type Aliases1 = string[];
+export type Id4 = string;
 export type Title2 = string;
+export type Aliases2 = string[];
+export type Summary = string;
+export type Variants = Variant1[];
+export type Title3 = string;
 export type Subtitle = string;
 export type Intro = string;
 export type HeroCards = number[];
-export type Title3 = string;
+export type Title4 = string;
 export type Description = string;
 export type Cards1 = number[];
 export type EngineGroups = EngineGroup[];
@@ -66,15 +79,16 @@ export type Format1 = "TCG Advanced";
 export type AsOf = string;
 export type Banlist1 = string;
 export type Warnings = string[];
-export type Id4 = string;
-export type Title4 = string;
+export type Id5 = string;
+export type Title5 = string;
 export type Body = string;
 export type Cards2 = number[];
 export type Citations = string[];
 export type Sections = Section[];
-export type Id5 = string;
-export type Title5 = string;
-export type Variant1 = string;
+export type Id6 = string;
+export type VariantIds = string[];
+export type Title6 = string;
+export type Variant2 = string;
 export type Direction = "first" | "second" | "turn-zero" | "either";
 export type Starters = number[];
 export type Cards3 = number[];
@@ -86,11 +100,13 @@ export type Requirements = Requirement[];
 export type DeckTargets = number[];
 export type Assumptions = string[];
 export type Entry = string;
-export type Id6 = string;
+export type Id7 = string;
 export type Action = string;
 export type Cards4 = number[];
 export type Phase = string;
 export type Explanation = string;
+export type CostCards = number[];
+export type TargetCards = number[];
 export type Costs = string[];
 export type EffectsUsed = string[];
 export type LocksAdded = string[];
@@ -104,14 +120,14 @@ export type State = {
 } | null;
 export type Citations1 = string[];
 export type Steps = Step[];
-export type Id7 = string;
+export type Id8 = string;
 export type Source1 = string;
 export type Target = string;
 export type Condition = string;
 export type Category = "choice" | "interruption" | "additional-card" | "prerequisite" | "continue";
 export type Requirements1 = Requirement[];
 export type Branches = Branch[];
-export type Id8 = string;
+export type Id9 = string;
 export type Step1 = string;
 export type Board = number[];
 export type Resources = string[];
@@ -155,6 +171,7 @@ export interface Source {
   url?: Url;
   path?: Path;
   retrieved?: Retrieved;
+  creator_id?: CreatorId;
   source_date?: SourceDate;
   sha256?: Sha256;
   start_line?: StartLine;
@@ -168,10 +185,12 @@ export interface Deck {
   extra?: Extra;
   side?: Side;
   sources?: Sources2;
+  variant_id?: VariantId;
   variant?: Variant;
   format?: Format;
   event?: Event;
   player?: Player;
+  region?: Region;
   event_date?: EventDate;
   banlist?: Banlist;
   notes?: Notes1;
@@ -180,12 +199,19 @@ export interface Deck {
 export interface Finding {
   severity?: Severity;
   code: Code;
+  guide_id?: GuideId;
   record_id: RecordId;
   message: Message;
 }
 export interface Guide {
   id: Id3;
-  title: Title2;
+  region?: Region1;
+  advice_ids?: AdviceIds;
+  deck_ids?: DeckIds;
+  deck_variant_ids?: DeckVariantIds;
+  aliases?: Aliases1;
+  variants?: Variants;
+  title: Title3;
   subtitle?: Subtitle;
   intro?: Intro;
   hero_cards?: HeroCards;
@@ -200,22 +226,39 @@ export interface Guide {
   sections?: Sections;
   combos?: Combos;
 }
+/**
+ * Variant IDs by member deck, overriding the deck-level variant_id in this guide.
+ */
+export interface DeckVariantIds {
+  /**
+   * This interface was referenced by `DeckVariantIds`'s JSON-Schema definition
+   * via the `patternProperty` "^[A-Za-z0-9][A-Za-z0-9_-]*$".
+   */
+  [k: string]: string[];
+}
+export interface Variant1 {
+  id: Id4;
+  title: Title2;
+  aliases?: Aliases2;
+  summary?: Summary;
+}
 export interface EngineGroup {
-  title: Title3;
+  title: Title4;
   description: Description;
   cards?: Cards1;
 }
 export interface Section {
-  id: Id4;
-  title: Title4;
+  id: Id5;
+  title: Title5;
   body: Body;
   cards?: Cards2;
   citations?: Citations;
 }
 export interface Combo {
-  id: Id5;
-  title: Title5;
-  variant: Variant1;
+  id: Id6;
+  variant_ids?: VariantIds;
+  title: Title6;
+  variant: Variant2;
   direction?: Direction;
   starters?: Starters;
   requirements?: Requirements;
@@ -243,11 +286,13 @@ export interface DeckRequirements {
   [k: string]: number[];
 }
 export interface Step {
-  id: Id6;
+  id: Id7;
   action: Action;
   cards?: Cards4;
   phase?: Phase;
   explanation?: Explanation;
+  cost_cards?: CostCards;
+  target_cards?: TargetCards;
   costs?: Costs;
   effects_used?: EffectsUsed;
   locks_added?: LocksAdded;
@@ -260,7 +305,7 @@ export interface Step {
   citations?: Citations1;
 }
 export interface Branch {
-  id: Id7;
+  id: Id8;
   source: Source1;
   target: Target;
   condition: Condition;
@@ -268,7 +313,7 @@ export interface Branch {
   requirements?: Requirements1;
 }
 export interface Outcome {
-  id: Id8;
+  id: Id9;
   step: Step1;
   board?: Board;
   resources?: Resources;

@@ -264,7 +264,8 @@
     "art": "/generated/art/14883228.jpg",
     "resolution": "resolved",
     "sources": [
-      "omega"
+      "omega",
+      "toon-db-14883228"
     ]
   },
   {
@@ -935,7 +936,8 @@
     "art": "/generated/art/59438930.jpg",
     "resolution": "resolved",
     "sources": [
-      "omega"
+      "omega",
+      "toon-db-59438930"
     ]
   },
   {
@@ -1391,7 +1393,8 @@
     "art": "/generated/art/97268402.jpg",
     "resolution": "resolved",
     "sources": [
-      "omega"
+      "omega",
+      "toon-db-97268402"
     ]
   },
   {
@@ -1489,6 +1492,1878 @@
     "resolution": "resolved",
     "sources": [
       "omega"
+    ]
+  },
+  {
+    "id": 581014,
+    "name": "Daigusto Emeral",
+    "text": "2 Level 4 monsters\nOnce per turn: You can detach 1 material from this card, then activate 1 of these effects;\n● Target 3 monsters in your GY; shuffle all 3 into the Deck, then draw 1 card.\n● Target 1 non-Effect Monster in your GY; Special Summon that target.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 4,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-581014"
+    ]
+  },
+  {
+    "id": 1769875,
+    "name": "Chimera the King of Phantom Beasts",
+    "text": "1 Beast monster + 1 Fiend monster\nThis card's name becomes \"Chimera the Flying Mythical Beast\" while on the field or in the GY. You can only use each of the following effects of \"Chimera the King of Phantom Beasts\" once per turn. If this card is Fusion Summoned: You can activate this effect; send 1 random card from your opponent's hand to the GY during the End Phase of this turn. During your opponent's turn (Quick Effect): You can banish this card from your GY, then target 1 Beast, Fiend, or Illusion monster in your GY; Special Summon it.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 6,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-1769875"
+    ]
+  },
+  {
+    "id": 2295440,
+    "name": "One for One",
+    "text": "Send 1 monster from your hand to the GY; Special Summon 1 Level 1 monster from your hand or Deck.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-2295440"
+    ]
+  },
+  {
+    "id": 2857636,
+    "name": "Knightmare Phoenix",
+    "text": "2 monsters with different names\nIf this card is Link Summoned: You can discard 1 card, then target 1 Spell/Trap your opponent controls; destroy it, then, if this card was co-linked when this effect was activated, you can draw 1 card. You can only use this effect of \"Knightmare Phoenix\" once per turn. Co-linked monsters you control cannot be destroyed by battle.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 2,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-2857636"
+    ]
+  },
+  {
+    "id": 4227116,
+    "name": "Mistaken Arrest",
+    "text": "Until the end of your next turn after this card resolves, neither player can add cards from their Deck to their hand except by drawing them.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-4227116"
+    ]
+  },
+  {
+    "id": 4731783,
+    "name": "A Bao A Qu, the Lightless Shadow",
+    "text": "2+ monsters, including a Fiend monster\nDuring the Main Phase (Quick Effect): You can discard 1 card, then activate 1 of these effects;\n ● Destroy 1 card on the field.\n● Banish this card (until the End Phase), and if you do, Special Summon 1 LIGHT or DARK monster from your GY.\n During your Standby Phase: You can draw cards equal to the number of different Monster Types in your GY, then place cards from your hand on the bottom of the Deck in any order, equal to the number of cards you drew. You can only use each effect of \"A Bao A Qu, the Lightless Shadow\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 4,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-4731783"
+    ]
+  },
+  {
+    "id": 5832914,
+    "name": "Toon Briefcase",
+    "text": "When your opponent Summons a monster(s) while you control a Toon monster: Shuffle that monster(s) into the Deck.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-5832914"
+    ]
+  },
+  {
+    "id": 6325660,
+    "name": "Dominus Spark",
+    "text": "During the turn in which your opponent has activated a monster effect in the hand or GY, you can activate this card from your hand. Target 1 monster your opponent controls; banish it, then if you have no Traps in your GY, your opponent can Special Summon 1 monster from their hand. If you activated this card from your hand, you cannot activate the effects of EARTH, WATER, FIRE, and WIND monsters for the rest of this Duel. You can only activate 1 \"Dominus Spark\" per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-6325660"
+    ]
+  },
+  {
+    "id": 6983839,
+    "name": "Tornado Dragon",
+    "text": "2 Level 4 monsters\nOnce per turn (Quick Effect): You can detach 1 material from this card, then target 1 Spell/Trap on the field; destroy it.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 4,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-6983839"
+    ]
+  },
+  {
+    "id": 7293697,
+    "name": "Perfect Toon World",
+    "text": "This card's name becomes \"Toon World\" while in the Field Zone. Once per turn, during your Main Phase: You can add 1 \"Toon\" card, or 1 card that mentions a \"Toon\" card by name, from your Deck to your hand. You can only use this effect of \"Perfect Toon World\" thrice per turn. If another card's effect activates, at the start of its resolution, you can banish 1 Toon monster you control until immediately after that effect resolves (each unique original monster name can only be banished once per turn, by you, by this effect of \"Perfect Toon World\").",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-7293697"
+    ]
+  },
+  {
+    "id": 7511613,
+    "name": "Ryzeal Duo Drive",
+    "text": "2+ Level 4 monsters\nFor each material this card has, monsters you control gain 100 ATK and monsters your opponent controls lose 100 ATK. You can only use each of the following effects of \"Ryzeal Duo Drive\" once per turn. If this card is Special Summoned: You can attach 1 \"Ryzeal\" monster from your GY to this card. During your Main Phase: You can detach 2 materials from a monster(s) you control, and if you do, add 2 \"Ryzeal\" cards with different names from your Deck to your hand.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 4,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-7511613"
+    ]
+  },
+  {
+    "id": 8633261,
+    "name": "Ice Ryzeal",
+    "text": "You can Special Summon this card (from your hand) by sending 1 card from your hand or field to the GY. If Summoned this way, you cannot Special Summon from the Extra Deck for the rest of this turn, except Rank 4 Xyz Monsters. You can only Special Summon \"Ice Ryzeal\" once per turn this way. If this card is Normal Summoned: You can Special Summon 1 \"Ryzeal\" monster from your Deck, except \"Ice Ryzeal\". You can only use this effect of \"Ice Ryzeal\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 4,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-8633261"
+    ]
+  },
+  {
+    "id": 8915275,
+    "name": "Evil Box",
+    "text": "This card is treated as a Toon monster while \"Toon World\" is on the field. If this card is in your hand and you control \"Toon World\": You can Special Summon this card, then you can add to your hand or Set 1 \"Toon\" Trap from your Deck. You can only use this effect of \"Evil Box\" once per turn. Once per turn (Quick Effect): You can target 1 card in either GY; place it on the bottom of the Deck.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 6,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-8915275"
+    ]
+  },
+  {
+    "id": 9940036,
+    "name": "Mereologic Aggregator",
+    "text": "2+ Level 9 monsters\nIf this card is Xyz Summoned: You can send 1 monster from your Extra Deck to the GY. You can target monsters in your GY, up to the number of materials this card has; detach materials from this card equal to the number of those targets in the GY, and if you do, attach those targets to this card. If this card is sent to the GY: You can target 1 face-up card on the field; negate its effects until the end of this turn. You can only use each effect of \"Mereologic Aggregator\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 9,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-9940036"
+    ]
+  },
+  {
+    "id": 10019086,
+    "name": "Tri-Brigade Arms Bucephalus II",
+    "text": "3+ Beast, Beast-Warrior, and/or Winged Beast monsters\nCannot be Special Summoned from the Extra Deck unless you have 3 or more \"Tri-Brigade\" Spells/Traps in your GY. Your opponent cannot activate cards or effects when you Special Summon a monster(s). When a monster declares an attack: You can banish this card, also banish all cards your opponent controls. If this card is sent to the GY: You can send 1 Beast, Beast-Warrior, or Winged Beast monster from your Extra Deck to the GY. You can only use this effect of \"Tri-Brigade Arms Bucephalus II\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 5,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-10019086"
+    ]
+  },
+  {
+    "id": 10793085,
+    "name": "Tri-Brigade Roar",
+    "text": "If you control a Link Monster: Send 1 \"Tri-Brigade\" card from your Deck or Extra Deck to the GY, then target 1 Effect Monster on the field; apply the following effect based on the type of card sent to the GY.\n● Monster: Change the targeted monster's ATK to 0 until the end of this turn.\n● Spell: Negate that monster's effects until the end of this turn.\n● Trap: Return that monster to the hand.\nYou can only activate 1 \"Tri-Brigade Roar\" per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-10793085"
+    ]
+  },
+  {
+    "id": 10966439,
+    "name": "Marshmao☆Yummy",
+    "text": "If you control no monsters, or all monsters you control are LIGHT Beast monsters: You can Special Summon this card from your hand. If this card is Normal or Special Summoned: You can add 1 \"Yummy\" Spell/Trap from your GY to your hand, or, if this card was Special Summoned by the effect of a Synchro Monster, you can place 1 \"Yummy\" Field Spell or 1 \"Yummy\" Continuous Spell/Trap from your Deck or banishment, face-up on your field instead. You can only use each effect of \"Marshmao☆Yummy\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 1,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-10966439"
+    ]
+  },
+  {
+    "id": 12496261,
+    "name": "Dragunity Knight - Luin",
+    "text": "1 \"Dragunity\" Tuner + 1+ non-Tuner monsters\nIf this card is Special Summoned: You can target 1 \"Dragunity\" monster in your GY; equip it to this card. If this card is sent to the GY: You can target 1 \"Dragunity\" monster you control; equip this card to that target. It gains 1000 ATK/DEF. You can only use each effect of \"Dragunity Knight - Luin\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 6,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-12496261"
+    ]
+  },
+  {
+    "id": 13117073,
+    "name": "Barricadeborg Blocker",
+    "text": "2 monsters with different names\nIf this card is Link Summoned: You can discard 1 card; during the End Phase of this turn, add 1 Continuous or Field Spell from your GY to your hand. You can only use this effect of \"Barricadeborg Blocker\" once per turn. Face-up Spells you control cannot be destroyed by your opponent's card effects.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 2,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-13117073"
+    ]
+  },
+  {
+    "id": 13203964,
+    "name": "Perfectron Hydradrive Dragon",
+    "text": "1+ Link Monsters\nWhile face-up on the field, this card is also LIGHT, WATER, FIRE, and WIND-Attribute, also it is unaffected by the activated effects of monsters with the same Attribute. If this card is Link Summoned, or at the end of the Damage Step if this card battled: Destroy as many monsters your opponent controls as possible, then inflict 300 damage to your opponent for each Link Monster in your GY. If this card with 1000 or more ATK would be destroyed by battle or card effect, you can change its ATK to be 1000 less than its current ATK instead.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "EARTH",
+    "level": 5,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-13203964"
+    ]
+  },
+  {
+    "id": 14816857,
+    "name": "Tri-Brigade Nervall",
+    "text": "You can banish any number of Beast, Beast-Warrior, and/or Winged Beast monsters in your GY; Special Summon 1 Beast, Beast-Warrior, or Winged Beast Link Monster from your Extra Deck, with Link Rating equal to the number banished, also you can only use Beast, Beast-Warrior, and Winged Beast monsters as Link Material for the rest of this turn. If this card is sent to the GY: You can add 1 \"Tri-Brigade\" monster from your Deck to your hand, except \"Tri-Brigade Nervall\". You can only use each effect of \"Tri-Brigade Nervall\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 1,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-14816857"
+    ]
+  },
+  {
+    "id": 15185344,
+    "name": "Crowned Siclavee",
+    "text": "2 Level 3 monsters\nCannot be used as material for an Xyz Summon. Once per turn, you can also Xyz Summon \"Crowned Siclavee\" by using 1 Beast monster you control with 2000 or less ATK (transfer its materials). If this card destroys a monster by battle: Place 1 Crown Counter on this card, then apply this effect based on the number of Crown Counters on this card.\n● 1: It gains 400 ATK. ● 2: It gains 600 ATK. ● 3: Return it to the Extra Deck, and if you do, draw 3 cards.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 3,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-15185344"
+    ]
+  },
+  {
+    "id": 15693423,
+    "name": "Evenly Matched",
+    "text": "At the end of the Battle Phase, if your opponent controls more cards than you do: You can make your opponent banish cards from their field face-down so they control the same number of cards as you do. If you control no cards, you can activate this card from your hand.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-15693423"
+    ]
+  },
+  {
+    "id": 15800838,
+    "name": "Mind Crush",
+    "text": "Declare 1 card name; if that card is in your opponent's hand, they must discard all copies of it, otherwise you discard 1 random card.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-15800838"
+    ]
+  },
+  {
+    "id": 15982593,
+    "name": "Centur-Ion Legatia",
+    "text": "1 Tuner + 1+ non-Tuner monsters\nYour monsters with 2000 or less ATK cannot be destroyed by battle. You can only use each of the following effects of \"Centur-Ion Legatia\" once per turn. If this card is Special Summoned: You can draw 1 card, then you can destroy the monster your opponent controls with the highest ATK (your choice, if tied). During the End Phase: You can place 1 non-Synchro \"Centur-Ion\" monster from your hand or GY in your Spell & Trap Zone as a face-up Continuous Trap.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 12,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-15982593"
+    ]
+  },
+  {
+    "id": 19304410,
+    "name": "Tri-Brigade Springans Kitt",
+    "text": "If you control a \"Tri-Brigade\" or \"Springans\" monster, except \"Tri-Brigade Springans Kitt\": You can Special Summon this card from your hand. If this card is sent to the GY: You can Special Summon 1 of the following monsters from your GY in Defense Position, except \"Tri-Brigade Springans Kitt\".\n● \"Tri-Brigade\" monster ● \"Springans\" monster\n● \"Fallen of Albaz\" or 1 monster that mentions it\nYou can only use each effect of \"Tri-Brigade Springans Kitt\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 4,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-19304410"
+    ]
+  },
+  {
+    "id": 21296502,
+    "name": "Toon Dark Magician",
+    "text": "Cannot attack the turn it is Summoned. While you control \"Toon World\" and your opponent controls no Toon monsters, this card can attack directly. Once per turn: You can discard 1 \"Toon\" card, then activate 1 of these effects;\n● Special Summon 1 Toon monster from your Deck, except \"Toon Dark Magician\", ignoring its Summoning conditions.\n● Add 1 \"Toon\" Spell/Trap from your Deck to your hand.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 7,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-21296502"
+    ]
+  },
+  {
+    "id": 23656668,
+    "name": "Gravity Controller",
+    "text": "1 non-Link Monster in an Extra Monster Zone\nCannot be used as Link Material the turn it is Link Summoned. This card in the Extra Monster Zone cannot be destroyed by battle with a monster in the Main Monster Zone. At the start of the Damage Step, if this card battles an opponent's monster in the Extra Monster Zone: You can return both that opponent's monster and this card to the Deck.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 1,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-23656668"
+    ]
+  },
+  {
+    "id": 26847978,
+    "name": "Tri-Brigade Ferrijit the Barren Blossom",
+    "text": "2 Beast, Beast-Warrior, and/or Winged Beast monsters\nDuring your Main Phase: You can Special Summon 1 Level 4 or lower Beast, Beast-Warrior, or Winged Beast monster from your hand, also you cannot use monsters as Link Material for the rest of this turn, except Beast, Beast-Warrior, or Winged Beast monsters. If this card is sent to the GY: You can draw 1 card, then place 1 card from your hand on the bottom of the Deck. You can only use each effect of \"Tri-Brigade Ferrijit the Barren Blossom\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "EARTH",
+    "level": 2,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-26847978"
+    ]
+  },
+  {
+    "id": 29436665,
+    "name": "Dark Eradicator Warlock",
+    "text": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by Tributing 1 \"Dark Magician\", and cannot be Special Summoned by other ways. Each time a Normal Spell Card is activated, inflict 1000 damage to your opponent immediately after it resolves.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 7,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-29436665"
+    ]
+  },
+  {
+    "id": 30581601,
+    "name": "Yummy★Snatchy",
+    "text": "1 Level 4 or lower LIGHT Beast monster\nIf this card is Special Summoned: You can place 1 \"Yummy\" Field Spell from your hand or Deck, face-up on your field, also you cannot Link Summon Link-3 or higher Link Monsters for the rest of this turn. You can only use this effect of \"Yummy★Snatchy\" once per turn. Once per Chain, during the Main Phase or your opponent's Battle Phase (Quick Effect): You can pay 100 LP; immediately after this effect resolves, Synchro Summon using monsters you control as material, including a \"Yummy\" monster.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 1,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-30581601"
+    ]
+  },
+  {
+    "id": 30604579,
+    "name": "Thor, Lord of the Aesir",
+    "text": "1 \"Nordic Beast\" Tuner + 2+ non-Tuner monsters\nOnce per turn: You can negate the effects of all face-up monsters your opponent currently controls, until the end of this turn. Once per turn, during the End Phase, if this face-up card you controlled was destroyed by your opponent's card and sent to your GY this turn: You can banish 1 \"Nordic Beast\" Tuner from your GY; Special Summon this card. When Summoned this way: You can inflict 800 damage to your opponent.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "EARTH",
+    "level": 10,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-30604579"
+    ]
+  },
+  {
+    "id": 31010081,
+    "name": "DoomZ Break - Diactorus",
+    "text": "2 Level 4 monsters\nIf this card is Special Summoned: You can destroy 1 \"DoomZ\" card in your hand or face-up field, then you can destroy 1 monster on the field. If this card is destroyed by card effect while it has a \"DoomZ\" monster or \"Medius the Pure\" as material: You can take 1 Equip Spell from your Deck and either add it to your hand or send it to the GY. You can only use each effect of \"DoomZ Break - Diactorus\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 4,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-31010081"
+    ]
+  },
+  {
+    "id": 31425736,
+    "name": "Cupsy☆Yummy",
+    "text": "If you control a Link-1 monster or a Level 2 Synchro Monster, you can Special Summon this card (from your hand). You can only Special Summon \"Cupsy☆Yummy\" once per turn this way. If this card is Normal or Special Summoned: You can add 1 \"Yummy\" card from your Deck to your hand, except \"Cupsy☆Yummy\", or, if this card was Special Summoned by the effect of a Synchro Monster, you can draw 1 card instead. You can only use this effect of \"Cupsy☆Yummy\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 1,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-31425736"
+    ]
+  },
+  {
+    "id": 32236916,
+    "name": "Rainbow Bridge Bifrost",
+    "text": "(This card is not treated as a \"Rainbow Bridge\" card.)\nBanish 3 Level 10 or higher monsters from your Extra Deck, including a LIGHT Synchro Monster; add 1 Field Spell from your Deck to your hand. You can only activate 1 \"Rainbow Bridge Bifrost\" per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-32236916"
+    ]
+  },
+  {
+    "id": 33781156,
+    "name": "Tri-Brigade Arms Mouser",
+    "text": "2 Beast, Beast-Warrior, and/or Winged Beast monsters\nIf this card is Link Summoned: You can send 2 \"Tri-Brigade\" cards with different names from your Deck and/or Extra Deck to the GY, except \"Tri-Brigade Arms Mouser\", also you cannot Special Summon from the Extra Deck for the rest of this turn, except Beast, Beast-Warrior, or Winged Beast monsters. If this card is sent to the GY: You can target 1 face-up monster on the field; change it to face-down Defense Position. You can only use each effect of \"Tri-Brigade Arms Mouser\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "EARTH",
+    "level": 2,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-33781156"
+    ]
+  },
+  {
+    "id": 33907039,
+    "name": "Piri Reis Map",
+    "text": "At the start of your Main Phase 1: Add 1 monster with 0 ATK from your Deck to your hand, but halve your LP. After adding it to your hand, until the end of the next turn after this card resolves, you cannot activate the added monster's effects, or the effects of cards with its name, until you Normal Summon that monster or a card with its name.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-33907039"
+    ]
+  },
+  {
+    "id": 34022970,
+    "name": "Ext Ryzeal",
+    "text": "You can Special Summon this card (from your hand) by sending 1 Xyz Monster from your Extra Deck to the GY. If Summoned this way, you cannot Special Summon from the Extra Deck for the rest of this turn, except Rank 4 Xyz Monsters. You can only Special Summon \"Ext Ryzeal\" once per turn this way. If this card is Normal or Special Summoned and you control no other face-up monsters, except Level/Rank 4 monsters: You can add 1 FIRE Thunder monster from your Deck to your hand. You can only use this effect of \"Ext Ryzeal\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 4,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-34022970"
+    ]
+  },
+  {
+    "id": 34267821,
+    "name": "Artifact Lancea",
+    "text": "You can Set this card from your hand to your Spell & Trap Zone as a Spell. During your opponent's turn, if this Set card in the Spell & Trap Zone is destroyed and sent to your GY: Special Summon it. During your opponent's turn (Quick Effect): You can Tribute this card from your hand or face-up field; neither player can banish cards for the rest of this turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 5,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-34267821"
+    ]
+  },
+  {
+    "id": 34298391,
+    "name": "Mind Scan",
+    "text": "While you have a \"Toon\" card in your field or GY, your opponent must keep their hand revealed, also you can look at their Set cards at any time. If you have a Toon monster and a \"Toon\" Spell in your field and/or GY: You can declare 1 card name (you cannot declare a name whose effect has been activated in a current Chain); until the end of this turn while this card is face-up, negate the activated effects of cards with that original name. You can only use this effect of \"Mind Scan\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-34298391"
+    ]
+  },
+  {
+    "id": 34314989,
+    "name": "Dark-Eyes Illusionist Faceless Mage",
+    "text": "If this card battles a monster, neither can be destroyed by that battle. You can discard this card, then activate 1 of these effects (but you can only use each effect of \"Dark-Eyes Illusionist Faceless Mage\" once per turn);\n● Place 1 \"Mind Scan\" from your hand or Deck, face-up on your field.\n● Add 1 other monster that mentions \"Toon World\" from your GY to your hand, then you can Special Summon it, ignoring its Summoning conditions.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 4,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-34314989"
+    ]
+  },
+  {
+    "id": 34909328,
+    "name": "Ryzeal Detonator",
+    "text": "2+ Level 4 \"Ryzeal\" monsters\nWhen your opponent activates a card or effect (Quick Effect): You can detach 1 material from this card, then target 1 card on the field; destroy it. You can only use each of the following effects of \"Ryzeal Detonator\" once per turn. If this card is Special Summoned: You can attach 1 monster from your GY to this card as material. If an Xyz Monster(s) you control would be destroyed by battle or card effect, you can detach 1 material from this card instead.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 4,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-34909328"
+    ]
+  },
+  {
+    "id": 35844557,
+    "name": "Sword Ryzeal",
+    "text": "If you have a \"Ryzeal\" monster in your field or GY, you can Special Summon this card (from your hand). If Summoned this way, you cannot Special Summon from the Extra Deck for the rest of this turn, except Rank 4 Xyz Monsters. You can only Special Summon \"Sword Ryzeal\" once per turn this way. If this card is Normal or Special Summoned: You can add 1 LIGHT Pyro monster from your Deck to your hand. You can only use this effect of \"Sword Ryzeal\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 4,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-35844557"
+    ]
+  },
+  {
+    "id": 38814750,
+    "name": "PSY-Framegear Gamma",
+    "text": "Cannot be Normal Summoned/Set. Must be Special Summoned by card effect. Once per Chain, when your opponent activates a monster effect while you control no monsters (Quick Effect): You can Special Summon both this card from your hand and 1 \"PSY-Frame Driver\" from your hand, Deck, or GY, and if you do, negate that activation, and if you do that, destroy that monster. During the End Phase, banish the face-up monsters Special Summoned by this effect.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 2,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-38814750"
+    ]
+  },
+  {
+    "id": 40366667,
+    "name": "Dominus Impulse",
+    "text": "If your opponent controls a card, you can activate this card from your hand. When a card or effect is activated that includes an effect that Special Summons a monster(s): Negate that effect, then if you have a Trap in your GY, destroy that card. If you activated this card from your hand, you cannot activate the effects of LIGHT, EARTH, and WIND monsters for the rest of this Duel. You can only activate 1 \"Dominus Impulse\" per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-40366667"
+    ]
+  },
+  {
+    "id": 40605147,
+    "name": "Solemn Strike",
+    "text": "When a monster(s) would be Special Summoned, OR a monster effect is activated: Pay 1500 LP; negate the Summon or activation, and if you do, destroy that card.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-40605147"
+    ]
+  },
+  {
+    "id": 40673853,
+    "name": "Vallon, the Super Psy Skyblaster",
+    "text": "2 Level 5 monsters\nDuring the Main Phase (Quick Effect): You can detach 1 material from this card, then target 1 face-up monster your opponent controls; change it to face-down Defense Position. If this card is sent to the GY: You can target 1 face-down card on the field; destroy it. You can only use each effect of \"Vallon, the Super Psy Skyblaster\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 5,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-40673853"
+    ]
+  },
+  {
+    "id": 40975243,
+    "name": "Tri-Brigade Revolt",
+    "text": "Special Summon a number of your Beast, Beast-Warrior, and/or Winged Beast monsters, that are banished and/or in your GY, but negate their effects, then, immediately after this effect resolves, Link Summon 1 \"Tri-Brigade\" Link Monster using only those monsters. You can only activate 1 \"Tri-Brigade Revolt\" per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-40975243"
+    ]
+  },
+  {
+    "id": 42410161,
+    "name": "Angelechy Shatranga",
+    "text": "1 Tuner + 1+ non-Tuners\nYou can target 1 monster your opponent controls; banish it. If this card is placed in the Spell & Trap Zone as a Continuous Spell: You can add 1 \"Angelechy\" Trap from your Deck or GY to your hand. You can only use each of the preceding effects of \"Angelechy Shatranga\" once per turn. While this card is treated as a Continuous Spell, your opponent can only attempt to activate up to 5 monster effects per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 10,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-42410161"
+    ]
+  },
+  {
+    "id": 45536531,
+    "name": "Funny Dark Rabbit",
+    "text": "This card is treated as a Toon monster while \"Toon World\" is on the field. After you Normal or Special Summon this card, you can Normal Summon 1 monster that mentions \"Toon World\" during your Main Phase this turn, in addition to your Normal Summon/Set (you can only gain this effect once per turn). Once per turn, during your Main Phase: You can take 1 \"Toon\" Field or Continuous Spell from your Deck and either add it to your hand or place it face-up on your field.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 4,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-45536531"
+    ]
+  },
+  {
+    "id": 45852939,
+    "name": "Eclipse Twins",
+    "text": "2 Level 4 monsters\nFor this card's Xyz Summon, you can treat Rank 4 monsters you control as Level 4 monsters for material. You can detach 1 material from this card; this card can make up to 2 attacks on monsters during each Battle Phase this turn. If this card is sent to the GY: You can target 2 other Rank 4 or lower Xyz Monsters in your GY; Special Summon 1 of them and attach the other to it as material. You can only use this effect of \"Eclipse Twins\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 4,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-45852939"
+    ]
+  },
+  {
+    "id": 46772449,
+    "name": "Evilswarm Exciton Knight",
+    "text": "2 Level 4 monsters\nOnce per Chain, during your Main Phase or your opponent's Battle Phase, if your opponent has more total cards in their hand and field than you do (Quick Effect): You can detach 1 material from this card; destroy all other cards on the field, also for the rest of this turn, your opponent takes no damage.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 4,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-46772449"
+    ]
+  },
+  {
+    "id": 47163170,
+    "name": "Tri-Brigade Bearbrumm the Rampant Rampager",
+    "text": "2 \"Tri-Brigade\" monsters\nYou can discard 2 cards, then target 1 of your banished Level 4 or lower Beast, Beast-Warrior, or Winged Beast monsters; Special Summon it. If this card is sent to the GY: You can add 1 \"Tri-Brigade\" Spell/Trap from your Deck to your hand, then, place 1 card from your hand on the bottom of the Deck, also you cannot Special Summon for the rest of this turn, except \"Tri-Brigade\" monsters. You can only use each effect of \"Tri-Brigade Bearbrumm the Rampant Rampager\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 2,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-47163170"
+    ]
+  },
+  {
+    "id": 49036338,
+    "name": "PSY-Frame Driver",
+    "text": "A Psychic soldier that rides into battle against the Security Forces on currents of lightning, using an autonomic amplifier called \"PSY-Frame\".",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 6,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-49036338"
+    ]
+  },
+  {
+    "id": 49451215,
+    "name": "Ukanomitsune-no-Onari",
+    "text": "2 LIGHT monsters, including a Beast monster\nYour opponent cannot target cards in the Field Zones with card effects. You can only use each of the following effects of \"Ukanomitsune-no-Onari\" once per turn. If this card is Link Summoned: You can target 1 Quick-Play Spell in your GY; Set it. If this card is destroyed: For each card in a Field Zone, you can apply 1 of these effects. (If both, apply them in sequence.)\n● Destroy 1 card your opponent controls.\n● Inflict 1500 damage to your opponent.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 2,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-49451215"
+    ]
+  },
+  {
+    "id": 51097887,
+    "name": "Tri-Brigade Airborne Assault",
+    "text": "Target 1 Beast, Beast-Warrior, or Winged Beast monster you control; Special Summon 1 Beast, Beast-Warrior, or Winged Beast monster from your Deck, in Defense Position, with a different Type and with ATK less than or equal to that monster, but its effects are negated until the end of this turn, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except Link Monsters. You can only activate 1 \"Tri-Brigade Airborne Assault\" per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-51097887"
+    ]
+  },
+  {
+    "id": 52038441,
+    "name": "Ghost Mourner & Moonlit Chill",
+    "text": "If your opponent Special Summons a monster(s) face-up (except during the Damage Step): You can discard this card, then target 1 of those face-up monsters; negate its effects until the end of this turn, also if that face-up monster leaves the field this turn, its controller takes damage equal to its original ATK. You can only use this effect of \"Ghost Mourner & Moonlit Chill\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 3,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-52038441"
+    ]
+  },
+  {
+    "id": 52331012,
+    "name": "Tri-Brigade Rugal the Silver Sheller",
+    "text": "2+ Beast, Beast-Warrior, and/or Winged Beast monsters\nDuring your opponent's Main Phase (Quick Effect): You can Special Summon 1 Level 4 or lower Beast, Beast-Warrior, or Winged Beast monster from your hand or GY, but negate its effects, also, return it to the hand during the End Phase. If this card is sent to the GY: You can make all monsters your opponent currently controls lose 300 ATK for each Monster Type you control, until the end of this turn. You can only use each effect of \"Tri-Brigade Rugal the Silver Sheller\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "EARTH",
+    "level": 3,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-52331012"
+    ]
+  },
+  {
+    "id": 53094821,
+    "name": "Toon Terror",
+    "text": "When a Spell/Trap Card, or monster effect, is activated, while you control both \"Toon World\" and a Toon monster(s): Negate the activation, and if you do, destroy that card. You can only activate 1 \"Toon Terror\" per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Trap",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-53094821"
+    ]
+  },
+  {
+    "id": 53183600,
+    "name": "Blue-Eyes Toon Dragon",
+    "text": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by Tributing 2 monsters, while you control \"Toon World\". Cannot attack the turn it is Special Summoned. You must pay 500 LP to declare an attack with this monster. If \"Toon World\" on the field is destroyed, destroy this card. Can attack your opponent directly, unless they control a Toon monster, in which case this card must target a Toon monster for its attacks.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 8,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-53183600"
+    ]
+  },
+  {
+    "id": 53904087,
+    "name": "Rahamu, Envoy of the Sacred Tome",
+    "text": "2 Effect Monsters\nOnce, while this Link Summoned card is face-up on the field, you can Normal Summon 1 Level 5 or higher monster without Tributing. During the Main Phase, you can (Quick Effect): Immediately after this effect resolves, Normal Summon 1 Level 5 or higher DARK monster. During your End Phase: You can reveal any number of monsters in your hand and place them on the bottom of the Deck in any order, then draw cards equal to the number placed. You can only use each effect of \"Rahamu, Envoy of the Sacred Tome\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 2,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-53904087"
+    ]
+  },
+  {
+    "id": 53971455,
+    "name": "Despian Luluwalilith",
+    "text": "1 Level 4 Tuner + 1+ non-Tuners\nOnce per turn, if a card(s) leaves the Extra Deck (except during the Damage Step): You can make all monsters you currently control gain 500 ATK (permanently), then you can negate the effects of 1 face-up card on the field, until the end of this turn. During the End Phase, if this card is in the GY because it was sent there this turn: You can Special Summon 1 LIGHT Spellcaster monster from your hand or Deck whose ATK equals its own DEF. You can only use this effect of \"Despian Luluwalilith\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 12,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-53971455"
+    ]
+  },
+  {
+    "id": 56196385,
+    "name": "Tri-Brigade Kitt",
+    "text": "You can banish any number of Beast, Beast-Warrior, and/or Winged Beast monsters in your GY; Special Summon 1 Beast, Beast-Warrior, or Winged Beast Link Monster from your Extra Deck, with Link Rating equal to the number banished, also you can only use Beast, Beast-Warrior, and Winged Beast monsters as Link Material for the rest of this turn. If this card is sent to the GY: You can send 1 \"Tri-Brigade\" card from your Deck to the GY, except \"Tri-Brigade Kitt\". You can only use each effect of \"Tri-Brigade Kitt\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 2,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-56196385"
+    ]
+  },
+  {
+    "id": 57103969,
+    "name": "Fire Formation - Tenki",
+    "text": "When this card is activated: You can add 1 Level 4 or lower Beast-Warrior monster from your Deck to your hand. All Beast-Warrior monsters you control gain 100 ATK. You can only activate 1 \"Fire Formation - Tenki\" per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-57103969"
+    ]
+  },
+  {
+    "id": 59400890,
+    "name": "Dark Magician of Destruction",
+    "text": "\"Dark Magician\" + 1 LIGHT or DARK monster\nMust be either Fusion Summoned, or Special Summoned (from your Extra Deck) during the turn a Spell Card or effect is activated, by banishing 1 Level 6 or higher DARK Spellcaster monster you control as material. You can only Special Summon \"Dark Magician of Destruction\" once per turn this way, no matter which method you use. This card's name becomes \"Dark Magician\" while on the field or in the GY. If this card is Special Summoned: You can add 1 \"Dark Magician\" or 1 card that mentions it from your Deck to your hand.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 8,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-59400890"
+    ]
+  },
+  {
+    "id": 59494222,
+    "name": "Gravekeeper's Inscription",
+    "text": "At the start of your Main Phase 1: Apply 1 of the following effects until the end of your opponent's turn.\n● Neither player can activate card effects in the GY.\n● Neither player can banish cards from the GY.\n● Neither player can Special Summon monsters from the GYs.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-59494222"
+    ]
+  },
+  {
+    "id": 60303265,
+    "name": "Salamangreat Almiraj",
+    "text": "1 Normal Summoned monster with 1000 or less ATK\n(Quick Effect): You can Tribute this card, then target 1 monster you control; it cannot be destroyed by your opponent's card effects this turn. When a Normal Summoned monster you control is destroyed by battle, while this card is in your GY: You can Special Summon this card. You can only use this effect of \"Salamangreat Almiraj\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 1,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-60303265"
+    ]
+  },
+  {
+    "id": 65458948,
+    "name": "Toon Mermaid",
+    "text": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand), while you control \"Toon World\". Cannot attack the turn it is Special Summoned. You must pay 500 LP to declare an attack with this monster. If \"Toon World\" on the field is destroyed, destroy this card. Can attack your opponent directly, unless they control a Toon monster, in which case this card must target a Toon monster for its attacks.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WATER",
+    "level": 4,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-65458948"
+    ]
+  },
+  {
+    "id": 65711558,
+    "name": "Ancient Warriors Oath - Double Dragon Lords",
+    "text": "2 Beast-Warrior monsters, including a WIND \"Ancient Warriors\" monster\nAll \"Ancient Warriors\" monsters you control gain 500 ATK/DEF. You can only use each of the following effects of \"Ancient Warriors Oath - Double Dragon Lords\" once per turn. If this card is Link Summoned: You can add 1 \"Ancient Warriors\" card from your Deck to your hand. (Quick Effect): You can send 1 card from your hand or field to the GY, then target 1 face-up card your opponent controls; return it to the hand.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 2,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-65711558"
+    ]
+  },
+  {
+    "id": 65741786,
+    "name": "I:P Masquerena",
+    "text": "2 non-Link Monsters\nDuring your opponent's Main Phase, you can (Quick Effect): Immediately after this effect resolves, Link Summon 1 Link Monster using materials you control, including this card. You can only use this effect of \"I:P Masquerena\" once per turn. A Link Monster that used this card as material cannot be destroyed by your opponent's card effects.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 2,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-65741786"
+    ]
+  },
+  {
+    "id": 65848113,
+    "name": "DoomZ XIII Over - Graflareio",
+    "text": "3 Level 5 monsters\nOnce per turn, you can also Xyz Summon \"DoomZ XIII Over - Graflareio\" by using 1 \"DoomZ\" Xyz Monster you control (transfer its materials). You can only use each of the following effects of \"DoomZ XIII Over - Graflareio\" once per turn. You can detach 1 material from this card; add 1 \"DoomZ\" Spell/Trap from your Deck to your hand, then you can destroy 1 card on the field. If this card is destroyed by card effect: You can Special Summon 1 non-Xyz \"DoomZ\" monster from your Deck or GY.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 5,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-65848113"
+    ]
+  },
+  {
+    "id": 66236707,
+    "name": "Gordian Slicer",
+    "text": "This card's activation and effect cannot be negated. At the start of your Main Phase 1 or 2: Target any number of face-up cards on the field; for each targeted card, banish 1 card from your hand, or 6 cards from your Extra Deck, face-down, then return those targeted cards to the hand.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-66236707"
+    ]
+  },
+  {
+    "id": 66532962,
+    "name": "Magistus Chorozo",
+    "text": "1 Fusion, Synchro, Xyz, or Link Monster + 1 Spellcaster monster\nMust first be either Fusion Summoned, or Special Summoned (from your Extra Deck) by sending the correct Fusion Material Monster Cards you control to the GY. Once per turn, when a monster declares an attack: You can target it; negate the attack, and if you do, this card gains ATK equal to that monster's ATK (until the end of this turn), then you can return that monster to the hand.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 4,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-66532962"
+    ]
+  },
+  {
+    "id": 66975205,
+    "name": "Yummyusment☆Mignon",
+    "text": "\"Yummy\" monsters you control gain 500 ATK for each LIGHT Beast monster on the field. You can only use each of the following effects of \"Yummyusment☆Mignon\" once per turn. If you control a Link-1 monster: You can target 1 Level 1 \"Yummy\" monster in your GY; Special Summon it. If this card is in your GY: You can target 2 \"Yummy\" monsters in your GY and/or banishment; place this card, and them, on the bottom of the Deck in any order.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-66975205"
+    ]
+  },
+  {
+    "id": 67098897,
+    "name": "Cooky★Yummy Way",
+    "text": "1 Tuner + 1 non-Tuner monster\nFor this card's Synchro Summon, you can treat 1 Link-1 monster you control as a Level 1 Tuner. You can only use each of the following effects of \"Cooky★Yummy Way\" once per turn. If this card is Synchro Summoned: You can target up to 2 face-up monsters on the field; change them to face-down Defense Position. When your opponent activates a card or effect (Quick Effect): You can return this card to the Extra Deck; Special Summon up to 2 \"Yummy\" monsters from your GY.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 2,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-67098897"
+    ]
+  },
+  {
+    "id": 68231287,
+    "name": "Jupiter the Power Patron of Destruction",
+    "text": "3 Level 10 monsters\nOnce per turn, you can also Xyz Summon \"Jupiter the Power Patron of Destruction\" by using 1 monster you control equipped with 3 or more Equip Cards (transfer its materials). If this card is Xyz Summoned: You can equip any number of Equip Spells from your GY to this card that can equip to it. Gains 3000 ATK while it has an Xyz Monster as material. Once per turn: You can detach 1 material from this card; Special Summon 1 \"DoomZ\" monster from your GY, then you can destroy 1 card on the field.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 10,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-68231287"
+    ]
+  },
+  {
+    "id": 68810435,
+    "name": "Cooky☆Yummy",
+    "text": "If you control a Link-1 monster or a Level 2 Synchro Monster, you can Special Summon this card (from your hand). You can only Special Summon \"Cooky☆Yummy\" once per turn this way. If this card is Normal or Special Summoned: You can target 1 face-up monster your opponent controls; it loses 1000 ATK, or, if this card was Special Summoned by the effect of a Synchro Monster, you can destroy that monster instead. You can only use this effect of \"Cooky☆Yummy\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 1,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-68810435"
+    ]
+  },
+  {
+    "id": 70522875,
+    "name": "Dragunity Lord - Georgius",
+    "text": "2+ monsters, including a Tuner\nWhile this card is equipped with a \"Dragunity\" card, your opponent cannot activate the effects of monsters in the GY. You can only use each of the following effects of \"Dragunity Lord - Georgius\" once per turn. If this card is Link Summoned, or your opponent Special Summons a monster(s): You can Special Summon 1 Level 5 or higher \"Dragunity\" monster from your Extra Deck or GY. When your opponent activates a Spell/Trap Card or effect (Quick Effect): You can send 1 Equip Card you control to the GY; negate that effect.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WIND",
+    "level": 4,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-70522875"
+    ]
+  },
+  {
+    "id": 71808988,
+    "name": "Blue-Eyes Toon Ultimate Dragon",
+    "text": "\"Blue-Eyes Toon Dragon\" + 2 Toon monsters\nMust be Special Summoned (from your Extra Deck) by shuffling the above cards from your hand, field, and/or GY into the Deck/Extra Deck. Your Toon monsters can attack directly. Once per turn, during your Main Phase: You can add 1 \"Toon\" card, or 1 card that mentions a \"Toon\" card by name, from your GY to your hand. If your Toon monster is attacked, during damage calculation: You can banish it until the end of the Damage Step.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 12,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-71808988"
+    ]
+  },
+  {
+    "id": 72238166,
+    "name": "Node Ryzeal",
+    "text": "If you have an Xyz Monster in your field or GY, you can Special Summon this card (from your hand). If Summoned this way, you cannot Special Summon from the Extra Deck for the rest of this turn, except Rank 4 Xyz Monsters. You can only Special Summon \"Node Ryzeal\" once per turn this way. You can send 1 card from your hand or field to the GY, then target 1 \"Ryzeal\" monster in your GY, except \"Node Ryzeal\"; Special Summon it in Defense Position, but negate its effects. You can only use this effect of \"Node Ryzeal\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 4,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-72238166"
+    ]
+  },
+  {
+    "id": 72921536,
+    "name": "Animimicat",
+    "text": "This card is treated as a Toon monster while \"Toon World\" is on the field. During the Main Phase (Quick Effect): You can Tribute 1 monster (if you control \"Toon World\", you can Tribute 1 monster your opponent controls instead), and if you do, Special Summon 1 monster that mentions \"Toon World\" from your hand or Deck, ignoring its Summoning conditions. You can only use this effect of \"Animimicat\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 1,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-72921536"
+    ]
+  },
+  {
+    "id": 73082255,
+    "name": "The Zombie Vampire",
+    "text": "2+ Level 8 monsters\nIf you use a monster(s) with a Level that is owned by your opponent for the Xyz Summon of this card, treat it as Level 8. Neither player can target this card with effects of Special Summoned monsters, except those Special Summoned from the GY. You can detach 1 material from this card; each player sends the top 4 cards from their Deck to the GY, then if any monsters were sent to either GY by this effect, you can Special Summon 1 of those monsters to your field. You can only use this effect of \"The Zombie Vampire\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 8,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-73082255"
+    ]
+  },
+  {
+    "id": 73628505,
+    "name": "Terraforming",
+    "text": "Add 1 Field Spell from your Deck to your hand.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-73628505"
+    ]
+  },
+  {
+    "id": 74203495,
+    "name": "PSY-Framegear Delta",
+    "text": "Cannot be Normal Summoned/Set. Must be Special Summoned by card effect. Once per Chain, when your opponent activates a Spell Card while you control no monsters (Quick Effect): You can Special Summon both this card from your hand and 1 \"PSY-Frame Driver\" from your hand, Deck, or GY, and if you do, negate that activation, and if you do that, destroy that Spell. During the End Phase, banish the face-up monsters Special Summoned by this effect.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 2,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-74203495"
+    ]
+  },
+  {
+    "id": 76504386,
+    "name": "Number 39: Utopia, Emissary of Light",
+    "text": "2 Level 4 monsters\nCannot be destroyed by battle, except with a \"Number\" monster. (Quick Effect): You can detach 1 material from this card, then target 1 monster you control; the first time it would be destroyed by battle or card effect this turn, it is not destroyed. When the second attack of each turn is declared: You can make this card gain 2500 ATK, and if you do, it gains this effect.\n● When this card destroys a monster by battle and sends it to the GY: You can Special Summon it to your field.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 4,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-76504386"
+    ]
+  },
+  {
+    "id": 77675029,
+    "name": "Exosister Karmael",
+    "text": "2 Level 4 \"Exosister\" monsters\nIf this card is Xyz Summoned: You can activate this effect; during the End Phase of this turn, Set 1 \"Exosister\" Spell/Trap from your Deck, GY, or banishment. When your opponent activates a monster effect, or a Normal Spell/Trap Card (Quick Effect): You can detach all materials from this card, and if you do, the activated effect becomes \"Add 1 card from your opponent's GY to their hand\". You can only use each effect of \"Exosister Karmael\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 4,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-77675029"
+    ]
+  },
+  {
+    "id": 78783557,
+    "name": "Veidos the Eruption Dragon of Extinction",
+    "text": "During the Main Phase, if this card is in your hand (Quick Effect): You can target 1 card in a Field Zone; Special Summon this card to your opponent's field, and if you do, destroy that card, then you can add to your hand or Set 1 \"Ashened\" Continuous Trap from your Deck. If this card is sent from your opponent's field to your GY: You can destroy all monsters on the field. You can only use each effect of \"Veidos the Eruption Dragon of Extinction\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 9,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-78783557"
+    ]
+  },
+  {
+    "id": 79875176,
+    "name": "Toon Cannon Soldier",
+    "text": "Cannot attack the turn it is Summoned. If \"Toon World\" on the field is destroyed, destroy this card. While you control \"Toon World\" and your opponent controls no Toon monsters, this card can attack your opponent directly. You can Tribute 1 monster; inflict 500 damage to your opponent.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 4,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-79875176"
+    ]
+  },
+  {
+    "id": 80773359,
+    "name": "Assault Blackwing - Onimaru the Divine Thunder",
+    "text": "1 Tuner + 1 or more non-Tuner monsters\nIf this card is Synchro Summoned using a \"Blackwing\" monster as Material, it is treated as a Tuner while face-up on the field. Cannot be destroyed by card effects. You can target 1 \"Blackwing\" monster in your Graveyard; this card's Level becomes the same as that monster's. You can only use this effect of \"Assault Blackwing - Onimaru the Divine Thunder\" once per Duel. If this card that was Synchro Summoned using only Synchro Monsters attacks, this card gains 3000 ATK during the Damage Step only.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 12,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-80773359"
+    ]
+  },
+  {
+    "id": 81439173,
+    "name": "Foolish Burial",
+    "text": "Send 1 monster from your Deck to the GY.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-81439173"
+    ]
+  },
+  {
+    "id": 84211599,
+    "name": "Pot of Prosperity",
+    "text": "Banish 3 or 6 cards of your choice from your Extra Deck, face-down; for the rest of this turn after this card resolves, any damage your opponent takes is halved, also excavate cards from the top of your Deck equal to the number of cards banished, add 1 excavated card to your hand, place the rest on the bottom of your Deck in any order. You can only activate 1 \"Pot of Prosperity\" per turn. You cannot draw cards by card effects the turn you activate this card.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-84211599"
+    ]
+  },
+  {
+    "id": 85106525,
+    "name": "Bonfire",
+    "text": "Add 1 Level 4 or lower Pyro monster from your Deck to your hand. You can only activate 1 \"Bonfire\" per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-85106525"
+    ]
+  },
+  {
+    "id": 85692042,
+    "name": "Primathmech Alembertian",
+    "text": "2+ Level 4 monsters\nYou can Tribute 1 monster; Special Summon 1 Level 4 \"Mathmech\" monster from your hand or GY. If this card is Xyz Summoned: You can detach 2 to 4 materials from this card, then activate the appropriate effect;\n● 2: Add 1 \"Mathmech\" card from your Deck to your hand.\n● 3: Add 1 Level 4 monster from your Deck to your hand.\n● 4: Add 1 Spell/Trap from your Deck to your hand.\nYou can only use each effect of \"Primathmech Alembertian\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "EARTH",
+    "level": 4,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-85692042"
+    ]
+  },
+  {
+    "id": 87209160,
+    "name": "Tri-Brigade Fraktall",
+    "text": "You can send this card from your hand or field to the GY; send 1 Level 3 or lower Beast, Beast-Warrior, or Winged Beast monster from your Deck to the GY. You can banish any number of Beast, Beast-Warrior, and/or Winged Beast monsters in your GY; Special Summon 1 Beast, Beast-Warrior, or Winged Beast Link Monster from your Extra Deck, with Link Rating equal to the number banished, also you can only use Beast, Beast-Warrior, and Winged Beast monsters as Link Material for the rest of this turn. You can only use each effect of \"Tri-Brigade Fraktall\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "FIRE",
+    "level": 4,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-87209160"
+    ]
+  },
+  {
+    "id": 89997728,
+    "name": "Toon Table of Contents",
+    "text": "Add 1 \"Toon\" card from your Deck to your hand.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-89997728"
+    ]
+  },
+  {
+    "id": 90091224,
+    "name": "Dark Rebellion Xyz Dragon, Four Heavenly Dragons",
+    "text": "2 Level 4 DARK monsters\n(This card is always treated as a \"The Phantom Knights\" card.)\nIf this card is Special Summoned: You can target an equal number of cards on each field; destroy them. When your opponent activates a card or effect (Quick Effect): You can detach 1 material from this card; Special Summon 1 Rank 4 DARK Xyz Monster from your Extra Deck, using this card you control (this is treated as an Xyz Summon, transfer this card's materials). You can only use each effect of \"Dark Rebellion Xyz Dragon, Four Heavenly Dragons\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 4,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-90091224"
+    ]
+  },
+  {
+    "id": 90448279,
+    "name": "Divine Arsenal AA-ZEUS - Sky Thunder",
+    "text": "2 Level 12 monsters\nOnce per turn, if an Xyz Monster battled this turn, you can also Xyz Summon \"Divine Arsenal AA-ZEUS - Sky Thunder\" by using 1 Xyz Monster you control (transfer its materials). (Quick Effect): You can detach 2 materials from this card; send all other cards from the field to the GY. Once per turn, if another card(s) you control is destroyed by battle or an opponent's card effect: You can attach 1 card from your hand, Deck, or Extra Deck to this card.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 12,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-90448279"
+    ]
+  },
+  {
+    "id": 90960358,
+    "name": "Toon Dark Magician Girl",
+    "text": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by Tributing 1 monster, while you control \"Toon World\". If \"Toon World\" on the field is destroyed, destroy this card. Can attack your opponent directly, unless they control a Toon monster, in which case this card must target a Toon monster for its attacks. Gains 300 ATK for every \"Dark Magician\" or \"Magician of Black Chaos\" in the GYs.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 6,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-90960358"
+    ]
+  },
+  {
+    "id": 91279700,
+    "name": "Evilswarm Ophion",
+    "text": "2 Level 4 \"lswarm\" monsters\nWhile this card has Xyz Material, Level 5 or higher monsters cannot be Special Summoned. Once per turn: You can detach 1 Xyz Material from this card; add 1 \"Infestation\" Spell/Trap Card from your Deck to your hand.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 4,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-91279700"
+    ]
+  },
+  {
+    "id": 91500017,
+    "name": "Toon Bookmark",
+    "text": "Add 1 \"Toon World\", or 1 card that mentions it, from your Deck to your hand, except \"Toon Bookmark\". If a \"Toon World(s)\" you control would be destroyed by card effect, you can banish this card from your GY instead. You can only activate 1 \"Toon Bookmark\" per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-91500017"
+    ]
+  },
+  {
+    "id": 92269002,
+    "name": "Tri-Brigade Hammer",
+    "text": "Activate 1 of these effects (but you can only use each effect of \"Tri-Brigade Hammer\" once per turn);\n● Add 1 \"Tri-Brigade\" Spell/Trap from your Deck to your hand, except \"Tri-Brigade Hammer\".\n● Banish any number of \"Tri-Brigade\" cards from your GY; Special Summon 1 \"Tri-Brigade\" Link Monster from your Extra Deck with Link Rating equal to the number banished, ignoring its Summoning conditions, also for the rest of this turn, you cannot Special Summon from the Extra Deck, except Beast, Beast-Warrior, or Winged Beast monsters.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Spell",
+    "attribute": null,
+    "level": null,
+    "stat_kind": null,
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-92269002"
+    ]
+  },
+  {
+    "id": 93039339,
+    "name": "Super Starslayer TY-PHON - Sky Crisis",
+    "text": "2 Level 12 monsters\nDuring the turn, or turn after, your opponent Special Summoned 2 or more monsters from the Extra Deck, you can also Xyz Summon this card by using 1 monster you control with the highest ATK (your choice, if tied). (Transfer its materials.) If you do, you cannot Normal or Special Summon for the rest of this turn. While this Xyz Summoned monster is on the field, neither player can activate the effects of monsters with 3000 or more ATK. Once per turn: You can detach 1 material from this card; return 1 monster from the field to the hand.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 12,
+    "stat_kind": "rank",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-93039339"
+    ]
+  },
+  {
+    "id": 93192592,
+    "name": "Lollipo★Yummy Way",
+    "text": "1 Tuner + 1 non-Tuner monster\nFor this card's Synchro Summon, you can treat 1 Link-1 monster you control as a Level 1 Tuner. You can only use each of the following effects of \"Lollipo★Yummy Way\" once per turn. If this card is Synchro Summoned: You can Special Summon 2 \"Yummy\" monsters from your GY, but negate their effects. When your opponent activates a card or effect (Quick Effect): You can return this card to the Extra Deck; Special Summon up to 2 \"Yummy\" monsters from your GY.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 2,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-93192592"
+    ]
+  },
+  {
+    "id": 93483212,
+    "name": "Odin, Father of the Aesir",
+    "text": "1 \"Nordic Ascendant\" Tuner + 2+ non-Tuner monsters\nOnce per turn: You can make this card be unaffected by Spell/Trap effects until the end of this turn. Once per turn, during the End Phase, if this face-up card you controlled was destroyed by your opponent's card and sent to your GY this turn: You can banish 1 \"Nordic Ascendant\" Tuner from your GY; Special Summon this card. When Summoned this way: You can draw 1 card.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 10,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-93483212"
+    ]
+  },
+  {
+    "id": 94259633,
+    "name": "Relinquished Anima",
+    "text": "1 Level 1 monster, except a Token\nYou can target 1 face-up monster this card points to; equip that face-up monster to this card (max. 1). You can only use this effect of \"Relinquished Anima\" once per turn. This card gains ATK equal to that equipped monster's.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 1,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-94259633"
+    ]
+  },
+  {
+    "id": 96633955,
+    "name": "Swordsoul Supreme Sovereign - Chengying",
+    "text": "1 Tuner + 1+ non-Tuners\nFor each banished card, this card gains 100 ATK/DEF and monsters your opponent controls lose 100 ATK/DEF. If this card would be destroyed by card effect, you can banish 1 card from your GY instead. If a card(s) is banished (except during the Damage Step): You can banish 1 card each from both your opponent's field and GY. You can only use this effect of \"Swordsoul Supreme Sovereign - Chengying\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "WATER",
+    "level": 10,
+    "stat_kind": "level",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-96633955"
+    ]
+  },
+  {
+    "id": 98462037,
+    "name": "Sky Striker Ace - Azalea",
+    "text": "2 LIGHT and/or DARK monsters\nMust be Link Summoned. You can only Special Summon \"Sky Striker Ace - Azalea(s)\" once per turn. If this card is Special Summoned: You can target 1 card on the field; destroy it, then, if you have 3 or less Spells in your GY, send this card to the GY. Once per turn, at the start of the Damage Step, if this card battles an opponent's monster: You can banish 1 Spell from your GY; destroy that opponent's monster.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 2,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-98462037"
+    ]
+  },
+  {
+    "id": 99726621,
+    "name": "Tri-Brigade Shuraig the Ominous Omen",
+    "text": "2+ Beast, Beast-Warrior, and/or Winged Beast monsters\nIf this card is Special Summoned, or if another Beast, Beast-Warrior, or Winged Beast monster(s) is Special Summoned to your field: You can banish 1 card on the field. If this card is sent to the GY: You can add 1 Beast, Beast-Warrior, or Winged Beast monster from your Deck to your hand, whose Level is less than or equal to the number of your banished Beast, Beast-Warrior, and Winged Beast monsters. You can only use each effect of \"Tri-Brigade Shuraig the Ominous Omen\" once per turn.",
+    "alias_of": null,
+    "aliases": [],
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 4,
+    "stat_kind": "link",
+    "art": null,
+    "resolution": "resolved",
+    "sources": [
+      "omega",
+      "toon-db-99726621"
+    ]
+  },
+  {
+    "id": 94014327,
+    "name": "Unchained Firelord of Yama",
+    "text": "2+ monsters, including an \"Unchained Soul\" monster\nDuring your End Phase: You can target up to 2 Fiend monsters in your GY that were destroyed this turn; Special Summon them, but for each one, as long as it remains face-up in your Monster Zone, you cannot Special Summon, except Fiend monsters. If this card on the field would be destroyed by battle or card effect, you can destroy 1 other face-up card on either field instead. You can only use each effect of \"Unchained Firelord of Yama\" once per turn.",
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 4,
+    "stat_kind": "link",
+    "sources": [
+      "meta-db-94014327"
+    ]
+  },
+  {
+    "id": 67680512,
+    "name": "Unchained Soul of Rage",
+    "text": "2 monsters including an \"Unchained Soul\" monster\nDuring your opponent's Main Phase (Quick Effect): You can target 1 face-up Special Summoned monster your opponent controls; immediately after this effect resolves, Link Summon 1 DARK Link Monster, except \"Unchained Soul of Rage\", by using only that opponent's monster and this card you control as material. If this card on the field is destroyed by battle or card effect: You can target 1 Fiend monster in your GY, except \"Unchained Soul of Rage\"; add it to your hand. You can only use each effect of \"Unchained Soul of Rage\" once per turn.",
+    "card_type": "Monster",
+    "attribute": "DARK",
+    "level": 2,
+    "stat_kind": "link",
+    "sources": [
+      "meta-db-67680512"
+    ]
+  },
+  {
+    "id": 28904860,
+    "name": "Angelechy Bastion",
+    "text": "1 Tuner + 1+ non-Tuners\nYou can target 1 other card in this card's column; banish it. If this card is placed in the Spell & Trap Zone as a Continuous Spell: You can place 1 \"Angelechy Shatranga\" from your Extra Deck in your Spell & Trap Zone as a face-up Continuous Spell. You can only use each of the preceding effects of \"Angelechy Bastion\" once per turn. While this card is treated as a Continuous Spell, other \"Angelechy\" cards on the field cannot be destroyed by your opponent's card effects.",
+    "card_type": "Monster",
+    "attribute": "LIGHT",
+    "level": 8,
+    "stat_kind": "level",
+    "sources": [
+      "meta-db-28904860"
     ]
   }
 ]

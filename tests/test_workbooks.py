@@ -191,3 +191,43 @@ def test_workbook_broken_graph(dataset: Dataset, tmp_path: Path) -> None:
 def test_temp_workbook_rejected(tmp_path: Path) -> None:
     with pytest.raises(ValueError):
         import_workbook(tmp_path / "~$temp.xlsx")
+
+
+def test_two_guide_roundtrip(dataset: Dataset, tmp_path: Path) -> None:
+    dataset.guides[0].deck_ids = []
+    dataset.guides.append(
+        dataset.guides[0].model_copy(deep=True, update={"id": "second"})
+    )
+    dataset.guides[1].combos[0].steps[0].action = "Distinct second guide action"
+    path: Path = tmp_path / "two-guides.xlsx"
+    export_workbook(dataset, path)
+    assert import_workbook(path) == dataset
+
+
+def test_combined_guide_export(tmp_path: Path) -> None:
+    import re
+
+    from yugioh_tools.build import load_dataset
+    from yugioh_tools.models import Guide
+
+    dataset: Dataset = load_dataset(Path("data"))
+    guides: dict[str, Guide] = {g.id: g for g in dataset.guides}
+    assert "toon" in guides
+    path: Path = tmp_path / "combined.xlsx"
+    export_workbook(dataset, path)
+    assert import_workbook(path) == dataset
+    sheet: Worksheet = load_workbook(path)["Combo Guide"]
+    headers: list[str] = [str(c.value) for c in sheet[1]]
+    rows: dict[str, dict[str, object]] = {
+        str(r[1]): dict(zip(headers, r, strict=True))
+        for r in sheet.iter_rows(min_row=2, values_only=True)
+    }
+    names: dict[int, str] = {c.id: c.name for c in dataset.cards}
+    route: Combo
+    for route in guides["toon"].combos:
+        row: dict[str, object] = rows[route.title]
+        for cid in route.deck_targets + route.deck_requirements.get("extra", []):
+            assert names[cid] in str(row["Requirements"])
+        for i, step in enumerate(route.steps, 1):
+            action: str = str(row[f"Step {i}"])
+            assert step.action in action and not re.search(r"[0-9a-f]{64}", action)

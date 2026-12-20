@@ -38,7 +38,11 @@ def test_actual_bundle_and_workbook_separation(tmp_path: Path) -> None:
     dataset: Dataset = load_dataset(Path("data"))
     bundle: ReplayBundle = load_replays(Path("data"), dataset)
     build_dataset(dataset, tmp_path, replays=bundle)
-    assert import_workbook(tmp_path / "combos.xlsx") == dataset
+    public: Dataset = Dataset.model_validate_json(
+        (tmp_path / "content.json").read_bytes()
+    )
+    assert import_workbook(tmp_path / "combos.xlsx") == public
+    assert public.guides == dataset.guides
     assert (
         ReplayBundle.model_validate_json((tmp_path / "replays.json").read_text())
         == bundle

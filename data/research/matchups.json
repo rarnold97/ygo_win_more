@@ -1,0 +1,78 @@
+[
+  {
+    "id": "unchained",
+    "title": "Unchained",
+    "parent_id": "unchained",
+    "variant_id": null,
+    "advice_ids": [
+      "unchained-veiler",
+      "unchained-pressure",
+      "unchained-ogre",
+      "unchained-rage",
+      "unchained-typhoon"
+    ]
+  },
+  {
+    "id": "pure-toon",
+    "title": "Pure Toon",
+    "parent_id": "toon",
+    "variant_id": "pure",
+    "advice_ids": [
+      "toon-ogre",
+      "toon-typhoon",
+      "pure-rabbit",
+      "pure-veidos",
+      "pure-grind",
+      "pure-toon-endboard"
+    ]
+  },
+  {
+    "id": "toon-tri-brigade",
+    "title": "Toon Tri-Brigade",
+    "parent_id": "toon",
+    "variant_id": "tri-brigade",
+    "advice_ids": [
+      "toon-ogre",
+      "toon-typhoon",
+      "toon-veiler",
+      "toon-lancea",
+      "tri-mouser",
+      "tri-grind",
+      "tri-ferrijit",
+      "toon-tri-brigade-endboard"
+    ]
+  },
+  {
+    "id": "elfnote",
+    "title": "Elfnote",
+    "parent_id": "elfnote",
+    "variant_id": null,
+    "advice_ids": [
+      "elfnote-droll",
+      "elfnote-ash",
+      "elfnote-veiler",
+      "elfnote-typhoon",
+      "elfnote-welcome-home-threat"
+    ]
+  },
+  {
+    "id": "angelechy",
+    "title": "Angelechy",
+    "parent_id": "angelechy",
+    "variant_id": null,
+    "advice_ids": [
+      "angelechy-bastion",
+      "angelechy-exciton",
+      "angelechy-budget"
+    ]
+  },
+  {
+    "id": "trif-medius",
+    "title": "Medius / Power Patron",
+    "parent_id": "trif-medius",
+    "variant_id": null,
+    "advice_ids": [
+      "trif-medius-endboard"
+    ]
+  }
+]

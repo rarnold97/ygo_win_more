@@ -2,9 +2,13 @@ from __future__ import annotations
 
 from datetime import date
 from typing import Annotated, Literal, Self
+
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Passcode = Annotated[int, Field(strict=True, ge=0, le=4294967295)]
+
+
+RouteId = Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]*$")]
 
 
 class Record(BaseModel):
@@ -14,6 +18,7 @@ class Record(BaseModel):
 class Finding(Record):
     severity: Literal["warning", "error"] = "warning"
     code: str
+    guide_id: RouteId | None = None
     record_id: str
     message: str
 
@@ -27,6 +32,7 @@ class Source(Record):
     url: str | None = None
     path: str | None = None
     retrieved: date = Field(default_factory=date.today)
+    creator_id: RouteId | None = None
     source_date: date | None = None
     sha256: str | None = None
     start_line: int | None = None
@@ -50,16 +56,18 @@ class Card(Record):
 
 
 class Deck(Record):
-    id: str = "imported"
+    id: RouteId = "imported"
     title: str = "Imported deck"
     main: list[Passcode] = Field(default_factory=list)
     extra: list[Passcode] = Field(default_factory=list)
     side: list[Passcode] = Field(default_factory=list)
     sources: list[str] = Field(default_factory=list)
+    variant_id: RouteId | None = None
     variant: str = "unknown"
     format: Literal["TCG Advanced", "unverified"] = "unverified"
     event: str | None = None
     player: str | None = None
+    region: str = "TCG"
     event_date: date | None = None
     banlist: str | None = None
     notes: str = ""
@@ -80,6 +88,8 @@ class Step(Record):
     cards: list[Passcode] = Field(default_factory=list)
     phase: str = "Engine"
     explanation: str = ""
+    cost_cards: list[Passcode] = Field(default_factory=list)
+    target_cards: list[Passcode] = Field(default_factory=list)
     costs: list[str] = Field(default_factory=list)
     effects_used: list[str] = Field(default_factory=list)
     locks_added: list[str] = Field(default_factory=list)
@@ -114,7 +124,8 @@ class Outcome(Record):
 
 
 class Combo(Record):
-    id: str
+    id: RouteId
+    variant_ids: list[RouteId] = Field(default_factory=list)
     title: str
     variant: str
     direction: Literal["first", "second", "turn-zero", "either"] = "first"
@@ -197,8 +208,24 @@ class EngineGroup(Record):
     cards: list[Passcode] = Field(default_factory=list)
 
 
+class Variant(Record):
+    id: RouteId
+    title: str
+    aliases: list[str] = Field(default_factory=list)
+    summary: str = ""
+
+
 class Guide(Record):
-    id: str
+    id: RouteId
+    region: str = "TCG"
+    advice_ids: list[RouteId] = Field(default_factory=list)
+    deck_ids: list[RouteId] | None = None
+    deck_variant_ids: dict[RouteId, list[RouteId]] = Field(
+        default_factory=dict,
+        description="Variant IDs by member deck, overriding the deck-level variant_id in this guide.",
+    )
+    aliases: list[str] = Field(default_factory=list)
+    variants: list[Variant] = Field(default_factory=list)
     title: str
     subtitle: str = ""
     intro: str = ""
@@ -232,8 +259,37 @@ class Dataset(Record):
         cards: dict[int, Card] = {card.id: card for card in self.cards}
         references: list[str] = [sid for card in self.cards for sid in card.sources]
         references.extend(sid for deck in self.decks for sid in deck.sources)
+        decks: dict[str, Deck] = {deck.id: deck for deck in self.decks}
         guide: Guide
         for guide in self.guides:
+            if guide.deck_ids is None and len(self.guides) != 1:
+                raise ValueError(
+                    f"{guide.id}: multiple guides require explicit deck_ids"
+                )
+            members: list[str] = (
+                list(decks) if guide.deck_ids is None else guide.deck_ids
+            )
+            if len(set(members)) != len(members):
+                raise ValueError(f"Duplicate deck membership in {guide.id}")
+            variants: set[str] = {variant.id for variant in guide.variants}
+            if len(variants) != len(guide.variants):
+                raise ValueError(f"Duplicate variant IDs in {guide.id}")
+            if not guide.deck_variant_ids.keys() <= set(members):
+                raise ValueError(
+                    f"Variant classification for nonmember deck in {guide.id}"
+                )
+            member: str
+            for member in members:
+                if member not in decks:
+                    raise ValueError(f"Unknown deck {member} in {guide.id}")
+                variant_id: str | None = decks[member].variant_id
+                applicable: list[str] = guide.deck_variant_ids.get(
+                    member, [variant_id] if variant_id else []
+                )
+                if not set(applicable) <= variants:
+                    raise ValueError(
+                        f"Unknown variant for {guide.id}/{member}: {sorted(set(applicable) - variants)}"
+                    )
             if len({combo.id for combo in guide.combos}) != len(guide.combos):
                 raise ValueError("Duplicate combo IDs")
             references.extend(
@@ -255,11 +311,21 @@ class Dataset(Record):
                 raise ValueError("Unknown section card reference")
             combo: Combo
             for combo in guide.combos:
+                if not set(combo.variant_ids) <= variants:
+                    raise ValueError(f"Unknown variant for {guide.id}/{combo.id}")
+                if len(set(combo.variant_ids)) != len(combo.variant_ids):
+                    raise ValueError(
+                        f"Duplicate variant membership for {guide.id}/{combo.id}"
+                    )
                 references.extend(combo.citations)
                 references.extend(sid for step in combo.steps for sid in step.citations)
                 required: list[int] = (
                     combo.starters
-                    + [cid for step in combo.steps for cid in step.cards]
+                    + [
+                        cid
+                        for step in combo.steps
+                        for cid in step.cards + step.cost_cards + step.target_cards
+                    ]
                     + [cid for outcome in combo.outcomes for cid in outcome.board]
                 )
                 required.extend(

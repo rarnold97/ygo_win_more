@@ -1,0 +1,222 @@
+{
+  "version": "2026-12-20.1",
+  "checked": "2026-12-20",
+  "reviewer": "Zed coding agent",
+  "basis": "Omega TCG passcodes and linked Yugiohmeta Main lists. Require every listed Main card and exact candidate label. Medius alone is shared support. Toon packages reviewed against Trif lessons 17 and 46; no dual-core priority.",
+  "cores": {
+    "toon": {
+      "name": "Toon",
+      "main": [
+        45536531,
+        7293697
+      ]
+    },
+    "angelechy": {
+      "name": "Angelechy",
+      "main": [
+        80565021,
+        48340269,
+        17782288,
+        13068112
+      ]
+    },
+    "elfnote": {
+      "name": "Elfnote",
+      "main": [
+        85976588,
+        56651978,
+        13597785,
+        12375297
+      ]
+    },
+    "artmage": {
+      "name": "Artmage",
+      "main": [
+        60946049,
+        74011784,
+        74733322,
+        23599634
+      ]
+    },
+    "branded": {
+      "name": "Branded",
+      "main": [
+        44362883,
+        95515789,
+        73819701
+      ]
+    },
+    "maliss": {
+      "name": "Maliss",
+      "main": [
+        69272449,
+        32061192,
+        68337209,
+        20938824
+      ]
+    },
+    "sacred-beast": {
+      "name": "Sacred Beast",
+      "main": [
+        96345184,
+        59138498,
+        50251045,
+        50147815
+      ]
+    },
+    "unchained": {
+      "name": "Unchained",
+      "main": [
+        41165831,
+        31531914,
+        26236560,
+        27412542
+      ]
+    },
+    "raise-moon": {
+      "name": "Raise Moon",
+      "main": [
+        10611873,
+        47828069,
+        74212164,
+        11333460
+      ]
+    },
+    "radiant-typhoon": {
+      "name": "Radiant Typhoon",
+      "main": [
+        53813120,
+        94103142,
+        25940932,
+        53927851
+      ]
+    },
+    "sky-striker": {
+      "name": "Sky Striker",
+      "main": [
+        63166095,
+        26077387,
+        37351133,
+        98338152
+      ]
+    },
+    "trirealm-rift": {
+      "name": "Trirealm Rift",
+      "main": [
+        71155456,
+        33822112,
+        96205925,
+        60811211
+      ]
+    },
+    "rokket": {
+      "name": "Rokket",
+      "main": [
+        31443476,
+        48355999,
+        5969957,
+        89875646
+      ]
+    },
+    "exosister": {
+      "name": "Exosister",
+      "main": [
+        52335937,
+        16474916,
+        79858629,
+        5352328
+      ]
+    },
+    "phantom-knights": {
+      "name": "Phantom Knights",
+      "main": [
+        83566725,
+        88544390,
+        36426778,
+        90432163
+      ]
+    },
+    "rb": {
+      "name": "R.B.",
+      "main": [
+        6043161,
+        33438265,
+        81794107,
+        5109321
+      ]
+    },
+    "destiny-hero": {
+      "name": "Destiny HERO",
+      "main": [
+        16605586,
+        26964762,
+        4663194,
+        40591390
+      ]
+    },
+    "magistus": {
+      "name": "Magistus",
+      "main": [
+        42544773,
+        72498838,
+        875572
+      ]
+    },
+    "fairy-tail": {
+      "name": "Fairy Tail",
+      "main": [
+        82119326,
+        19144622,
+        86937530,
+        56725612
+      ]
+    },
+    "chaos-ritual": {
+      "name": "Chaos Ritual",
+      "main": [
+        24749710,
+        24461358,
+        98684220
+      ]
+    },
+    "ashtra": {
+      "name": "Ashtra",
+      "main": [
+        64455720,
+        1710647,
+        2906939
+      ]
+    },
+    "witchcrafter": {
+      "name": "Witchcrafter",
+      "main": [
+        57916305,
+        32353566,
+        21744288
+      ]
+    }
+  },
+  "packages": {
+    "Ryzeal Toon": {
+      "parent_id": "toon",
+      "main": [
+        8633261,
+        34022970
+      ],
+      "extra": [
+        7511613
+      ]
+    },
+    "Toon Tri-Brigade": {
+      "parent_id": "toon",
+      "main": [
+        56196385,
+        14816857,
+        87209160
+      ],
+      "extra": [
+        26847978
+      ]
+    }
+  }
+}

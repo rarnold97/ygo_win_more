@@ -3,6 +3,7 @@ export interface MatchResult {
   comboId: string;
   eligible: boolean;
   unmetRequirements: string[];
+  deckWarnings: string[];
   conditionalBranchIds: string[];
   missingDeckVerification: boolean;
 }
@@ -56,8 +57,15 @@ export function matchCombos(
   guide: Guide,
   mode: "current" | "historical",
   cards: Card[] = [],
+  variantId?: string,
 ): MatchResult[] {
   return (guide.combos ?? [])
+    .filter(
+      (c) =>
+        !variantId ||
+        !c.variant_ids?.length ||
+        c.variant_ids.includes(variantId),
+    )
     .filter(
       (c) =>
         mode === "historical" ||
@@ -87,6 +95,24 @@ export function matchCombos(
               .map((r) => r.description || r.kind)
               .join("; "),
         );
+      const deckWarnings: string[] = [];
+      const scope = deck?.id ? guide.deck_variant_ids?.[deck.id] : undefined;
+      const recognized = guide.variants?.filter((v) =>
+        scope ? scope.includes(v.id) : v.id === deck?.variant_id,
+      );
+      if (
+        combo.variant_ids?.length &&
+        recognized?.length &&
+        !recognized.some((v) => combo.variant_ids!.includes(v.id))
+      )
+        deckWarnings.push(
+          `Route not applicable to ${recognized.map((v) => v.title).join(", ")}.`,
+        );
+      const requiresList =
+        !!combo.deck_targets?.length ||
+        Object.values(combo.deck_requirements ?? {}).some((ids) => ids.length);
+      if (!deck && requiresList)
+        deckWarnings.push("Verify deck prerequisites against a list.");
       if (deck)
         for (const [section, required] of Object.entries(
           combo.deck_requirements ?? {},
@@ -97,18 +123,18 @@ export function matchCombos(
           for (const id of required) {
             const i = available.indexOf(id);
             if (i < 0)
-              missing.push(
+              deckWarnings.push(
                 `Missing ${section} prerequisite: ${cards.find((c) => c.id === id)?.name ?? id}`,
               );
             else available.splice(i, 1);
           }
         }
-      if (deck && (combo.deck_targets?.length ?? 0) > 0) {
+      if (deck) {
         const inDeck = [...(deck.main ?? [])];
         for (const id of hand) {
           const index = inDeck.indexOf(id);
           if (index < 0)
-            missing.push(
+            deckWarnings.push(
               `Selected hand card not in Main Deck: ${cards.find((c) => c.id === id)?.name ?? id}`,
             );
           else inDeck.splice(index, 1);
@@ -116,12 +142,13 @@ export function matchCombos(
         for (const id of combo.deck_targets ?? []) {
           const index = inDeck.indexOf(id);
           if (index < 0)
-            missing.push(
+            deckWarnings.push(
               `Required target is not remaining in Deck: ${cards.find((c) => c.id === id)?.name ?? id}`,
             );
           else inDeck.splice(index, 1);
         }
       }
+      missing.push(...deckWarnings);
       const conditional = (combo.branches ?? [])
         .filter(
           (b) =>
@@ -135,6 +162,7 @@ export function matchCombos(
           combo.review !== "disputed" &&
           combo.review !== "draft",
         unmetRequirements: missing,
+        deckWarnings,
         conditionalBranchIds: conditional,
         missingDeckVerification: !deck || !deck.main || !deck.extra,
       };

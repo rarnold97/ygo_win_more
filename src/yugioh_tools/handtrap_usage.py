@@ -141,11 +141,9 @@ def fetch_feed(
     )
 
 
-def refresh_usage(
-    root: Path, catalogue: list[HandtrapEntry], effective: date, as_of: date
-) -> UsageSnapshot:
+def fetch_records(effective: date, as_of: date) -> list[dict[str, Any]]:
     request_budget: Iterator[int] = iter(range(REQUEST_LIMIT))
-    event_dates: dict[str, datetime] = {}
+    events: dict[str, dict[str, Any]] = {}
     event: dict[str, Any]
     for event in fetch_feed(
         "events",
@@ -165,9 +163,9 @@ def refresh_usage(
             raise ValueError(
                 "Events feed returned an event outside the requested TCG window"
             )
-        event_dates[event["_id"]] = timestamp
+        events[event["_id"]] = event
 
-    event_ids: list[str] = list(event_dates)
+    event_ids: list[str] = list(events)
     records: list[dict[str, Any]] = []
     offset: int
     for offset in range(0, len(event_ids), PAGE_SIZE):
@@ -193,12 +191,20 @@ def refresh_usage(
                 not isinstance(event_id, str)
                 or event_id not in batch_ids
                 or deck_event.get("format") != "TCG"
-                or event_timestamp(deck_event.get("date")) != event_dates[event_id]
+                or event_timestamp(deck_event.get("date"))
+                != event_timestamp(events[event_id]["date"])
             ):
                 raise ValueError(
                     "Deck feed returned an event that does not match the requested batch"
                 )
-            records.append(record)
+            records.append(record | {"queried_event": events[event_id]})
+    return records
+
+
+def refresh_usage(
+    root: Path, catalogue: list[HandtrapEntry], effective: date, as_of: date
+) -> UsageSnapshot:
+    records: list[dict[str, Any]] = fetch_records(effective, as_of)
 
     snapshot: UsageSnapshot = rank_usage(records, catalogue, effective, as_of)
     destination: Path = root / "handtraps/usage.json"

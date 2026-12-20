@@ -3,6 +3,7 @@
   "title": "Medius / Power Patron",
   "subtitle": "Trif’s field guide · Elfnote × Ars Magna × Power Patron",
   "intro": "Trif’s post-banlist Medius field notes for the October 19, 2026 TCG Advanced list. Build for the boards you can actually reach through interaction, not just the uninterrupted ceiling.",
+  "deck_ids": ["lou", "hank", "alexander", "user-sample"],
   "hero_cards": [
     97556336,
     4063756

@@ -1,0 +1,899 @@
+{
+  "source_sha256": "980b27e21cd97e9bbec37068e21d2d468668775811f920f55e130b3ce44ee7e1",
+  "lessons": [
+    {
+      "lesson": 1,
+      "title": "Toon Table of Contents",
+      "start_line": 3,
+      "end_line": 24,
+      "status": "context",
+      "note": "Course order; later Pure update takes precedence."
+    },
+    {
+      "lesson": 2,
+      "title": "Toon Glossary and Theory",
+      "start_line": 25,
+      "end_line": 147,
+      "status": "integrated",
+      "note": "Starter names and search budget; not all access is equivalent."
+    },
+    {
+      "lesson": 3,
+      "title": "Why Play Toons ?",
+      "start_line": 148,
+      "end_line": 175,
+      "status": "integrated",
+      "note": "Low-commitment versus extension."
+    },
+    {
+      "lesson": 4,
+      "title": "Choosing the Toon Variant for you",
+      "start_line": 176,
+      "end_line": 226,
+      "status": "integrated",
+      "note": "Select by expected interaction."
+    },
+    {
+      "lesson": 5,
+      "title": "Toon Banlist Problems",
+      "start_line": 227,
+      "end_line": 262,
+      "status": "integrated",
+      "note": "Limited Bookmark and Table; count physical copies."
+    },
+    {
+      "lesson": 6,
+      "title": "Complete Toon Combo Guide",
+      "start_line": 263,
+      "end_line": 383,
+      "status": "integrated",
+      "note": "Rabbit, World and Cat lines separated."
+    },
+    {
+      "lesson": 7,
+      "title": "Side Deck Theory",
+      "start_line": 384,
+      "end_line": 431,
+      "status": "integrated",
+      "note": "Keep live starters when siding."
+    },
+    {
+      "lesson": 8,
+      "title": "Endboard Priorities",
+      "start_line": 432,
+      "end_line": 490,
+      "status": "integrated",
+      "note": "Layers over a fixed disruption count."
+    },
+    {
+      "lesson": 9,
+      "title": "Going First Decision Tree",
+      "start_line": 491,
+      "end_line": 533,
+      "status": "integrated",
+      "note": "Rabbit into information."
+    },
+    {
+      "lesson": 10,
+      "title": "Going Second Decision Tree",
+      "start_line": 534,
+      "end_line": 620,
+      "status": "integrated",
+      "note": "World before exposed monsters."
+    },
+    {
+      "lesson": 11,
+      "title": "Maximizing Perfect Toon World",
+      "start_line": 621,
+      "end_line": 669,
+      "status": "integrated",
+      "note": "Track names across replacement Fields."
+    },
+    {
+      "lesson": 12,
+      "title": "How to Beat All Hand Traps",
+      "start_line": 670,
+      "end_line": 747,
+      "status": "integrated",
+      "note": "Preserve dodge for targeting."
+    },
+    {
+      "lesson": 13,
+      "title": "How to Beat All Board Breakers",
+      "start_line": 748,
+      "end_line": 770,
+      "status": "integrated",
+      "note": "Spread risks across zones."
+    },
+    {
+      "lesson": 14,
+      "title": "The Power of Hand Knowledge",
+      "start_line": 771,
+      "end_line": 811,
+      "status": "integrated",
+      "note": "Declare before activation."
+    },
+    {
+      "lesson": 15,
+      "title": "The Toon Grind Game",
+      "start_line": 812,
+      "end_line": 847,
+      "status": "integrated",
+      "note": "Recycle Mage for recovery."
+    },
+    {
+      "lesson": 16,
+      "title": "Why Toon TrifBrigade is the Best Variant",
+      "start_line": 848,
+      "end_line": 886,
+      "status": "integrated",
+      "note": "Bridge density, not a tier claim."
+    },
+    {
+      "lesson": 17,
+      "title": "Toon TrifBrigade Decklist 1",
+      "start_line": 887,
+      "end_line": 1028,
+      "status": "integrated",
+      "note": "First 45, exact three zones."
+    },
+    {
+      "lesson": 18,
+      "title": "Toon Tribrigade Decklist 2",
+      "start_line": 1029,
+      "end_line": 1122,
+      "status": "context",
+      "note": "Alternative 45, not silently merged."
+    },
+    {
+      "lesson": 19,
+      "title": "Toon Tribrigade Decklist 3",
+      "start_line": 1123,
+      "end_line": 1331,
+      "status": "context",
+      "note": "48 and 60 are separate drafts."
+    },
+    {
+      "lesson": 20,
+      "title": "Toon Tribrigade Siding Pattern",
+      "start_line": 1332,
+      "end_line": 1574,
+      "status": "integrated",
+      "note": "Recheck Nervall after swaps."
+    },
+    {
+      "lesson": 21,
+      "title": "Toon Tribrigade Bridges",
+      "start_line": 1575,
+      "end_line": 1742,
+      "status": "integrated",
+      "note": "Bearbrumm and Ferrijit convert different zones."
+    },
+    {
+      "lesson": 22,
+      "title": "Toon Tribrigade Endboard",
+      "start_line": 1743,
+      "end_line": 1794,
+      "status": "integrated",
+      "note": "Keep Chimera live."
+    },
+    {
+      "lesson": 23,
+      "title": "Complete Toon -> Tribrigade Combo Guide",
+      "start_line": 1795,
+      "end_line": 2000,
+      "status": "integrated",
+      "note": "Rabbit through Mouser; explicit arrows."
+    },
+    {
+      "lesson": 24,
+      "title": "Complete Tribrigade -> Toon Combo Guide",
+      "start_line": 2001,
+      "end_line": 2131,
+      "status": "integrated",
+      "note": "Normal Kitt line; use Nervall, not banished Fraktall."
+    },
+    {
+      "lesson": 25,
+      "title": "How to FULL Combo with Nervall and Kitt",
+      "start_line": 2132,
+      "end_line": 2276,
+      "status": "integrated",
+      "note": "Two discards; bare Kitt needs different Extra."
+    },
+    {
+      "lesson": 26,
+      "title": "Going 1st Decision Tree with Toon TrifBrigade.",
+      "start_line": 2277,
+      "end_line": 2332,
+      "status": "integrated",
+      "note": "Choose mill after seeing interaction."
+    },
+    {
+      "lesson": 27,
+      "title": "When to use Toon World Banishes.",
+      "start_line": 2333,
+      "end_line": 2356,
+      "status": "integrated",
+      "note": "Avoid spending Rabbit on Mage."
+    },
+    {
+      "lesson": 28,
+      "title": "Understanding the Tri Brigade Locks.",
+      "start_line": 2357,
+      "end_line": 2384,
+      "status": "integrated",
+      "note": "Separate material, Extra and archetype locks; include Ferrijit."
+    },
+    {
+      "lesson": 29,
+      "title": "Why Bifrost is better than Toon World.",
+      "start_line": 2385,
+      "end_line": 2398,
+      "status": "integrated",
+      "note": "Bifrost costs three Extra slots."
+    },
+    {
+      "lesson": 30,
+      "title": "What to Prioritize Recycling with Evil Box.",
+      "start_line": 2399,
+      "end_line": 2425,
+      "status": "integrated",
+      "note": "Recycle Shuraig or Field by variant."
+    },
+    {
+      "lesson": 31,
+      "title": "Why A Larger Deck is Important For Us.",
+      "start_line": 2426,
+      "end_line": 2442,
+      "status": "integrated",
+      "note": "Dilution versus engine density."
+    },
+    {
+      "lesson": 32,
+      "title": "Best OTK and Maximum Damage Lines.",
+      "start_line": 2443,
+      "end_line": 2476,
+      "status": "integrated",
+      "note": "Count damage before losing generic Links."
+    },
+    {
+      "lesson": 33,
+      "title": "How to Maximize Bearbrum's Potential.",
+      "start_line": 2477,
+      "end_line": 2492,
+      "status": "integrated",
+      "note": "Revive now, search late."
+    },
+    {
+      "lesson": 34,
+      "title": "How to Use Your Hand Traps Offensively.",
+      "start_line": 2493,
+      "end_line": 2513,
+      "status": "integrated",
+      "note": "Time hand traps around exposed threats."
+    },
+    {
+      "lesson": 35,
+      "title": "Why You Need Tenki/Bifrost/Nervall/Spells (StarterMaxxing).",
+      "start_line": 2514,
+      "end_line": 2534,
+      "status": "integrated",
+      "note": "Tenki versus another Normal."
+    },
+    {
+      "lesson": 36,
+      "title": "Why You Don't Need KerASS/Revolt Main (BrickMaxxing).",
+      "start_line": 2535,
+      "end_line": 2555,
+      "status": "integrated",
+      "note": "Revolt as side option."
+    },
+    {
+      "lesson": 37,
+      "title": "The Importance of Hand Traps in Toon TrifBrigade.",
+      "start_line": 2556,
+      "end_line": 2576,
+      "status": "integrated",
+      "note": "Retain enough live interaction."
+    },
+    {
+      "lesson": 38,
+      "title": "How to Beat All Hand Traps.",
+      "start_line": 2577,
+      "end_line": 2650,
+      "status": "integrated",
+      "note": "Fuwalos, Lancea and Droll stops."
+    },
+    {
+      "lesson": 39,
+      "title": "How to Beat All Board Breakers.",
+      "start_line": 2651,
+      "end_line": 2678,
+      "status": "integrated",
+      "note": "Protect independent layers."
+    },
+    {
+      "lesson": 40,
+      "title": "How to Beat Unchained.",
+      "start_line": 2679,
+      "end_line": 2776,
+      "status": "integrated",
+      "note": "Unchained removal order."
+    },
+    {
+      "lesson": 41,
+      "title": "How to Beat Pure Toon.",
+      "start_line": 2777,
+      "end_line": 2829,
+      "status": "integrated",
+      "note": "Earlier dismissal superseded by 51–60."
+    },
+    {
+      "lesson": 42,
+      "title": "How to Beat Toon Trifbrigade.",
+      "start_line": 2830,
+      "end_line": 2862,
+      "status": "integrated",
+      "note": "Mirror resource priority."
+    },
+    {
+      "lesson": 43,
+      "title": "How to Beat Elfnote.",
+      "start_line": 2863,
+      "end_line": 2896,
+      "status": "integrated",
+      "note": "Elfnote levels and Link exits."
+    },
+    {
+      "lesson": 44,
+      "title": "How to Beat Angelechy.",
+      "start_line": 2897,
+      "end_line": 2930,
+      "status": "integrated",
+      "note": "Angelechy removal before committing."
+    },
+    {
+      "lesson": 45,
+      "title": "Rulings",
+      "start_line": 2931,
+      "end_line": 2997,
+      "status": "excluded",
+      "note": "Unofficial and OCG discussion excluded as authority."
+    },
+    {
+      "lesson": 46,
+      "title": "Toon Ryzeal - Theory and Decklist",
+      "start_line": 2998,
+      "end_line": 3097,
+      "status": "integrated",
+      "note": "Compare five-card package to Jordi, not identical lists."
+    },
+    {
+      "lesson": 47,
+      "title": "Toon Combo - Theory and Decklist",
+      "start_line": 3098,
+      "end_line": 3216,
+      "status": "integrated",
+      "note": "Main versus sided dragons; Gebhardt comparison."
+    },
+    {
+      "lesson": 48,
+      "title": "Toon FTK - Theory & Decklist",
+      "start_line": 3217,
+      "end_line": 3305,
+      "status": "context",
+      "note": "Exact pre-side list only; no guaranteed burn."
+    },
+    {
+      "lesson": 49,
+      "title": "Toon ArsMagna - Theory & Decklist. It's gonna be 60-card Ars Magna.",
+      "start_line": 3306,
+      "end_line": 3384,
+      "status": "integrated",
+      "note": "60-card concept versus Fox’s 42."
+    },
+    {
+      "lesson": 50,
+      "title": "Toon Yummy - Theory & Decklist.",
+      "start_line": 3385,
+      "end_line": 3471,
+      "status": "integrated",
+      "note": "Later 60; separate from Snatchy splash."
+    },
+    {
+      "lesson": 51,
+      "title": "Toon Pure Best Declist and Combo",
+      "start_line": 3472,
+      "end_line": 3588,
+      "status": "integrated",
+      "note": "Exact 40, anchor for Pure."
+    },
+    {
+      "lesson": 52,
+      "title": "Techs, Choices and Options",
+      "start_line": 3589,
+      "end_line": 3704,
+      "status": "integrated",
+      "note": "Integration proposed, no agreed cut assumed."
+    },
+    {
+      "lesson": 53,
+      "title": "Why Charmies Suck.",
+      "start_line": 3705,
+      "end_line": 3717,
+      "status": "integrated",
+      "note": "Draw traps versus immediate trades."
+    },
+    {
+      "lesson": 54,
+      "title": "Siding Pattern.",
+      "start_line": 3718,
+      "end_line": 3790,
+      "status": "integrated",
+      "note": "Six and eight swaps on 51 only."
+    },
+    {
+      "lesson": 55,
+      "title": "OTK Lines.",
+      "start_line": 3791,
+      "end_line": 3808,
+      "status": "integrated",
+      "note": "Calculate damage; no assumed repeated attacks."
+    },
+    {
+      "lesson": 56,
+      "title": "Go 2nd Removal.",
+      "start_line": 3809,
+      "end_line": 3830,
+      "status": "integrated",
+      "note": "Cat before spending extra removal."
+    },
+    {
+      "lesson": 57,
+      "title": "Hyperfocusing Ophion",
+      "start_line": 3831,
+      "end_line": 3844,
+      "status": "integrated",
+      "note": "Ophion via Four Heavenly; Exciton conflict."
+    },
+    {
+      "lesson": 58,
+      "title": "Extreme Importance of Evil Box.",
+      "start_line": 3845,
+      "end_line": 3865,
+      "status": "integrated",
+      "note": "Protect recovery target."
+    },
+    {
+      "lesson": 59,
+      "title": "3 Illusionist Guu.",
+      "start_line": 3866,
+      "end_line": 3873,
+      "status": "integrated",
+      "note": "One Mage main, two side."
+    },
+    {
+      "lesson": 60,
+      "title": "Knowing when to Switch Variants.",
+      "start_line": 3874,
+      "end_line": 3882,
+      "status": "integrated",
+      "note": "Switch on observed failure mode."
+    },
+    {
+      "lesson": 61,
+      "title": "Toon Masterclass Recap.",
+      "start_line": 3883,
+      "end_line": 3928,
+      "status": "integrated",
+      "note": "Updated choices supersede early dismissal."
+    },
+    {
+      "lesson": 62,
+      "title": "Toon Masterclass Goodbye & Next Steps.",
+      "start_line": 3929,
+      "end_line": 3935,
+      "status": "excluded",
+      "note": "Closing remarks, no playable claim."
+    },
+    {
+      "lesson": 63,
+      "title": "Replay Database",
+      "start_line": 3936,
+      "end_line": 3986,
+      "status": "excluded",
+      "note": "Replay links only; no board state inferred."
+    }
+  ],
+  "yaccine": {
+    "source_sha256": "1712b64346cea60e34748f290619aaecb35ffb76a1c97e67f06b6e6e372cef16",
+    "ranges": [
+      {
+        "start_line": 1,
+        "end_line": 11,
+        "start": "0:00",
+        "end": "1:16",
+        "status": "context",
+        "note": "Starter caveat; opening before first timed cue."
+      },
+      {
+        "start_line": 12,
+        "end_line": 44,
+        "start": "1:26",
+        "end": "5:19",
+        "status": "integrated",
+        "note": "See hand before reset. No fixed interruption total."
+      },
+      {
+        "start_line": 45,
+        "end_line": 64,
+        "start": "5:23",
+        "end": "7:45",
+        "status": "integrated",
+        "note": "Nervall revival resolves pronoun conflict."
+      },
+      {
+        "start_line": 65,
+        "end_line": 79,
+        "start": "7:53",
+        "end": "9:36",
+        "status": "integrated",
+        "note": "Ferrijit window; no assumed draw."
+      },
+      {
+        "start_line": 80,
+        "end_line": 91,
+        "start": "9:45",
+        "end": "11:00",
+        "status": "integrated",
+        "note": "Two discards. 10:23 corrects search to Mage."
+      },
+      {
+        "start_line": 92,
+        "end_line": 111,
+        "start": "11:06",
+        "end": "13:28",
+        "status": "integrated",
+        "note": "Crowned Siclavee plus Gravity Controller, not Almiraj."
+      },
+      {
+        "start_line": 112,
+        "end_line": 178,
+        "start": "13:37",
+        "end": "21:43",
+        "status": "context",
+        "note": "Provisional ratios; last cue, not inferred runtime. No exact list from audio."
+      }
+    ]
+  },
+  "gaps": {
+    "pure": "Exact creator 40; no exact tournament match. Later Extra swaps not reconciled.",
+    "toon-to-tri": "Uninterrupted only; no projected post-side Revolt branch.",
+    "tri-to-toon": "No inferred continuation through a stopped Ferrijit.",
+    "ftk": "Five Side cards, not a game-one signature; no certified kill.",
+    "replays": "Lesson 63 links and unseen creator visuals are not state evidence.",
+    "creator-comparison": "Against the 61 retained Toon finishes after the hybrid exclusion, maximum Main overlap counting copies: lesson 17 45/45, lesson 48 38/43, lesson 50 40/60, lesson 51 38/40. No exact three-zone match."
+  },
+  "deck_reviews": {
+    "ygm-6b240201cdbc19e385ef0bb7": {
+      "classification": {
+        "parent_id": "toon",
+        "variant_id": "tri-brigade",
+        "tags": [
+          "tri-brigade"
+        ],
+        "matched_cards": {
+          "toon": [
+            7293697,
+            45536531
+          ],
+          "tri-brigade": [
+            14816857,
+            26847978,
+            56196385,
+            87209160
+          ]
+        },
+        "rule_version": "2026-12-19.1",
+        "override": null
+      },
+      "review": {
+        "reviewer": "Zed coding agent",
+        "checked": "2026-12-19",
+        "citations": [
+          "ygm-6b240201cdbc19e385ef0bb7"
+        ],
+        "reason": "Rules 2026-12-19.1 · toon: Perfect Toon World, Funny Dark Rabbit; tri-brigade: Tri-Brigade Nervall, Tri-Brigade Ferrijit the Barren Blossom, Tri-Brigade Kitt, Tri-Brigade Fraktall"
+      }
+    },
+    "ygm-6b212449da7b942267dcd40a": {
+      "classification": {
+        "parent_id": "toon",
+        "variant_id": "ryzeal",
+        "tags": [
+          "ryzeal"
+        ],
+        "matched_cards": {
+          "toon": [
+            7293697,
+            45536531
+          ],
+          "ryzeal": [
+            7511613,
+            8633261,
+            34022970
+          ]
+        },
+        "rule_version": "2026-12-19.1",
+        "override": null
+      },
+      "review": {
+        "reviewer": "Zed coding agent",
+        "checked": "2026-12-19",
+        "citations": [
+          "ygm-6b212449da7b942267dcd40a"
+        ],
+        "reason": "Rules 2026-12-19.1 · toon: Perfect Toon World, Funny Dark Rabbit; ryzeal: Ryzeal Duo Drive, Ice Ryzeal, Ext Ryzeal"
+      }
+    },
+    "ygm-6b167c490a6d2dd5946dcd89": {
+      "classification": {
+        "parent_id": "toon",
+        "variant_id": "combo-blue-eyes",
+        "tags": [
+          "combo-blue-eyes"
+        ],
+        "matched_cards": {
+          "toon": [
+            7293697,
+            45536531
+          ],
+          "combo-blue-eyes": [
+            21296502,
+            53183600,
+            71808988
+          ]
+        },
+        "rule_version": "2026-12-19.1",
+        "override": null
+      },
+      "review": {
+        "reviewer": "Zed coding agent",
+        "checked": "2026-12-19",
+        "citations": [
+          "ygm-6b167c490a6d2dd5946dcd89"
+        ],
+        "reason": "Rules 2026-12-19.1 · toon: Perfect Toon World, Funny Dark Rabbit; combo-blue-eyes: Toon Dark Magician, Blue-Eyes Toon Dragon, Blue-Eyes Toon Ultimate Dragon"
+      }
+    },
+    "ygm-6b101f5f1daddfc2395cd9f9": {
+      "classification": {
+        "parent_id": "toon",
+        "variant_id": "ars-magna",
+        "tags": [
+          "ars-magna"
+        ],
+        "matched_cards": {
+          "toon": [
+            7293697,
+            45536531
+          ],
+          "ars-magna": [
+            36270527,
+            37279096,
+            62368221,
+            99753860
+          ]
+        },
+        "rule_version": "2026-12-19.1",
+        "override": null
+      },
+      "review": {
+        "reviewer": "Zed coding agent",
+        "checked": "2026-12-19",
+        "citations": [
+          "ygm-6b101f5f1daddfc2395cd9f9"
+        ],
+        "reason": "Rules 2026-12-19.1 · toon: Perfect Toon World, Funny Dark Rabbit; ars-magna: Ars Magna the Finite and the Infinite, Ars Magna \"Citrinitas\", Ars Magna the Corruption and the Purification, Ars Magna the Division and the Union"
+      }
+    },
+    "ygm-6b08fc8ea535b5f69688f289": {
+      "classification": {
+        "parent_id": "toon",
+        "variant_id": "tri-brigade",
+        "tags": [
+          "tri-brigade"
+        ],
+        "matched_cards": {
+          "toon": [
+            7293697,
+            45536531
+          ],
+          "tri-brigade": [
+            14816857,
+            26847978,
+            56196385,
+            87209160
+          ]
+        },
+        "rule_version": "2026-12-19.1",
+        "override": null
+      },
+      "review": {
+        "reviewer": "Zed coding agent",
+        "checked": "2026-12-19",
+        "citations": [
+          "ygm-6b08fc8ea535b5f69688f289"
+        ],
+        "reason": "Rules 2026-12-19.1 · toon: Perfect Toon World, Funny Dark Rabbit; tri-brigade: Tri-Brigade Nervall, Tri-Brigade Ferrijit the Barren Blossom, Tri-Brigade Kitt, Tri-Brigade Fraktall"
+      }
+    },
+    "trif-toon-51": {
+      "classification": {
+        "parent_id": "toon",
+        "variant_id": "pure",
+        "tags": [],
+        "matched_cards": {
+          "toon": [
+            7293697,
+            45536531
+          ],
+          "override": [
+            7293697,
+            8264361,
+            8915275,
+            10045474,
+            14558127,
+            14883228,
+            15982593,
+            22850702,
+            29301450,
+            32236916,
+            33907039,
+            34298391,
+            34314989,
+            40366667,
+            45536531,
+            46772449,
+            53094821,
+            59438930,
+            65741786,
+            72921536,
+            73628505,
+            76504386,
+            77675029,
+            84211599,
+            89997728,
+            90091224,
+            90448279,
+            91279700,
+            91500017,
+            93039339,
+            93483212,
+            94259633,
+            97268402,
+            98462037
+          ]
+        },
+        "rule_version": "2026-12-19.1",
+        "override": {
+          "reviewer": "Zed coding agent",
+          "checked": "2026-12-19",
+          "citations": [
+            "Trif Gaming Toon Master Class, lesson 51, The List",
+            "Omega TCG card catalogue"
+          ],
+          "reason": "Exact Main and Extra multisets from the creator’s Pure list; absence of a detected package alone is insufficient."
+        }
+      },
+      "review": {
+        "reviewer": "Zed coding agent",
+        "checked": "2026-12-19",
+        "citations": [
+          "toon-trif-51",
+          "omega"
+        ],
+        "reason": "Exact Pure Main and Extra override plus printed Side. Later proposed Extra changes not substituted."
+      }
+    },
+    "trif-toon-50": {
+      "classification": {
+        "parent_id": "toon",
+        "variant_id": "yummy-tri-brigade",
+        "tags": [
+          "tri-brigade",
+          "yummy"
+        ],
+        "matched_cards": {
+          "toon": [
+            7293697,
+            45536531
+          ],
+          "tri-brigade": [
+            14816857,
+            26847978,
+            56196385,
+            87209160
+          ],
+          "yummy": [
+            10966439,
+            30581601,
+            31425736,
+            67098897,
+            68810435,
+            93192592
+          ]
+        },
+        "rule_version": "2026-12-19.1",
+        "override": null
+      },
+      "review": {
+        "reviewer": "Zed coding agent",
+        "checked": "2026-12-19",
+        "citations": [
+          "toon-trif-50",
+          "omega"
+        ],
+        "reason": "Marshmao, Cupsy and Cooky plus Yummy Synchros alongside the full Tri-Brigade package."
+      }
+    },
+    "trif-toon-48": {
+      "classification": {
+        "parent_id": "toon",
+        "variant_id": null,
+        "tags": [],
+        "matched_cards": {
+          "toon": [
+            7293697,
+            45536531
+          ]
+        },
+        "rule_version": "2026-12-19.1",
+        "override": null
+      },
+      "review": {
+        "reviewer": "Zed coding agent",
+        "checked": "2026-12-19",
+        "citations": [
+          "toon-trif-48",
+          "omega"
+        ],
+        "reason": "Pre-side Toon only. All five burn-package names are in Side, with two Ultimate in Extra. Editorial side-plan grouping, not an FTK Main classification or verified kill."
+      }
+    },
+    "trif-toon-17": {
+      "classification": {
+        "parent_id": "toon",
+        "variant_id": "tri-brigade",
+        "tags": [
+          "tri-brigade"
+        ],
+        "matched_cards": {
+          "toon": [
+            7293697,
+            45536531
+          ],
+          "tri-brigade": [
+            14816857,
+            26847978,
+            56196385,
+            87209160
+          ]
+        },
+        "rule_version": "2026-12-19.1",
+        "override": null
+      },
+      "review": {
+        "reviewer": "Zed coding agent",
+        "checked": "2026-12-19",
+        "citations": [
+          "toon-trif-17",
+          "omega",
+          "ygm-6afc4c0d9e8b7a3a8e32de7a"
+        ],
+        "reason": "First 45: Tenki, Fraktall and both Kitts; not a blend of the later builds. Gao matches 45 Main, 14 Extra and 15 Side slots, counting copies."
+      }
+    }
+  }
+}

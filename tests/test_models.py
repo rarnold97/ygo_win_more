@@ -92,3 +92,49 @@ def test_other_archetype_presentation() -> None:
         json.loads(Path("tests/fixtures/other-guide.json").read_text())
     )
     assert data.guides[0].hero_cards == [1]
+
+
+def test_unknown_membership() -> None:
+    with pytest.raises(ValueError, match="Unknown deck"):
+        Dataset.model_validate(
+            {"guides": [{"id": "a", "title": "A", "deck_ids": ["missing"]}]}
+        )
+
+
+@pytest.mark.parametrize(
+    ("fields", "error"),
+    [
+        ({"deck_ids": ["d", "d"]}, "Duplicate deck"),
+        ({"variants": [{"id": "v", "title": "V"}] * 2}, "Duplicate variant"),
+        ({"id": "bad/guide"}, "pattern"),
+        ({"variants": [{"id": "bad variant", "title": "V"}]}, "pattern"),
+    ],
+)
+def test_invalid_membership(fields: dict[str, Any], error: str) -> None:
+    with pytest.raises(ValueError, match=error):
+        Dataset.model_validate(
+            {"decks": [{"id": "d"}], "guides": [{"id": "a", "title": "A", **fields}]}
+        )
+
+
+def test_multiple_guides_require_membership() -> None:
+    with pytest.raises(ValueError, match="explicit"):
+        Dataset.model_validate(
+            {
+                "guides": [
+                    {"id": "a", "title": "A"},
+                    {"id": "b", "title": "B", "deck_ids": []},
+                ]
+            }
+        )
+
+
+@pytest.mark.parametrize("owner", ["deck", "combo"])
+def test_unknown_applicable_variant(dataset: Dataset, owner: str) -> None:
+    data: dict[str, Any] = dataset.model_dump()
+    if owner == "deck":
+        data["decks"] = [{"id": "d", "variant_id": "missing"}]
+    else:
+        data["guides"][0]["combos"][0]["variant_ids"] = ["missing"]
+    with pytest.raises(ValueError, match="Unknown variant"):
+        Dataset.model_validate(data)

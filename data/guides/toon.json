@@ -1,0 +1,4202 @@
+{
+  "id": "toon",
+  "advice_ids": [
+    "toon-ogre",
+    "toon-typhoon",
+    "toon-veiler",
+    "toon-lancea",
+    "toon-tribute",
+    "toon-ophion"
+  ],
+  "deck_ids": [
+    "ygm-6b240201cdbc19e385ef0bb7",
+    "ygm-6b212449da7b942267dcd40a",
+    "ygm-6b167c490a6d2dd5946dcd89",
+    "ygm-6b101f5f1daddfc2395cd9f9",
+    "ygm-6b08fc8ea535b5f69688f289",
+    "trif-toon-51",
+    "trif-toon-50",
+    "trif-toon-48",
+    "trif-toon-17"
+  ],
+  "deck_variant_ids": {
+    "trif-toon-48": [
+      "ftk"
+    ]
+  },
+  "variants": [
+    {
+      "id": "pure",
+      "title": "Pure Toon",
+      "summary": "Trif 51 • compact interaction and flexible Rank 4s. Not a confirmed tournament classification."
+    },
+    {
+      "id": "tri-brigade",
+      "title": "Toon Tri-Brigade",
+      "summary": "Two Beast bodies convert to Mouser. Check the Extra before counting a Kitt start."
+    },
+    {
+      "id": "ryzeal",
+      "title": "Toon Ryzeal",
+      "summary": "Jordi • trade Link flexibility for Rank 4 pressure."
+    },
+    {
+      "id": "combo-blue-eyes",
+      "title": "Combo / Blue-Eyes",
+      "summary": "Gebhardt • preserve real Toon materials for Ultimate."
+    },
+    {
+      "id": "ftk",
+      "title": "FTK side plan",
+      "summary": "Trif 48 • pre-side list only. No verified lethal."
+    },
+    {
+      "id": "ars-magna",
+      "title": "Toon Ars Magna",
+      "summary": "Fox • 42 cards, not the creator’s 60."
+    },
+    {
+      "id": "yummy-tri-brigade",
+      "title": "Yummy Tri-Brigade",
+      "summary": "Trif 50 • full Yummy engine with Box and Terror sided."
+    }
+  ],
+  "title": "Toon",
+  "subtitle": "Perfect Toon World • three searches, two engines",
+  "intro": "Start with Trif Gaming’s Rabbit line. Track each Field search, the extra Normal and which names have dodged. Then compare Yaccine’s conditional Kitt start against the actual Sofia Extra Deck. Recommendations reflect December 19, 2026, not a prediction of win rate.",
+  "hero_cards": [
+    45536531,
+    7293697,
+    72921536,
+    34298391,
+    33781156
+  ],
+  "engine_groups": [
+    {
+      "title": "Access",
+      "description": "Place World before adding. Cat alone costs its own body.",
+      "cards": [
+        45536531,
+        7293697,
+        72921536
+      ]
+    },
+    {
+      "title": "Information and recovery",
+      "description": "Mage places Scan or recovers a monster. Box returns spent resources.",
+      "cards": [
+        34314989,
+        34298391,
+        8915275,
+        53094821
+      ]
+    },
+    {
+      "title": "Bridge",
+      "description": "Track banished Types for Shuraig and save the revival for a legal target.",
+      "cards": [
+        33781156,
+        56196385,
+        14816857,
+        19304410,
+        99726621,
+        1769875
+      ]
+    }
+  ],
+  "pathway": [
+    {
+      "title": "Inspect",
+      "description": "Read before declaring. Blink Rabbit on the declaration.",
+      "cards": [
+        45536531,
+        7293697,
+        34314989,
+        34298391
+      ]
+    },
+    {
+      "title": "Convert",
+      "description": "Use the extra Normal on Cat. Replace the spent Rabbit.",
+      "cards": [
+        72921536,
+        45536531,
+        8915275
+      ]
+    },
+    {
+      "title": "Choose a stop",
+      "description": "Protect Terror with a Toon, or convert two Beasts into Mouser while keeping Box.",
+      "cards": [
+        65741786,
+        53094821,
+        33781156
+      ]
+    }
+  ],
+  "evidence_notes": [
+    "Trif Gaming lessons 1–63; Yaccine separately timed. Publication dates unconfirmed. Routes are card-text checks, not recorded replays.",
+    "Five tournament lists retain exact Finish IDs. Four creator lists are not finishes. No post-side FTK or unobserved video state assumed."
+  ],
+  "as_of": "2026-12-19",
+  "banlist": "2026-10-19",
+  "sections": [
+    {
+      "id": "choose",
+      "title": "Choose by the games you lose",
+      "body": "Trif’s late Pure build revises his early dismissal. If you lose before your first Main Phase, try the 40: six three-of immediate answers, no Mulcharmys. Do not mistake 18 answers for 18 negates. If opponents trade into your one Field and still have engine, try the 45: two compatible bodies buy a second game through Mouser. Record whether you lost to too few answers, duplicate Normal Summons, or a board breaker before swapping packages. A larger list dilutes both awkward draws and starters.",
+      "cards": [
+        45536531,
+        72921536,
+        33781156,
+        42141493
+      ],
+      "citations": [
+        "toon-trif-3",
+        "toon-trif-4",
+        "toon-trif-5",
+        "toon-trif-16",
+        "toon-trif-31",
+        "toon-trif-35",
+        "toon-trif-37",
+        "toon-trif-51",
+        "toon-trif-53",
+        "toon-trif-60",
+        "toon-trif-61",
+        "toon-db-45536531",
+        "toon-db-72921536",
+        "toon-db-33781156",
+        "toon-db-42141493"
+      ]
+    },
+    {
+      "id": "opening",
+      "title": "First: spend the first add on information",
+      "body": "Rabbit places World without adding a card. Take Mage directly before exposing a Bookmark detour to Droll. If an earlier add went through, World → Bookmark → Cat can bank destruction replacement in the GY; it does not cover banish or replacement by another Field. Table finds a Toon card such as World, not Rabbit by name. Piri Reis Map must start Main Phase 1: halve LP and Normal Summon the 0 ATK Cat to lift the activation restriction. Map and Cat are not two independent summons.",
+      "cards": [
+        45536531,
+        7293697,
+        34314989,
+        91500017,
+        89997728,
+        94145021,
+        33907039,
+        72921536
+      ],
+      "citations": [
+        "toon-trif-2",
+        "toon-trif-6",
+        "toon-trif-9",
+        "toon-trif-23",
+        "toon-trif-51",
+        "toon-trif-52",
+        "toon-db-45536531",
+        "toon-db-7293697",
+        "toon-db-34314989",
+        "toon-db-91500017",
+        "toon-db-89997728",
+        "toon-db-94145021",
+        "toon-db-33907039",
+        "toon-db-72921536"
+      ]
+    },
+    {
+      "id": "scan",
+      "title": "Read first, declare second, blink last",
+      "body": "Discard Mage for Scan without blinking Rabbit. A Toon card in field or GY reveals the hand and lets you inspect Sets; declaring needs both a Toon monster and a Toon Spell across those zones. Check the threat to your next action: name the duplicated Veiler before exposing Mouser, or Nibiru before summon five. Scan negates activated effects while face-up this turn, not Summons or continuous effects. You cannot name a card whose effect already activated in this Chain. If they chain a target to your declaration, decide whether to blink at that earlier resolution instead; you do not get both dodges.",
+      "cards": [
+        34314989,
+        34298391,
+        45536531,
+        7293697,
+        97268402,
+        27204311
+      ],
+      "citations": [
+        "toon-trif-9",
+        "toon-trif-14",
+        "toon-trif-23",
+        "toon-trif-27",
+        "toon-y-rabbit",
+        "toon-db-34314989",
+        "toon-db-34298391",
+        "toon-db-45536531",
+        "toon-db-7293697",
+        "toon-db-97268402",
+        "toon-db-27204311"
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "Three searches, one escape per original name",
+      "body": "World is once per face-up copy and three uses total per turn. Replacing a Field does not reset the shared ceiling. The optional banish starts another effect’s resolution, not a Chain Link. The monster returns immediately after that effect, not at the end of the Chain. A fresh Rabbit can place again; neither its extra Normal nor its blink is renewed. Mark Rabbit, Cat and Box separately. Into Lancea, use the additional Normal and a fresh Rabbit if available; neither a later blink nor Tri-Brigade banish costs work after Lancea resolves.",
+      "cards": [
+        7293697,
+        45536531,
+        72921536,
+        8915275,
+        34267821
+      ],
+      "citations": [
+        "toon-trif-11",
+        "toon-trif-12",
+        "toon-trif-27",
+        "toon-trif-38",
+        "toon-db-7293697",
+        "toon-db-45536531",
+        "toon-db-72921536",
+        "toon-db-8915275",
+        "toon-db-34267821"
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "When to stop extending",
+      "body": "On Fuwalos, Rabbit placement, Mage and Scan do not summon from Deck or Extra. Cat pulling Rabbit from Deck gives a draw, as does each Extra summon; Box from hand does not. With World and a Toon, consider Box plus set Terror instead of feeding the whole Link climb. Under Droll, stop planning Field adds; Rabbit can still place, Cat can summon and Box can Set. If the first Rabbit is negated without World, use independent Field access before spending the second body. Count actual monsters summoned, not blinks, toward Nibiru.",
+      "cards": [
+        42141493,
+        94145021,
+        45536531,
+        72921536,
+        8915275,
+        53094821,
+        27204311
+      ],
+      "citations": [
+        "toon-trif-8",
+        "toon-trif-12",
+        "toon-trif-13",
+        "toon-trif-26",
+        "toon-trif-38",
+        "toon-trif-39",
+        "toon-db-42141493",
+        "toon-db-94145021",
+        "toon-db-45536531",
+        "toon-db-72921536",
+        "toon-db-8915275",
+        "toon-db-53094821",
+        "toon-db-27204311"
+      ]
+    },
+    {
+      "id": "bridge",
+      "title": "Tri-Brigade: choose the mill from what remains",
+      "body": "If Rabbit is available and you need information, play the Toon half first. If hand-activated Impulse is the concern, an empty field lets Fraktall send Kitt → Springans Kitt → revive Kitt without putting a card on your field until the revival. That preserves the Normal but spends both GY effects. Do not splice that into the Nervall-first route. With Fraktall alone, send Nervall instead and Normal Kitt. If its banish-one is negated, Fraktall stays banished: Almiraj can put Kitt in GY to send Springans and recover Nervall. Recount fuel and two spare discards before assuming Bearbrumm.",
+      "cards": [
+        87209160,
+        56196385,
+        19304410,
+        14816857,
+        60303265,
+        47163170,
+        40366667
+      ],
+      "citations": [
+        "toon-trif-21",
+        "toon-trif-24",
+        "toon-trif-25",
+        "toon-trif-26",
+        "toon-trif-40",
+        "toon-y-fraktall",
+        "toon-db-87209160",
+        "toon-db-56196385",
+        "toon-db-19304410",
+        "toon-db-14816857",
+        "toon-db-60303265",
+        "toon-db-47163170",
+        "toon-db-40366667"
+      ]
+    },
+    {
+      "id": "locks",
+      "title": "Keep three different restrictions on the table",
+      "body": "After a Main Deck Tri banish summon or Ferrijit’s hand summon, use only Beast, Beast-Warrior and Winged Beast Link Materials. Box and Mage cannot help. Mouser’s Link trigger also limits Extra Deck summons to those Types: make Accesscode before that resolves, never after. A Link pulled out by banishing is not Link Summoned: no Mouser mill and no later revival of an improperly summoned Link. Bearbrumm’s discard-two revival is safe; its GY search bottoms a hand card and restricts all further Special Summons to Tri-Brigades. Delay or decline it.",
+      "cards": [
+        26847978,
+        33781156,
+        47163170,
+        86066372,
+        8915275,
+        34314989
+      ],
+      "citations": [
+        "toon-trif-21",
+        "toon-trif-28",
+        "toon-trif-32",
+        "toon-trif-33",
+        "toon-trif-36",
+        "toon-y-kitt",
+        "toon-db-26847978",
+        "toon-db-33781156",
+        "toon-db-47163170",
+        "toon-db-86066372",
+        "toon-db-8915275",
+        "toon-db-34314989"
+      ]
+    },
+    {
+      "id": "yaccine",
+      "title": "Yaccine’s check: can this exact Extra Deck start Kitt?",
+      "body": "Sofia has Crowned Siclavee and Gravity Controller. New Haven does not. Overlaying Kitt and then linking away the Xyz puts a second eligible Type in the GY. Almiraj is Cyberse; it cannot fill that role. Both shown Bearbrumm starts cost two more hand cards. Never banish these required slots for Prosperity and still claim the route. Yaccine’s Snatchy and Cooky utility pair is not the Main Deck Yummy package. His fixed Extra preference and Trif’s Bifrost package compete for slots; neither is universal. Bifrost banishes three Level 10 or higher monsters from Extra as cost, including a LIGHT Synchro. In lesson 17 reserve Odin, Chaos Angel and Onimaru before choosing Prosperity banishes; spending even one first strands Bifrost.",
+      "cards": [
+        56196385,
+        15185344,
+        23656668,
+        60303265,
+        47163170,
+        30581601,
+        67098897,
+        84211599,
+        32236916
+      ],
+      "citations": [
+        "toon-trif-25",
+        "toon-trif-29",
+        "toon-y-nervall",
+        "toon-y-kitt",
+        "toon-y-profile",
+        "ygm-6b08fc8ea535b5f69688f289",
+        "ygm-6b240201cdbc19e385ef0bb7",
+        "toon-db-56196385",
+        "toon-db-15185344",
+        "toon-db-23656668",
+        "toon-db-60303265",
+        "toon-db-47163170",
+        "toon-db-30581601",
+        "toon-db-67098897",
+        "toon-db-84211599",
+        "toon-db-32236916",
+        "toon-trif-17"
+      ]
+    },
+    {
+      "id": "defend",
+      "title": "Defend in layers, not by counting icons",
+      "body": "Scan the new hand before their first critical activation. Wait for a legal response window; the turn player gets the first action. Terror answers a Spell/Trap Card activation or monster effect, not an already face-up Spell effect; spend it before losing World or the last Toon. If they attack your board, Lords can send Mouser as cost and bounce a face-up threat; Mouser flips on a subsequent Chain, not against a Link. Reserve Chimera in GY for their turn. Banishing it to revive Cat gives Shuraig a trigger even if you hold Cat’s Tribute. Do not count that and a second Beast summon as two Shuraig banishes.",
+      "cards": [
+        34298391,
+        53094821,
+        65711558,
+        33781156,
+        1769875,
+        72921536,
+        99726621
+      ],
+      "citations": [
+        "toon-trif-8",
+        "toon-trif-13",
+        "toon-trif-22",
+        "toon-trif-39",
+        "toon-y-rabbit",
+        "toon-db-34298391",
+        "toon-db-53094821",
+        "toon-db-65711558",
+        "toon-db-33781156",
+        "toon-db-1769875",
+        "toon-db-72921536",
+        "toon-db-99726621"
+      ]
+    },
+    {
+      "id": "grind",
+      "title": "What should Box return?",
+      "body": "Inspect both GYs first. Move a targeted revival card before it resolves; do not expect moving a spent cost to negate its effect. If there is no opposing target worth taking, bottom Mage, blink Box on its own Quick Effect, then use the fresh Box in a new Chain. Pure wants a spent World back for Rabbit. Tri wants the sent Shuraig back in Extra. Leave a monster for Mage’s recovery mode and a legal Cat summon in Deck. A second Mage can use the other discard mode this turn, not the same one twice.",
+      "cards": [
+        8915275,
+        7293697,
+        34314989,
+        99726621,
+        72921536
+      ],
+      "citations": [
+        "toon-trif-15",
+        "toon-trif-30",
+        "toon-trif-42",
+        "toon-trif-58",
+        "toon-trif-59",
+        "toon-db-8915275",
+        "toon-db-7293697",
+        "toon-db-34314989",
+        "toon-db-99726621",
+        "toon-db-72921536"
+      ]
+    },
+    {
+      "id": "second",
+      "title": "Second: remove a monster before building a board",
+      "body": "Lead World if possible. Make them decide whether to spend removal on the Field before Rabbit replaces it. Use Cat with World up to Tribute their most expensive legal body on resolution. Keep Mage to recover a removed Rabbit rather than automatically placing Scan. If they remove World, Cat may have to Tribute your own monster. Against a DARK board compare Dharc’s available targets with immediate removal; S:P’s Link banish costs your direct attacks for the turn. Check which effects your own hand traps disabled first.",
+      "cards": [
+        7293697,
+        72921536,
+        34314989,
+        45536531,
+        29301450,
+        8264361
+      ],
+      "citations": [
+        "toon-trif-10",
+        "toon-trif-23",
+        "toon-trif-34",
+        "toon-trif-54",
+        "toon-trif-56",
+        "toon-db-7293697",
+        "toon-db-72921536",
+        "toon-db-34314989",
+        "toon-db-45536531",
+        "toon-db-29301450",
+        "toon-db-8264361"
+      ]
+    },
+    {
+      "id": "damage",
+      "title": "Count the second attack, then decide on ZEUS",
+      "body": "Two Rabbits can make Number 39: Utopia, Emissary of Light. With an open field and Box, attack for 2300 first; declare Utopia’s attack second and activate its gain for 5000. That is 7300, still 700 short. Stealing a victim needs battle destruction and sending it to GY, not a direct hit. Prosperity halves subsequent damage and precludes effect draws that turn, including Ferrijit. If an Xyz battled, overlay ZEUS in Main Phase 2 and reserve two materials; its send takes your own World and Traps too. No assumed second Box attack.",
+      "cards": [
+        45536531,
+        8915275,
+        76504386,
+        90448279,
+        84211599,
+        26847978
+      ],
+      "citations": [
+        "toon-trif-32",
+        "toon-trif-52",
+        "toon-trif-55",
+        "toon-trif-56",
+        "toon-db-45536531",
+        "toon-db-8915275",
+        "toon-db-76504386",
+        "toon-db-90448279",
+        "toon-db-84211599",
+        "toon-db-26847978"
+      ]
+    },
+    {
+      "id": "pure-side",
+      "title": "Pure 40 • side by direction",
+      "body": "Going first, Trif has two more Mages and Briefcase; against a deck with few face-up Spells/Traps consider exchanging three Typhoon for those three. Briefcase needs a Toon when the opposing Summon occurs. Going second, his six-in plan is 3 Spark and 3 Mourner for 2 Map, Prosperity, one Bifrost, one Cat and Scan. Without Scan the Rabbit script changes: search bodies or recovery. If Box lacks targets, the eight-in variation also trades Box and Terror for two Meister. Do not run the trap endpoint after those cuts.",
+      "cards": [
+        34314989,
+        5832914,
+        14883228,
+        6325660,
+        52038441,
+        33907039,
+        8915275,
+        53094821,
+        67750322
+      ],
+      "citations": [
+        "toon-trif-7",
+        "toon-trif-51",
+        "toon-trif-54",
+        "toon-trif-58",
+        "toon-trif-59",
+        "toon-db-34314989",
+        "toon-db-5832914",
+        "toon-db-14883228",
+        "toon-db-6325660",
+        "toon-db-52038441",
+        "toon-db-33907039",
+        "toon-db-8915275",
+        "toon-db-53094821",
+        "toon-db-67750322"
+      ]
+    },
+    {
+      "id": "tri-side",
+      "title": "Tri 45 • do not apply these swaps to Sofia",
+      "body": "On lesson 17’s list, going first swap three Fuwalos for Cat, One for One and Revolt. Keep the monster send for One for One separate from Bearbrumm’s two discards. For Revolt, reserve free zones, properly summoned returnees and a legal Link in Extra. Going second into Medius, lesson 20 brings 3 Purulia, Gamma, 2 Delta, Driver and 3 Meister for 2 Bifrost, 3 Tenki, Prosperity, Nervall, Box, Scan and Terror. This removes the Nervall bridge; plan Kitt into Springans instead. Do not transplant those cuts to a list missing the PSY-Frame package.",
+      "cards": [
+        42141493,
+        72921536,
+        40975243,
+        47163170,
+        14816857,
+        56196385,
+        19304410,
+        67750322
+      ],
+      "citations": [
+        "toon-trif-17",
+        "toon-trif-18",
+        "toon-trif-19",
+        "toon-trif-20",
+        "toon-trif-33",
+        "toon-trif-36",
+        "toon-trif-37",
+        "toon-db-42141493",
+        "toon-db-72921536",
+        "toon-db-40975243",
+        "toon-db-47163170",
+        "toon-db-14816857",
+        "toon-db-56196385",
+        "toon-db-19304410",
+        "toon-db-67750322"
+      ]
+    },
+    {
+      "id": "mirror",
+      "title": "Mirror • separate their two engines",
+      "body": "Against Pure, contest World’s search with Ogre on the face-up effect or use Typhoon on Scan before it suppresses your second answer. A blink can waste a lone monster target; force it before committing the next. Against Tri, hold a live Veiler for Mouser if the mill is their only bridge, or for Ferrijit if the searched Cat needs a way out of hand. Check whether their Normal is spent. If Scan names one answer, use a different name. A face-up World can dodge with a Toon, not Ferrijit or Mouser. In long games deny Mage recycling rather than fighting every Rabbit.",
+      "cards": [
+        7293697,
+        34298391,
+        59438930,
+        14883228,
+        97268402,
+        33781156,
+        26847978
+      ],
+      "citations": [
+        "toon-trif-38",
+        "toon-trif-41",
+        "toon-trif-42",
+        "toon-y-interrupt",
+        "toon-y-profile",
+        "toon-db-7293697",
+        "toon-db-34298391",
+        "toon-db-59438930",
+        "toon-db-14883228",
+        "toon-db-97268402",
+        "toon-db-33781156",
+        "toon-db-26847978"
+      ]
+    },
+    {
+      "id": "matchups",
+      "title": "Unchained, Elfnote, Angelechy and Medius",
+      "body": "Unchained: prefer Cat’s Tribute to destroying a card that profits from destruction. Keep low ATK summons in Defense where possible. Against a revealed hand dependent on Level 5+ Special Summons, two Level 4 DARK Rabbits make Four Heavenly Dragons. Chain its detach to an opposing activation to Xyz Summon Ophion with material. This also blocks your Box; summon it first. Against Elfnote or Medius protect Ophion from a Link exit. Against Angelechy save interaction for low-Level removal; the lock does not stop Normal Summons, Links or Xyz. Do not force it into low-Level Unchained hands.",
+      "cards": [
+        72921536,
+        45536531,
+        90091224,
+        91279700,
+        8915275
+      ],
+      "citations": [
+        "toon-trif-40",
+        "toon-trif-43",
+        "toon-trif-44",
+        "toon-trif-57",
+        "toon-db-72921536",
+        "toon-db-45536531",
+        "toon-db-90091224",
+        "toon-db-91279700",
+        "toon-db-8915275"
+      ]
+    },
+    {
+      "id": "dominus",
+      "title": "Check your own hand traps",
+      "body": "Impulse from hand shuts off LIGHT, EARTH and WIND monster activations for the rest of the Duel. That includes Springans Kitt, Nervall, Utopia and ZEUS; it does not prohibit summoning them. Spark from hand shuts off EARTH, WATER, FIRE and WIND, including a later Ash. Spark needs a prior opposing hand or GY monster activation for hand use; with no Trap in your GY you may give them a replacement. Sequence before committing to a color-dependent line.",
+      "cards": [
+        40366667,
+        6325660,
+        14816857,
+        19304410,
+        76504386,
+        90448279,
+        14558127
+      ],
+      "citations": [
+        "toon-trif-12",
+        "toon-trif-38",
+        "toon-trif-54",
+        "toon-trif-57",
+        "toon-db-40366667",
+        "toon-db-6325660",
+        "toon-db-14816857",
+        "toon-db-19304410",
+        "toon-db-76504386",
+        "toon-db-90448279",
+        "toon-db-14558127"
+      ]
+    },
+    {
+      "id": "alternatives",
+      "title": "Rank 4, dragons or a second engine?",
+      "body": "Jordi’s Ryzeal list gives up generic Links: Ext’s self-summon restricts the Extra to Rank 4 Xyz. Make Duo Drive before spending its detach budget; Detonator needs Ryzeal materials, not just two Rabbits. Gebhardt instead uses Cat access to Toon Dark Magician. Budget an actual Toon card for its discard. Ultimate needs Blue-Eyes Toon Dragon plus two Toon monsters shuffled back; conditional Toons are not automatically Toon monsters in the GY. Fox’s 42 uses Citrinitas to find a Medius or Ars Magna monster. Do not assume Trif’s 60-card mills or a guaranteed crossover.",
+      "cards": [
+        34022970,
+        7511613,
+        34909328,
+        21296502,
+        53183600,
+        71808988,
+        37279096
+      ],
+      "citations": [
+        "toon-trif-46",
+        "toon-trif-47",
+        "toon-trif-49",
+        "ygm-6b212449da7b942267dcd40a",
+        "ygm-6b167c490a6d2dd5946dcd89",
+        "ygm-6b101f5f1daddfc2395cd9f9",
+        "toon-db-34022970",
+        "toon-db-7511613",
+        "toon-db-34909328",
+        "toon-db-21296502",
+        "toon-db-53183600",
+        "toon-db-71808988",
+        "toon-db-37279096"
+      ]
+    },
+    {
+      "id": "experimental",
+      "title": "Creator experiments • check the Side before testing",
+      "body": "Lesson 50 plays five Main Yummys and moves Box and Terror to Side. Skip Snatchy’s Field placement if you still need to Link Summon a Link-3 or higher. Airborne Assault restricts subsequent Extra summons to Links; Hammer’s summon mode restricts them to the three Types. Lesson 48 parks both Magicians, Blue-Eyes Toon Dragon, Toon Cannon Soldier and Dark Eradicator Warlock in Side. The printed 43 is not a game-one FTK and the recorded narration does not prove lethal through interaction. No swaps or loop are inferred.",
+      "cards": [
+        10966439,
+        30581601,
+        51097887,
+        92269002,
+        79875176,
+        29436665
+      ],
+      "citations": [
+        "toon-trif-19",
+        "toon-trif-28",
+        "toon-trif-48",
+        "toon-trif-50",
+        "toon-db-10966439",
+        "toon-db-30581601",
+        "toon-db-51097887",
+        "toon-db-92269002",
+        "toon-db-79875176",
+        "toon-db-29436665"
+      ]
+    },
+    {
+      "id": "sample",
+      "title": "Read the list labels literally",
+      "body": "Of 633 collected finishes, 62 matched the Toon core across 38 events. We excluded the Lunalight hybrid because its fit with Toon Tri-Brigade is uncertain. That leaves 61 across 37 events: 22 Tri-Brigade, 13 Ryzeal, 3 Combo, 2 Ars Magna and 21 unresolved variants excluded from rates. No composition-confirmed Pure, Yummy/Tri or FTK finish. Brian Diaz shares 38 of Trif’s 40 Main slots and Santiago Sturmo 37, counting copies. Neither proves an identical list. Compare the five named finishes with the four creator examples; do not interpret these counts as field share or win rates. Kevin Gao’s Duluth runner-up matches lesson 17 in all 45 Main and 15 Side slots, with Lunalight Liger Dancer instead of Onimaru in Extra. This corroborates the shell, not the exact 75.",
+      "cards": [
+        45536531,
+        7293697
+      ],
+      "citations": [
+        "ygm-6b0b03a09e8b7a3a8eee6504",
+        "toon-trif-51",
+        "ygm-6afc4b6d1cf1bef826658741",
+        "ygm-6afbac889e8b7a3a8e29c4bc",
+        "ygm-6b240201cdbc19e385ef0bb7",
+        "ygm-6b212449da7b942267dcd40a",
+        "ygm-6b167c490a6d2dd5946dcd89",
+        "ygm-6b101f5f1daddfc2395cd9f9",
+        "ygm-6b08fc8ea535b5f69688f289",
+        "toon-db-45536531",
+        "toon-db-7293697",
+        "ygm-6afc4c0d9e8b7a3a8e32de7a",
+        "toon-trif-17"
+      ]
+    }
+  ],
+  "combos": [
+    {
+      "id": "pure",
+      "variant_ids": [
+        "pure"
+      ],
+      "title": "Rabbit → informed I:P and live Terror",
+      "variant": "Pure Toon",
+      "direction": "first",
+      "starters": [
+        45536531
+      ],
+      "requirements": [],
+      "deck_requirements": {
+        "main": [
+          45536531,
+          7293697,
+          7293697,
+          7293697,
+          34314989,
+          34298391,
+          72921536,
+          45536531,
+          8915275,
+          53094821
+        ],
+        "extra": [
+          65741786,
+          29301450
+        ]
+      },
+      "deck_targets": [
+        7293697,
+        7293697,
+        7293697,
+        34314989,
+        34298391,
+        72921536,
+        45536531,
+        8915275,
+        53094821
+      ],
+      "assumptions": [
+        "Main Phase 1; empty own field, GY and banishment, Normal Summon available. No prior effects or locks. Resolve unopposed; decline optional effects unless specified.",
+        "Use the left Extra Monster Zone (EMZ); number Main Monster Zones 1–5 from your left. Reserve indicated arrows.",
+        "For the declaration example assume Effect Veiler is visible and has not activated in this Chain; otherwise name the live threat before it activates."
+      ],
+      "entry": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "action": "Normal Summon Funny Dark Rabbit. Reserve its additional Normal for a monster mentioning Toon World; gain this only once.",
+          "cards": [
+            45536531
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "4",
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-11",
+            "toon-trif-51",
+            "toon-trif-58",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s2",
+          "action": "Rabbit places Perfect Toon World face-up from Deck, replacing any existing Field. It is Toon World here; use its Main Phase effect to add Dark-Eyes Illusionist Faceless Mage.",
+          "cards": [
+            45536531,
+            7293697,
+            34314989
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "Field Zone",
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-11",
+            "toon-trif-51",
+            "toon-trif-58",
+            "toon-db-45536531",
+            "toon-db-7293697",
+            "toon-db-34314989"
+          ]
+        },
+        {
+          "id": "s3",
+          "action": "Discard Mage to place Mind Scan face-up. Keep Rabbit here. World supplies the Toon card: inspect their hand and Set cards before choosing a name.",
+          "cards": [
+            34314989,
+            34298391,
+            7293697,
+            45536531
+          ],
+          "cost_cards": [
+            34314989
+          ],
+          "target_cards": [],
+          "costs": [
+            "Discard Mage"
+          ],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-11",
+            "toon-trif-51",
+            "toon-trif-58",
+            "toon-db-34314989",
+            "toon-db-34298391",
+            "toon-db-7293697",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s4",
+          "action": "With Rabbit a Toon and World a Toon Spell, declare Effect Veiler with Mind Scan. At the start of resolution, apply World to banish Rabbit until just after this effect resolves. Scan must stay face-up; Rabbit returns, not a new Summon.",
+          "cards": [
+            34298391,
+            7293697,
+            45536531,
+            97268402
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-11",
+            "toon-trif-51",
+            "toon-trif-58",
+            "toon-db-34298391",
+            "toon-db-7293697",
+            "toon-db-45536531",
+            "toon-db-97268402"
+          ]
+        },
+        {
+          "id": "s5",
+          "action": "Use the returned Rabbit’s fresh effect to place World #2 over #1. The first goes to the GY. Rabbit’s original name cannot be blinked again this turn.",
+          "cards": [
+            45536531,
+            7293697
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-11",
+            "toon-trif-51",
+            "toon-trif-58",
+            "toon-db-45536531",
+            "toon-db-7293697"
+          ]
+        },
+        {
+          "id": "s6",
+          "action": "World #2 adds Animimicat. Use Rabbit’s additional Normal Summon for it.",
+          "cards": [
+            7293697,
+            72921536,
+            45536531
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "5",
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-11",
+            "toon-trif-51",
+            "toon-trif-58",
+            "toon-db-7293697",
+            "toon-db-72921536",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s7",
+          "action": "Activate Animimicat. On resolution Tribute the spent Rabbit and Special Summon Rabbit #2 from Deck. The Tribute is not a cost.",
+          "cards": [
+            72921536,
+            45536531
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "4",
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-11",
+            "toon-trif-51",
+            "toon-trif-58",
+            "toon-db-72921536",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s8",
+          "action": "Rabbit #2 places World #3 over #2. This is the final Field search available this turn.",
+          "cards": [
+            45536531,
+            7293697
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-11",
+            "toon-trif-51",
+            "toon-trif-58",
+            "toon-db-45536531",
+            "toon-db-7293697"
+          ]
+        },
+        {
+          "id": "s9",
+          "action": "Use World to add Evil Box. With Toon World up, Special Summon Box from hand and Set Toon Terror from Deck. The Counter Trap is for next turn.",
+          "cards": [
+            7293697,
+            8915275,
+            53094821
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "Box in 5 if free; otherwise 2. Terror in Spell/Trap Zone.",
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-11",
+            "toon-trif-51",
+            "toon-trif-58",
+            "toon-db-7293697",
+            "toon-db-8915275",
+            "toon-db-53094821"
+          ]
+        },
+        {
+          "id": "s10",
+          "action": "Target Mage in the GY with Box. Blink Box with World at the start of resolution; bottom Mage, then return Box. In a new Chain target and bottom a spent World with the reset Box.",
+          "cards": [
+            8915275,
+            34314989,
+            7293697
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-11",
+            "toon-trif-51",
+            "toon-trif-58",
+            "toon-db-8915275",
+            "toon-db-34314989",
+            "toon-db-7293697"
+          ]
+        },
+        {
+          "id": "s11",
+          "action": "Link Summon I:P Masquerena with Box and Rabbit #2, two non-Links. Leave Animimicat beside World to keep Terror live.",
+          "cards": [
+            65741786,
+            8915275,
+            45536531,
+            72921536,
+            53094821
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "EMZ",
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-11",
+            "toon-trif-51",
+            "toon-trif-58",
+            "toon-db-65741786",
+            "toon-db-8915275",
+            "toon-db-45536531",
+            "toon-db-72921536",
+            "toon-db-53094821"
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "b1",
+          "source": "s1",
+          "target": "s2",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b2",
+          "source": "s2",
+          "target": "s3",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b3",
+          "source": "s3",
+          "target": "s4",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b4",
+          "source": "s4",
+          "target": "s5",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b5",
+          "source": "s5",
+          "target": "s6",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b6",
+          "source": "s6",
+          "target": "s7",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b7",
+          "source": "s7",
+          "target": "s8",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b8",
+          "source": "s8",
+          "target": "s9",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b9",
+          "source": "s9",
+          "target": "s10",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b10",
+          "source": "s10",
+          "target": "s11",
+          "condition": "If uninterrupted"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "stop",
+          "step": "s11",
+          "board": [
+            7293697,
+            34298391,
+            72921536,
+            53094821,
+            65741786
+          ],
+          "locks": [],
+          "usage": "On their Main Phase, use Cat to Tribute an opposing monster for the recycled Mage from Deck if possible. Spend Terror before losing the last Toon.",
+          "follow_up": "I:P plus Cat (count each as one) can Link Summon S:P on their Main Phase. Its Link trigger targets a field/GY card; losing Cat may turn off Terror."
+        }
+      ],
+      "citations": [
+        "toon-trif-6",
+        "toon-trif-11",
+        "toon-trif-51",
+        "toon-trif-58",
+        "banlist"
+      ],
+      "review": "card-text-checked",
+      "review_notes": "TCG text, copy budget and zones checked December 19. Explicit material choices are editorial; not a replay.",
+      "legality": "current"
+    },
+    {
+      "id": "world",
+      "variant_ids": [
+        "pure"
+      ],
+      "title": "World first → Scan and a live Cat",
+      "variant": "Pure Toon",
+      "direction": "first",
+      "starters": [
+        7293697
+      ],
+      "requirements": [],
+      "deck_requirements": {
+        "main": [
+          7293697,
+          45536531,
+          7293697,
+          34314989,
+          34298391,
+          7293697,
+          72921536,
+          45536531
+        ],
+        "extra": []
+      },
+      "deck_targets": [
+        45536531,
+        7293697,
+        34314989,
+        34298391,
+        7293697,
+        72921536,
+        45536531
+      ],
+      "assumptions": [
+        "Main Phase 1; empty own field, GY and banishment, Normal Summon available. No prior effects or locks. Resolve unopposed; decline optional effects unless specified.",
+        "Use the left Extra Monster Zone (EMZ); number Main Monster Zones 1–5 from your left. Reserve indicated arrows.",
+        "For the declaration example assume Effect Veiler is visible and has not activated in this Chain; otherwise name the live threat before it activates."
+      ],
+      "entry": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "action": "Activate Perfect Toon World and search Rabbit. This spends search one before a monster hits play.",
+          "cards": [
+            7293697,
+            45536531
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-8",
+            "toon-y-rabbit",
+            "toon-db-7293697",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s2",
+          "action": "Normal Summon Funny Dark Rabbit. Reserve its additional Normal for a monster mentioning Toon World; gain this only once.",
+          "cards": [
+            45536531
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "4",
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-8",
+            "toon-y-rabbit",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s3",
+          "action": "Rabbit places World #2 from Deck over the opening Field. Use this new copy to search Dark-Eyes Illusionist Faceless Mage.",
+          "cards": [
+            45536531,
+            7293697,
+            34314989
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "Field Zone",
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-8",
+            "toon-y-rabbit",
+            "toon-db-45536531",
+            "toon-db-7293697",
+            "toon-db-34314989"
+          ]
+        },
+        {
+          "id": "s4",
+          "action": "Discard Mage to place Mind Scan face-up. Keep Rabbit here. World supplies the Toon card: inspect their hand and Set cards before choosing a name.",
+          "cards": [
+            34314989,
+            34298391,
+            7293697,
+            45536531
+          ],
+          "cost_cards": [
+            34314989
+          ],
+          "target_cards": [],
+          "costs": [
+            "Discard Mage"
+          ],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-8",
+            "toon-y-rabbit",
+            "toon-db-34314989",
+            "toon-db-34298391",
+            "toon-db-7293697",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s5",
+          "action": "With Rabbit a Toon and World a Toon Spell, declare Effect Veiler with Mind Scan. At the start of resolution, apply World to banish Rabbit until just after this effect resolves. Scan must stay face-up; Rabbit returns, not a new Summon.",
+          "cards": [
+            34298391,
+            7293697,
+            45536531,
+            97268402
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-8",
+            "toon-y-rabbit",
+            "toon-db-34298391",
+            "toon-db-7293697",
+            "toon-db-45536531",
+            "toon-db-97268402"
+          ]
+        },
+        {
+          "id": "s6",
+          "action": "Returned Rabbit replaces World #2 with #3. Use the last search for Cat and additional Normal Summon it in 5.",
+          "cards": [
+            45536531,
+            7293697,
+            72921536
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-8",
+            "toon-y-rabbit",
+            "toon-db-45536531",
+            "toon-db-7293697",
+            "toon-db-72921536"
+          ]
+        },
+        {
+          "id": "s7",
+          "action": "Cat Tributes Rabbit by effect and Special Summons Rabbit #2 from Deck into 4. There is no fourth search. Keep both monsters rather than link away every Toon.",
+          "cards": [
+            72921536,
+            45536531,
+            7293697
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-8",
+            "toon-y-rabbit",
+            "toon-db-72921536",
+            "toon-db-45536531",
+            "toon-db-7293697"
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "b1",
+          "source": "s1",
+          "target": "s2",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b2",
+          "source": "s2",
+          "target": "s3",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b3",
+          "source": "s3",
+          "target": "s4",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b4",
+          "source": "s4",
+          "target": "s5",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b5",
+          "source": "s5",
+          "target": "s6",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b6",
+          "source": "s6",
+          "target": "s7",
+          "condition": "If uninterrupted"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "stop",
+          "step": "s7",
+          "board": [
+            7293697,
+            34298391,
+            72921536,
+            45536531
+          ],
+          "locks": [],
+          "usage": "Scan can declare again next turn. Hold Cat for their Main Phase. No Terror or Box from this budget.",
+          "follow_up": "With no spare World in Deck, use the surviving Field’s next search for Box if still available."
+        }
+      ],
+      "citations": [
+        "toon-trif-6",
+        "toon-trif-8",
+        "toon-y-rabbit",
+        "banlist"
+      ],
+      "review": "card-text-checked",
+      "review_notes": "TCG text, copy budget and zones checked December 19. Explicit material choices are editorial; not a replay.",
+      "legality": "current"
+    },
+    {
+      "id": "cat",
+      "variant_ids": [
+        "pure"
+      ],
+      "title": "Cat alone → replace the spent Normal",
+      "variant": "Pure Toon",
+      "direction": "first",
+      "starters": [
+        72921536
+      ],
+      "requirements": [],
+      "deck_requirements": {
+        "main": [
+          72921536,
+          45536531,
+          7293697,
+          34314989,
+          34298391,
+          7293697,
+          45536531,
+          7293697,
+          8915275,
+          53094821
+        ],
+        "extra": [
+          65741786
+        ]
+      },
+      "deck_targets": [
+        45536531,
+        7293697,
+        34314989,
+        34298391,
+        7293697,
+        45536531,
+        7293697,
+        8915275,
+        53094821
+      ],
+      "assumptions": [
+        "Main Phase 1; empty own field, GY and banishment, Normal Summon available. No prior effects or locks. Resolve unopposed; decline optional effects unless specified.",
+        "Use the left Extra Monster Zone (EMZ); number Main Monster Zones 1–5 from your left. Reserve indicated arrows.",
+        "For the declaration example assume Effect Veiler is visible and has not activated in this Chain; otherwise name the live threat before it activates."
+      ],
+      "entry": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "action": "Normal Summon Animimicat. Without World, Tribute itself on resolution to Special Summon Rabbit from Deck. Gain Rabbit’s additional Normal.",
+          "cards": [
+            72921536,
+            45536531
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "Rabbit in 4",
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-15",
+            "toon-trif-51",
+            "toon-db-72921536",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s2",
+          "action": "Rabbit places Perfect Toon World face-up from Deck, replacing any existing Field. It is Toon World here; use its Main Phase effect to add Dark-Eyes Illusionist Faceless Mage.",
+          "cards": [
+            45536531,
+            7293697,
+            34314989
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "Field Zone",
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-15",
+            "toon-trif-51",
+            "toon-db-45536531",
+            "toon-db-7293697",
+            "toon-db-34314989"
+          ]
+        },
+        {
+          "id": "s3",
+          "action": "Discard Mage to place Mind Scan face-up. Keep Rabbit here. World supplies the Toon card: inspect their hand and Set cards before choosing a name.",
+          "cards": [
+            34314989,
+            34298391,
+            7293697,
+            45536531
+          ],
+          "cost_cards": [
+            34314989
+          ],
+          "target_cards": [],
+          "costs": [
+            "Discard Mage"
+          ],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-15",
+            "toon-trif-51",
+            "toon-db-34314989",
+            "toon-db-34298391",
+            "toon-db-7293697",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s4",
+          "action": "With Rabbit a Toon and World a Toon Spell, declare Effect Veiler with Mind Scan. At the start of resolution, apply World to banish Rabbit until just after this effect resolves. Scan must stay face-up; Rabbit returns, not a new Summon.",
+          "cards": [
+            34298391,
+            7293697,
+            45536531,
+            97268402
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-15",
+            "toon-trif-51",
+            "toon-db-34298391",
+            "toon-db-7293697",
+            "toon-db-45536531",
+            "toon-db-97268402"
+          ]
+        },
+        {
+          "id": "s5",
+          "action": "Use the returned Rabbit’s fresh effect to place World #2 over #1. The first goes to the GY. Rabbit’s original name cannot be blinked again this turn.",
+          "cards": [
+            45536531,
+            7293697
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-15",
+            "toon-trif-51",
+            "toon-db-45536531",
+            "toon-db-7293697"
+          ]
+        },
+        {
+          "id": "s6",
+          "action": "World #2 adds a second Rabbit. Use the additional Normal for that Rabbit, then place World #3 over #2.",
+          "cards": [
+            7293697,
+            45536531
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "3",
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-15",
+            "toon-trif-51",
+            "toon-db-7293697",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s7",
+          "action": "Use World to add Evil Box. With Toon World up, Special Summon Box from hand and Set Toon Terror from Deck. The Counter Trap is for next turn.",
+          "cards": [
+            7293697,
+            8915275,
+            53094821
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "Box in 5 if free; otherwise 2. Terror in Spell/Trap Zone.",
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-15",
+            "toon-trif-51",
+            "toon-db-7293697",
+            "toon-db-8915275",
+            "toon-db-53094821"
+          ]
+        },
+        {
+          "id": "s8",
+          "action": "Target Mage in the GY with Box. Blink Box with World at the start of resolution; bottom Mage, then return Box. In a new Chain target and bottom a spent World with the reset Box.",
+          "cards": [
+            8915275,
+            34314989,
+            7293697
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-15",
+            "toon-trif-51",
+            "toon-db-8915275",
+            "toon-db-34314989",
+            "toon-db-7293697"
+          ]
+        },
+        {
+          "id": "s9",
+          "action": "Link Summon I:P with Box and one Rabbit. Keep the other Rabbit for Terror; Cat is in the GY, not an interruption.",
+          "cards": [
+            8915275,
+            45536531,
+            65741786,
+            72921536,
+            53094821
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "EMZ",
+          "citations": [
+            "toon-trif-6",
+            "toon-trif-15",
+            "toon-trif-51",
+            "toon-db-8915275",
+            "toon-db-45536531",
+            "toon-db-65741786",
+            "toon-db-72921536",
+            "toon-db-53094821"
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "b1",
+          "source": "s1",
+          "target": "s2",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b2",
+          "source": "s2",
+          "target": "s3",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b3",
+          "source": "s3",
+          "target": "s4",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b4",
+          "source": "s4",
+          "target": "s5",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b5",
+          "source": "s5",
+          "target": "s6",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b6",
+          "source": "s6",
+          "target": "s7",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b7",
+          "source": "s7",
+          "target": "s8",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b8",
+          "source": "s8",
+          "target": "s9",
+          "condition": "If uninterrupted"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "stop",
+          "step": "s9",
+          "board": [
+            65741786,
+            45536531,
+            7293697,
+            34298391,
+            53094821
+          ],
+          "locks": [],
+          "usage": "Use Scan before their key effect and Terror while Rabbit is a Toon. Do not spend the last Toon for a Link first.",
+          "follow_up": "Next turn search the recycled Mage to recover Cat; the returned World also gives Rabbit a placement."
+        }
+      ],
+      "citations": [
+        "toon-trif-6",
+        "toon-trif-15",
+        "toon-trif-51",
+        "banlist"
+      ],
+      "review": "card-text-checked",
+      "review_notes": "TCG text, copy budget and zones checked December 19. Explicit material choices are editorial; not a replay.",
+      "legality": "current"
+    },
+    {
+      "id": "second",
+      "variant_ids": [
+        "pure"
+      ],
+      "title": "Going second → remove without targeting",
+      "variant": "Pure Toon",
+      "direction": "second",
+      "starters": [
+        7293697
+      ],
+      "requirements": [],
+      "deck_requirements": {
+        "main": [
+          7293697,
+          45536531,
+          7293697,
+          72921536,
+          45536531,
+          7293697,
+          8915275,
+          53094821
+        ],
+        "extra": []
+      },
+      "deck_targets": [
+        45536531,
+        7293697,
+        72921536,
+        45536531,
+        7293697,
+        8915275,
+        53094821
+      ],
+      "assumptions": [
+        "Main Phase 1; empty own field, GY and banishment, Normal Summon available. No prior effects or locks. Resolve unopposed; decline optional effects unless specified.",
+        "Use the left Extra Monster Zone (EMZ); number Main Monster Zones 1–5 from your left. Reserve indicated arrows.",
+        "Opponent controls a monster that Animimicat can Tribute by effect. No replacement or removal."
+      ],
+      "entry": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "action": "Activate World, search Rabbit and Normal Summon it. Keep the Field face-up to enable the opposing Tribute.",
+          "cards": [
+            7293697,
+            45536531
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "4",
+          "citations": [
+            "toon-trif-10",
+            "toon-trif-54",
+            "toon-trif-56",
+            "toon-db-7293697",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s2",
+          "action": "Rabbit places World #2. Search Cat and additional Normal Summon it to 3.",
+          "cards": [
+            45536531,
+            7293697,
+            72921536
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-10",
+            "toon-trif-54",
+            "toon-trif-56",
+            "toon-db-45536531",
+            "toon-db-7293697",
+            "toon-db-72921536"
+          ]
+        },
+        {
+          "id": "s3",
+          "action": "During the Main Phase resolve Cat: Tribute one legal opposing monster instead of your own, then Special Summon Rabbit #2. No target at activation. If World is gone, reassess the Tribute before spending your own board.",
+          "cards": [
+            72921536,
+            7293697,
+            45536531
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "1",
+          "citations": [
+            "toon-trif-10",
+            "toon-trif-54",
+            "toon-trif-56",
+            "toon-db-72921536",
+            "toon-db-7293697",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s4",
+          "action": "Rabbit #2 places World #3. Keep this copy for next turn.",
+          "cards": [
+            45536531,
+            7293697
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-10",
+            "toon-trif-54",
+            "toon-trif-56",
+            "toon-db-45536531",
+            "toon-db-7293697"
+          ]
+        },
+        {
+          "id": "s5",
+          "action": "Use World to add Evil Box. With Toon World up, Special Summon Box from hand and Set Toon Terror from Deck. The Counter Trap is for next turn.",
+          "cards": [
+            7293697,
+            8915275,
+            53094821
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "Box in 5 if free; otherwise 2. Terror in Spell/Trap Zone.",
+          "citations": [
+            "toon-trif-10",
+            "toon-trif-54",
+            "toon-trif-56",
+            "toon-db-7293697",
+            "toon-db-8915275",
+            "toon-db-53094821"
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "b1",
+          "source": "s1",
+          "target": "s2",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b2",
+          "source": "s2",
+          "target": "s3",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b3",
+          "source": "s3",
+          "target": "s4",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b4",
+          "source": "s4",
+          "target": "s5",
+          "condition": "If uninterrupted"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "stop",
+          "step": "s5",
+          "board": [
+            45536531,
+            45536531,
+            72921536,
+            7293697,
+            8915275,
+            53094821
+          ],
+          "locks": [],
+          "usage": "On an open field two 1100 Rabbits and 2300 Box deal 4500, not lethal from 8000. Do not count Cat for damage.",
+          "follow_up": "Leave Cat and Terror live if you cannot finish. Next turn Cat needs a monster mentioning Toon World still in hand or Deck."
+        }
+      ],
+      "citations": [
+        "toon-trif-10",
+        "toon-trif-54",
+        "toon-trif-56",
+        "banlist"
+      ],
+      "review": "card-text-checked",
+      "review_notes": "TCG text, copy budget and zones checked December 19. Explicit material choices are editorial; not a replay.",
+      "legality": "current"
+    },
+    {
+      "id": "toon-to-tri",
+      "variant_ids": [
+        "tri-brigade"
+      ],
+      "title": "Rabbit → Mouser → Shuraig with Double Dragon Lords",
+      "variant": "Toon Tri-Brigade",
+      "direction": "first",
+      "starters": [
+        45536531
+      ],
+      "requirements": [],
+      "deck_requirements": {
+        "main": [
+          45536531,
+          7293697,
+          7293697,
+          7293697,
+          34314989,
+          34298391,
+          72921536,
+          45536531,
+          8915275,
+          53094821,
+          56196385,
+          14816857,
+          19304410,
+          87209160
+        ],
+        "extra": [
+          33781156,
+          10019086,
+          1769875,
+          30581601,
+          99726621,
+          99726621,
+          26847978,
+          65711558
+        ]
+      },
+      "deck_targets": [
+        7293697,
+        7293697,
+        7293697,
+        34314989,
+        34298391,
+        72921536,
+        45536531,
+        8915275,
+        53094821,
+        56196385,
+        14816857,
+        19304410,
+        87209160
+      ],
+      "assumptions": [
+        "Main Phase 1; empty own field, GY and banishment, Normal Summon available. No prior effects or locks. Resolve unopposed; decline optional effects unless specified.",
+        "Use the left Extra Monster Zone (EMZ); number Main Monster Zones 1–5 from your left. Reserve indicated arrows.",
+        "For the declaration example assume Effect Veiler is visible and has not activated in this Chain; otherwise name the live threat before it activates."
+      ],
+      "entry": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "action": "Normal Summon Funny Dark Rabbit. Reserve its additional Normal for a monster mentioning Toon World; gain this only once.",
+          "cards": [
+            45536531
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "4",
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s2",
+          "action": "Rabbit places Perfect Toon World face-up from Deck, replacing any existing Field. It is Toon World here; use its Main Phase effect to add Dark-Eyes Illusionist Faceless Mage.",
+          "cards": [
+            45536531,
+            7293697,
+            34314989
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "Field Zone",
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-45536531",
+            "toon-db-7293697",
+            "toon-db-34314989"
+          ]
+        },
+        {
+          "id": "s3",
+          "action": "Discard Mage to place Mind Scan face-up. Keep Rabbit here. World supplies the Toon card: inspect their hand and Set cards before choosing a name.",
+          "cards": [
+            34314989,
+            34298391,
+            7293697,
+            45536531
+          ],
+          "cost_cards": [
+            34314989
+          ],
+          "target_cards": [],
+          "costs": [
+            "Discard Mage"
+          ],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-34314989",
+            "toon-db-34298391",
+            "toon-db-7293697",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s4",
+          "action": "With Rabbit a Toon and World a Toon Spell, declare Effect Veiler with Mind Scan. At the start of resolution, apply World to banish Rabbit until just after this effect resolves. Scan must stay face-up; Rabbit returns, not a new Summon.",
+          "cards": [
+            34298391,
+            7293697,
+            45536531,
+            97268402
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-34298391",
+            "toon-db-7293697",
+            "toon-db-45536531",
+            "toon-db-97268402"
+          ]
+        },
+        {
+          "id": "s5",
+          "action": "Use the returned Rabbit’s fresh effect to place World #2 over #1. The first goes to the GY. Rabbit’s original name cannot be blinked again this turn.",
+          "cards": [
+            45536531,
+            7293697
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-45536531",
+            "toon-db-7293697"
+          ]
+        },
+        {
+          "id": "s6",
+          "action": "World #2 adds Animimicat. Use Rabbit’s additional Normal Summon for it.",
+          "cards": [
+            7293697,
+            72921536,
+            45536531
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "5",
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-7293697",
+            "toon-db-72921536",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s7",
+          "action": "Activate Animimicat. On resolution Tribute the spent Rabbit and Special Summon Rabbit #2 from Deck. The Tribute is not a cost.",
+          "cards": [
+            72921536,
+            45536531
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "4",
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-72921536",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s8",
+          "action": "Rabbit #2 places World #3 over #2. This is the final Field search available this turn.",
+          "cards": [
+            45536531,
+            7293697
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-45536531",
+            "toon-db-7293697"
+          ]
+        },
+        {
+          "id": "s9",
+          "action": "Use World to add Evil Box. With Toon World up, Special Summon Box from hand and Set Toon Terror from Deck. The Counter Trap is for next turn.",
+          "cards": [
+            7293697,
+            8915275,
+            53094821
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "Box in 2; Terror in Spell/Trap Zone.",
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-7293697",
+            "toon-db-8915275",
+            "toon-db-53094821"
+          ]
+        },
+        {
+          "id": "s10",
+          "action": "Link Summon Arms Mouser with Cat and the second Rabbit. Its Link trigger sends Kitt from Deck and Bucephalus II from Extra; leave Box in 2.",
+          "cards": [
+            33781156,
+            72921536,
+            45536531,
+            56196385,
+            10019086
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts from the Extra Deck."
+          ],
+          "zone": "EMZ → 1 and 3",
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-33781156",
+            "toon-db-72921536",
+            "toon-db-45536531",
+            "toon-db-56196385",
+            "toon-db-10019086"
+          ]
+        },
+        {
+          "id": "s11",
+          "action": "Kitt sends Nervall from Deck; Bucephalus sends Chimera the King of Phantom Beasts from Extra. On the next Chain Nervall adds Tri-Brigade Springans Kitt.",
+          "cards": [
+            56196385,
+            14816857,
+            10019086,
+            1769875,
+            19304410
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-56196385",
+            "toon-db-14816857",
+            "toon-db-10019086",
+            "toon-db-1769875",
+            "toon-db-19304410"
+          ]
+        },
+        {
+          "id": "s12",
+          "action": "With Mouser up, Special Summon Springans Kitt from hand to 5. Link that Level 4 LIGHT Beast into Snatchy at 3. Skip Snatchy’s Field effect. Springans Kitt revives Nervall in Defense at 4.",
+          "cards": [
+            33781156,
+            19304410,
+            30581601,
+            14816857
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-33781156",
+            "toon-db-19304410",
+            "toon-db-30581601",
+            "toon-db-14816857"
+          ]
+        },
+        {
+          "id": "s13",
+          "action": "Nervall banishes four to Special Summon Shuraig #1 to 1. Decline its banish. Preserve Cat, Chimera and Rabbit #2 in GY.",
+          "cards": [
+            14816857,
+            99726621,
+            56196385,
+            45536531,
+            10019086,
+            19304410
+          ],
+          "cost_cards": [
+            56196385,
+            45536531,
+            10019086,
+            19304410
+          ],
+          "target_cards": [],
+          "costs": [
+            "Banish Kitt, Rabbit #1, Bucephalus II and Springans Kitt from GY"
+          ],
+          "locks_added": [
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts as Link Material."
+          ],
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-14816857",
+            "toon-db-99726621",
+            "toon-db-56196385",
+            "toon-db-45536531",
+            "toon-db-10019086",
+            "toon-db-19304410"
+          ]
+        },
+        {
+          "id": "s14",
+          "action": "Link Snatchy and Shuraig as one each into Ferrijit at 3 under Mouser. Shuraig’s GY search can now reach Level 4: add Fraktall.",
+          "cards": [
+            30581601,
+            99726621,
+            26847978,
+            33781156,
+            87209160
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-30581601",
+            "toon-db-99726621",
+            "toon-db-26847978",
+            "toon-db-33781156",
+            "toon-db-87209160"
+          ]
+        },
+        {
+          "id": "s15",
+          "action": "Ferrijit Special Summons Fraktall from hand to 5. Use its field effect to Special Summon Double Dragon Lords to Mouser’s free arrow at 1.",
+          "cards": [
+            26847978,
+            87209160,
+            65711558,
+            33781156,
+            30581601,
+            45536531
+          ],
+          "cost_cards": [
+            30581601,
+            45536531
+          ],
+          "target_cards": [],
+          "costs": [
+            "Banish Snatchy and Rabbit #2 from GY"
+          ],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-26847978",
+            "toon-db-87209160",
+            "toon-db-65711558",
+            "toon-db-33781156",
+            "toon-db-30581601",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s16",
+          "action": "Link Ferrijit (2), Nervall (1) and Fraktall (1) into Shuraig #2 at 3. Keep Mouser. Skip the optional hand filter and banish.",
+          "cards": [
+            26847978,
+            14816857,
+            87209160,
+            99726621,
+            33781156
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-26847978",
+            "toon-db-14816857",
+            "toon-db-87209160",
+            "toon-db-99726621",
+            "toon-db-33781156"
+          ]
+        },
+        {
+          "id": "s17",
+          "action": "Box targets Mage in GY. Blink Box with World on resolution, bottom Mage, return Box. On a fresh Chain use it again to return Shuraig #1 from GY to the Extra Deck.",
+          "cards": [
+            8915275,
+            34314989,
+            7293697,
+            99726621
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-23",
+            "toon-trif-28",
+            "toon-trif-30",
+            "toon-y-rabbit",
+            "toon-db-8915275",
+            "toon-db-34314989",
+            "toon-db-7293697",
+            "toon-db-99726621"
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "b1",
+          "source": "s1",
+          "target": "s2",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b2",
+          "source": "s2",
+          "target": "s3",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b3",
+          "source": "s3",
+          "target": "s4",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b4",
+          "source": "s4",
+          "target": "s5",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b5",
+          "source": "s5",
+          "target": "s6",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b6",
+          "source": "s6",
+          "target": "s7",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b7",
+          "source": "s7",
+          "target": "s8",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b8",
+          "source": "s8",
+          "target": "s9",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b9",
+          "source": "s9",
+          "target": "s10",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b10",
+          "source": "s10",
+          "target": "s11",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b11",
+          "source": "s11",
+          "target": "s12",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b12",
+          "source": "s12",
+          "target": "s13",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b13",
+          "source": "s13",
+          "target": "s14",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b14",
+          "source": "s14",
+          "target": "s15",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b15",
+          "source": "s15",
+          "target": "s16",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b16",
+          "source": "s16",
+          "target": "s17",
+          "condition": "If uninterrupted"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "stop",
+          "step": "s17",
+          "board": [
+            33781156,
+            99726621,
+            65711558,
+            8915275,
+            7293697,
+            34298391,
+            53094821
+          ],
+          "locks": [
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts as Link Material.",
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts from the Extra Deck."
+          ],
+          "usage": "Send Mouser for Lords to target and bounce a face-up card. In the next Chain Mouser can turn a different eligible face-up monster face-down.",
+          "follow_up": "On their turn banish Chimera from GY targeting Cat there. Reviving Cat triggers Shuraig in a new Chain; only one Shuraig banish that turn. Keep World for Cat and Terror."
+        }
+      ],
+      "citations": [
+        "toon-trif-23",
+        "toon-trif-28",
+        "toon-trif-30",
+        "toon-y-rabbit",
+        "banlist"
+      ],
+      "review": "card-text-checked",
+      "review_notes": "TCG text, copy budget and zones checked December 19. Explicit material choices are editorial; not a replay.",
+      "legality": "current"
+    },
+    {
+      "id": "tri-to-toon",
+      "variant_ids": [
+        "tri-brigade"
+      ],
+      "title": "Fraktall → Nervall → Cat without discards",
+      "variant": "Toon Tri-Brigade",
+      "direction": "first",
+      "starters": [
+        87209160
+      ],
+      "requirements": [],
+      "deck_requirements": {
+        "main": [
+          87209160,
+          14816857,
+          56196385,
+          19304410,
+          72921536,
+          45536531,
+          45536531,
+          7293697,
+          7293697,
+          7293697,
+          34314989,
+          34298391,
+          8915275,
+          53094821
+        ],
+        "extra": [
+          30581601,
+          65711558,
+          33781156,
+          10019086,
+          1769875,
+          99726621,
+          99726621,
+          26847978
+        ]
+      },
+      "deck_targets": [
+        14816857,
+        56196385,
+        19304410,
+        72921536,
+        45536531,
+        45536531,
+        7293697,
+        7293697,
+        7293697,
+        34314989,
+        34298391,
+        8915275,
+        53094821
+      ],
+      "assumptions": [
+        "Main Phase 1; empty own field, GY and banishment, Normal Summon available. No prior effects or locks. Resolve unopposed; decline optional effects unless specified.",
+        "Use the left Extra Monster Zone (EMZ); number Main Monster Zones 1–5 from your left. Reserve indicated arrows.",
+        "For the declaration example assume Effect Veiler is visible and has not activated in this Chain; otherwise name the live threat before it activates."
+      ],
+      "entry": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "action": "Send Fraktall from hand to GY to send Nervall from Deck. Nervall adds Kitt. Normal Summon Kitt in 4.",
+          "cards": [
+            87209160,
+            14816857,
+            56196385
+          ],
+          "cost_cards": [
+            87209160
+          ],
+          "target_cards": [],
+          "costs": [
+            "Send Fraktall from hand"
+          ],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-87209160",
+            "toon-db-14816857",
+            "toon-db-56196385"
+          ]
+        },
+        {
+          "id": "s2",
+          "action": "Kitt Special Summons Link-1 Snatchy from Extra to the EMZ. Skip the Field effect; do not banish Nervall.",
+          "cards": [
+            56196385,
+            30581601,
+            87209160
+          ],
+          "cost_cards": [
+            87209160
+          ],
+          "target_cards": [],
+          "costs": [
+            "Banish Fraktall from GY"
+          ],
+          "locks_added": [
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts as Link Material."
+          ],
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-56196385",
+            "toon-db-30581601",
+            "toon-db-87209160"
+          ]
+        },
+        {
+          "id": "s3",
+          "action": "Link Summon Mouser with Snatchy and Kitt. CL1 Mouser, CL2 Kitt: send Springans Kitt from Deck, then Shuraig #1 and Bucephalus II from Extra.",
+          "cards": [
+            33781156,
+            56196385,
+            30581601,
+            19304410,
+            99726621,
+            10019086
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts from the Extra Deck."
+          ],
+          "zone": "EMZ",
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-33781156",
+            "toon-db-56196385",
+            "toon-db-30581601",
+            "toon-db-19304410",
+            "toon-db-99726621",
+            "toon-db-10019086"
+          ]
+        },
+        {
+          "id": "s4",
+          "action": "Build one Chain: CL1 Shuraig, CL2 Bucephalus II, CL3 Springans Kitt. Resolve Kitt first to revive Nervall in Defense at 4. Fraktall is banished.",
+          "cards": [
+            19304410,
+            14816857,
+            99726621,
+            10019086,
+            87209160
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-19304410",
+            "toon-db-14816857",
+            "toon-db-99726621",
+            "toon-db-10019086",
+            "toon-db-87209160"
+          ]
+        },
+        {
+          "id": "s5",
+          "action": "Resolve Bucephalus II sending Chimera from Extra to GY, then Shuraig adding Level 1 Animimicat because at least one Beast, Beast-Warrior or Winged Beast is banished. Save Chimera for their turn.",
+          "cards": [
+            99726621,
+            72921536,
+            10019086,
+            1769875
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-99726621",
+            "toon-db-72921536",
+            "toon-db-10019086",
+            "toon-db-1769875"
+          ]
+        },
+        {
+          "id": "s6",
+          "action": "Special Summon Double Dragon Lords to 1 under Mouser with revived Nervall’s field effect. This is not a Link Summon; no search.",
+          "cards": [
+            65711558,
+            33781156,
+            10019086,
+            19304410,
+            14816857
+          ],
+          "cost_cards": [
+            10019086,
+            19304410
+          ],
+          "target_cards": [],
+          "costs": [
+            "Banish Bucephalus II and Springans Kitt from GY"
+          ],
+          "locks_added": [
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts as Link Material."
+          ],
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-65711558",
+            "toon-db-33781156",
+            "toon-db-10019086",
+            "toon-db-19304410",
+            "toon-db-14816857"
+          ]
+        },
+        {
+          "id": "s7",
+          "action": "Link Mouser and revived Nervall as one each into Ferrijit in the EMZ. Decline Mouser’s flip. Ferrijit Special Summons Cat from hand to 3.",
+          "cards": [
+            33781156,
+            26847978,
+            72921536,
+            14816857
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-33781156",
+            "toon-db-26847978",
+            "toon-db-72921536",
+            "toon-db-14816857"
+          ]
+        },
+        {
+          "id": "s8",
+          "action": "Resolve Cat, Tributing itself to Special Summon Rabbit from Deck into 4. This grants the additional Normal even though the ordinary one was spent.",
+          "cards": [
+            72921536,
+            45536531
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-72921536",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s9",
+          "action": "Rabbit places Perfect Toon World face-up from Deck, replacing any existing Field. It is Toon World here; use its Main Phase effect to add Dark-Eyes Illusionist Faceless Mage.",
+          "cards": [
+            45536531,
+            7293697,
+            34314989
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "Field Zone",
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-45536531",
+            "toon-db-7293697",
+            "toon-db-34314989"
+          ]
+        },
+        {
+          "id": "s10",
+          "action": "Discard Mage to place Mind Scan face-up. Keep Rabbit here. World supplies the Toon card: inspect their hand and Set cards before choosing a name.",
+          "cards": [
+            34314989,
+            34298391,
+            7293697,
+            45536531
+          ],
+          "cost_cards": [
+            34314989
+          ],
+          "target_cards": [],
+          "costs": [
+            "Discard Mage"
+          ],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-34314989",
+            "toon-db-34298391",
+            "toon-db-7293697",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s11",
+          "action": "With Rabbit a Toon and World a Toon Spell, declare Effect Veiler with Mind Scan. At the start of resolution, apply World to banish Rabbit until just after this effect resolves. Scan must stay face-up; Rabbit returns, not a new Summon.",
+          "cards": [
+            34298391,
+            7293697,
+            45536531,
+            97268402
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-34298391",
+            "toon-db-7293697",
+            "toon-db-45536531",
+            "toon-db-97268402"
+          ]
+        },
+        {
+          "id": "s12",
+          "action": "Use the returned Rabbit’s fresh effect to place World #2 over #1. The first goes to the GY. Rabbit’s original name cannot be blinked again this turn.",
+          "cards": [
+            45536531,
+            7293697
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-45536531",
+            "toon-db-7293697"
+          ]
+        },
+        {
+          "id": "s13",
+          "action": "World #2 adds another Rabbit. Additional Normal Summon it in 3 and replace the Field with World #3.",
+          "cards": [
+            45536531,
+            7293697
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-45536531",
+            "toon-db-7293697"
+          ]
+        },
+        {
+          "id": "s14",
+          "action": "Use World to add Evil Box. With Toon World up, Special Summon Box from hand and Set Toon Terror from Deck. The Counter Trap is for next turn.",
+          "cards": [
+            7293697,
+            8915275,
+            53094821
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "Box in 5 if free; otherwise 2. Terror in Spell/Trap Zone.",
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-7293697",
+            "toon-db-8915275",
+            "toon-db-53094821"
+          ]
+        },
+        {
+          "id": "s15",
+          "action": "Link Ferrijit (2) and both Rabbits into Shuraig #2 in the now free EMZ. Ignore the optional draw and banish. Keep Box as the Toon for Terror.",
+          "cards": [
+            26847978,
+            45536531,
+            45536531,
+            99726621,
+            8915275,
+            53094821
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "EMZ",
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-26847978",
+            "toon-db-45536531",
+            "toon-db-99726621",
+            "toon-db-8915275",
+            "toon-db-53094821"
+          ]
+        },
+        {
+          "id": "s16",
+          "action": "Box targets Mage in GY. Blink Box with World as the effect resolves, bottom Mage and return Box. Use Box again in a new Chain to return the sent Shuraig to Extra.",
+          "cards": [
+            8915275,
+            34314989,
+            7293697,
+            99726621
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-24",
+            "toon-y-fraktall",
+            "toon-db-8915275",
+            "toon-db-34314989",
+            "toon-db-7293697",
+            "toon-db-99726621"
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "b1",
+          "source": "s1",
+          "target": "s2",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b2",
+          "source": "s2",
+          "target": "s3",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b3",
+          "source": "s3",
+          "target": "s4",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b4",
+          "source": "s4",
+          "target": "s5",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b5",
+          "source": "s5",
+          "target": "s6",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b6",
+          "source": "s6",
+          "target": "s7",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b7",
+          "source": "s7",
+          "target": "s8",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b8",
+          "source": "s8",
+          "target": "s9",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b9",
+          "source": "s9",
+          "target": "s10",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b10",
+          "source": "s10",
+          "target": "s11",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b11",
+          "source": "s11",
+          "target": "s12",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b12",
+          "source": "s12",
+          "target": "s13",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b13",
+          "source": "s13",
+          "target": "s14",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b14",
+          "source": "s14",
+          "target": "s15",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b15",
+          "source": "s15",
+          "target": "s16",
+          "condition": "If uninterrupted"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "stop",
+          "step": "s16",
+          "board": [
+            7293697,
+            34298391,
+            8915275,
+            53094821,
+            99726621,
+            65711558
+          ],
+          "locks": [
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts as Link Material.",
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts from the Extra Deck."
+          ],
+          "usage": "Keep Box and World for Terror. On their turn banish Chimera from the GY, targeting Cat in GY. Its revival lets Shuraig banish a field card on the next Chain. Lords can send a spare hand card to bounce a face-up threat.",
+          "follow_up": "Cat can Tribute during their Main Phase for the third Rabbit if still available. Recycle a World before expecting another placement."
+        }
+      ],
+      "citations": [
+        "toon-trif-24",
+        "toon-y-fraktall",
+        "banlist"
+      ],
+      "review": "card-text-checked",
+      "review_notes": "TCG text, copy budget and zones checked December 19. Explicit material choices are editorial; not a replay.",
+      "legality": "current"
+    },
+    {
+      "id": "nervall",
+      "variant_ids": [
+        "tri-brigade"
+      ],
+      "title": "Nervall plus two discards → recover Kitt",
+      "variant": "Toon Tri-Brigade",
+      "direction": "first",
+      "starters": [
+        14816857
+      ],
+      "requirements": [
+        {
+          "count": 2,
+          "kind": "any",
+          "description": "Two other expendable hand cards for Bearbrumm; assume no discard triggers"
+        }
+      ],
+      "deck_requirements": {
+        "main": [
+          14816857,
+          87209160,
+          56196385,
+          19304410,
+          72921536,
+          45536531,
+          45536531,
+          7293697,
+          7293697,
+          7293697,
+          34314989,
+          34298391,
+          8915275,
+          53094821
+        ],
+        "extra": [
+          60303265,
+          47163170,
+          65711558,
+          33781156,
+          10019086,
+          1769875,
+          99726621,
+          99726621,
+          26847978
+        ]
+      },
+      "deck_targets": [
+        87209160,
+        56196385,
+        19304410,
+        72921536,
+        45536531,
+        45536531,
+        7293697,
+        7293697,
+        7293697,
+        34314989,
+        34298391,
+        8915275,
+        53094821
+      ],
+      "assumptions": [
+        "Main Phase 1; empty own field, GY and banishment, Normal Summon available. No prior effects or locks. Resolve unopposed; decline optional effects unless specified.",
+        "Use the left Extra Monster Zone (EMZ); number Main Monster Zones 1–5 from your left. Reserve indicated arrows.",
+        "For the declaration example assume Effect Veiler is visible and has not activated in this Chain; otherwise name the live threat before it activates."
+      ],
+      "entry": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "action": "Normal Summon Nervall (0 ATK). Link it into Almiraj. Nervall adds Fraktall.",
+          "cards": [
+            14816857,
+            60303265,
+            87209160
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "EMZ → 3",
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-14816857",
+            "toon-db-60303265",
+            "toon-db-87209160"
+          ]
+        },
+        {
+          "id": "s2",
+          "action": "Send Fraktall from hand to send Kitt. Kitt sends Springans Kitt, which revives Nervall in Defense at 4 on the following Chain.",
+          "cards": [
+            87209160,
+            56196385,
+            19304410,
+            14816857
+          ],
+          "cost_cards": [
+            87209160
+          ],
+          "target_cards": [],
+          "costs": [
+            "Send Fraktall from hand"
+          ],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-87209160",
+            "toon-db-56196385",
+            "toon-db-19304410",
+            "toon-db-14816857"
+          ]
+        },
+        {
+          "id": "s3",
+          "action": "Nervall Special Summons Bearbrumm under Almiraj at 3. Leave Springans Kitt in the GY.",
+          "cards": [
+            14816857,
+            47163170,
+            60303265,
+            56196385,
+            87209160
+          ],
+          "cost_cards": [
+            56196385,
+            87209160
+          ],
+          "target_cards": [],
+          "costs": [
+            "Banish Kitt and Fraktall from GY"
+          ],
+          "locks_added": [
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts as Link Material."
+          ],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-14816857",
+            "toon-db-47163170",
+            "toon-db-60303265",
+            "toon-db-56196385",
+            "toon-db-87209160"
+          ]
+        },
+        {
+          "id": "s4",
+          "action": "Discard two, targeting banished Kitt with Bearbrumm; revive it at 5. Tribute Almiraj targeting Nervall for protection from opposing effect destruction and free the EMZ.",
+          "cards": [
+            47163170,
+            56196385,
+            60303265,
+            14816857
+          ],
+          "cost_cards": [
+            60303265
+          ],
+          "target_cards": [
+            56196385
+          ],
+          "costs": [
+            "Discard two spare cards; separately Tribute Almiraj"
+          ],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-47163170",
+            "toon-db-56196385",
+            "toon-db-60303265",
+            "toon-db-14816857"
+          ]
+        },
+        {
+          "id": "s5",
+          "action": "Link Bearbrumm and Nervall as one each into Mouser in the EMZ. Decline Bearbrumm’s GY search. Mouser sends Shuraig #1 and Bucephalus II from Extra. Kitt remains at 5.",
+          "cards": [
+            47163170,
+            14816857,
+            33781156,
+            99726621,
+            10019086,
+            56196385
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts from the Extra Deck."
+          ],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-47163170",
+            "toon-db-14816857",
+            "toon-db-33781156",
+            "toon-db-99726621",
+            "toon-db-10019086",
+            "toon-db-56196385"
+          ]
+        },
+        {
+          "id": "s6",
+          "action": "New Chain: CL1 Shuraig, CL2 Bucephalus II. Resolve Bucephalus II sending Chimera from Extra to GY, then Shuraig adding Level 1 Animimicat because at least one Beast, Beast-Warrior or Winged Beast is banished. Save Chimera for their turn.",
+          "cards": [
+            99726621,
+            72921536,
+            10019086,
+            1769875
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-99726621",
+            "toon-db-72921536",
+            "toon-db-10019086",
+            "toon-db-1769875"
+          ]
+        },
+        {
+          "id": "s7",
+          "action": "Kitt banishes Bucephalus II and Springans Kitt to Special Summon Lords into 1 under Mouser. No Link trigger.",
+          "cards": [
+            65711558,
+            33781156,
+            10019086,
+            19304410,
+            56196385
+          ],
+          "cost_cards": [
+            10019086,
+            19304410
+          ],
+          "target_cards": [],
+          "costs": [
+            "Banish Bucephalus II and Springans Kitt from GY"
+          ],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-65711558",
+            "toon-db-33781156",
+            "toon-db-10019086",
+            "toon-db-19304410",
+            "toon-db-14816857",
+            "toon-db-56196385"
+          ]
+        },
+        {
+          "id": "s8",
+          "action": "Link Mouser and Kitt as one each into Ferrijit in the EMZ. Decline the flip. Ferrijit summons Cat from hand into 3.",
+          "cards": [
+            33781156,
+            56196385,
+            26847978,
+            72921536
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-33781156",
+            "toon-db-26847978",
+            "toon-db-72921536",
+            "toon-db-14816857",
+            "toon-db-56196385"
+          ]
+        },
+        {
+          "id": "s9",
+          "action": "Resolve Cat, Tributing itself to Special Summon Rabbit from Deck into 4. This grants the additional Normal even though the ordinary one was spent.",
+          "cards": [
+            72921536,
+            45536531
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-72921536",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s10",
+          "action": "Rabbit places Perfect Toon World face-up from Deck, replacing any existing Field. It is Toon World here; use its Main Phase effect to add Dark-Eyes Illusionist Faceless Mage.",
+          "cards": [
+            45536531,
+            7293697,
+            34314989
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "Field Zone",
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-45536531",
+            "toon-db-7293697",
+            "toon-db-34314989"
+          ]
+        },
+        {
+          "id": "s11",
+          "action": "Discard Mage to place Mind Scan face-up. Keep Rabbit here. World supplies the Toon card: inspect their hand and Set cards before choosing a name.",
+          "cards": [
+            34314989,
+            34298391,
+            7293697,
+            45536531
+          ],
+          "cost_cards": [
+            34314989
+          ],
+          "target_cards": [],
+          "costs": [
+            "Discard Mage"
+          ],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-34314989",
+            "toon-db-34298391",
+            "toon-db-7293697",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s12",
+          "action": "With Rabbit a Toon and World a Toon Spell, declare Effect Veiler with Mind Scan. At the start of resolution, apply World to banish Rabbit until just after this effect resolves. Scan must stay face-up; Rabbit returns, not a new Summon.",
+          "cards": [
+            34298391,
+            7293697,
+            45536531,
+            97268402
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-34298391",
+            "toon-db-7293697",
+            "toon-db-45536531",
+            "toon-db-97268402"
+          ]
+        },
+        {
+          "id": "s13",
+          "action": "Use the returned Rabbit’s fresh effect to place World #2 over #1. The first goes to the GY. Rabbit’s original name cannot be blinked again this turn.",
+          "cards": [
+            45536531,
+            7293697
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-45536531",
+            "toon-db-7293697"
+          ]
+        },
+        {
+          "id": "s14",
+          "action": "World #2 adds another Rabbit. Additional Normal Summon it in 3 and replace the Field with World #3.",
+          "cards": [
+            45536531,
+            7293697
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-45536531",
+            "toon-db-7293697"
+          ]
+        },
+        {
+          "id": "s15",
+          "action": "Use World to add Evil Box. With Toon World up, Special Summon Box from hand and Set Toon Terror from Deck. The Counter Trap is for next turn.",
+          "cards": [
+            7293697,
+            8915275,
+            53094821
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "Box in 5 if free; otherwise 2. Terror in Spell/Trap Zone.",
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-7293697",
+            "toon-db-8915275",
+            "toon-db-53094821"
+          ]
+        },
+        {
+          "id": "s16",
+          "action": "Link Ferrijit (2) and both Rabbits into Shuraig #2 in the now free EMZ. Ignore the optional draw and banish. Keep Box as the Toon for Terror.",
+          "cards": [
+            26847978,
+            45536531,
+            45536531,
+            99726621,
+            8915275,
+            53094821
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "EMZ",
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-26847978",
+            "toon-db-45536531",
+            "toon-db-99726621",
+            "toon-db-8915275",
+            "toon-db-53094821"
+          ]
+        },
+        {
+          "id": "s17",
+          "action": "Box targets Mage in GY. Blink Box with World as the effect resolves, bottom Mage and return Box. Use Box again in a new Chain to return the sent Shuraig to Extra.",
+          "cards": [
+            8915275,
+            34314989,
+            7293697,
+            99726621
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-nervall",
+            "toon-db-8915275",
+            "toon-db-34314989",
+            "toon-db-7293697",
+            "toon-db-99726621"
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "b1",
+          "source": "s1",
+          "target": "s2",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b2",
+          "source": "s2",
+          "target": "s3",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b3",
+          "source": "s3",
+          "target": "s4",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b4",
+          "source": "s4",
+          "target": "s5",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b5",
+          "source": "s5",
+          "target": "s6",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b6",
+          "source": "s6",
+          "target": "s7",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b7",
+          "source": "s7",
+          "target": "s8",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b8",
+          "source": "s8",
+          "target": "s9",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b9",
+          "source": "s9",
+          "target": "s10",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b10",
+          "source": "s10",
+          "target": "s11",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b11",
+          "source": "s11",
+          "target": "s12",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b12",
+          "source": "s12",
+          "target": "s13",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b13",
+          "source": "s13",
+          "target": "s14",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b14",
+          "source": "s14",
+          "target": "s15",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b15",
+          "source": "s15",
+          "target": "s16",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b16",
+          "source": "s16",
+          "target": "s17",
+          "condition": "If uninterrupted"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "stop",
+          "step": "s17",
+          "board": [
+            7293697,
+            34298391,
+            8915275,
+            53094821,
+            99726621,
+            65711558
+          ],
+          "locks": [
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts as Link Material.",
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts from the Extra Deck."
+          ],
+          "usage": "Keep Box and World for Terror. On their turn banish Chimera from the GY, targeting Cat in GY. Its revival lets Shuraig banish a field card on the next Chain. Budget another hand or field card for Lords.",
+          "follow_up": "Cat can Tribute during their Main Phase for the third Rabbit if still available. Recycle a World before expecting another placement."
+        }
+      ],
+      "citations": [
+        "toon-trif-25",
+        "toon-y-nervall",
+        "banlist"
+      ],
+      "review": "card-text-checked",
+      "review_notes": "TCG text, copy budget and zones checked December 19. Explicit material choices are editorial; not a replay.",
+      "legality": "current"
+    },
+    {
+      "id": "kitt",
+      "variant_ids": [
+        "tri-brigade"
+      ],
+      "title": "Kitt plus two discards → Siclavee bridge",
+      "variant": "Toon Tri-Brigade",
+      "direction": "first",
+      "starters": [
+        56196385
+      ],
+      "requirements": [
+        {
+          "count": 2,
+          "kind": "any",
+          "description": "Two other expendable hand cards for Bearbrumm; assume no discard triggers"
+        }
+      ],
+      "deck_requirements": {
+        "main": [
+          56196385,
+          19304410,
+          72921536,
+          45536531,
+          45536531,
+          7293697,
+          7293697,
+          7293697,
+          34314989,
+          34298391,
+          8915275,
+          53094821
+        ],
+        "extra": [
+          15185344,
+          23656668,
+          47163170,
+          33781156,
+          10019086,
+          1769875,
+          99726621,
+          99726621,
+          26847978
+        ]
+      },
+      "deck_targets": [
+        19304410,
+        72921536,
+        45536531,
+        45536531,
+        7293697,
+        7293697,
+        7293697,
+        34314989,
+        34298391,
+        8915275,
+        53094821
+      ],
+      "assumptions": [
+        "Main Phase 1; empty own field, GY and banishment, Normal Summon available. No prior effects or locks. Resolve unopposed; decline optional effects unless specified.",
+        "Use the left Extra Monster Zone (EMZ); number Main Monster Zones 1–5 from your left. Reserve indicated arrows.",
+        "For the declaration example assume Effect Veiler is visible and has not activated in this Chain; otherwise name the live threat before it activates."
+      ],
+      "entry": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "action": "Normal Summon Kitt (700 ATK Beast). Use it alone under Crowned Siclavee’s alternative Xyz procedure. Put Siclavee in the EMZ, not a Main Zone. Kitt is attached, not yet in the GY.",
+          "cards": [
+            56196385,
+            15185344
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-56196385",
+            "toon-db-15185344"
+          ]
+        },
+        {
+          "id": "s2",
+          "action": "Link the non-Link Siclavee into Gravity Controller in that EMZ. Siclavee and its material reach GY. Kitt sends Springans Kitt, which revives the original Kitt in Defense at 4.",
+          "cards": [
+            15185344,
+            23656668,
+            56196385,
+            19304410
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [
+            "Gravity Controller cannot be Link Material this turn."
+          ],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-15185344",
+            "toon-db-23656668",
+            "toon-db-56196385",
+            "toon-db-19304410"
+          ]
+        },
+        {
+          "id": "s3",
+          "action": "Kitt Special Summons Bearbrumm to Controller’s bottom-left arrow at 1. Almiraj instead of Siclavee would leave only one eligible name in GY.",
+          "cards": [
+            56196385,
+            47163170,
+            23656668,
+            19304410,
+            15185344
+          ],
+          "cost_cards": [
+            19304410,
+            15185344
+          ],
+          "target_cards": [],
+          "costs": [
+            "Banish Springans Kitt and Crowned Siclavee from GY"
+          ],
+          "locks_added": [
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts as Link Material."
+          ],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-56196385",
+            "toon-db-47163170",
+            "toon-db-23656668",
+            "toon-db-19304410",
+            "toon-db-15185344"
+          ]
+        },
+        {
+          "id": "s4",
+          "action": "Discard two for Bearbrumm, targeting banished Springans Kitt. Revive it in 5. Siclavee remains banished as a Beast-Warrior.",
+          "cards": [
+            47163170,
+            19304410,
+            15185344
+          ],
+          "cost_cards": [],
+          "target_cards": [
+            19304410
+          ],
+          "costs": [
+            "Discard two spare cards"
+          ],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-47163170",
+            "toon-db-19304410",
+            "toon-db-15185344"
+          ]
+        },
+        {
+          "id": "s5",
+          "action": "Link Bearbrumm and original Kitt as one each into Mouser at the just freed 1. Do not search with Bearbrumm. Kitt’s mill was spent. Mouser sends Shuraig #1 and Bucephalus II from Extra.",
+          "cards": [
+            47163170,
+            56196385,
+            33781156,
+            99726621,
+            10019086
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts from the Extra Deck."
+          ],
+          "zone": "1",
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-47163170",
+            "toon-db-56196385",
+            "toon-db-33781156",
+            "toon-db-99726621",
+            "toon-db-10019086"
+          ]
+        },
+        {
+          "id": "s6",
+          "action": "New Chain: CL1 Shuraig, CL2 Bucephalus II. Resolve Bucephalus II sending Chimera from Extra to GY, then Shuraig adding Level 1 Animimicat because at least one Beast, Beast-Warrior or Winged Beast is banished. Save Chimera for their turn.",
+          "cards": [
+            99726621,
+            72921536,
+            10019086,
+            1769875
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-99726621",
+            "toon-db-72921536",
+            "toon-db-10019086",
+            "toon-db-1769875"
+          ]
+        },
+        {
+          "id": "s7",
+          "action": "Link Mouser and Springans Kitt as one each into Ferrijit in 1. Skip the flip. No second revival. Ferrijit Special Summons Cat from hand into 2.",
+          "cards": [
+            33781156,
+            19304410,
+            26847978,
+            72921536
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-33781156",
+            "toon-db-19304410",
+            "toon-db-26847978",
+            "toon-db-72921536"
+          ]
+        },
+        {
+          "id": "s8",
+          "action": "Cat Tributes Gravity Controller on resolution, not as Link Material. Summon Rabbit from Deck into 4. The EMZ is free; preserve Cat in 2.",
+          "cards": [
+            72921536,
+            23656668,
+            45536531
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-72921536",
+            "toon-db-23656668",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s9",
+          "action": "Rabbit places Perfect Toon World face-up from Deck, replacing any existing Field. It is Toon World here; use its Main Phase effect to add Dark-Eyes Illusionist Faceless Mage.",
+          "cards": [
+            45536531,
+            7293697,
+            34314989
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "Field Zone",
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-45536531",
+            "toon-db-7293697",
+            "toon-db-34314989"
+          ]
+        },
+        {
+          "id": "s10",
+          "action": "Discard Mage to place Mind Scan face-up. Keep Rabbit here. World supplies the Toon card: inspect their hand and Set cards before choosing a name.",
+          "cards": [
+            34314989,
+            34298391,
+            7293697,
+            45536531
+          ],
+          "cost_cards": [
+            34314989
+          ],
+          "target_cards": [],
+          "costs": [
+            "Discard Mage"
+          ],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-34314989",
+            "toon-db-34298391",
+            "toon-db-7293697",
+            "toon-db-45536531"
+          ]
+        },
+        {
+          "id": "s11",
+          "action": "With Rabbit a Toon and World a Toon Spell, declare Effect Veiler with Mind Scan. At the start of resolution, apply World to banish Rabbit until just after this effect resolves. Scan must stay face-up; Rabbit returns, not a new Summon.",
+          "cards": [
+            34298391,
+            7293697,
+            45536531,
+            97268402
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-34298391",
+            "toon-db-7293697",
+            "toon-db-45536531",
+            "toon-db-97268402"
+          ]
+        },
+        {
+          "id": "s12",
+          "action": "Use the returned Rabbit’s fresh effect to place World #2 over #1. The first goes to the GY. Rabbit’s original name cannot be blinked again this turn.",
+          "cards": [
+            45536531,
+            7293697
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-45536531",
+            "toon-db-7293697"
+          ]
+        },
+        {
+          "id": "s13",
+          "action": "World #2 adds another Rabbit. Additional Normal Summon it in 3 and replace the Field with World #3.",
+          "cards": [
+            45536531,
+            7293697
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-45536531",
+            "toon-db-7293697"
+          ]
+        },
+        {
+          "id": "s14",
+          "action": "Use World to add Evil Box. With Toon World up, Special Summon Box from hand and Set Toon Terror from Deck. The Counter Trap is for next turn.",
+          "cards": [
+            7293697,
+            8915275,
+            53094821
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "Box in 5 if free; otherwise 2. Terror in Spell/Trap Zone.",
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-7293697",
+            "toon-db-8915275",
+            "toon-db-53094821"
+          ]
+        },
+        {
+          "id": "s15",
+          "action": "Link Ferrijit (2) and both Rabbits into Shuraig #2 in the now free EMZ. Ignore the optional draw and banish. Keep Box as the Toon for Terror.",
+          "cards": [
+            26847978,
+            45536531,
+            45536531,
+            99726621,
+            8915275,
+            53094821
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "zone": "EMZ",
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-26847978",
+            "toon-db-45536531",
+            "toon-db-99726621",
+            "toon-db-8915275",
+            "toon-db-53094821"
+          ]
+        },
+        {
+          "id": "s16",
+          "action": "Box targets Mage in GY. Blink Box with World as the effect resolves, bottom Mage and return Box. Use Box again in a new Chain to return the sent Shuraig to Extra.",
+          "cards": [
+            8915275,
+            34314989,
+            7293697,
+            99726621
+          ],
+          "cost_cards": [],
+          "target_cards": [],
+          "costs": [],
+          "locks_added": [],
+          "citations": [
+            "toon-trif-25",
+            "toon-y-kitt",
+            "toon-y-profile",
+            "toon-db-8915275",
+            "toon-db-34314989",
+            "toon-db-7293697",
+            "toon-db-99726621"
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "b1",
+          "source": "s1",
+          "target": "s2",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b2",
+          "source": "s2",
+          "target": "s3",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b3",
+          "source": "s3",
+          "target": "s4",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b4",
+          "source": "s4",
+          "target": "s5",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b5",
+          "source": "s5",
+          "target": "s6",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b6",
+          "source": "s6",
+          "target": "s7",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b7",
+          "source": "s7",
+          "target": "s8",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b8",
+          "source": "s8",
+          "target": "s9",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b9",
+          "source": "s9",
+          "target": "s10",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b10",
+          "source": "s10",
+          "target": "s11",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b11",
+          "source": "s11",
+          "target": "s12",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b12",
+          "source": "s12",
+          "target": "s13",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b13",
+          "source": "s13",
+          "target": "s14",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b14",
+          "source": "s14",
+          "target": "s15",
+          "condition": "If uninterrupted"
+        },
+        {
+          "id": "b15",
+          "source": "s15",
+          "target": "s16",
+          "condition": "If uninterrupted"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "stop",
+          "step": "s16",
+          "board": [
+            7293697,
+            34298391,
+            8915275,
+            53094821,
+            99726621,
+            72921536
+          ],
+          "locks": [
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts as Link Material.",
+            "Rest of turn: only Beasts, Beast-Warriors or Winged Beasts from the Extra Deck."
+          ],
+          "usage": "Cat is already live. On their Main Phase Tribute an opposing monster with World up to summon a remaining Rabbit, enabling Shuraig. Terror needs World and a Toon.",
+          "follow_up": "Chimera can recover a lost Beast such as Cat on their turn; do not count a second Shuraig banish. No Lords on this line."
+        }
+      ],
+      "citations": [
+        "toon-trif-25",
+        "toon-y-kitt",
+        "toon-y-profile",
+        "banlist"
+      ],
+      "review": "card-text-checked",
+      "review_notes": "TCG text, copy budget and zones checked December 19. Explicit material choices are editorial; not a replay.",
+      "legality": "current"
+    }
+  ]
+}

@@ -1,7 +1,10 @@
-from pathlib import Path
 import sqlite3
-from yugioh_tools.omega import load_cards, export_art
+from pathlib import Path
+
+import pytest
+
 from yugioh_tools.models import Card
+from yugioh_tools.omega import export_art, load_cards, omega_index
 
 
 def test_readonly_catalog(tmp_path: Path) -> None:
@@ -46,3 +49,23 @@ def test_catalogue_preserves_verified_extra_deck_stat_kinds() -> None:
     by_id: dict[int, Card] = {card.id: card for card in cards}
     assert (by_id[98978921].stat_kind, by_id[98978921].level) == ("link", 1)
     assert (by_id[8165596].stat_kind, by_id[8165596].level) == ("rank", 8)
+
+
+def test_tcg_setcodes(tmp_path: Path, caplog: pytest.LogCaptureFixture) -> None:
+    names: dict[str, list[int]]
+    memberships: dict[int, list[int]]
+    db: Path = tmp_path / 'codes.db'
+    with sqlite3.connect(db) as connection:
+        connection.executescript("""
+            CREATE TABLE texts(id INTEGER, name TEXT); CREATE TABLE datas(id INTEGER, ot INTEGER, setcode BLOB);
+            INSERT INTO texts VALUES (45536531,'Funny Dark Rabbit'),(56196385,'Tri-Brigade Kitt'),(33787730,'Ryzeal Plasma Hole'),(9,'Funny Dark Rabbit'),(10,'Funny Dark Rabbit'),(11,'Broken');
+            INSERT INTO datas VALUES (45536531,3,NULL),(56196385,3,X'4D01'),(33787730,2,X'8900BE01'),(9,5,NULL),(10,2,X''),(11,3,X'BE0100');
+        """)
+    before: bytes = db.read_bytes()
+    names, memberships = omega_index(db)
+    assert memberships[45536531] == memberships[10] == []
+    assert memberships[56196385] == [0x14D]
+    assert memberships[33787730] == [0x89, 0x1BE]
+    assert names['Funny Dark Rabbit'] == [10, 45536531] and 9 not in memberships
+    assert names['Broken'] == [11] and 11 not in memberships and '11' in caplog.text
+    assert db.read_bytes() == before

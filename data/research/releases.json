@@ -1,0 +1,896 @@
+[
+  {
+    "card": 581014,
+    "region": "TCG",
+    "available": "2012-09-28",
+    "source": "toon-db-581014"
+  },
+  {
+    "card": 1769875,
+    "region": "TCG",
+    "available": "2023-07-28",
+    "source": "toon-db-1769875"
+  },
+  {
+    "card": 2295440,
+    "region": "TCG",
+    "available": "2009-05-12",
+    "source": "toon-db-2295440"
+  },
+  {
+    "card": 2729965,
+    "region": "TCG",
+    "available": "2026-10-09",
+    "source": "toon-db-2729965"
+  },
+  {
+    "card": 2857636,
+    "region": "TCG",
+    "available": "2018-05-04",
+    "source": "toon-db-2857636"
+  },
+  {
+    "card": 4063756,
+    "region": "TCG",
+    "available": "2026-10-09",
+    "source": "toon-db-4063756"
+  },
+  {
+    "card": 4227116,
+    "region": "TCG",
+    "available": "2015-08-07",
+    "source": "toon-db-4227116"
+  },
+  {
+    "card": 4731783,
+    "region": "TCG",
+    "available": "2025-01-24",
+    "source": "toon-db-4731783"
+  },
+  {
+    "card": 5832914,
+    "region": "TCG",
+    "available": "2015-07-17",
+    "source": "toon-db-5832914"
+  },
+  {
+    "card": 6325660,
+    "region": "TCG",
+    "available": "2026-05-08",
+    "source": "toon-db-6325660"
+  },
+  {
+    "card": 6983839,
+    "region": "TCG",
+    "available": "2017-05-05",
+    "source": "toon-db-6983839"
+  },
+  {
+    "card": 7293697,
+    "region": "TCG",
+    "available": "2026-11-13",
+    "source": "toon-db-7293697"
+  },
+  {
+    "card": 7511613,
+    "region": "TCG",
+    "available": "2024-12-06",
+    "source": "toon-db-7511613"
+  },
+  {
+    "card": 8165596,
+    "region": "TCG",
+    "available": "2018-06-29",
+    "source": "toon-db-8165596"
+  },
+  {
+    "card": 8264361,
+    "region": "TCG",
+    "available": "2022-02-11",
+    "source": "toon-db-8264361"
+  },
+  {
+    "card": 8633261,
+    "region": "TCG",
+    "available": "2024-12-06",
+    "source": "toon-db-8633261"
+  },
+  {
+    "card": 8915275,
+    "region": "TCG",
+    "available": "2026-11-13",
+    "source": "toon-db-8915275"
+  },
+  {
+    "card": 9763474,
+    "region": "TCG",
+    "available": "2024-04-26",
+    "source": "toon-db-9763474"
+  },
+  {
+    "card": 9940036,
+    "region": "TCG",
+    "available": "2022-10-21",
+    "source": "toon-db-9940036"
+  },
+  {
+    "card": 10019086,
+    "region": "TCG",
+    "available": "2023-02-10",
+    "source": "toon-db-10019086"
+  },
+  {
+    "card": 10045474,
+    "region": "TCG",
+    "available": "2018-05-04",
+    "source": "toon-db-10045474"
+  },
+  {
+    "card": 10793085,
+    "region": "TCG",
+    "available": "2023-05-05",
+    "source": "toon-db-10793085"
+  },
+  {
+    "card": 10966439,
+    "region": "TCG",
+    "available": "2025-09-26",
+    "source": "toon-db-10966439"
+  },
+  {
+    "card": 12496261,
+    "region": "TCG",
+    "available": "2018-07-27",
+    "source": "toon-db-12496261"
+  },
+  {
+    "card": 13117073,
+    "region": "TCG",
+    "available": "2019-07-27",
+    "source": "toon-db-13117073"
+  },
+  {
+    "card": 13203964,
+    "region": "TCG",
+    "available": "2026-11-13",
+    "source": "toon-db-13203964"
+  },
+  {
+    "card": 14558127,
+    "region": "TCG",
+    "available": "2017-05-05",
+    "source": "toon-db-14558127"
+  },
+  {
+    "card": 14816857,
+    "region": "TCG",
+    "available": "2020-11-06",
+    "source": "toon-db-14816857"
+  },
+  {
+    "card": 14883228,
+    "region": "TCG",
+    "available": "2014-08-01",
+    "source": "toon-db-14883228"
+  },
+  {
+    "card": 15185344,
+    "region": "TCG",
+    "available": "2026-10-09",
+    "source": "toon-db-15185344"
+  },
+  {
+    "card": 15693423,
+    "region": "TCG",
+    "available": "2017-10-20",
+    "source": "toon-db-15693423"
+  },
+  {
+    "card": 15800838,
+    "region": "TCG",
+    "available": "2004-10-01",
+    "source": "toon-db-15800838"
+  },
+  {
+    "card": 15982593,
+    "region": "TCG",
+    "available": "2023-11-17",
+    "source": "toon-db-15982593"
+  },
+  {
+    "card": 19304410,
+    "region": "TCG",
+    "available": "2026-02-06",
+    "source": "toon-db-19304410"
+  },
+  {
+    "card": 21296502,
+    "region": "TCG",
+    "available": "2016-08-05",
+    "source": "toon-db-21296502"
+  },
+  {
+    "card": 22850702,
+    "region": "TCG",
+    "available": "2023-05-05",
+    "source": "toon-db-22850702"
+  },
+  {
+    "card": 23656668,
+    "region": "TCG",
+    "available": "2020-01-31",
+    "source": "toon-db-23656668"
+  },
+  {
+    "card": 25661743,
+    "region": "TCG",
+    "available": "2026-05-08",
+    "source": "toon-db-25661743"
+  },
+  {
+    "card": 26847978,
+    "region": "TCG",
+    "available": "2020-11-06",
+    "source": "toon-db-26847978"
+  },
+  {
+    "card": 27184601,
+    "region": "TCG",
+    "available": "2025-07-04",
+    "source": "toon-db-27184601"
+  },
+  {
+    "card": 27204311,
+    "region": "TCG",
+    "available": "2019-08-30",
+    "source": "toon-db-27204311"
+  },
+  {
+    "card": 29301450,
+    "region": "TCG",
+    "available": "2023-10-20",
+    "source": "toon-db-29301450"
+  },
+  {
+    "card": 29436665,
+    "region": "TCG",
+    "available": "2006-01-18",
+    "source": "toon-db-29436665"
+  },
+  {
+    "card": 30581601,
+    "region": "TCG",
+    "available": "2025-08-01",
+    "source": "toon-db-30581601"
+  },
+  {
+    "card": 30604579,
+    "region": "TCG",
+    "available": "2011-02-08",
+    "source": "toon-db-30604579"
+  },
+  {
+    "card": 31010081,
+    "region": "TCG",
+    "available": "2025-09-26",
+    "source": "toon-db-31010081"
+  },
+  {
+    "card": 31425736,
+    "region": "TCG",
+    "available": "2025-08-01",
+    "source": "toon-db-31425736"
+  },
+  {
+    "card": 31822037,
+    "region": "TCG",
+    "available": "2026-07-03",
+    "source": "toon-db-31822037"
+  },
+  {
+    "card": 32236916,
+    "region": "TCG",
+    "available": "2026-09-04",
+    "source": "toon-db-32236916"
+  },
+  {
+    "card": 33781156,
+    "region": "TCG",
+    "available": "2025-09-26",
+    "source": "toon-db-33781156"
+  },
+  {
+    "card": 33907039,
+    "region": "TCG",
+    "available": "2021-12-03",
+    "source": "toon-db-33907039"
+  },
+  {
+    "card": 34022970,
+    "region": "TCG",
+    "available": "2024-12-06",
+    "source": "toon-db-34022970"
+  },
+  {
+    "card": 34267821,
+    "region": "TCG",
+    "available": "2014-08-15",
+    "source": "toon-db-34267821"
+  },
+  {
+    "card": 34298391,
+    "region": "TCG",
+    "available": "2026-11-13",
+    "source": "toon-db-34298391"
+  },
+  {
+    "card": 34314989,
+    "region": "TCG",
+    "available": "2026-11-13",
+    "source": "toon-db-34314989"
+  },
+  {
+    "card": 34909328,
+    "region": "TCG",
+    "available": "2024-12-06",
+    "source": "toon-db-34909328"
+  },
+  {
+    "card": 35269904,
+    "region": "TCG",
+    "available": "2023-02-10",
+    "source": "toon-db-35269904"
+  },
+  {
+    "card": 35844557,
+    "region": "TCG",
+    "available": "2024-12-06",
+    "source": "toon-db-35844557"
+  },
+  {
+    "card": 36270527,
+    "region": "TCG",
+    "available": "2026-10-09",
+    "source": "toon-db-36270527"
+  },
+  {
+    "card": 37279096,
+    "region": "TCG",
+    "available": "2026-10-09",
+    "source": "toon-db-37279096"
+  },
+  {
+    "card": 38814750,
+    "region": "TCG",
+    "available": "2015-10-02",
+    "source": "toon-db-38814750"
+  },
+  {
+    "card": 40366667,
+    "region": "TCG",
+    "available": "2024-10-11",
+    "source": "toon-db-40366667"
+  },
+  {
+    "card": 40605147,
+    "region": "TCG",
+    "available": "2016-01-15",
+    "source": "toon-db-40605147"
+  },
+  {
+    "card": 40673853,
+    "region": "TCG",
+    "available": "2025-07-04",
+    "source": "toon-db-40673853"
+  },
+  {
+    "card": 40975243,
+    "region": "TCG",
+    "available": "2020-11-06",
+    "source": "toon-db-40975243"
+  },
+  {
+    "card": 41420027,
+    "region": "TCG",
+    "available": "2005-07-27",
+    "source": "toon-db-41420027"
+  },
+  {
+    "card": 42141493,
+    "region": "TCG",
+    "available": "2024-10-11",
+    "source": "toon-db-42141493"
+  },
+  {
+    "card": 42410161,
+    "region": "TCG",
+    "available": "2026-07-03",
+    "source": "toon-db-42410161"
+  },
+  {
+    "card": 45536531,
+    "region": "TCG",
+    "available": "2026-11-13",
+    "source": "toon-db-45536531"
+  },
+  {
+    "card": 45819647,
+    "region": "TCG",
+    "available": "2020-03-20",
+    "source": "toon-db-45819647"
+  },
+  {
+    "card": 45852939,
+    "region": "TCG",
+    "available": "2025-01-24",
+    "source": "toon-db-45852939"
+  },
+  {
+    "card": 46772449,
+    "region": "TCG",
+    "available": "2014-01-24",
+    "source": "toon-db-46772449"
+  },
+  {
+    "card": 47163170,
+    "region": "TCG",
+    "available": "2021-06-04",
+    "source": "toon-db-47163170"
+  },
+  {
+    "card": 49036338,
+    "region": "TCG",
+    "available": "2015-10-02",
+    "source": "toon-db-49036338"
+  },
+  {
+    "card": 49451215,
+    "region": "TCG",
+    "available": "2025-07-04",
+    "source": "toon-db-49451215"
+  },
+  {
+    "card": 51097887,
+    "region": "TCG",
+    "available": "2020-10-31",
+    "source": "toon-db-51097887"
+  },
+  {
+    "card": 52038441,
+    "region": "TCG",
+    "available": "2020-05-01",
+    "source": "toon-db-52038441"
+  },
+  {
+    "card": 52331012,
+    "region": "TCG",
+    "available": "2020-11-06",
+    "source": "toon-db-52331012"
+  },
+  {
+    "card": 53094821,
+    "region": "TCG",
+    "available": "2020-06-19",
+    "source": "toon-db-53094821"
+  },
+  {
+    "card": 53183600,
+    "region": "TCG",
+    "available": "2004-10-12",
+    "source": "toon-db-53183600"
+  },
+  {
+    "card": 53904087,
+    "region": "TCG",
+    "available": "2026-05-08",
+    "source": "toon-db-53904087"
+  },
+  {
+    "card": 53971455,
+    "region": "TCG",
+    "available": "2023-05-05",
+    "source": "toon-db-53971455"
+  },
+  {
+    "card": 56196385,
+    "region": "TCG",
+    "available": "2021-02-05",
+    "source": "toon-db-56196385"
+  },
+  {
+    "card": 57103969,
+    "region": "TCG",
+    "available": "2013-01-25",
+    "source": "toon-db-57103969"
+  },
+  {
+    "card": 59400890,
+    "region": "TCG",
+    "available": "2026-02-20",
+    "source": "toon-db-59400890"
+  },
+  {
+    "card": 59438930,
+    "region": "TCG",
+    "available": "2015-05-15",
+    "source": "toon-db-59438930"
+  },
+  {
+    "card": 59494222,
+    "region": "TCG",
+    "available": "2023-02-10",
+    "source": "toon-db-59494222"
+  },
+  {
+    "card": 60303265,
+    "region": "TCG",
+    "available": "2019-07-12",
+    "source": "toon-db-60303265"
+  },
+  {
+    "card": 60465049,
+    "region": "TCG",
+    "available": "2022-05-20",
+    "source": "toon-db-60465049"
+  },
+  {
+    "card": 62368221,
+    "region": "TCG",
+    "available": "2026-10-09",
+    "source": "toon-db-62368221"
+  },
+  {
+    "card": 65458948,
+    "region": "TCG",
+    "available": "2004-10-12",
+    "source": "toon-db-65458948"
+  },
+  {
+    "card": 65711558,
+    "region": "TCG",
+    "available": "2020-08-07",
+    "source": "toon-db-65711558"
+  },
+  {
+    "card": 65741786,
+    "region": "TCG",
+    "available": "2019-10-25",
+    "source": "toon-db-65741786"
+  },
+  {
+    "card": 65848113,
+    "region": "TCG",
+    "available": "2026-05-08",
+    "source": "toon-db-65848113"
+  },
+  {
+    "card": 66236707,
+    "region": "TCG",
+    "available": "2025-05-02",
+    "source": "toon-db-66236707"
+  },
+  {
+    "card": 66532962,
+    "region": "TCG",
+    "available": "2025-01-24",
+    "source": "toon-db-66532962"
+  },
+  {
+    "card": 66975205,
+    "region": "TCG",
+    "available": "2025-08-01",
+    "source": "toon-db-66975205"
+  },
+  {
+    "card": 67098897,
+    "region": "TCG",
+    "available": "2025-08-01",
+    "source": "toon-db-67098897"
+  },
+  {
+    "card": 67750322,
+    "region": "TCG",
+    "available": "2010-11-16",
+    "source": "toon-db-67750322"
+  },
+  {
+    "card": 68231287,
+    "region": "TCG",
+    "available": "2025-09-20",
+    "source": "toon-db-68231287"
+  },
+  {
+    "card": 68810435,
+    "region": "TCG",
+    "available": "2025-08-01",
+    "source": "toon-db-68810435"
+  },
+  {
+    "card": 70522875,
+    "region": "TCG",
+    "available": "2026-06-05",
+    "source": "toon-db-70522875"
+  },
+  {
+    "card": 71808988,
+    "region": "TCG",
+    "available": "2026-11-13",
+    "source": "toon-db-71808988"
+  },
+  {
+    "card": 72238166,
+    "region": "TCG",
+    "available": "2024-12-06",
+    "source": "toon-db-72238166"
+  },
+  {
+    "card": 72921536,
+    "region": "TCG",
+    "available": "2026-11-13",
+    "source": "toon-db-72921536"
+  },
+  {
+    "card": 73082255,
+    "region": "TCG",
+    "available": "2022-02-11",
+    "source": "toon-db-73082255"
+  },
+  {
+    "card": 73628505,
+    "region": "TCG",
+    "available": "2005-03-19",
+    "source": "toon-db-73628505"
+  },
+  {
+    "card": 74203495,
+    "region": "TCG",
+    "available": "2015-10-02",
+    "source": "toon-db-74203495"
+  },
+  {
+    "card": 76504386,
+    "region": "TCG",
+    "available": "2026-09-04",
+    "source": "toon-db-76504386"
+  },
+  {
+    "card": 77675029,
+    "region": "TCG",
+    "available": "2026-02-06",
+    "source": "toon-db-77675029"
+  },
+  {
+    "card": 78114463,
+    "region": "TCG",
+    "available": "2026-05-08",
+    "source": "toon-db-78114463"
+  },
+  {
+    "card": 78783557,
+    "region": "TCG",
+    "available": "2024-02-09",
+    "source": "toon-db-78783557"
+  },
+  {
+    "card": 79875176,
+    "region": "TCG",
+    "available": "2005-06-01",
+    "source": "toon-db-79875176"
+  },
+  {
+    "card": 80773359,
+    "region": "TCG",
+    "available": "2016-08-05",
+    "source": "toon-db-80773359"
+  },
+  {
+    "card": 81439173,
+    "region": "TCG",
+    "available": "2007-10-24",
+    "source": "toon-db-81439173"
+  },
+  {
+    "card": 84192580,
+    "region": "TCG",
+    "available": "2024-07-19",
+    "source": "toon-db-84192580"
+  },
+  {
+    "card": 84211599,
+    "region": "TCG",
+    "available": "2021-02-05",
+    "source": "toon-db-84211599"
+  },
+  {
+    "card": 85106525,
+    "region": "TCG",
+    "available": "2024-01-19",
+    "source": "toon-db-85106525"
+  },
+  {
+    "card": 85692042,
+    "region": "TCG",
+    "available": "2019-11-22",
+    "source": "toon-db-85692042"
+  },
+  {
+    "card": 86066372,
+    "region": "TCG",
+    "available": "2020-05-01",
+    "source": "toon-db-86066372"
+  },
+  {
+    "card": 87209160,
+    "region": "TCG",
+    "available": "2020-11-06",
+    "source": "toon-db-87209160"
+  },
+  {
+    "card": 89997728,
+    "region": "TCG",
+    "available": "2005-06-01",
+    "source": "toon-db-89997728"
+  },
+  {
+    "card": 90091224,
+    "region": "TCG",
+    "available": "2026-11-13",
+    "source": "toon-db-90091224"
+  },
+  {
+    "card": 90448279,
+    "region": "TCG",
+    "available": "2020-11-06",
+    "source": "toon-db-90448279"
+  },
+  {
+    "card": 90875418,
+    "region": "TCG",
+    "available": "2026-10-09",
+    "source": "toon-db-90875418"
+  },
+  {
+    "card": 90960358,
+    "region": "TCG",
+    "available": "2006-10-28",
+    "source": "toon-db-90960358"
+  },
+  {
+    "card": 91279700,
+    "region": "TCG",
+    "available": "2013-02-01",
+    "source": "toon-db-91279700"
+  },
+  {
+    "card": 91500017,
+    "region": "TCG",
+    "available": "2020-06-19",
+    "source": "toon-db-91500017"
+  },
+  {
+    "card": 92269002,
+    "region": "TCG",
+    "available": "2025-09-26",
+    "source": "toon-db-92269002"
+  },
+  {
+    "card": 93039339,
+    "region": "TCG",
+    "available": "2023-10-20",
+    "source": "toon-db-93039339"
+  },
+  {
+    "card": 93192592,
+    "region": "TCG",
+    "available": "2025-08-01",
+    "source": "toon-db-93192592"
+  },
+  {
+    "card": 93483212,
+    "region": "TCG",
+    "available": "2011-02-08",
+    "source": "toon-db-93483212"
+  },
+  {
+    "card": 94145021,
+    "region": "TCG",
+    "available": "2010-11-16",
+    "source": "toon-db-94145021"
+  },
+  {
+    "card": 94259633,
+    "region": "TCG",
+    "available": "2020-03-20",
+    "source": "toon-db-94259633"
+  },
+  {
+    "card": 96633955,
+    "region": "TCG",
+    "available": "2021-11-05",
+    "source": "toon-db-96633955"
+  },
+  {
+    "card": 97268402,
+    "region": "TCG",
+    "available": "2010-08-17",
+    "source": "toon-db-97268402"
+  },
+  {
+    "card": 98462037,
+    "region": "TCG",
+    "available": "2023-06-23",
+    "source": "toon-db-98462037"
+  },
+  {
+    "card": 98476659,
+    "region": "TCG",
+    "available": "2026-07-03",
+    "source": "toon-db-98476659"
+  },
+  {
+    "card": 99726621,
+    "region": "TCG",
+    "available": "2020-11-06",
+    "source": "toon-db-99726621"
+  },
+  {
+    "card": 99753860,
+    "region": "TCG",
+    "available": "2026-10-09",
+    "source": "toon-db-99753860"
+  },
+  {
+    "card": 94014327,
+    "region": "TCG",
+    "available": "2026-11-13",
+    "source": "meta-db-94014327"
+  },
+  {
+    "card": 67680512,
+    "region": "TCG",
+    "available": "2019-10-25",
+    "source": "meta-db-67680512"
+  },
+  {
+    "card": 28904860,
+    "region": "TCG",
+    "available": "2026-07-03",
+    "source": "meta-db-28904860"
+  },
+  {
+    "card": 13597785,
+    "region": "TCG",
+    "available": "2026-02-06",
+    "source": "meta-db-13597785"
+  },
+  {
+    "card": 64491754,
+    "region": "TCG",
+    "available": "2026-02-06",
+    "source": "meta-db-64491754"
+  },
+  {
+    "card": 59581480,
+    "region": "TCG",
+    "available": "2026-02-06",
+    "source": "meta-db-59581480"
+  },
+  {
+    "card": 56651978,
+    "region": "TCG",
+    "available": "2026-05-08",
+    "source": "meta-db-56651978"
+  },
+  {
+    "card": 5559570,
+    "region": "TCG",
+    "available": "2026-07-03",
+    "source": "meta-db-5559570"
+  },
+  {
+    "card": 24092792,
+    "region": "TCG",
+    "available": "2026-02-06",
+    "source": "meta-db-24092792"
+  }
+]

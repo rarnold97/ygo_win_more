@@ -1,0 +1,1379 @@
+[
+  {
+    "id": "toon-ogre",
+    "opponent_id": "toon",
+    "opponent_variant_id": null,
+    "player_guide_id": null,
+    "player_variant_id": null,
+    "direction": "either",
+    "window": "First Field search",
+    "trigger": "Already face-up Perfect Toon World activates its add.",
+    "cards": [
+      59438930,
+      7293697,
+      91500017
+    ],
+    "action": "Chain Ghost Ogre directly to that effect, not the activation of the Field Spell.",
+    "rationale": "A Field Spell must remain face-up to resolve this search.",
+    "caveat": "Destruction is not negation. Check Bookmark in GY and spare Field access.",
+    "category": "hand-trap",
+    "basis": "mechanic",
+    "citations": [
+      "toon-trif-42",
+      "toon-db-59438930",
+      "toon-db-7293697",
+      "toon-db-91500017"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-42",
+        "toon-db-59438930",
+        "toon-db-7293697",
+        "toon-db-91500017"
+      ],
+      "reason": "A Field Spell must remain face-up to resolve this search. Destruction is not negation. Check Bookmark in GY and spare Field access. Situational only under the stated trigger and constraints; not an effectiveness estimate."
+    },
+    "rating": "situational",
+    "comparison": {
+      "target": "perfect-toon-world",
+      "timing": "face-up-search",
+      "answers": "any"
+    }
+  },
+  {
+    "id": "toon-typhoon",
+    "opponent_id": "toon",
+    "opponent_variant_id": null,
+    "player_guide_id": null,
+    "player_variant_id": null,
+    "direction": "either",
+    "window": "Declaration",
+    "trigger": "Mind Scan declares a name with World up.",
+    "cards": [
+      14883228,
+      34298391,
+      7293697
+    ],
+    "action": "Target Scan with Typhoon before the declaration resolves.",
+    "rationale": "Scan needs to stay face-up to suppress effects.",
+    "caveat": "From hand you need no Spells/Traps and they need at least two. Inspection may already have happened.",
+    "category": "side",
+    "basis": "mechanic",
+    "citations": [
+      "toon-trif-38",
+      "toon-db-14883228",
+      "toon-db-34298391",
+      "toon-db-7293697"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-38",
+        "toon-db-14883228",
+        "toon-db-34298391",
+        "toon-db-7293697"
+      ],
+      "reason": "Scan needs to stay face-up to suppress effects. From hand you need no Spells/Traps and they need at least two. Inspection may already have happened. Situational only under the stated trigger and constraints; not an effectiveness estimate."
+    },
+    "rating": "situational",
+    "comparison": {
+      "target": "mind-scan",
+      "timing": "declaration",
+      "answers": "any"
+    }
+  },
+  {
+    "id": "toon-veiler",
+    "opponent_id": "toon",
+    "opponent_variant_id": "tri-brigade",
+    "player_guide_id": null,
+    "player_variant_id": null,
+    "direction": "either",
+    "window": "Bridge into Cat",
+    "trigger": "Ferrijit activates after the Normal Summon has been spent.",
+    "cards": [
+      97268402,
+      26847978,
+      72921536
+    ],
+    "action": "During their Main Phase send Veiler to target Ferrijit before it summons from hand.",
+    "rationale": "The searched Cat is stranded without another summon.",
+    "caveat": "Check for a live extra Normal and a prior Scan declaration. This does not remove Ferrijit as material.",
+    "category": "hand-trap",
+    "basis": "mechanic",
+    "citations": [
+      "toon-y-interrupt",
+      "toon-db-97268402",
+      "toon-db-26847978",
+      "toon-db-72921536"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-y-interrupt",
+        "toon-db-97268402",
+        "toon-db-26847978",
+        "toon-db-72921536"
+      ],
+      "reason": "The searched Cat is stranded without another summon. Check for a live extra Normal and a prior Scan declaration. This does not remove Ferrijit as material. Situational only under the stated trigger and constraints; not an effectiveness estimate."
+    },
+    "rating": "situational",
+    "comparison": {
+      "target": "ferrijit",
+      "timing": "summon-from-hand",
+      "answers": "any"
+    }
+  },
+  {
+    "id": "toon-lancea",
+    "opponent_id": "toon",
+    "opponent_variant_id": "tri-brigade",
+    "player_guide_id": null,
+    "player_variant_id": null,
+    "direction": "either",
+    "window": "Before banish costs",
+    "trigger": "Opponent starts to stock the GY on their turn.",
+    "cards": [
+      34267821,
+      56196385,
+      7293697
+    ],
+    "action": "Tribute Lancea before they get an open game state to use Kitt.",
+    "rationale": "This stops new banish costs and World’s temporary banish for the turn.",
+    "caveat": "It cannot refund a cost already paid or stop a normal Link Summon. It also affects you.",
+    "category": "hand-trap",
+    "basis": "mechanic",
+    "citations": [
+      "toon-trif-38",
+      "toon-db-34267821",
+      "toon-db-56196385",
+      "toon-db-7293697"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-38",
+        "toon-db-34267821",
+        "toon-db-56196385",
+        "toon-db-7293697"
+      ],
+      "reason": "This stops new banish costs and World’s temporary banish for the turn. It cannot refund a cost already paid or stop a normal Link Summon. It also affects you. Situational only under the stated trigger and constraints; not an effectiveness estimate."
+    },
+    "rating": "situational",
+    "comparison": {
+      "target": "banish-costs",
+      "timing": "before-cost",
+      "answers": "any"
+    }
+  },
+  {
+    "id": "toon-tribute",
+    "opponent_id": "unchained",
+    "opponent_variant_id": null,
+    "player_guide_id": "toon",
+    "player_variant_id": "pure",
+    "direction": "either",
+    "window": "Main Phase removal",
+    "trigger": "World is live and they control a monster that benefits from destruction.",
+    "cards": [
+      72921536,
+      7293697,
+      45536531
+    ],
+    "action": "Use Cat to Tribute that monster on resolution and bring out a remaining Rabbit.",
+    "rationale": "Tributing avoids destruction conditions and develops a replacement body.",
+    "caveat": "This does not avoid every GY effect. Losing World can force a friendly Tribute.",
+    "category": "matchup",
+    "basis": "mechanic",
+    "citations": [
+      "toon-trif-40",
+      "toon-db-72921536",
+      "toon-db-7293697",
+      "toon-db-45536531"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-40",
+        "toon-db-72921536",
+        "toon-db-7293697",
+        "toon-db-45536531"
+      ],
+      "reason": "Tributing avoids destruction conditions and develops a replacement body. This does not avoid every GY effect. Losing World can force a friendly Tribute."
+    }
+  },
+  {
+    "id": "toon-ophion",
+    "opponent_id": "medius",
+    "opponent_variant_id": null,
+    "player_guide_id": "toon",
+    "player_variant_id": "pure",
+    "direction": "either",
+    "window": "Before a high-Level summon",
+    "trigger": "Scan reveals dependence on Level 5 or higher monsters.",
+    "cards": [
+      34298391,
+      45536531,
+      90091224,
+      91279700,
+      8915275
+    ],
+    "action": "Put Box down first, overlay two Rabbits into Four Heavenly Dragons and respond to an opposing activation with its detach effect for Ophion.",
+    "rationale": "Ophion with material prevents both players from Special Summoning Level 5 or higher monsters.",
+    "caveat": "No answer to a summon outside a Chain already made. Check low-Level and Link removal first.",
+    "category": "matchup",
+    "basis": "mechanic",
+    "citations": [
+      "toon-trif-57",
+      "toon-db-34298391",
+      "toon-db-45536531",
+      "toon-db-90091224",
+      "toon-db-91279700",
+      "toon-db-8915275"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-57",
+        "toon-db-34298391",
+        "toon-db-45536531",
+        "toon-db-90091224",
+        "toon-db-91279700",
+        "toon-db-8915275"
+      ],
+      "reason": "Ophion with material prevents both players from Special Summoning Level 5 or higher monsters. No answer to a summon outside a Chain already made. Check low-Level and Link removal first."
+    }
+  },
+  {
+    "id": "unchained-veiler",
+    "opponent_id": "unchained",
+    "opponent_variant_id": null,
+    "direction": "second",
+    "window": "Opponent’s Main Phase, before agreeing to leave it",
+    "trigger": "One Veiler; Firelord of Yama is face-up and destroyed Fiends are in their GY.",
+    "cards": [
+      97268402,
+      94014327
+    ],
+    "action": "Send Veiler to target Firelord before the Main Phase ends.",
+    "rationale": "Negation lasts through the End Phase, cutting off the revival of up to two destroyed Fiends.",
+    "caveat": "Only hold if you can beat residual traps and GY plays. Waiting until the End Phase misses Veiler’s window.",
+    "category": "hand-trap",
+    "rating": "preferred",
+    "basis": "expert",
+    "citations": [
+      "toon-trif-40",
+      "toon-db-97268402",
+      "meta-db-94014327"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-40",
+        "toon-db-97268402",
+        "meta-db-94014327"
+      ],
+      "reason": "Opponent’s Main Phase, before agreeing to leave it: Negation lasts through the End Phase, cutting off the revival of up to two destroyed Fiends. Only hold if you can beat residual traps and GY plays. Waiting until the End Phase misses Veiler’s window."
+    },
+    "comparison": {
+      "target": "firelord-of-yama",
+      "timing": "main-exit",
+      "answers": "one"
+    }
+  },
+  {
+    "id": "unchained-pressure",
+    "opponent_id": "unchained",
+    "opponent_variant_id": null,
+    "direction": "second",
+    "window": "Opponent’s Main Phase · multiple answers",
+    "trigger": "Several disruptions available, e.g. three, and the first face-up starter activates.",
+    "cards": [
+      97268402,
+      10045474
+    ],
+    "action": "Pressure the starter with Veiler and save another negate for the next body instead of waiting for Firelord.",
+    "rationale": "Early trades can keep destruction and GY follow-up from accumulating.",
+    "caveat": "One negate alone may leave the extension intact. Impermanence from hand needs an empty field.",
+    "category": "hand-trap",
+    "rating": "situational",
+    "basis": "expert",
+    "citations": [
+      "toon-trif-40",
+      "toon-db-97268402",
+      "toon-db-10045474"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-40",
+        "toon-db-97268402",
+        "toon-db-10045474"
+      ],
+      "reason": "Opponent’s Main Phase · multiple answers: Early trades can keep destruction and GY follow-up from accumulating. One negate alone may leave the extension intact. Impermanence from hand needs an empty field."
+    },
+    "comparison": {
+      "target": "starter",
+      "timing": "early-main",
+      "answers": "multiple"
+    }
+  },
+  {
+    "id": "unchained-ogre",
+    "opponent_id": "unchained",
+    "opponent_variant_id": null,
+    "direction": "second",
+    "window": "Opponent’s setup",
+    "trigger": "A monster on field activates while destruction will fuel their follow-up.",
+    "cards": [
+      59438930,
+      67680512
+    ],
+    "action": "Avoid spending Ogre just to destroy a body; consider keeping it for Rage.",
+    "rationale": "Ogre destroys rather than negates, and Rage can recover a Fiend when destroyed.",
+    "caveat": "Reassess if removing that body actually cuts off the next summon.",
+    "category": "hand-trap",
+    "rating": "low impact",
+    "basis": "expert",
+    "citations": [
+      "toon-trif-40",
+      "toon-db-59438930",
+      "meta-db-67680512"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-40",
+        "toon-db-59438930",
+        "meta-db-67680512"
+      ],
+      "reason": "Opponent’s setup: Ogre destroys rather than negates, and Rage can recover a Fiend when destroyed. Reassess if removing that body actually cuts off the next summon."
+    },
+    "comparison": {
+      "target": "floating-monster",
+      "timing": "setup",
+      "answers": "any"
+    }
+  },
+  {
+    "id": "unchained-rage",
+    "opponent_id": "unchained",
+    "opponent_variant_id": null,
+    "direction": "second",
+    "window": "Your Main Phase",
+    "trigger": "Soul of Rage targets your face-up Special Summoned monster for a Link Summon.",
+    "cards": [
+      59438930,
+      67680512
+    ],
+    "action": "Chain Ogre directly to Rage; destroy it before it can use your monster.",
+    "rationale": "That Link Summon needs both Rage and its target as material.",
+    "caveat": "Rage can still recover a Fiend. This is not a negate or an answer to the whole board.",
+    "category": "board-breaker",
+    "rating": "situational",
+    "basis": "expert",
+    "citations": [
+      "toon-trif-40",
+      "toon-db-59438930",
+      "meta-db-67680512"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-40",
+        "toon-db-59438930",
+        "meta-db-67680512"
+      ],
+      "reason": "Your Main Phase: That Link Summon needs both Rage and its target as material. Rage can still recover a Fiend. This is not a negate or an answer to the whole board."
+    },
+    "comparison": {
+      "target": "soul-of-rage",
+      "timing": "link-effect",
+      "answers": "any"
+    }
+  },
+  {
+    "id": "unchained-typhoon",
+    "opponent_id": "unchained",
+    "opponent_variant_id": null,
+    "direction": "second",
+    "window": "Post-side against monster-heavy lines",
+    "trigger": "Their payoff is Firelord, not a vulnerable face-up Spell or Trap.",
+    "cards": [
+      14883228,
+      94014327
+    ],
+    "action": "Deprioritize Typhoon in favor of monster negation.",
+    "rationale": "Typhoon cannot target Firelord or a set trap.",
+    "caveat": "Revisit if you see a vulnerable face-up back-row engine.",
+    "category": "side",
+    "rating": "low impact",
+    "basis": "expert",
+    "citations": [
+      "toon-trif-40",
+      "toon-db-14883228",
+      "meta-db-94014327"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-40",
+        "toon-db-14883228",
+        "meta-db-94014327"
+      ],
+      "reason": "Post-side against monster-heavy lines: Typhoon cannot target Firelord or a set trap. Revisit if you see a vulnerable face-up back-row engine."
+    },
+    "comparison": {
+      "target": "firelord-of-yama",
+      "timing": "post-side",
+      "answers": "any"
+    }
+  },
+  {
+    "id": "fraktall-impulse",
+    "opponent_id": "unchained",
+    "opponent_variant_id": null,
+    "direction": "first",
+    "window": "Before committing a card",
+    "trigger": "Open Fraktall with an empty field.",
+    "cards": [
+      87209160,
+      56196385,
+      19304410,
+      40366667
+    ],
+    "action": "Send Fraktall from hand into Kitt, then send Springans Kitt before placing a card.",
+    "rationale": "Impulse needs you to control a card to respond from hand to the revival.",
+    "caveat": "A previously set Impulse is different.",
+    "category": "matchup",
+    "rating": null,
+    "basis": "expert",
+    "citations": [
+      "toon-trif-40",
+      "toon-db-87209160",
+      "toon-db-56196385",
+      "toon-db-19304410",
+      "toon-db-40366667"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-40",
+        "toon-db-87209160",
+        "toon-db-56196385",
+        "toon-db-19304410",
+        "toon-db-40366667"
+      ],
+      "reason": "Before committing a card: Impulse needs you to control a card to respond from hand to the revival. A previously set Impulse is different."
+    },
+    "player_guide_id": "toon",
+    "player_variant_id": "tri-brigade"
+  },
+  {
+    "id": "pure-rabbit",
+    "opponent_id": "toon",
+    "opponent_variant_id": "pure",
+    "direction": "second",
+    "window": "Their Main Phase · after the first dodge",
+    "trigger": "Rabbit has returned after World banished it and Mind Scan has not resolved a Veiler call.",
+    "cards": [
+      97268402,
+      45536531,
+      7293697,
+      34298391
+    ],
+    "action": "Target Rabbit with Veiler at your next fast-effect opportunity, chaining to Scan if needed.",
+    "rationale": "World cannot dodge again with the same original name this turn. Scan cannot newly declare an effect name already activated in this Chain.",
+    "caveat": "Do not fire into an unused dodge. Negating Rabbit does not undo an extra Normal Summon already gained.",
+    "category": "hand-trap",
+    "rating": "situational",
+    "basis": "expert",
+    "citations": [
+      "toon-trif-41",
+      "toon-db-97268402",
+      "toon-db-45536531",
+      "toon-db-7293697",
+      "toon-db-34298391"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-41",
+        "toon-db-97268402",
+        "toon-db-45536531",
+        "toon-db-7293697",
+        "toon-db-34298391"
+      ],
+      "reason": "Their Main Phase · after the first dodge: World cannot dodge again with the same original name this turn. Scan cannot newly declare an effect name already activated in this Chain. Do not fire into an unused dodge. Negating Rabbit does not undo an extra Normal Summon already gained."
+    },
+    "comparison": {
+      "target": "funny-dark-rabbit",
+      "timing": "after-dodge",
+      "answers": "any"
+    }
+  },
+  {
+    "id": "pure-veidos",
+    "opponent_id": "toon",
+    "opponent_variant_id": "pure",
+    "direction": "second",
+    "window": "Main Phase · Field Spell activation",
+    "trigger": "They activate Perfect Toon World directly and have space for Veidos.",
+    "cards": [
+      78783557,
+      7293697,
+      91500017,
+      45536531
+    ],
+    "action": "Chain Veidos targeting the Field Zone card before World resolves.",
+    "rationale": "Destruction before the name change can avoid Bookmark protection.",
+    "caveat": "Rabbit placing World is different: no response mid-resolution. You give them a monster.",
+    "category": "side",
+    "rating": "preferred",
+    "basis": "expert",
+    "citations": [
+      "toon-trif-11",
+      "toon-trif-17",
+      "toon-trif-41",
+      "toon-db-78783557",
+      "toon-db-7293697",
+      "toon-db-91500017",
+      "toon-db-45536531"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-11",
+        "toon-trif-17",
+        "toon-trif-41",
+        "toon-db-78783557",
+        "toon-db-7293697",
+        "toon-db-91500017",
+        "toon-db-45536531"
+      ],
+      "reason": "Main Phase · Field Spell activation: Destruction before the name change can avoid Bookmark protection. Rabbit placing World is different: no response mid-resolution. You give them a monster."
+    },
+    "comparison": {
+      "target": "perfect-toon-world",
+      "timing": "activation",
+      "answers": "any"
+    }
+  },
+  {
+    "id": "pure-grind",
+    "opponent_id": "toon",
+    "opponent_variant_id": "pure",
+    "direction": "either",
+    "window": "After the opening board",
+    "trigger": "Evil Box is recycling cards and Rabbit copies have been used.",
+    "cards": [
+      8915275,
+      45536531
+    ],
+    "action": "Track Rabbit copies and remove Box before relying on resource exhaustion.",
+    "rationale": "Box can put a GY target back into the Deck each turn.",
+    "caveat": "Do not assume Pure from Rabbit alone or assume fixed copy counts.",
+    "category": "matchup",
+    "rating": null,
+    "basis": "expert",
+    "citations": [
+      "toon-trif-41",
+      "toon-trif-42",
+      "toon-db-8915275",
+      "toon-db-45536531"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-41",
+        "toon-trif-42",
+        "toon-db-8915275",
+        "toon-db-45536531"
+      ],
+      "reason": "After the opening board: Box can put a GY target back into the Deck each turn. Do not assume Pure from Rabbit alone or assume fixed copy counts."
+    }
+  },
+  {
+    "id": "tri-mouser",
+    "opponent_id": "toon",
+    "opponent_variant_id": "tri-brigade",
+    "direction": "second",
+    "window": "Two answers · Scan then Mouser",
+    "trigger": "Ogre plus Impermanence cannot exhaust their Toon access and a Beast Link line is live.",
+    "cards": [
+      10045474,
+      59438930,
+      34298391,
+      33781156
+    ],
+    "action": "Chain Ogre to the already face-up Scan’s declaration. Chain Impermanence to Mouser’s Link Summon effect.",
+    "rationale": "Removing Scan keeps the negate live for the two-card GY setup.",
+    "caveat": "Impermanence from hand needs no cards on your field. This does not stop Mouser’s later GY effect.",
+    "category": "hand-trap",
+    "rating": "preferred",
+    "basis": "expert",
+    "citations": [
+      "toon-trif-42",
+      "toon-db-10045474",
+      "toon-db-59438930",
+      "toon-db-34298391",
+      "toon-db-33781156"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-42",
+        "toon-db-10045474",
+        "toon-db-59438930",
+        "toon-db-34298391",
+        "toon-db-33781156"
+      ],
+      "reason": "Two answers · Scan then Mouser: Removing Scan keeps the negate live for the two-card GY setup. Impermanence from hand needs no cards on your field. This does not stop Mouser’s later GY effect."
+    },
+    "comparison": {
+      "target": "mouser",
+      "timing": "after-scan",
+      "answers": "two"
+    }
+  },
+  {
+    "id": "tri-grind",
+    "opponent_id": "toon",
+    "opponent_variant_id": "tri-brigade",
+    "direction": "either",
+    "window": "After the Link push",
+    "trigger": "Mouser is stopped but Evil Box remains.",
+    "cards": [
+      33781156,
+      8915275,
+      45536531
+    ],
+    "action": "Check for another Tri-Brigade starter before treating this like the Pure Toon grind. Track Box recycling Rabbit.",
+    "rationale": "The second engine can extend even when Toon targets run low.",
+    "caveat": "A failed Link push is not proof they have no follow-up.",
+    "category": "matchup",
+    "rating": null,
+    "basis": "expert",
+    "citations": [
+      "toon-trif-42",
+      "toon-db-33781156",
+      "toon-db-8915275",
+      "toon-db-45536531"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-42",
+        "toon-db-33781156",
+        "toon-db-8915275",
+        "toon-db-45536531"
+      ],
+      "reason": "After the Link push: The second engine can extend even when Toon targets run low. A failed Link push is not proof they have no follow-up."
+    }
+  },
+  {
+    "id": "elfnote-droll",
+    "opponent_id": "elfnote",
+    "opponent_variant_id": null,
+    "direction": "second",
+    "window": "Two answers · first search outside Draw Phase",
+    "trigger": "Lucina searches and you hold Droll plus Impermanence.",
+    "cards": [
+      94145021,
+      10045474,
+      13597785,
+      56651978,
+      5559570,
+      64491754
+    ],
+    "action": "Let the first add resolve, then Droll outside the Draw Phase. Chain Impermanence to the first center Regina Deck summon effect or center June Pride relay.",
+    "rationale": "Droll stops further adds for both players, not summons from Deck. Regina and June Pride can still extend.",
+    "caveat": "Impermanence from hand requires an empty field. If Welcome Home is already live it can still summon; do not target Regina in hand.",
+    "category": "hand-trap",
+    "rating": "preferred",
+    "basis": "expert",
+    "citations": [
+      "medius-trif-31-pairs",
+      "toon-db-94145021",
+      "toon-db-10045474",
+      "meta-db-13597785",
+      "meta-db-56651978",
+      "meta-db-5559570",
+      "meta-db-64491754",
+      "medius-trif-50-regina"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "medius-trif-31-pairs",
+        "toon-db-94145021",
+        "toon-db-10045474",
+        "meta-db-13597785",
+        "meta-db-56651978",
+        "meta-db-5559570",
+        "meta-db-64491754",
+        "medius-trif-50-regina"
+      ],
+      "reason": "Lesson 31 restricted to the surviving Regina and June Pride windows. October update lesson 50 and the active list rule out the old Tinia branch. Droll is Limited."
+    },
+    "comparison": {
+      "target": "regina-or-june-pride",
+      "timing": "after-search",
+      "answers": "two"
+    }
+  },
+  {
+    "id": "elfnote-ash",
+    "opponent_id": "elfnote",
+    "opponent_variant_id": null,
+    "direction": "second",
+    "window": "Two answers · after Droll resolves",
+    "trigger": "They pay Welcome Home’s cost or center Regina activates to summon from Deck.",
+    "cards": [
+      14558127,
+      94145021,
+      64491754,
+      56651978
+    ],
+    "action": "Chain Ash to that summon effect rather than spending it on the first search.",
+    "rationale": "These summons bypass the add restriction.",
+    "caveat": "Do not Ash Regina’s hand self-summon or the mere activation of the Continuous Spell.",
+    "category": "hand-trap",
+    "rating": "situational",
+    "basis": "expert",
+    "citations": [
+      "medius-trif-31-pairs",
+      "toon-db-14558127",
+      "toon-db-94145021",
+      "meta-db-64491754",
+      "meta-db-56651978"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "medius-trif-31-pairs",
+        "toon-db-14558127",
+        "toon-db-94145021",
+        "meta-db-64491754",
+        "meta-db-56651978"
+      ],
+      "reason": "Two answers · after Droll resolves: These summons bypass the add restriction. Do not Ash Regina’s hand self-summon or the mere activation of the Continuous Spell."
+    },
+    "comparison": {
+      "target": "welcome-home-or-regina",
+      "timing": "after-droll",
+      "answers": "two"
+    }
+  },
+  {
+    "id": "elfnote-veiler",
+    "opponent_id": "elfnote",
+    "opponent_variant_id": null,
+    "direction": "second",
+    "window": "Opponent’s Main Phase · several negates",
+    "trigger": "Lucina starts in the center and you have more negates but no Droll pair.",
+    "cards": [
+      97268402,
+      13597785
+    ],
+    "action": "Chain Veiler to Lucina’s search and pressure the next starter early.",
+    "rationale": "Denying access before the climb can leave only a partial board.",
+    "caveat": "Extra extenders can change the line. On your turn an off-center Lucina can swap with the center monster and bounce a Level 6 or lower monster.",
+    "category": "hand-trap",
+    "rating": "situational",
+    "basis": "expert",
+    "citations": [
+      "toon-trif-43",
+      "toon-db-97268402",
+      "meta-db-13597785"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-43",
+        "toon-db-97268402",
+        "meta-db-13597785"
+      ],
+      "reason": "Opponent’s Main Phase · several negates: Denying access before the climb can leave only a partial board. Extra extenders can change the line. On your turn an off-center Lucina can swap with the center monster and bounce a Level 6 or lower monster."
+    },
+    "comparison": {
+      "target": "lucina",
+      "timing": "search",
+      "answers": "multiple"
+    }
+  },
+  {
+    "id": "elfnote-typhoon",
+    "opponent_id": "elfnote",
+    "opponent_variant_id": null,
+    "direction": "second",
+    "window": "Post-side · second back-row card",
+    "trigger": "They control at least two Spells/Traps including face-up Welcome Home and you control none of those types.",
+    "cards": [
+      14883228,
+      64491754
+    ],
+    "action": "Chain Typhoon from hand to Welcome Home’s summon effect.",
+    "rationale": "The Continuous Spell must stay face-up after the monster cost is paid.",
+    "caveat": "A lone Spell is insufficient from hand; do not target a set trap.",
+    "category": "side",
+    "rating": "situational",
+    "basis": "expert",
+    "citations": [
+      "toon-trif-43",
+      "toon-db-14883228",
+      "meta-db-64491754"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-43",
+        "toon-db-14883228",
+        "meta-db-64491754"
+      ],
+      "reason": "Post-side · second back-row card: The Continuous Spell must stay face-up after the monster cost is paid. A lone Spell is insufficient from hand; do not target a set trap."
+    },
+    "comparison": {
+      "target": "welcome-home",
+      "timing": "summon-effect",
+      "answers": "any"
+    }
+  },
+  {
+    "id": "angelechy-bastion",
+    "opponent_id": "angelechy",
+    "opponent_variant_id": null,
+    "direction": "second",
+    "window": "Post-side · Bastion in back row",
+    "trigger": "Bastion and Shatranga are Continuous Spells; you control no Spells/Traps.",
+    "cards": [
+      14883228,
+      28904860,
+      42410161
+    ],
+    "action": "Use Typhoon from hand on Bastion first, not Shatranga.",
+    "rationale": "Bastion protects other Angelechy cards from effect destruction, not itself.",
+    "caveat": "Shatranga still caps monster effect attempts at five while active. Recheck the two-Spell/Trap threshold if they move a piece.",
+    "category": "side",
+    "rating": "situational",
+    "basis": "expert",
+    "citations": [
+      "toon-trif-44",
+      "toon-db-14883228",
+      "meta-db-28904860",
+      "toon-db-42410161"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-44",
+        "toon-db-14883228",
+        "meta-db-28904860",
+        "toon-db-42410161"
+      ],
+      "reason": "Post-side · Bastion in back row: Bastion protects other Angelechy cards from effect destruction, not itself. Shatranga still caps monster effect attempts at five while active. Recheck the two-Spell/Trap threshold if they move a piece."
+    },
+    "comparison": {
+      "target": "bastion",
+      "timing": "continuous-spell",
+      "answers": "any"
+    }
+  },
+  {
+    "id": "angelechy-exciton",
+    "opponent_id": "angelechy",
+    "opponent_variant_id": null,
+    "direction": "second",
+    "window": "Your Main Phase · Rank 4 access",
+    "trigger": "Two Level 4s available, Bastion protecting back row and their combined hand and field outnumber yours after the summon.",
+    "cards": [
+      46772449,
+      28904860,
+      42410161
+    ],
+    "action": "After drawing out negation, detach for Exciton to clear Bastion. Only repeat in a new Chain if still behind and material remains.",
+    "rationale": "The first destruction leaves protected pieces; the second can reach them.",
+    "caveat": "Budget both attempts under Shatranga. This destroys your other cards too and prevents damage to them for the rest of the turn.",
+    "category": "board-breaker",
+    "rating": "situational",
+    "basis": "expert",
+    "citations": [
+      "toon-trif-44",
+      "toon-db-46772449",
+      "meta-db-28904860",
+      "toon-db-42410161"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-44",
+        "toon-db-46772449",
+        "meta-db-28904860",
+        "toon-db-42410161"
+      ],
+      "reason": "Your Main Phase · Rank 4 access: The first destruction leaves protected pieces; the second can reach them. Budget both attempts under Shatranga. This destroys your other cards too and prevents damage to them for the rest of the turn."
+    },
+    "comparison": {
+      "target": "bastion",
+      "timing": "main-board-clear",
+      "answers": "any"
+    }
+  },
+  {
+    "id": "angelechy-budget",
+    "opponent_id": "angelechy",
+    "opponent_variant_id": null,
+    "direction": "either",
+    "window": "Before starting a monster chain",
+    "trigger": "Bastion places Shatranga from the Extra Deck into the back row.",
+    "cards": [
+      42410161,
+      28904860
+    ],
+    "action": "Count monster effect attempts, not successful resolutions; plan non-monster removal before spending the fifth.",
+    "rationale": "As a Continuous Spell Shatranga caps your attempts, and Bastion shields it.",
+    "caveat": "The cap is not the monster-zone effect. Watch Bastion’s column banish when it is a monster.",
+    "category": "matchup",
+    "rating": null,
+    "basis": "expert",
+    "citations": [
+      "toon-trif-44",
+      "toon-db-42410161",
+      "meta-db-28904860"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-44",
+        "toon-db-42410161",
+        "meta-db-28904860"
+      ],
+      "reason": "Before starting a monster chain: As a Continuous Spell Shatranga caps your attempts, and Bastion shields it. The cap is not the monster-zone effect. Watch Bastion’s column banish when it is a monster."
+    }
+  },
+  {
+    "id": "tri-ferrijit",
+    "opponent_id": "toon",
+    "opponent_variant_id": "tri-brigade",
+    "player_guide_id": null,
+    "player_variant_id": null,
+    "direction": "second",
+    "window": "Single Impermanence · Tri-Brigade opener",
+    "trigger": "They spent the Normal Summon on the Beast line and need Ferrijit to bring Animimicat out of hand.",
+    "cards": [
+      10045474,
+      26847978,
+      72921536,
+      33781156
+    ],
+    "action": "Pass on Mouser in this line. Chain Impermanence to Ferrijit’s hand summon effect.",
+    "rationale": "Without another summon this cuts the bridge to Toon rather than trying to stop the entire Beast engine.",
+    "caveat": "From hand you must control no cards. They can still build Link interruptions and use Ferrijit’s GY draw. This is not the two-answer line into Mind Scan.",
+    "category": "hand-trap",
+    "basis": "expert",
+    "citations": [
+      "toon-y-interrupt",
+      "toon-db-10045474",
+      "toon-db-26847978",
+      "toon-db-72921536",
+      "toon-db-33781156"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-y-interrupt",
+        "toon-db-10045474",
+        "toon-db-26847978",
+        "toon-db-72921536",
+        "toon-db-33781156"
+      ],
+      "reason": "Yaccine 8:01–9:36: one Impermanence against the Beast opener, not a universal preference over Mouser. Checked the summon, hand and GY effects."
+    },
+    "rating": "preferred",
+    "creator_ids": [
+      "yaccine"
+    ],
+    "comparison": {
+      "target": "ferrijit",
+      "timing": "summon-from-hand",
+      "answers": "one"
+    }
+  },
+  {
+    "id": "elfnote-welcome-home-threat",
+    "opponent_id": "elfnote",
+    "opponent_variant_id": null,
+    "direction": "second",
+    "window": "Established back row · Welcome Home",
+    "trigger": "Welcome Home is face-up and can activate its summon effect.",
+    "cards": [
+      14883228,
+      64491754
+    ],
+    "action": "Account for the summon effect while Welcome Home remains face-up.",
+    "rationale": "The Continuous Spell must stay face-up after the monster cost is paid.",
+    "caveat": "This cue does not establish the rest of the endboard.",
+    "category": "matchup",
+    "basis": "expert",
+    "citations": [
+      "toon-trif-43",
+      "toon-db-14883228",
+      "meta-db-64491754"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-19",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-19",
+      "citations": [
+        "toon-trif-43",
+        "toon-db-14883228",
+        "meta-db-64491754"
+      ],
+      "reason": "Post-side · second back-row card: The Continuous Spell must stay face-up after the monster cost is paid. A lone Spell is insufficient from hand; do not target a set trap."
+    }
+  },
+  {
+    "id": "pure-toon-endboard",
+    "opponent_id": "toon",
+    "opponent_variant_id": "pure",
+    "direction": "second",
+    "window": "After the unopposed opening line",
+    "trigger": "I:P Masquerena and Animimicat; Perfect Toon World and Mind Scan face-up; Toon Terror set.",
+    "cards": [
+      7293697,
+      34298391,
+      72921536,
+      53094821,
+      65741786
+    ],
+    "action": "Funny Dark Rabbit → I:P and live Terror",
+    "rationale": "Keeping Animimicat on the field supplies the Toon for Terror. I:P can use Animimicat as Link Material on the opposing Main Phase.",
+    "caveat": "Spending the last Toon on the Link play can turn off Terror. This unopposed route is not the alternative Ophion setup.",
+    "category": "endboard",
+    "basis": "expert",
+    "citations": [
+      "toon-trif-6",
+      "toon-trif-8",
+      "toon-trif-51",
+      "toon-db-7293697",
+      "toon-db-34298391",
+      "toon-db-72921536",
+      "toon-db-53094821",
+      "toon-db-65741786"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-20",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-20",
+      "citations": [
+        "toon-trif-6",
+        "toon-trif-8",
+        "toon-trif-51",
+        "toon-db-7293697",
+        "toon-db-34298391",
+        "toon-db-72921536",
+        "toon-db-53094821",
+        "toon-db-65741786"
+      ],
+      "reason": "Cross-checked the cited demonstration against the current card-text-checked pure route endpoint and the TCG release records for its board."
+    }
+  },
+  {
+    "id": "toon-tri-brigade-endboard",
+    "opponent_id": "toon",
+    "opponent_variant_id": "tri-brigade",
+    "direction": "second",
+    "window": "After the unopposed opening line",
+    "trigger": "Arms Mouser, Shuraig, Double Dragon Lords and Evil Box; Perfect Toon World and Mind Scan face-up; Toon Terror set.",
+    "cards": [
+      33781156,
+      99726621,
+      65711558,
+      8915275,
+      7293697,
+      34298391,
+      53094821
+    ],
+    "action": "Rabbit into the Tri-Brigade Link board",
+    "rationale": "Double Dragon Lords can send Mouser to return a face-up card to hand. Mouser can then turn a different eligible monster face-down.",
+    "caveat": "This is the unopposed Rabbit bridge. Mouser is not present on every branch; post-side Revolt is not part of this endpoint.",
+    "category": "endboard",
+    "basis": "expert",
+    "citations": [
+      "toon-trif-22",
+      "toon-trif-23",
+      "toon-db-33781156",
+      "toon-db-99726621",
+      "toon-db-65711558",
+      "toon-db-8915275",
+      "toon-db-7293697",
+      "toon-db-34298391",
+      "toon-db-53094821"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-20",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-20",
+      "citations": [
+        "toon-trif-22",
+        "toon-trif-23",
+        "toon-db-33781156",
+        "toon-db-99726621",
+        "toon-db-65711558",
+        "toon-db-8915275",
+        "toon-db-7293697",
+        "toon-db-34298391",
+        "toon-db-53094821"
+      ],
+      "reason": "Cross-checked the cited demonstration against the current card-text-checked toon-to-tri route endpoint and the TCG release records for its board."
+    }
+  },
+  {
+    "id": "trif-medius-endboard",
+    "opponent_id": "trif-medius",
+    "opponent_variant_id": null,
+    "direction": "second",
+    "window": "After the unopposed opening line",
+    "trigger": "Mediclius, Number 90: Galaxy-Eyes Photon Lord and Division and the Union; Rhapsodia of Madness and Citrinitas face-up.",
+    "cards": [
+      4063756,
+      8165596,
+      99753860,
+      24092792,
+      37279096
+    ],
+    "action": "Lucina into the Ars Magna Rank 8",
+    "rationale": "Photon Lord has Finite and Corruption attached and can detach to negate an opposing monster effect.",
+    "caveat": "These materials are neither Photon nor Galaxy. Do not count destruction or destruction protection, or add the later opponent-turn Synchros to this board.",
+    "category": "endboard",
+    "basis": "expert",
+    "citations": [
+      "trif-yt-ars-magna",
+      "trif-yt-resource-management",
+      "toon-db-4063756",
+      "toon-db-8165596",
+      "toon-db-99753860",
+      "meta-db-24092792",
+      "toon-db-37279096"
+    ],
+    "creator_ids": [
+      "trif-gaming"
+    ],
+    "banlist": "2026-10-19",
+    "valid_from": "2026-12-20",
+    "region": "TCG",
+    "status": "reviewed",
+    "review": {
+      "reviewer": "Zed coding agent",
+      "checked": "2026-12-20",
+      "citations": [
+        "trif-yt-ars-magna",
+        "trif-yt-resource-management",
+        "toon-db-4063756",
+        "toon-db-8165596",
+        "toon-db-99753860",
+        "meta-db-24092792",
+        "toon-db-37279096"
+      ],
+      "reason": "Cross-checked the cited demonstration against the current card-text-checked lucina-to-photon-lord route endpoint and the TCG release records for its board."
+    }
+  }
+]
