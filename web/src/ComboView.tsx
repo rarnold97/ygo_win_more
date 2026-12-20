@@ -218,7 +218,7 @@ export function ComboView({
             nodesConnectable={false}
             panOnScroll
           >
-            <Background color="#34524d" gap={24} />
+            <Background color="var(--gunmetal-slate)" gap={24} />
             <Controls showInteractive={false} />
           </ReactFlow>
           <span className="flow-hint">

@@ -15,6 +15,8 @@ export function CardTile({
       type="button"
       className={`card-tile ${small ? "small" : ""} ${card.art && !failed ? "has-art" : ""}`}
       onClick={() => onCard?.(card)}
+      data-card-type={card.card_type}
+      data-stat-kind={card.stat_kind ?? undefined}
       title={card.name}
       aria-label={`View ${card.name}`}
     >

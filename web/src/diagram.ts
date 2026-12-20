@@ -63,12 +63,13 @@ export async function layoutCombo(
       label: edge.condition,
       type: "smoothstep",
       animated: false,
+      data: { interruption: edge.category === "interruption" },
       style: {
-        stroke: edge.category === "interruption" ? "#e7ad65" : "#789a99",
+        stroke: edge.category === "interruption" ? "var(--millennium-gold)" : "var(--silver-dust)",
         strokeWidth: 2,
       },
-      labelStyle: { fill: "#e0e8df", fontSize: 12 },
-      labelBgStyle: { fill: "#172727" },
+      labelStyle: { fill: "var(--ivory-parchment)", fontSize: 12 },
+      labelBgStyle: { fill: "var(--dark-obsidian)" },
       labelBgPadding: [8, 5] as [number, number],
     })),
   };
@@ -111,14 +112,14 @@ export async function comboSvg(combo: Combo, cards: Card[]): Promise<string> {
   element("rect", {
     width: String(width),
     height: String(height),
-    fill: "#101d1d",
+    fill: "#0D0E14",
   });
   for (const edge of graph.edges) {
     const a = graph.nodes.find((n) => n.id === edge.source)!,
       b = graph.nodes.find((n) => n.id === edge.target)!;
     element("path", {
       d: `M ${a.position.x + 145} ${a.position.y + (a.height ?? a.data.nodeHeight)} L ${b.position.x + 145} ${b.position.y}`,
-      stroke: "#d4b581",
+      stroke: edge.data?.interruption === true ? "#D4AF37" : "#9CA3AF",
       "stroke-width": "2",
       fill: "none",
     });
@@ -127,7 +128,7 @@ export async function comboSvg(combo: Combo, cards: Card[]): Promise<string> {
       {
         x: String(b.position.x + 150),
         y: String(b.position.y - 14),
-        fill: "#efdbb6",
+        fill: "#F4F1EA",
         "font-size": "11",
       },
       String(edge.label),
@@ -145,15 +146,15 @@ export async function comboSvg(combo: Combo, cards: Card[]): Promise<string> {
       width: "290",
       height: String(node.height ?? node.data.nodeHeight),
       rx: "12",
-      fill: "#203333",
-      stroke: "#547471",
+      fill: "#181A26",
+      stroke: "#6A4C93",
     });
     element(
       "text",
       {
         x: String(x + 14),
         y: String(y + 21),
-        fill: "#d8b67d",
+        fill: "#D4AF37",
         "font-size": "12",
       },
       `${step.id} · ${step.phase ?? "Step"}`,
@@ -165,7 +166,7 @@ export async function comboSvg(combo: Combo, cards: Card[]): Promise<string> {
         {
           x: String(x + 14),
           y: String(y + 43 + i * 16),
-          fill: "#f2f0e6",
+          fill: "#F4F1EA",
           "font-size": "12",
         },
         line.trim(),
@@ -208,7 +209,7 @@ export async function comboSvg(combo: Combo, cards: Card[]): Promise<string> {
           {
             x: String(x + 14),
             y: String(y + 145 + index * 23),
-            fill: "#dedfd0",
+            fill: "#F4F1EA",
             "font-size": "11",
           },
           card.name.slice(0, 43),
