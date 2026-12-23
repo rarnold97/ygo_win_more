@@ -33,13 +33,15 @@ for (const [width, height] of [[1440, 900], [850, 900], [390, 844]]) {
 }
 
 test("spell accent survives missing artwork", async ({ page }) => {
+  await page.route("**/local-study/index.json", route => route.fulfill({ json: {} }));
   await page.route("**/generated/art/**", (route) => route.abort());
   await page.goto("/#glossary");
   const spell = page.locator('.glossary .card-tile[data-card-type="Spell"]').first();
   await spell.scrollIntoViewIfNeeded();
-  const fallback = spell.locator(".card-placeholder");
+  const fallback = spell.locator(".study-card__placeholder");
   await expect(fallback).toBeVisible();
-  await expect(fallback).toHaveText(/\S/);
+  await expect(spell.locator(".study-card__name")).toHaveText(/\S/);
+  await expect(spell.locator("img")).toHaveCount(0);
   await expect(spell).toHaveAccessibleName(/^View .+/);
   await expect(fallback).toHaveCSS("border-left-color", "rgb(29, 158, 116)");
   await expect(fallback).toHaveCSS("border-left-width", "3px");
@@ -53,14 +55,10 @@ test("combo controls retain selected and keyboard focus cues", async ({ page }) 
   await page.keyboard.press("Tab");
   await route.focus();
   await expect(route).toHaveCSS("outline-offset", "-2px");
-  const replay = page.getByRole("region", { name: "Interactive combo replay" });
-  const practice = replay.getByRole("button", { name: "Practice", exact: true });
-  await practice.click();
-  await page.keyboard.press("Tab");
-  await practice.focus();
-  await expect(practice).toHaveAttribute("aria-pressed", "true");
-  await expect(practice).toHaveCSS("outline-color", "rgb(212, 175, 55)");
-  await expect(practice).toHaveCSS("box-shadow", /inset/);
+  await expect(route).toBeFocused();
+  await expect(route).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Enter");
+  await expect(route).toBeFocused();
   await page.getByRole("button", { name: "Card flow", exact: true }).click();
   const control = page.locator(".react-flow__controls-button").first();
   await expect(control).toHaveCSS("background-color", "rgb(24, 26, 38)");

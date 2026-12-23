@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "ocgcore": {
+      "url": "https://github.com/edo9300/ygopro-core/archive/e09e644dc833a73aec384355e7d2bc9187c4d329.tar.gz",
+      "revision": "e09e644dc833a73aec384355e7d2bc9187c4d329",
+      "sha256": "d9f789ce23050ffd54e66a2b5a3cb9748f48e7a4356070ed01070625a5d46c0f",
+      "license": "AGPL-3.0-or-later; LICENSE and COPYING include MIT notices"
+    },
+    "lua": {
+      "url": "https://github.com/lua/lua/archive/6e22fedb74cf0c9b6656e9fce8b7331db847c605.tar.gz",
+      "revision": "6e22fedb74cf0c9b6656e9fce8b7331db847c605",
+      "sha256": "3d7c84b8d255a831dab310c7fae723cf778fcac6ca0c6cfe46822b18f7db0af8",
+      "license": "MIT; see lua.h"
+    },
+    "cardscripts": {
+      "url": "https://github.com/ProjectIgnis/CardScripts/archive/9b20eeed2380adace71e19c728b4cbe97fb09d97.tar.gz",
+      "revision": "9b20eeed2380adace71e19c728b4cbe97fb09d97",
+      "sha256": "9fff2cbb498b8aac78187403d06f6a2493ca83a7a3baf3ef66c3819e0670d992",
+      "license": "AGPL-3.0; see COPYING and individual notices"
+    }
+  },
+  "build": {
+    "api": "11.0",
+    "compiler": "clang++",
+    "flags": [
+      "-std=c++17",
+      "-fno-rtti",
+      "-D_LIBCPP_NO_EXCEPTIONS"
+    ],
+    "core_sources": [
+      "card.cpp",
+      "duel.cpp",
+      "effect.cpp",
+      "field.cpp",
+      "interpreter.cpp",
+      "libcard.cpp",
+      "libdebug.cpp",
+      "libduel.cpp",
+      "libeffect.cpp",
+      "libgroup.cpp",
+      "ocgapi.cpp",
+      "operations.cpp",
+      "playerop.cpp",
+      "processor.cpp",
+      "processor_visit.cpp",
+      "scriptlib.cpp"
+    ],
+    "lua_sources": [
+      "lapi.c",
+      "lauxlib.c",
+      "lbaselib.c",
+      "lcode.c",
+      "lctype.c",
+      "ldebug.c",
+      "ldo.c",
+      "ldump.c",
+      "lfunc.c",
+      "lgc.c",
+      "liolib.c",
+      "llex.c",
+      "lmathlib.c",
+      "lmem.c",
+      "lobject.c",
+      "lopcodes.c",
+      "lparser.c",
+      "lstate.c",
+      "lstring.c",
+      "lstrlib.c",
+      "ltable.c",
+      "ltablib.c",
+      "ltm.c",
+      "lundump.c",
+      "lvm.c",
+      "lzio.c"
+    ],
+    "lua_build": "prepend core lua/luaconf-customize.h and compile as C++",
+    "declarations": [
+      "meson.build",
+      "lua/meson.build"
+    ]
+  }
+}

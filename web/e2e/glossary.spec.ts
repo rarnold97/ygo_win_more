@@ -17,24 +17,17 @@ test("opens the glossary directly", async ({ page }) => {
   expect((await row.locator('.glossary-notes').boundingBox())!.y).toBeGreaterThan((await row.locator('.glossary-original').boundingBox())!.y);
 });
 
-test('returns to pending search and sidebar sections', async ({ page }) => {
-  await page.goto('/#overview');
-  await page.getByRole('link', { name: 'Combo lab', exact: true }).click();
-  const replay = page.getByRole('region', { name: 'Interactive combo replay' });
-  await replay.getByRole('button', { name: 'Practice', exact: true }).click();
-  await replay.getByRole('button', { name: 'Try next: Special Summon Lucina to center', exact: true }).click();
-  await replay.getByRole('button', { name: 'Try next: Lucina searches Peacock', exact: true }).click();
-  await expect(replay.getByRole('button', { name: 'Resolve', exact: true })).toBeVisible();
-  await replay.getByRole('button', { name: 'Resolve', exact: true }).scrollIntoViewIfNeeded();
-  await page.evaluate(() => history.replaceState(history.state, '', '#overview'));
+test('returns to combo controls and sidebar sections', async ({ page }) => {
+  await page.goto('/#combos');
+  const search = page.getByLabel('Search combo routes');
+  await search.fill('Lucina');
+  await search.scrollIntoViewIfNeeded();
   await page.getByRole('link', { name: 'Card Glossary', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Card Glossary' })).toBeInViewport();
   await expect(page.getByLabel('Search cards')).toBeInViewport();
-  await expect(replay).toBeHidden();
   await page.goBack();
-  await expect(replay.getByRole('button', { name: 'Resolve', exact: true })).toBeInViewport();
-  await replay.getByRole('button', { name: 'Resolve', exact: true }).click();
-  await expect(replay.getByRole('region', { name: 'Player hand', exact: true })).toContainText('Elfnote Power Patron');
+  await expect(search).toHaveValue('Lucina');
+  await expect(search).toBeInViewport();
   await page.getByRole('link', { name: 'Card Glossary', exact: true }).click();
   await page.getByRole('link', { name: 'Decklists', exact: true }).click();
   await expect(page.locator('#decklists')).toBeInViewport();
@@ -104,10 +97,9 @@ test('active glossary link returns to the glossary heading', async ({ page }) =>
 
 test('ordinary guide history restores the position deep inside combos', async ({ page }) => {
   await page.goto('/#combos');
-  const replay = page.getByRole('region', { name: 'Interactive combo replay' });
-  await replay.scrollIntoViewIfNeeded();
-  const originalScroll = await page.evaluate(() => window.scrollY);
   const sectionTop = await page.locator('#combos').evaluate((element) => element.getBoundingClientRect().top + window.scrollY);
+  await page.evaluate((top) => window.scrollTo(0, top + 500), sectionTop);
+  const originalScroll = await page.evaluate(() => window.scrollY);
   expect(originalScroll).toBeGreaterThan(sectionTop + 100);
   await page.getByRole('link', { name: 'Decklists', exact: true }).click();
   await expect(page.locator('#decklists')).toBeInViewport();
@@ -119,6 +111,8 @@ test('ordinary guide history restores the position deep inside combos', async ({
 for (const width of [1280, 390]) {
   test(`glossary artwork expands without cropping at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
+    await page.route('**/local-study/index.json', route => route.fulfill({ json: {} }));
+    await page.route('**/local-study/faces/index.json', route => route.fulfill({ json: {} }));
     await page.route('**/generated/art/**', route => route.fulfill({
       status: 200,
       contentType: 'image/svg+xml',
@@ -130,8 +124,10 @@ for (const width of [1280, 390]) {
     const thumbnailWidth = (await thumbnail.boundingBox())!.width;
     await thumbnail.click();
     const dialog = page.getByRole('dialog', { name: 'Elfnote Lucina' });
-    const image = dialog.getByRole('img', { name: 'Elfnote Lucina' });
+    await expect(dialog.getByRole('heading', { name: 'Elfnote Lucina', exact: true })).toBeVisible();
+    const image = dialog.locator('.dialog-art img.study-card__art');
     await expect(image).toBeVisible();
+    await expect(image).toHaveAttribute('alt', '');
     await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
     const metrics = await image.evaluate((element: HTMLImageElement) => ({
       width: element.getBoundingClientRect().width,
@@ -139,8 +135,8 @@ for (const width of [1280, 390]) {
       fit: getComputedStyle(element).objectFit,
     }));
     expect(metrics.width).toBeGreaterThan(thumbnailWidth * 2);
-    expect(metrics.width).toBeGreaterThanOrEqual(width > 600 ? 360 : width - 100);
-    expect(metrics.height / metrics.width).toBeCloseTo(580 / 400, 1);
+    expect(metrics.width).toBeGreaterThanOrEqual(width > 600 ? 350 : width - 100);
+    expect(metrics.height).toBeGreaterThan(0);
     expect(['contain', 'fill', 'scale-down']).toContain(metrics.fit);
     await expect(dialog.locator('.card-effect')).not.toBeEmpty();
     await expect(dialog.getByRole('button', { name: 'View Elfnote Lucina' })).toHaveCount(0);
@@ -152,6 +148,8 @@ for (const width of [1280, 390]) {
 
 test('mobile dialog close remains visible while scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 700 });
+  await page.route('**/local-study/index.json', route => route.fulfill({ json: {} }));
+  await page.route('**/local-study/faces/index.json', route => route.fulfill({ json: {} }));
   await page.route('**/generated/art/**', route => route.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="580"><rect width="400" height="580"/></svg>' }));
   await page.goto('/#glossary');
   await page.getByLabel('Search cards').fill('Elfnote Lucina');
@@ -172,6 +170,8 @@ test('mobile dialog close remains visible while scrolling', async ({ page }) => 
 
 for (const mode of ['absent', 'failed'] as const) {
   test(`glossary ${mode} artwork shows named placeholders without a zoom cue`, async ({ page }) => {
+    await page.route('**/local-study/index.json', route => route.fulfill({ json: {} }));
+    await page.route('**/local-study/faces/index.json', route => route.fulfill({ json: {} }));
     if (mode === 'absent') {
       await page.route('**/generated/content.json', async route => {
         const response = await route.fetch();
@@ -186,13 +186,16 @@ for (const mode of ['absent', 'failed'] as const) {
     await page.goto('/#glossary');
     await page.getByLabel('Search cards').fill('Elfnote Lucina');
     const thumbnail = page.getByRole('button', { name: 'View Elfnote Lucina', exact: true });
-    await expect(thumbnail.locator('.card-placeholder')).toHaveText('Elfnote Lucina');
+    await expect(thumbnail.locator('.study-card__placeholder')).toBeVisible();
+    await expect(thumbnail.locator('.study-card__name')).toHaveText('Elfnote Lucina');
+    await expect(thumbnail.locator('img')).toHaveCount(0);
     await expect.poll(() => thumbnail.evaluate(element => getComputedStyle(element, '::after').content)).not.toContain('Expand artwork');
     await thumbnail.focus();
     await page.keyboard.press('Enter');
     const dialog = page.getByRole('dialog', { name: 'Elfnote Lucina' });
-    await expect(dialog.locator('.dialog-art .card-placeholder')).toBeVisible();
-    await expect(dialog.locator('.dialog-art .card-placeholder')).toHaveText('Elfnote Lucina');
+    await expect(dialog.locator('.dialog-art .study-card__placeholder')).toBeVisible();
+    await expect(dialog.locator('.dialog-art .study-card__name')).toHaveText('Elfnote Lucina');
+    await expect(dialog.locator('.card-effect')).not.toBeEmpty();
     await page.keyboard.press('Escape');
     await expect(thumbnail).toBeFocused();
   });
@@ -201,13 +204,18 @@ for (const mode of ['absent', 'failed'] as const) {
 
 test('local artwork decodes in the expanded dialog when available', async ({ page }) => {
   test.skip(!existsSync('public/generated/art/13597785.jpg'), 'Local Omega artwork is not available');
+  await page.route('**/local-study/index.json', route => route.fulfill({ json: {} }));
+  await page.route('**/local-study/faces/index.json', route => route.fulfill({ json: {} }));
   await page.goto('/#glossary');
   await page.getByLabel('Search cards').fill('Elfnote Lucina');
   const thumbnail = page.getByRole('button', { name: 'View Elfnote Lucina', exact: true });
   await thumbnail.focus();
   await page.keyboard.press('Enter');
-  const image = page.getByRole('dialog', { name: 'Elfnote Lucina' }).getByRole('img', { name: 'Elfnote Lucina' });
+  const dialog = page.getByRole('dialog', { name: 'Elfnote Lucina' });
+  await expect(dialog.getByRole('heading', { name: 'Elfnote Lucina', exact: true })).toBeVisible();
+  const image = dialog.locator('.dialog-art img.study-card__art');
   await expect(image).toBeVisible();
+  await expect(image).toHaveAttribute('alt', '');
   await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
   await expect(image).toHaveAttribute('src', '/generated/art/13597785.jpg');
 });

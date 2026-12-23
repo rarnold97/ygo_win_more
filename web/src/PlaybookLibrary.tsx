@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Card, Guide } from "./generated/content";
 import { guideHref } from "./navigation";
+import { StudyCard } from "./StudyCard";
 
 export function PlaybookLibrary({
   metaEntry,
@@ -69,16 +70,7 @@ export function PlaybookLibrary({
                   href={guideHref(guide.id, "overview")}
                 >
                   <span className="ace-art" aria-hidden="true">
-                    {ace?.art && (
-                      <img
-                        src={ace.art}
-                        alt=""
-                        onError={(event) => {
-                          event.currentTarget.hidden = true;
-                        }}
-                      />
-                    )}
-                    <span>{ace?.name ?? "Field notes"}</span>
+                    {ace ? <StudyCard card={ace} variant="tile" /> : <span>Field notes</span>}
                   </span>
                   <span className="tile-copy">
                     <span className="section-kicker">Deck guide</span>

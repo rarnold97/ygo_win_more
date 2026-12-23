@@ -1,0 +1,957 @@
+{
+  "id": "lucina-medius",
+  "version": 1,
+  "setup": "lucina-medius",
+  "title": "Lucina to Theorealized Medius",
+  "objective": "Resolve Purification’s search to add Theorealized Medius.",
+  "scope": "Fixed training setup; not the sourced Lesson 54 opening hand or opponent.",
+  "sources": [
+    "docs/replay-evidence.md",
+    "data/replays/trif-medius--lucina-to-theorealized-medius.json",
+    "data/duel/setup.json"
+  ],
+  "decisions": [
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "idle",
+      "selection": {
+        "action": "special_summon",
+        "card_id": 13597785,
+        "controller": 0,
+        "location": 2,
+        "sequence": 0
+      },
+      "explanation": "Special Summon Lucina to begin the line.",
+      "missed_goal": "Without Lucina on the field the search cannot start.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "idle"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "zone",
+      "selection": {
+        "action": "zone",
+        "controller": 0,
+        "location": 4,
+        "sequence": 2
+      },
+      "explanation": "Place Lucina in the center monster zone.",
+      "missed_goal": "A different column does not preserve the intended center placement.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "zone"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "position",
+      "selection": {
+        "action": "position",
+        "card_id": 13597785,
+        "position": 1
+      },
+      "explanation": "Put Lucina in face-up attack position.",
+      "missed_goal": "The recorded line requires the witnessed face-up summon.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "position"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "idle",
+      "selection": {
+        "action": "activate",
+        "card_id": 13597785,
+        "controller": 0,
+        "location": 4,
+        "sequence": 2,
+        "description": 14258311004161,
+        "flag": 0
+      },
+      "explanation": "Activate Lucina’s search effect.",
+      "missed_goal": "Without resolving the search Peacock is not added.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "idle"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "select_card",
+      "selection": {
+        "action": "select",
+        "card_id": 12375297,
+        "controller": 0,
+        "location": 1,
+        "sequence": 3,
+        "position": 8
+      },
+      "explanation": "Select Peacock from the Deck for Lucina’s search.",
+      "missed_goal": "Missing Peacock prevents the Level 7 Synchro line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "select_card"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "idle",
+      "selection": {
+        "action": "summon",
+        "card_id": 12375297,
+        "controller": 0,
+        "location": 2,
+        "sequence": 4
+      },
+      "explanation": "Normal Summon Peacock.",
+      "missed_goal": "Peacock must be available as Synchro material.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "idle"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "zone",
+      "selection": {
+        "action": "zone",
+        "controller": 0,
+        "location": 4,
+        "sequence": 0
+      },
+      "explanation": "Place Peacock beside Lucina.",
+      "missed_goal": "The selected monster zone must be vacant.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "zone"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "idle",
+      "selection": {
+        "action": "special_summon",
+        "card_id": 42302563,
+        "controller": 0,
+        "location": 64,
+        "sequence": 4
+      },
+      "explanation": "Special Summon Strelitzia as a Synchro Monster.",
+      "missed_goal": "Skipping the Level 7 Synchro loses the material search.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "idle"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "select_unselect",
+      "selection": {
+        "action": "select",
+        "card_id": 12375297,
+        "controller": 0,
+        "location": 4,
+        "sequence": 0,
+        "position": 1
+      },
+      "explanation": "Select Level 1 Peacock as the tuner material.",
+      "missed_goal": "A different material does not establish the recorded Level 6 plus Level 1 line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "select_unselect"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "select_unselect",
+      "selection": {
+        "action": "select",
+        "card_id": 13597785,
+        "controller": 0,
+        "location": 4,
+        "sequence": 2,
+        "position": 1
+      },
+      "explanation": "Select Level 6 Lucina as the other material, without changing its Level.",
+      "missed_goal": "Incorrect material prevents the intended Level 7 summon.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "select_unselect"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "zone",
+      "selection": {
+        "action": "zone",
+        "controller": 0,
+        "location": 4,
+        "sequence": 1
+      },
+      "explanation": "Choose the recorded zone response to continue the line.",
+      "missed_goal": "A different response changes the witnessed continuation.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "zone"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "position",
+      "selection": {
+        "action": "position",
+        "card_id": 42302563,
+        "position": 1
+      },
+      "explanation": "Choose the recorded position response to continue the line.",
+      "missed_goal": "A different response changes the witnessed continuation.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "position"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "yes_no",
+      "selection": {
+        "action": "yes",
+        "card_id": 12375297,
+        "controller": 0,
+        "location": 16,
+        "sequence": 0,
+        "position": 5,
+        "description": 221
+      },
+      "explanation": "Accept Peacock’s material-triggered search; decline Strelitzia’s revival effect.",
+      "missed_goal": "The revival effect would impose the lock that this line avoids.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "yes_no"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "select_card",
+      "selection": {
+        "action": "select",
+        "card_id": 85976588,
+        "controller": 0,
+        "location": 1,
+        "sequence": 12,
+        "position": 8
+      },
+      "explanation": "Search Fortuna with Peacock’s resolved effect.",
+      "missed_goal": "Without Fortuna the placement and Link line cannot continue.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "select_card"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "idle",
+      "selection": {
+        "action": "special_summon",
+        "card_id": 85976588,
+        "controller": 0,
+        "location": 2,
+        "sequence": 4
+      },
+      "explanation": "Special Summon the searched Fortuna.",
+      "missed_goal": "Fortuna is needed for the placement and Link material.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "idle"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "zone",
+      "selection": {
+        "action": "zone",
+        "controller": 0,
+        "location": 4,
+        "sequence": 2
+      },
+      "explanation": "Place Fortuna in the center monster zone.",
+      "missed_goal": "Fortuna’s intended center placement is lost in another column.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "zone"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "position",
+      "selection": {
+        "action": "position",
+        "card_id": 85976588,
+        "position": 1
+      },
+      "explanation": "Choose the recorded position response to continue the line.",
+      "missed_goal": "A different response changes the witnessed continuation.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "position"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "idle",
+      "selection": {
+        "action": "activate",
+        "card_id": 85976588,
+        "controller": 0,
+        "location": 4,
+        "sequence": 2,
+        "description": 90152986738689,
+        "flag": 0
+      },
+      "explanation": "Activate Fortuna’s effect to place Rhapsodia.",
+      "missed_goal": "Adding or Setting the card is not the recorded face-up placement.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "idle"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "select_card",
+      "selection": {
+        "action": "select",
+        "card_id": 24092792,
+        "controller": 0,
+        "location": 1,
+        "sequence": 36,
+        "position": 8
+      },
+      "explanation": "Choose Rhapsodia for face-up placement from the Deck.",
+      "missed_goal": "The intended face-up Rhapsodia will not be established.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "select_card"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "zone",
+      "selection": {
+        "action": "zone",
+        "controller": 0,
+        "location": 8,
+        "sequence": 0
+      },
+      "explanation": "Place Rhapsodia in a vacant Spell/Trap zone.",
+      "missed_goal": "An occupied slot is illegal.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "zone"
+      },
+      "equivalent_sequences": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "idle",
+      "selection": {
+        "action": "special_summon",
+        "card_id": 31822037,
+        "controller": 0,
+        "location": 64,
+        "sequence": 12
+      },
+      "explanation": "Link Summon Purification.",
+      "missed_goal": "Without Purification its Medius search cannot resolve.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "idle"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "select_unselect",
+      "selection": {
+        "action": "select",
+        "card_id": 42302563,
+        "controller": 0,
+        "location": 4,
+        "sequence": 1,
+        "position": 1
+      },
+      "explanation": "Select Strelitzia as Link material.",
+      "missed_goal": "Both Strelitzia and Fortuna are needed for this recorded Link Summon.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "select_unselect"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "select_unselect",
+      "selection": {
+        "action": "select",
+        "card_id": 85976588,
+        "controller": 0,
+        "location": 4,
+        "sequence": 2,
+        "position": 1
+      },
+      "explanation": "Select Fortuna as the other Link material.",
+      "missed_goal": "Both recorded Link materials are required.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "select_unselect"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "zone",
+      "selection": {
+        "action": "zone",
+        "controller": 0,
+        "location": 4,
+        "sequence": 5
+      },
+      "explanation": "Place Purification in the recorded Extra Monster Zone.",
+      "missed_goal": "An illegal or different placement changes the recorded board.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "zone"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "yes_no",
+      "selection": {
+        "action": "yes",
+        "card_id": 31822037,
+        "controller": 0,
+        "location": 4,
+        "sequence": 5,
+        "position": 1,
+        "description": 221
+      },
+      "explanation": "Accept Purification’s search effect with Peacock in the Graveyard.",
+      "missed_goal": "Declining the effect misses Theorealized Medius.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "yes_no"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "select_card",
+      "selection": {
+        "action": "select",
+        "card_id": 90875418,
+        "controller": 0,
+        "location": 1,
+        "sequence": 11,
+        "position": 8
+      },
+      "explanation": "Select Theorealized Medius from the Deck.",
+      "missed_goal": "The objective is not complete until this add resolves.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "select_card"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    }
+  ],
+  "trigger": {
+    "kind": "opening",
+    "card_id": 13597785
+  },
+  "completion": {
+    "endpoint": "purification_added_medius",
+    "move": {
+      "message_id": 50,
+      "card_id": 90875418,
+      "from": 1,
+      "to": 2
+    },
+    "resolved_chain_link": 1
+  },
+  "fingerprint": {
+    "setup": "28f882a90136499f12aa0b764bb67e119db8a7bf96df9caf8708b71c27cb3b65",
+    "lock": "f93051abd35864512a1e4313feb0e33e19a462f7b5641b79a7264c05a3d13287",
+    "worker": "7290319e340b77a3e5538a6ba1d0919dd9115837e456ba496da5184fc20ce6ee",
+    "scripts": "4630d90c1081328000c408cfde64e12e41509aa054019514244f9feb267c3e34",
+    "omega_rows": "da3bcf5b8534e9a9ec2ef0b91ebcd6c169664076163b92606fa109c497993def",
+    "ignis_rows": "9b993c6c7626c537e2e3ed12e4264cf965d7a7e704ea57596bcbf6cb9ceae0f4"
+  }
+}
