@@ -10,7 +10,8 @@ import type {
 } from "./generated/content";
 import { CardTile } from "./CardTile";
 import type { ReplayBundle } from "./generated/replay";
-import { ReplayView } from "./replay/ReplayView";
+import { StudyCard } from "./StudyCard";
+import { DuelLessons } from "./replay/DuelLessons";
 import { ComboView } from "./ComboView";
 import { Variants } from './Variants';
 import type { StudyBundle } from './generated/study';
@@ -28,6 +29,7 @@ export default function App() {
   const traversing = useRef(false);
   const forwardNavigation = useRef(false);
   const [hash, setHash] = useState(() => window.location.hash);
+  const [lessonTarget, setLessonTarget] = useState<{ guideId: string; comboId: string } | null>(null);
   const [data, setData] = useState<Dataset | null>(null);
   const [replayBundle, setReplayBundle] = useState<ReplayBundle>({ replays: [] });
   const [bundle, setBundle] = useState<StudyBundle>({});
@@ -219,7 +221,7 @@ export default function App() {
   if (guide?.variants?.length) sections.add('variants');
   const validGuide = route.kind === 'guide' && guide && sections.has(route.section) &&
     (!route.variantId || guide.variants?.some(v => v.id === route.variantId));
-  const globalTool = route.kind === 'glossary' || route.kind === 'duelingbook';
+  const globalTool = route.kind === 'glossary' || route.kind === 'duelingbook' || route.kind === 'lessons';
   const replayUrl = new URL(window.location.href);
   replayUrl.hash = "duelingbook";
   replayUrl.searchParams.delete("demo");
@@ -231,7 +233,7 @@ export default function App() {
       const link = (event.target as Element).closest('a');
       if (!link || !link.hash || link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search || link.classList.contains('skip-link') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (link.hash !== location.hash) {
-        if (link.hash === '#glossary' || link.hash === '#duelingbook') pendingOwner.current = validGuide || globalTool ? ownerHash : undefined;
+        if (link.hash === '#glossary' || link.hash === '#duelingbook' || link.hash === '#lessons') pendingOwner.current = validGuide || globalTool ? ownerHash : undefined;
         saveDeparture();
       } else if (route.kind === 'guide') {
         event.preventDefault();
@@ -260,6 +262,7 @@ export default function App() {
           ))}
           {!!guide?.variants?.length && (validGuide || globalTool) && <a href={guideHref(guide.id,'variants',variant)}>Variants</a>}
           <a href={replayHome}><span aria-hidden="true">↗</span>Toon replays</a>
+          <a href="#lessons"><span aria-hidden="true">↗</span>Duel lessons</a>
           <a href="#glossary"><span aria-hidden="true">↗</span>Card Glossary</a>
         </nav>
         <div className="sidebar-bottom">
@@ -275,7 +278,8 @@ export default function App() {
       <main id="main-content" tabIndex={-1}>
         {route.kind === 'library' && <PlaybookLibrary metaEntry={metaEntry} guides={guides} cards={cards}/>}
         {!globalTool && !validGuide && route.kind !== 'library' && <section><h1>Playbook page not found</h1><a href="#library">Back to library</a></section>}
-        {study && scope && (validGuide || globalTool) && <div hidden={globalTool}><GuidePage key={JSON.stringify([study.id,variant])} guide={study} {...scope} sources={sources} bundle={{...bundle, advice}} {...{data, cards, onCard, replayBundle, variant, saveDeparture}}/></div>}
+        {study && scope && (validGuide || globalTool) && <div hidden={globalTool}><GuidePage key={JSON.stringify([study.id,variant])} guide={study} {...scope} sources={sources} bundle={{...bundle, advice}} {...{data, cards, onCard, replayBundle, variant, saveDeparture}} visible={!globalTool} lessonTarget={lessonTarget && hash === guideHref(lessonTarget.guideId, "combos") ? lessonTarget : null} consumeLessonTarget={() => setLessonTarget(null)}/></div>}
+        {route.kind === "lessons" && <DuelLessons bundle={replayBundle} cards={cards} onGuide={(guideId, comboId) => setLessonTarget({ guideId, comboId })} />}
         {hash === "#duelingbook" && <Library cards={cards} onCard={onCard} homeHref={replayHome} demoHref={replayDemo} />}
         {hash === "#glossary" && <Glossary cards={cards} decks={data.decks ?? []} onCard={onCard} />}
       </main>
@@ -301,15 +305,10 @@ export default function App() {
             </button>
             <div className="dialog-content">
             <div className="dialog-art">
-              {selectedCard.art && <img src={selectedCard.art} alt={selectedCard.name} onError={(event) => {
-                event.currentTarget.hidden = true;
-                event.currentTarget.nextElementSibling?.removeAttribute("hidden");
-              }} />}
-              <span className="card-placeholder" hidden={!!selectedCard.art}>{selectedCard.name}</span>
+              <StudyCard card={selectedCard} variant="preview" details={false} headingLevel={2} />
             </div>
             <div>
               <div className="eyebrow">LOCAL OMEGA TEXT · NOT A RULING</div>
-              <h2>{selectedCard.name}</h2>
               <p className="muted">
                 {selectedCard.id} · {selectedCard.card_type} ·{" "}
                 {selectedCard.attribute}{" "}
@@ -332,9 +331,9 @@ export default function App() {
   );
 }
 
-function GuidePage({guide, bundle, data, cards, decks, tournamentCount, sources, findings, onCard, replayBundle, variant, saveDeparture}: {
+function GuidePage({guide, bundle, data, cards, decks, tournamentCount, sources, findings, onCard, replayBundle, variant, saveDeparture, visible, lessonTarget, consumeLessonTarget}: {
   bundle: StudyBundle; decks: Deck[]; tournamentCount: number; guide: Guide; data: Dataset; cards: Card[]; sources: Source[]; findings: Finding[];
-  onCard: (card: Card) => void; replayBundle: ReplayBundle; variant?: string; saveDeparture: () => void;
+  onCard: (card: Card) => void; replayBundle: ReplayBundle; variant?: string; saveDeparture: () => void; visible: boolean; lessonTarget: { guideId: string; comboId: string } | null; consumeLessonTarget: () => void;
 }) {
   const href = (section: string) => guideHref(guide.id, section, variant);
   const [comboId, setComboId] = useState("");
@@ -345,6 +344,17 @@ function GuidePage({guide, bundle, data, cards, decks, tournamentCount, sources,
   const [selection, setSelection] = useState<Deck>();
   const deck = selection ?? decks[0] ?? null;
   const [direction, setDirection] = useState("all");
+  useEffect(() => {
+    if (!visible || lessonTarget?.guideId !== guide.id) return;
+    setComboId(lessonTarget.comboId);
+    setMode("historical");
+    setSearch("");
+    setCardSearch("");
+    setDirection("all");
+    setHand([]);
+    setSelection(undefined);
+    consumeLessonTarget();
+  }, [visible, guide.id, lessonTarget, consumeLessonTarget]);
   const postBanlist = Boolean(guide.sections?.some((s) => s.id === "post-banlist"));
   const currentOnly = postBanlist || !!guide.variants?.length;
   const activeMode = currentOnly ? "current" : mode;
@@ -443,12 +453,8 @@ function GuidePage({guide, bundle, data, cards, decks, tournamentCount, sources,
             <div className="orbit orbit-one" />
             <div className="orbit orbit-two" />
             <div className="hero-art-label">THE ENGINE IS A RELAY.</div>
-            {background?.art && (
-              <img className="hero-card back" src={background.art} alt="" />
-            )}
-            {portrait?.art && (
-              <img className="hero-card front" src={portrait.art} alt="" />
-            )}
+            {background && <span className="hero-card back"><StudyCard card={background} variant="tile" /></span>}
+            {portrait && <span className="hero-card front"><StudyCard card={portrait} variant="tile" /></span>}
             <span className="art-caption">
               {portrait?.name}
               <br />
@@ -702,11 +708,8 @@ function GuidePage({guide, bundle, data, cards, decks, tournamentCount, sources,
                       {findings.filter(f => f.guide_id === guide.id && f.record_id === combo.id).map((finding, i) => (
                         <p className="route-warning" key={i}>{finding.message}</p>
                       ))}
-                      {(replayBundle.replays ?? [])
-                        .filter((r) => r.guide_id === guide.id && r.combo_id === combo.id)
-                        .map((replay) => (
-                          <ReplayView key={`${guide.id}:${combo.id}:${replay.id}`} replay={replay} cards={cards} bundle={replayBundle} />
-                        ))}
+
+                      {visible && <DuelLessons key={`${guide.id}:${combo.id}`} comboId={combo.id} guideId={guide.id} bundle={replayBundle} cards={cards} />}
                       <ComboView guideId={guide.id} sectionHref={href}
                         key={`${guide.id}:${guide.version}:${combo.id}`}
                         combo={combo}

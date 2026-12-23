@@ -8,6 +8,8 @@ web/dist/
 web/test-results/
 web/playwright-report/
 web/public/generated/
+web/public/local-study/
+web/.study-stage-*/
 data/cache/
 config.local.json
 .worktrees/

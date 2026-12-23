@@ -34,3 +34,7 @@ it("links current and permanent matchups", () => {
   });
   expect(parseRoute("#meta/%2F")).toEqual({ kind: "missing" });
 });
+
+it("recognizes the duel lessons tool", () => {
+  expect(parseRoute("#lessons")).toEqual({ kind: "lessons" });
+});

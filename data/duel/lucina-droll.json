@@ -1,0 +1,338 @@
+{
+  "id": "lucina-droll",
+  "version": 1,
+  "setup": "lucina-droll",
+  "title": "Droll after Peacock is added",
+  "objective": "Activate Droll only after the qualifying Peacock add, and observe resolution.",
+  "scope": "Fixed training setup; not the sourced Lesson 54 opening hand or opponent.",
+  "sources": [
+    "docs/replay-evidence.md",
+    "data/replays/trif-medius--lucina-to-theorealized-medius.json",
+    "data/duel/setup.json"
+  ],
+  "decisions": [
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "idle",
+      "selection": {
+        "action": "special_summon",
+        "card_id": 13597785,
+        "controller": 0,
+        "location": 2,
+        "sequence": 0
+      },
+      "explanation": "Special Summon Lucina to begin the line.",
+      "missed_goal": "Without Lucina on the field the search cannot start.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "idle"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "zone",
+      "selection": {
+        "action": "zone",
+        "controller": 0,
+        "location": 4,
+        "sequence": 2
+      },
+      "explanation": "Place Lucina in the center monster zone.",
+      "missed_goal": "A different column does not preserve the intended center placement.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "zone"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "position",
+      "selection": {
+        "action": "position",
+        "card_id": 13597785,
+        "position": 1
+      },
+      "explanation": "Put Lucina in face-up attack position.",
+      "missed_goal": "The recorded line requires the witnessed face-up summon.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "position"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "idle",
+      "selection": {
+        "action": "activate",
+        "card_id": 13597785,
+        "controller": 0,
+        "location": 4,
+        "sequence": 2,
+        "description": 14258311004161,
+        "flag": 0
+      },
+      "explanation": "Activate Lucina’s search effect.",
+      "missed_goal": "Without resolving the search Peacock is not added.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "idle"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "select_card",
+      "selection": {
+        "action": "select",
+        "card_id": 12375297,
+        "controller": 0,
+        "location": 1,
+        "sequence": 3,
+        "position": 8
+      },
+      "explanation": "Select Peacock for the qualifying successful add.",
+      "missed_goal": "Droll cannot be demonstrated at the required post-add window without the add.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "select_card"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "activate",
+        "card_id": 94145021,
+        "controller": 1,
+        "location": 2,
+        "sequence": 0,
+        "position": 10,
+        "description": 98718209540096,
+        "flag": 0
+      },
+      "explanation": "Activate Droll in the legal window after Peacock was added; send Droll to the Graveyard.",
+      "missed_goal": "Activating before the qualifying add is not the witnessed legal timing.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "player",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "player",
+        "prompt_kind": "chain"
+      }
+    },
+    {
+      "actor": "opponent",
+      "kind": "chain",
+      "selection": {
+        "action": "pass"
+      },
+      "explanation": "Pass this witnessed priority window without activating an optional effect.",
+      "missed_goal": "Choosing a different response changes the witnessed chain or interrupts the line.",
+      "checkpoint": {
+        "actor": "opponent",
+        "prompt_kind": "chain"
+      }
+    }
+  ],
+  "trigger": {
+    "kind": "after_successful_add",
+    "added_card_id": 12375297,
+    "card_id": 94145021
+  },
+  "completion": {
+    "endpoint": "droll_resolved",
+    "discard": {
+      "message_id": 50,
+      "card_id": 94145021,
+      "to": 16
+    },
+    "resolved_chain_link": 1,
+    "retained_in_hand": 12375297
+  },
+  "fingerprint": {
+    "setup": "f7e44eadcff11ddcfe6ff8cb59bb6c11e6cf435a3c15a494b958c7336e0c7764",
+    "lock": "f93051abd35864512a1e4313feb0e33e19a462f7b5641b79a7264c05a3d13287",
+    "worker": "7290319e340b77a3e5538a6ba1d0919dd9115837e456ba496da5184fc20ce6ee",
+    "scripts": "4630d90c1081328000c408cfde64e12e41509aa054019514244f9feb267c3e34",
+    "omega_rows": "da3bcf5b8534e9a9ec2ef0b91ebcd6c169664076163b92606fa109c497993def",
+    "ignis_rows": "9b993c6c7626c537e2e3ed12e4264cf965d7a7e704ea57596bcbf6cb9ceae0f4"
+  }
+}

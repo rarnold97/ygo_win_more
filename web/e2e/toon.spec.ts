@@ -36,12 +36,28 @@ test("changes variant without leaking evidence", async ({ page }) => {
 for (const width of [390, 1280])
   test("library fallback and Toon exports at " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
+    const failedScans = new Set<string>();
+    await page.route("**/local-study/index.json", route => route.fulfill({ json: {
+      "45536531": { scan: "/local-study/scans/45536531.png" },
+      "97556336": { scan: "/local-study/scans/97556336.png" },
+    } }));
+    await page.route("**/local-study/scans/*.png", async route => {
+      const path = new URL(route.request().url()).pathname;
+      await route.abort();
+      failedScans.add(path);
+    });
     await page.route("**/generated/art/**", (route) => route.abort());
     await page.goto("/");
     const tiles = page.locator(".playbook-tile");
     await expect(tiles).toHaveCount(2);
     for (const tile of await tiles.all()) {
-      await expect(tile.locator(".ace-art span")).toBeVisible();
+      const art = tile.locator(".ace-art");
+      await art.scrollIntoViewIfNeeded();
+      await expect(art).toBeVisible();
+      const id = (await tile.locator("strong").textContent())?.trim() === "Toon" ? "45536531" : "97556336";
+      await expect.poll(() => failedScans.has(`/local-study/scans/${id}.png`)).toBe(true);
+      await expect(art).toContainText(/\S/);
+      await expect(art.locator("img")).toHaveCount(0);
       await expect(tile.locator("strong")).toBeVisible();
     }
     await page.locator('a[href="#guide/toon/overview"]').click();

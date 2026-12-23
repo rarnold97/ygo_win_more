@@ -1,18 +1,19 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 import type { Card, Deck } from "./generated/content";
 import { Glossary } from "./Glossary.tsx";
 
 const cards: Card[] = [
-  { id: 62368221, name: "Ars Magna the Corruption and the Purification", text: "First line.\nSecond line.", art: "/art/card.jpg", card_type: "Effect Monster", attribute: "DARK", level: 7 },
+  { id: 62368221, name: "Ars Magna the Corruption and the Purification", text: "First line.\nSecond line.", art: "/generated/art/62368221.jpg", card_type: "Effect Monster", attribute: "DARK", level: 7 },
   { id: 13597785, name: "Elfnote Lucina", text: "Lucina text." },
   { id: 1, name: "New Power Patron", text: "New text." },
 ];
 const decks: Deck[] = [{ id: "deck", extra: [62368221] }];
 
-test("shows full text beside ordered groups and pending summaries", () => {
+test("shows full text beside ordered groups and pending summaries", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
   const onCard = vi.fn();
   render(<Glossary cards={cards} decks={decks} onCard={onCard} />);
   const article = screen.getByRole("article", { name: cards[0].name });
@@ -29,8 +30,14 @@ test("shows full text beside ordered groups and pending summaries", () => {
   expect(screen.getByText("Summary pending")).toBeVisible();
   fireEvent.click(within(article).getByRole("button", { name: `View ${cards[0].name}` }));
   expect(onCard).toHaveBeenCalledWith(cards[0]);
-  fireEvent.error(within(article).getByRole("img"));
-  expect(within(article).queryByRole("img")).not.toBeInTheDocument();
+  const image = await vi.waitFor(() => {
+    const art = article.querySelector(".study-card__art");
+    expect(art).toBeInTheDocument();
+    return art!;
+  });
+  expect(image).toHaveAttribute("src", "/generated/art/62368221.jpg");
+  fireEvent.error(image);
+  expect(article.querySelector(".study-card__art")).not.toBeInTheDocument();
 });
 
 test("shows an unannotated Extra Deck card and its original text in a standalone dataset", () => {
