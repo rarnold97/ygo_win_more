@@ -173,7 +173,7 @@ For browser tests, install Chromium with `PLAYWRIGHT_BROWSERS_PATH=../.cache/pla
 
 ## MDPro3 lessons
 
-The `#lesson-designer` exports drafts, and `#lesson-library` provides a local preview of the included Herald/Nibiru example. Production playable publication is disabled until desktop validation is wired in; no unverified manifest or `ygolesson` protocol handler is shipped.
+The `#lesson-designer` exports drafts, and `#lesson-library` starts empty. The included Herald/Nibiru example runs separately in the native MDPro3 preview, as documented in the engine guide. Production playable publication awaits desktop validation. No `ygolesson` URL handler is shipped.
 
 See the [MDPro3 engine guide](engine/mdpro3/README.md) for lesson setup. The optional asset bundles are pinned at `extern/mdpro3-assetbundles` and occupy approximately 29 GB in the existing checkout. Recursive submodule updates skip them by default. To opt in, run:
 
