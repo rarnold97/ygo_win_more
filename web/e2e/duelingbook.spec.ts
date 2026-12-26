@@ -125,3 +125,30 @@ test("opens the full effect from a tile without seeking", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.getByText(/Move 1 of 9/)).toBeVisible();
 });
+
+test("exports a selected game as a native replay without visiting DuelingBook", async ({
+  page,
+}) => {
+  await page.goto("/#duelingbook");
+  await page
+    .getByLabel("Response for")
+    .setInputFiles("../db_replays/simulated.json");
+  const pending = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Download game 1 .ygolesson" })
+    .click();
+  const download = await pending;
+  expect(download.suggestedFilename()).toBe(
+    "db-1106521-87129533-m1-g1.ygolesson",
+  );
+  const stream = await download.createReadStream();
+  let body = "";
+  for await (const bytes of stream) body += bytes.toString();
+  const lesson = JSON.parse(body);
+  expect(lesson.setup.rules).toBe("duelingbook-replay-v1");
+  expect(lesson.graph.nodes[2].presentation).toMatchObject({
+    piece: 0,
+    to: "spell",
+  });
+  expect(lesson.graph.nodes).toHaveLength(20);
+});

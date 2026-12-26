@@ -12,6 +12,33 @@ namespace MDPro3.Lessons.Tests
         private static string Fixtures => Environment.GetEnvironmentVariable("LESSON_FIXTURES") ?? throw new InvalidOperationException("LESSON_FIXTURES is required");
         private static byte[] Fixture(string name) => File.ReadAllBytes(Path.Combine(Fixtures, name));
         [Test]
+        public void DuelingBookLineRendersTheSelectedSeat()
+        {
+            var line = new ReplayLine(LessonDocument.Parse(Fixture("duelingbook.ygolesson")));
+            Assert.That(line.Opening[0][0], Is.EqualTo(162));
+            Assert.That(line.Opening[1].Length, Is.EqualTo(3 + 5 * 16));
+            Assert.That(line.Opening[1].Take(3), Is.EqualTo(new byte[]{6,0,2}));
+            Assert.That(line.Steps[0], Is.EqualTo(new byte[]{40,0}));
+            Assert.That(line.Steps[1], Is.EqualTo(new byte[]{41,4,0}));
+            Assert.That(line.Steps[2].Skip(5).Take(8), Is.EqualTo(new byte[]{0,2,0,1,0,8,2,1}));
+            Assert.That(line.Steps[3], Is.Empty);
+            Assert.That(line.Steps[5][7], Is.Zero, "Hand shrinks after the first activation.");
+            Assert.That(line.Steps[6].Skip(5).Take(8), Is.EqualTo(new byte[]{1,16,0,1,1,32,0,1}));
+            Assert.That(line.Steps[15].Skip(1).Take(4), Is.EqualTo(new byte[4]));
+            Assert.That(line.Steps[18], Is.EqualTo(new byte[]{40,1}));
+            Assert.That(line.Steps.Last().Skip(1).Take(4), Is.EqualTo(new byte[4]));
+        }
+        [TestCase("slot",7)]
+        [TestCase("piece",99)]
+        [TestCase("position",3)]
+        [TestCase("side",-1)]
+        public void ReplayLineRejectsInvalidMovesBeforePlayback(string field, int value)
+        {
+            var document = LessonDocument.Parse(Fixture("duelingbook.ygolesson"));
+            document.Data["graph"]["nodes"][2]["presentation"][field] = value;
+            Assert.Throws<InvalidDataException>(() => new ReplayLine(document));
+        }
+        [Test]
         public void EmbeddedSchemaMatchesGeneratedSchema()
         {
             var schema = (JObject)typeof(LessonDocument).GetField("Schema", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).GetValue(null);

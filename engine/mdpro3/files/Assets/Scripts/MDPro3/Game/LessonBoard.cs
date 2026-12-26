@@ -19,6 +19,15 @@ namespace MDPro3
         Texture2D buttonTexture, buttonHover, titleLine;
         LessonDocument document;
         LessonDuel duel;
+        ReplayLine replay;
+        int step;
+        bool autoplay, wrongCard;
+        float nextStep;
+        public static bool PlayingReplay => instance != null && instance.replay != null;
+        bool Ready => Program.instance.ocgcore.DuelBGManager.loaded && OcgCore.packages.Count == 0 && Time.unscaledTime >= nextStep;
+        bool CardStep => step < replay.Steps.Count && (string)replay.Nodes[step]["actor"] == "player" &&
+            replay.Steps[step].Length >= 10 && replay.Steps[step][5] == 0 &&
+            (replay.Steps[step][6] == 2 || replay.Steps[step][6] == 4 || replay.Steps[step][6] == 8);
         string variant = "", error = "";
         bool hint, resetting, shortcuts;
         Rect menuRect, closeRect, dialogRect;
@@ -46,6 +55,8 @@ namespace MDPro3
                 while (offset < bytes.Length && (read = file.Read(bytes, offset, bytes.Length - offset)) > 0) offset += read;
                 if (offset != bytes.Length) throw new EndOfStreamException("Lesson file was truncated.");
                 document = LessonDocument.Parse(bytes);
+                if ((string)document.Data["setup"]["rules"] == ReplayLine.Rules)
+                    replay = new ReplayLine(document);
                 foreach (JToken item in (JArray)document.Data["graph"]["variants"])
                     if (variant == "" || (bool?)item["watch_default"] == true) variant = (string)item["id"];
                 Program.exitOnReturn = true;
@@ -56,7 +67,8 @@ namespace MDPro3
                 OcgCore.inPuzzle = true;
                 Program.instance.ShiftToServant(Program.instance.ocgcore);
                 OcgCore.handler = Respond;
-                StartVariant(variant);
+                if (replay != null) StartReplay();
+                else StartVariant(variant);
             }
             catch (Exception ex) { error = ex.Message; }
         }
@@ -81,6 +93,33 @@ namespace MDPro3
         }
 
         void Respond(byte[] bytes) { if (!resetting) duel?.Respond(bytes); }
+
+        void StartReplay()
+        {
+            step = 0;
+            autoplay = wrongCard = false;
+            foreach (var packet in replay.Opening) Receive(packet);
+            nextStep = Time.unscaledTime + .5f;
+        }
+
+        void Advance()
+        {
+            var packet = replay.Steps[step++];
+            if (packet.Length != 0) Receive(packet);
+            wrongCard = false;
+            nextStep = Time.unscaledTime + .25f;
+            if (step == replay.Steps.Count) autoplay = false;
+        }
+
+        public static bool TryReplayCard(GPS card)
+        {
+            if (!PlayingReplay || instance.autoplay || !instance.Ready || !instance.CardStep) return false;
+            var packet = instance.replay.Steps[instance.step];
+            if (card.controller == packet[5] && card.location == packet[6] && card.sequence == packet[7])
+                instance.Advance();
+            else instance.wrongCard = true;
+            return true;
+        }
 
         void StartVariant(string id)
         {
@@ -133,6 +172,32 @@ namespace MDPro3
         void Update()
         {
 #if ENABLE_INPUT_SYSTEM
+            if (replay != null)
+            {
+                var keys = UserInput.InputFieldActivating() ? null : Keyboard.current;
+                var mouse = Mouse.current;
+                int button = -1;
+                if (mouse != null && mouse.leftButton.wasPressedThisFrame)
+                {
+                    var pos = mouse.position.ReadValue();
+                    pos.y = Screen.height - pos.y;
+                    if (panelRect.Contains(pos))
+                    {
+                        capturedPointerFrame = Time.frameCount;
+                        if (pos.y >= panelRect.y + 50) button = (int)((pos.x-panelRect.x)*3/panelRect.width);
+                    }
+                }
+                if (step < replay.Steps.Count && (button == 1 || keys?.spaceKey.wasPressedThisFrame == true))
+                {
+                    autoplay = !autoplay;
+                    wrongCard = false;
+                }
+                if (!Ready) return;
+                if (button == 2 || keys?.rKey.wasPressedThisFrame == true) StartReplay();
+                else if (step < replay.Steps.Count && (button == 0 || keys?.rightArrowKey.wasPressedThisFrame == true ||
+                    autoplay && Time.unscaledTime >= nextStep + 1.25f)) Advance();
+                return;
+            }
             if (duel == null) return;
             LessonView view = duel.View;
             bool available = !resetting && Program.instance.ocgcore.DuelBGManager.loaded;
@@ -188,6 +253,28 @@ namespace MDPro3
             GUIStyle label = new GUIStyle(GUI.skin.label) { fontSize = 16, wordWrap = true };
             label.normal.textColor = Color.white;
             Color previous = GUI.color;
+            if (replay != null)
+            {
+                panelRect = new Rect(left,6,width,86);
+                GUI.color = new Color(.025f,.065f,.11f,.98f);
+                GUI.DrawTexture(panelRect,Texture2D.whiteTexture);
+                GUI.color = previous;
+                bool done = step == replay.Nodes.Count;
+                var node = replay.Nodes[done ? step-1 : step];
+                string actor = (string)node["actor"] == "player" ? "You" : "Opponent";
+                string guidance = done ? "Complete" : wrongCard ? "Try another card" :
+                    CardStep && !autoplay ? "Select the card or use Next" :
+                    (bool?)node["presentation"]["annotation"] == true ? "Text only" : "Recorded line";
+                label.fontSize = 14;
+                label.richText = false;
+                GUI.Label(new Rect(left+10,9,width-20,23), $"Turn {node["presentation"]["turn"]}    {Math.Min(step+1,replay.Nodes.Count)} / {replay.Nodes.Count}    {guidance}",label);
+                label.normal.textColor = new Color(1,.84f,.45f);
+                GUI.Label(new Rect(left+10,30,width-20,24),actor + "   " + (string)node["note"],label);
+                string[] controls = {done ? "Complete" : "Next  →", autoplay ? "Pause  [Space]" : "Play  [Space]", "Restart  [R]"};
+                for (int i=0;i<3;i++)
+                    GUI.Box(new Rect(left+width*i/3+3,56,width/3-6,32),controls[i]);
+                return;
+            }
             LessonView view = duel != null ? duel.View : null;
             string objective = !shortcuts && hint && view != null ? (string)document.Data["title"] + " — " + (string)document.Data["objective"] : "";
             string message = shortcuts ? "" : error != "" ? "Error: " + error : view == null ? "" :

@@ -2,6 +2,8 @@
 
 This source overlay targets `afb3a4ac7a5b30d581eb60aec563179d60074361` of https://code.moenext.com/sherry_chaos/MDPro3.git. From this directory, run `./apply.sh /path/to/MDPro3` against a clean checkout at that commit. The script checks the revision and cleanliness, applies tracked changes, installs new source and metadata, and copies eight existing upstream HUD images into Resources. It does not modify the original images. Do not run against a checkout containing work to preserve.
 
+Replay-enabled builds also accept [DuelingBook replay drafts](../../db_replays/README.md). Use the `duelingbook.ygolesson` fixture in `tests/fixtures/lessons` with the existing `--lesson` and `--lesson-data` arguments. `ReplayLine` validates and translates the linear graph into presentation packets. Authored practice continues to use `LessonDuel`.
+
 The example `examples/herald-nibiru.ygolesson` requires compatible runtime data, card scripts and artwork; it is not a standalone game. No databases, artwork, runtime bundles or binaries are distributed here.
 
 ## Build and test

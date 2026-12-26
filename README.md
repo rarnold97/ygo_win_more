@@ -2,6 +2,10 @@
 
 A local, source-linked **TCG Advanced-only** study site and reusable guide generator. Search the library for Toon or Medius / Power Patron, or open the standalone Meta Counter Guide without selecting a deck.
 
+## Convert DuelingBook replays
+
+After installing the web dependencies, run `./replay` for the terminal menu or `./replay --demo` for an offline example. The [replay tool guide](db_replays/README.md) covers batch conversion, saved responses, artwork and 3D playback.
+
 ## Start the website
 
 Requirements: Python 3.12+ managed by [uv](https://docs.astral.sh/uv/), Node 22.12+ and npm. Commands below start in this repository’s root.

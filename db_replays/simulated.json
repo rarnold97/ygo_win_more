@@ -1,0 +1,29 @@
+{
+  "player1": {"username":"Pilot","user_id":1,"main_total":40,"extra_total":15,"start":1},
+  "player2": {"username":"Opponent","user_id":2,"main_total":40,"extra_total":15,"start":56},
+  "plays":[
+    {"play":"Pick first","username":"Pilot","cards":[
+      {"name":"Toon Bookmark"},{"name":"Called by the Grave"},{"name":"Toon Gemini Elf"},{"name":"Toon Terror"},{"name":"Toon Table of Contents"},
+      {},{},{},{},{}
+    ]},
+    {"play":"Enter M1","username":"Pilot","seconds":1},
+    {"play":"Activate ST","username":"Pilot","id":1,"zone":"S-3","seconds":3},
+    {"play":"Declare","username":"Opponent","id":56,"card":{"name":"Ash Blossom & Joyous Spring"},"seconds":4},
+    {"play":"To GY","username":"Opponent","id":56,"seconds":5},
+    {"play":"Activate ST","username":"Pilot","id":2,"zone":"S-2","seconds":7},
+    {"play":"Banish","username":"Opponent","id":56,"seconds":9},
+    {"play":"To GY","username":"Pilot","id":2,"seconds":10},
+    {"play":"To hand","username":"Pilot","id":11,"card":{"name":"Toon Kingdom"},"seconds":11},
+    {"play":"To GY","username":"Pilot","id":1,"seconds":13},
+    {"play":"Activate Field Spell","username":"Pilot","id":11,"seconds":15},
+    {"play":"Banish FD","username":"Pilot","id":6,"seconds":16},
+    {"play":"Banish FD","username":"Pilot","id":7,"seconds":17},
+    {"play":"Banish FD","username":"Pilot","id":8,"seconds":18},
+    {"play":"Normal Summon","username":"Pilot","id":3,"zone":"M-3","seconds":20},
+    {"play":"Set ST","username":"Pilot","id":4,"zone":"S-4","seconds":22},
+    {"play":"Enter EP","username":"Pilot","seconds":23},
+    {"play":"End turn","username":"Pilot","seconds":24},
+    {"play":"Start turn","username":"Opponent","seconds":26},
+    {"play":"Draw card","username":"Opponent","id":61,"seconds":27}
+  ]
+}
