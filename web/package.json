@@ -11,7 +11,11 @@
     "validate:replays": "node --experimental-strip-types scripts/validate-replays.mjs",
     "build": "npm run types && tsc --noEmit && npm run validate:replays && npm run validate:glossary && vite build",
     "test:e2e": "playwright test",
-    "validate:glossary": "node --experimental-strip-types scripts/validate-glossary.mjs"
+    "validate:glossary": "node --experimental-strip-types scripts/validate-glossary.mjs",
+    "study:duels": "node --experimental-strip-types scripts/study-duels.mjs",
+    "predev": "node scripts/replay-frames.mjs",
+    "prebuild": "node scripts/replay-frames.mjs",
+    "lesson:duels": "node --experimental-strip-types scripts/duel-lessons.mjs"
   },
   "dependencies": {
     "@xyflow/react": "^12.8.0",
@@ -20,6 +24,7 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@inquirer/prompts": "^7.10.1",
     "@playwright/test": "^1.55.0",
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.3.0",

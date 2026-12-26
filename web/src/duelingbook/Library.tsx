@@ -5,6 +5,7 @@ import { parseLinks, readDuel, sequences, study, type Move } from "./engine";
 import type { Card } from "../generated/content";
 import demo from "./demo.json";
 import { cardFrame, demoTypes } from "./frames";
+import { replayLessons } from "./lesson";
 import "./library.css";
 
 const links = parseLinks(markdown);
@@ -39,6 +40,9 @@ export function Library({
     new URLSearchParams(location.search).get("demo") === "toon" ? 1 : 0,
   );
   const [selected, setSelected] = useState(links[0]);
+  // Keep the original files in memory only. The saved study timeline omits
+  // opening hands and instance IDs, so it cannot reconstruct a field.
+  const [responses, setResponses] = useState<Record<string, File>>({});
 
   const [duels, setDuels] = useState<Record<string, Move[]>>(() => {
     try {
@@ -149,6 +153,7 @@ export function Library({
             e.target.value = "";
             try {
               const imported: Record<string, Move[]> = {};
+              const sources: Record<string, File> = {};
               for (const file of files) {
                 const recording = links.find(
                   (l) => file.name === l.id + ".json",
@@ -165,9 +170,11 @@ export function Library({
                 )
                   throw Error("Duel ID differs from the selected recording.");
                 imported[target] = readDuel(data);
+                sources[target] = file;
               }
               const next = { ...duels, ...imported };
               setDuels(next);
+              setResponses({ ...responses, ...sources });
               if (!imported[id])
                 setSelected(links.find((l) => imported[l.id])!);
               try {
@@ -191,6 +198,54 @@ export function Library({
           }}
         />
       </label>
+      {moves && (
+        <div className="db-controls">
+          {responses[id] ? (
+            Array.from(new Set(moves.map((m) => m.game))).map((game) => (
+              <button
+                key={game}
+                onClick={async () => {
+                  try {
+                    const index = await fetch("/replay-frames.json");
+                    if (!index.ok) throw Error("Card index unavailable.");
+                    const catalog: Record<string, ReplayCard> =
+                      await index.json();
+                    for (const card of cards) {
+                      if (card.resolution === "resolved" && !catalog[card.name])
+                        catalog[card.name] = {
+                          id: card.id,
+                          type: 0,
+                          text: card.text ?? "",
+                        };
+                    }
+                    const [lesson] = replayLessons(
+                      JSON.parse(await responses[id].text()),
+                      { ...selected, game },
+                      catalog,
+                    );
+                    const anchor = document.createElement("a");
+                    anchor.href = URL.createObjectURL(
+                      new Blob([JSON.stringify(lesson)], {
+                        type: "application/json",
+                      }),
+                    );
+                    anchor.download = lesson.id + ".ygolesson";
+                    anchor.click();
+                    setTimeout(() => URL.revokeObjectURL(anchor.href), 1000);
+                    setError("");
+                  } catch (err) {
+                    setError(String(err));
+                  }
+                }}
+              >
+                Download game {game} .ygolesson
+              </button>
+            ))
+          ) : (
+            <span>Reopen the JSON file to export a 3D replay.</span>
+          )}
+        </div>
+      )}
       {error && <p role="alert">{error}</p>}
       {report.length > 0 && (
         <p>

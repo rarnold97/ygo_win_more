@@ -1,5 +1,17 @@
+diff --git a/Assets/Scripts/MDPro3/Duel/GameCard.cs b/Assets/Scripts/MDPro3/Duel/GameCard.cs
+index ff7dc281..73439359 100644
+--- a/Assets/Scripts/MDPro3/Duel/GameCard.cs
++++ b/Assets/Scripts/MDPro3/Duel/GameCard.cs
+@@ -231,6 +231,7 @@ namespace MDPro3
+ 
+         public void OnClick()
+         {
++            if (LessonBoard.TryReplayCard(p)) return;
+             if (model == null)
+                 return;
+             if ((p.location & (uint)CardLocation.Hand) == 0)
 diff --git a/Assets/Scripts/MDPro3/Duel/Message/DuelMessage.cs b/Assets/Scripts/MDPro3/Duel/Message/DuelMessage.cs
-index 2192d7dd..6d4edbc8 100644
+index 2192d7dd..b1495d09 100644
 --- a/Assets/Scripts/MDPro3/Duel/Message/DuelMessage.cs
 +++ b/Assets/Scripts/MDPro3/Duel/Message/DuelMessage.cs
 @@ -214,6 +214,18 @@ namespace MDPro3.Duel
@@ -21,6 +33,15 @@ index 2192d7dd..6d4edbc8 100644
  
              MasterRule = reader.ReadByte() + 1;
              if (MasterRule > 255)
+@@ -1973,7 +1985,7 @@ namespace MDPro3.Duel
+             opSpSummonCount = 0;
+             Core.GetUI<OcgCoreUI>().RefreshBgDetail();
+             turns++;
+-            myTurn = isFirst ? (turns % 2 != 0) : (turns % 2 == 0);
++            myTurn = LessonBoard.PlayingReplay ? reader.ReadByte() == 0 : isFirst ? (turns % 2 != 0) : (turns % 2 == 0);
+             duelBGManager.OnNewTurn(myTurn, turns);
+ 
+             PhaseButtonHandler.TurnChange(myTurn, turns);
 @@ -2887,6 +2899,8 @@ namespace MDPro3.Duel
              // 3    一张卡需要处理（强制发动）
              // 4    多张卡需要处理（强制发动）
@@ -30,6 +51,32 @@ index 2192d7dd..6d4edbc8 100644
              switch (handleFlag)
              {
                  case 1:
+diff --git a/Assets/Scripts/MDPro3/Duel/Message/LogMessage.cs b/Assets/Scripts/MDPro3/Duel/Message/LogMessage.cs
+index 4128e6f9..5cc1f038 100644
+--- a/Assets/Scripts/MDPro3/Duel/Message/LogMessage.cs
++++ b/Assets/Scripts/MDPro3/Duel/Message/LogMessage.cs
+@@ -151,7 +151,7 @@ namespace MDPro3.Duel
+         protected override UniTask GameMessage_NewTurn(BinaryReader reader)
+         {
+             turns++;
+-            myTurn = isFirst ? (turns % 2 != 0) : (turns % 2 == 0);
++            myTurn = LessonBoard.PlayingReplay ? reader.ReadByte() == 0 : isFirst ? (turns % 2 != 0) : (turns % 2 == 0);
+ 
+             var item = ABLoader.LoadMasterDuelGameObject("DuelLogNewTurn");
+             item.transform.GetChild(1).GetComponent<Image>().color = myTurn ? DuelLog.myColor : DuelLog.opColor;
+diff --git a/Assets/Scripts/MDPro3/Duel/Message/VoiceMessage.cs b/Assets/Scripts/MDPro3/Duel/Message/VoiceMessage.cs
+index 33b95fd2..333b024e 100644
+--- a/Assets/Scripts/MDPro3/Duel/Message/VoiceMessage.cs
++++ b/Assets/Scripts/MDPro3/Duel/Message/VoiceMessage.cs
+@@ -263,7 +263,7 @@ namespace MDPro3.Duel
+         protected override UniTask GameMessage_NewTurn(BinaryReader reader)
+         {
+             turns++;
+-            myTurn = isFirst ? (turns % 2 != 0) : (turns % 2 == 0);
++            myTurn = LessonBoard.PlayingReplay ? reader.ReadByte() == 0 : isFirst ? (turns % 2 != 0) : (turns % 2 == 0);
+ 
+             if (turns == 1)
+                 return UniTask.CompletedTask;
 diff --git a/Assets/Scripts/MDPro3/Game/Boot.cs b/Assets/Scripts/MDPro3/Game/Boot.cs
 index c974fd5b..74aca457 100644
 --- a/Assets/Scripts/MDPro3/Game/Boot.cs

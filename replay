@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+export PATH="$HOME/.local/bin:$PATH"
+export REPLAY_CWD="$PWD"
+cd "$(dirname "$0")/web"
+exec node --experimental-strip-types scripts/duel-lessons.mjs "$@"

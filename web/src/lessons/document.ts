@@ -1,4 +1,4 @@
-import schemaJson from '../generated/lesson-schema.json';
+import schemaJson from '../generated/lesson-schema.json' with { type: 'json' };
 import type { LessonDocument } from '../generated/lesson';
 
 // Validate the schema emitted by the Python build.
