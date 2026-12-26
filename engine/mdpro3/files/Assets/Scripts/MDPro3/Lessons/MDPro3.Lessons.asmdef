@@ -1,0 +1,13 @@
+{
+  "name": "MDPro3.Lessons",
+  "rootNamespace": "MDPro3.Lessons",
+  "references": [
+    "Unity.Newtonsoft.Json"
+  ],
+  "autoReferenced": true,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Mono.Data.Sqlite.dll",
+    "Newtonsoft.Json.dll"
+  ]
+}

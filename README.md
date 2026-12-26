@@ -170,3 +170,15 @@ uv run python -m yugioh_tools build
 The refresh exhausts a bounded Yugiohmeta event window before selecting up to 100 recent reported Top 8 TCG lists. An error preserves the last good file; a completed refresh with no qualifying lists uses the alphabetical catalogue. A new local banlist invalidates old-format rankings, and static deployments must be rebuilt to pick up either change. See the [handtrap ranking method](docs/source-policy.md#handtrap-usage-snapshots) for the cutoff, denominator and coverage limits.
 
 For browser tests, install Chromium with `PLAYWRIGHT_BROWSERS_PATH=../.cache/playwright npx playwright install chromium` from `web/`. If port 4173 is occupied, set `REPLAY_TEST_PORT=4187` when running `npm run test:e2e`.
+
+## MDPro3 lessons
+
+The `#lesson-designer` exports drafts, and `#lesson-library` provides a local preview of the included Herald/Nibiru example. Production playable publication is disabled until desktop validation is wired in; no unverified manifest or `ygolesson` protocol handler is shipped.
+
+See the [MDPro3 engine guide](engine/mdpro3/README.md) for lesson setup. The optional asset bundles are pinned at `extern/mdpro3-assetbundles` and occupy approximately 29 GB in the existing checkout. Recursive submodule updates skip them by default. To opt in, run:
+
+```sh
+git submodule update --init --checkout extern/mdpro3-assetbundles
+```
+
+If you already have a clone at that path at the pinned commit, you can use it without moving it or downloading it again. If it is at another commit or contains changes you want to preserve, back it up or move it elsewhere before initializing the submodule; Git may refuse to clone into an existing directory. The probability calculator reference is also skipped by default and can be initialized explicitly with `git submodule update --init --checkout extern/ygo-advanced-probability-calculator-web`.

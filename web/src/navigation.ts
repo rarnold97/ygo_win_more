@@ -1,5 +1,5 @@
 export type Route =
-  | { kind: "library" | "glossary" | "duelingbook" | "lessons" | "missing" }
+  | { kind: "library" | "glossary" | "duelingbook" | "lessons" | "lesson-designer" | "lesson-library" | "missing" }
   | { kind: "meta"; editionId: string; matchupId?: string }
   | { kind: "guide"; id: string; section: string; variantId?: string };
 
@@ -25,7 +25,7 @@ const legacy = new Set<string>([
 export function parseRoute(hash: string): Route {
   const path = hash.replace(/^#/, "");
   if (!path || path === "library") return { kind: "library" };
-  if (path === "glossary" || path === "duelingbook" || path === "lessons") return { kind: path };
+  if (path === "glossary" || path === "duelingbook" || path === "lessons" || path === "lesson-designer" || path === "lesson-library") return { kind: path };
   if (legacy.has(path) || /^source-[^/]+$/.test(path))
     return { kind: "guide", id: "trif-medius", section: path };
   try {

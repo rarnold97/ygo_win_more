@@ -1,0 +1,1443 @@
+{
+  "$defs": {
+    "Answer": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "activate",
+            "summon",
+            "set",
+            "pass",
+            "select",
+            "phase",
+            "other"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "copy": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Copy"
+        },
+        "effect": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effect"
+        },
+        "targets": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Targets",
+          "type": "array"
+        },
+        "costs": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Costs",
+          "type": "array"
+        },
+        "materials": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Materials",
+          "type": "array"
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "Answer",
+      "type": "object"
+    },
+    "CardCopy": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "passcode": {
+          "maximum": 4294967295,
+          "minimum": 1,
+          "title": "Passcode",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "passcode"
+      ],
+      "title": "CardCopy",
+      "type": "object"
+    },
+    "Checkpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "turn": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Turn",
+          "type": "integer"
+        },
+        "phase": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Phase",
+          "type": "string"
+        },
+        "player_lp": {
+          "maximum": 999999,
+          "minimum": 0,
+          "title": "Player Lp",
+          "type": "integer"
+        },
+        "opponent_lp": {
+          "maximum": 999999,
+          "minimum": 0,
+          "title": "Opponent Lp",
+          "type": "integer"
+        },
+        "chain": {
+          "maximum": 64,
+          "minimum": 0,
+          "title": "Chain",
+          "type": "integer"
+        },
+        "expected_prompt": {
+          "$ref": "#/$defs/Prompt"
+        },
+        "zones": {
+          "items": {
+            "$ref": "#/$defs/ZoneFact"
+          },
+          "maxItems": 256,
+          "title": "Zones",
+          "type": "array"
+        }
+      },
+      "required": [
+        "turn",
+        "phase",
+        "player_lp",
+        "opponent_lp",
+        "chain",
+        "expected_prompt",
+        "zones"
+      ],
+      "title": "Checkpoint",
+      "type": "object"
+    },
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Target",
+          "type": "string"
+        },
+        "variants": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Variants",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "continuation",
+            "player_alternative",
+            "opponent"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "order": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Order",
+          "type": "integer"
+        },
+        "label": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "target",
+        "variants",
+        "kind",
+        "order"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "summon",
+            "activate",
+            "resolve",
+            "negate",
+            "move",
+            "phase",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "actor": {
+          "enum": [
+            "player",
+            "opponent"
+          ],
+          "title": "Actor",
+          "type": "string"
+        },
+        "copy": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Copy"
+        },
+        "occurrence": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Occurrence",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "actor",
+        "occurrence"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "Goal": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "node": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Node",
+          "type": "string"
+        },
+        "caption": {
+          "maxLength": 2000,
+          "title": "Caption",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "card_in_zone",
+            "event",
+            "life_points"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 2000,
+          "title": "Value",
+          "type": "string"
+        },
+        "seat": {
+          "anyOf": [
+            {
+              "enum": [
+                "player",
+                "opponent"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seat"
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "enum": [
+                "deck",
+                "extra",
+                "hand",
+                "monster",
+                "spell",
+                "graveyard",
+                "banished"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone"
+        }
+      },
+      "required": [
+        "id",
+        "node",
+        "caption",
+        "kind",
+        "value"
+      ],
+      "title": "Goal",
+      "type": "object"
+    },
+    "Graph": {
+      "additionalProperties": false,
+      "properties": {
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/Node"
+          },
+          "maxItems": 512,
+          "minItems": 1,
+          "title": "Nodes",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/Edge"
+          },
+          "maxItems": 2048,
+          "title": "Edges",
+          "type": "array"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/$defs/Variant"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Variants",
+          "type": "array"
+        },
+        "starts": {
+          "items": {
+            "$ref": "#/$defs/Start"
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "title": "Starts",
+          "type": "array"
+        },
+        "goals": {
+          "items": {
+            "$ref": "#/$defs/Goal"
+          },
+          "maxItems": 512,
+          "title": "Goals",
+          "type": "array"
+        }
+      },
+      "required": [
+        "revision",
+        "nodes",
+        "edges",
+        "variants",
+        "starts",
+        "goals"
+      ],
+      "title": "Graph",
+      "type": "object"
+    },
+    "Hint": {
+      "additionalProperties": false,
+      "properties": {
+        "node": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Node",
+          "type": "string"
+        },
+        "prefix": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "maxItems": 512,
+          "title": "Prefix",
+          "type": "array"
+        },
+        "answers": {
+          "items": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Answers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node",
+        "prefix",
+        "answers"
+      ],
+      "title": "Hint",
+      "type": "object"
+    },
+    "Node": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "actor": {
+          "enum": [
+            "player",
+            "opponent"
+          ],
+          "title": "Actor",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "activate",
+            "summon",
+            "set",
+            "pass",
+            "select",
+            "phase",
+            "other"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "copy": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Copy"
+        },
+        "effect": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effect"
+        },
+        "unresolved": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unresolved"
+        },
+        "choices": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Choices",
+          "type": "array"
+        },
+        "from_zone": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Zone"
+        },
+        "targets": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Targets",
+          "type": "array"
+        },
+        "costs": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Costs",
+          "type": "array"
+        },
+        "materials": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Materials",
+          "type": "array"
+        },
+        "placement": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Placement"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        },
+        "timing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timing"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "catalog_locale": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Catalog Locale"
+        },
+        "catalog_revision": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Catalog Revision"
+        },
+        "note": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Note",
+          "type": "string"
+        },
+        "presentation": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxProperties": 32,
+          "title": "Presentation",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "actor",
+        "action"
+      ],
+      "title": "Node",
+      "type": "object"
+    },
+    "Outcome": {
+      "additionalProperties": false,
+      "properties": {
+        "goal": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Goal",
+          "type": "string"
+        },
+        "achieved": {
+          "title": "Achieved",
+          "type": "boolean"
+        },
+        "observation": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Observation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "goal",
+        "achieved",
+        "observation"
+      ],
+      "title": "Outcome",
+      "type": "object"
+    },
+    "PathOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "result": {
+          "enum": [
+            "achieved",
+            "failed"
+          ],
+          "title": "Result",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "result",
+        "summary"
+      ],
+      "title": "PathOutcome",
+      "type": "object"
+    },
+    "Prompt": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "command",
+            "chain",
+            "yes_no",
+            "option",
+            "cards",
+            "position",
+            "place",
+            "order",
+            "announce"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "maxItems": 128,
+          "title": "Options",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "options"
+      ],
+      "title": "Prompt",
+      "type": "object"
+    },
+    "RecordedDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "node": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Node",
+          "type": "string"
+        },
+        "edge": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Edge"
+        },
+        "actor": {
+          "enum": [
+            "player",
+            "opponent"
+          ],
+          "title": "Actor",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "activate",
+            "summon",
+            "set",
+            "pass",
+            "select",
+            "phase",
+            "other"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "window": {
+          "$ref": "#/$defs/Window"
+        },
+        "prompt": {
+          "$ref": "#/$defs/Prompt"
+        },
+        "choices": {
+          "items": {
+            "$ref": "#/$defs/Answer"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Choices",
+          "type": "array"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/Event"
+          },
+          "maxItems": 128,
+          "title": "Events",
+          "type": "array"
+        },
+        "outcomes": {
+          "items": {
+            "$ref": "#/$defs/Outcome"
+          },
+          "maxItems": 128,
+          "title": "Outcomes",
+          "type": "array"
+        },
+        "checkpoint": {
+          "$ref": "#/$defs/Checkpoint"
+        }
+      },
+      "required": [
+        "id",
+        "node",
+        "actor",
+        "action",
+        "window",
+        "prompt",
+        "choices",
+        "events",
+        "outcomes",
+        "checkpoint"
+      ],
+      "title": "RecordedDecision",
+      "type": "object"
+    },
+    "RecordedPath": {
+      "additionalProperties": false,
+      "properties": {
+        "variant": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Variant",
+          "type": "string"
+        },
+        "setup": {
+          "$ref": "#/$defs/Setup"
+        },
+        "outcome": {
+          "$ref": "#/$defs/PathOutcome"
+        },
+        "decisions": {
+          "items": {
+            "$ref": "#/$defs/RecordedDecision"
+          },
+          "maxItems": 2048,
+          "minItems": 1,
+          "title": "Decisions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "variant",
+        "setup",
+        "outcome",
+        "decisions"
+      ],
+      "title": "RecordedPath",
+      "type": "object"
+    },
+    "Recording": {
+      "additionalProperties": false,
+      "properties": {
+        "graph_revision": {
+          "minimum": 1,
+          "title": "Graph Revision",
+          "type": "integer"
+        },
+        "engine_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Engine Fingerprint",
+          "type": "string"
+        },
+        "paths": {
+          "items": {
+            "$ref": "#/$defs/RecordedPath"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "graph_revision",
+        "engine_fingerprint",
+        "paths"
+      ],
+      "title": "Recording",
+      "type": "object"
+    },
+    "Seat": {
+      "additionalProperties": false,
+      "properties": {
+        "lp": {
+          "maximum": 999999,
+          "minimum": 1,
+          "title": "Lp",
+          "type": "integer"
+        },
+        "main": {
+          "items": {
+            "$ref": "#/$defs/CardCopy"
+          },
+          "maxItems": 60,
+          "title": "Main",
+          "type": "array"
+        },
+        "extra": {
+          "items": {
+            "$ref": "#/$defs/CardCopy"
+          },
+          "maxItems": 15,
+          "title": "Extra",
+          "type": "array"
+        },
+        "opening": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "maxItems": 60,
+          "title": "Opening",
+          "type": "array"
+        }
+      },
+      "required": [
+        "lp",
+        "main",
+        "extra",
+        "opening"
+      ],
+      "title": "Seat",
+      "type": "object"
+    },
+    "Setup": {
+      "additionalProperties": false,
+      "properties": {
+        "player": {
+          "$ref": "#/$defs/Seat"
+        },
+        "opponent": {
+          "$ref": "#/$defs/Seat"
+        },
+        "first": {
+          "enum": [
+            "player",
+            "opponent"
+          ],
+          "title": "First",
+          "type": "string"
+        },
+        "seed": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "seed_convention": {
+          "const": "ocgcore-u32-v1",
+          "title": "Seed Convention",
+          "type": "string"
+        },
+        "draw_direction": {
+          "enum": [
+            "first",
+            "last"
+          ],
+          "title": "Draw Direction",
+          "type": "string"
+        },
+        "draw_count": {
+          "maximum": 60,
+          "minimum": 0,
+          "title": "Draw Count",
+          "type": "integer"
+        },
+        "rules": {
+          "maxLength": 2000,
+          "title": "Rules",
+          "type": "string"
+        }
+      },
+      "required": [
+        "player",
+        "opponent",
+        "first",
+        "seed",
+        "seed_convention",
+        "draw_direction",
+        "draw_count",
+        "rules"
+      ],
+      "title": "Setup",
+      "type": "object"
+    },
+    "Start": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 2000,
+          "title": "Name",
+          "type": "string"
+        },
+        "node": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Node",
+          "type": "string"
+        },
+        "variant": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Variant",
+          "type": "string"
+        },
+        "prefix": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "maxItems": 2048,
+          "title": "Prefix",
+          "type": "array"
+        },
+        "expected_prompt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Prompt"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "node",
+        "variant"
+      ],
+      "title": "Start",
+      "type": "object"
+    },
+    "Timing": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After"
+        },
+        "event": {
+          "maxLength": 2000,
+          "title": "Event",
+          "type": "string"
+        },
+        "occurrence": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Occurrence",
+          "type": "integer"
+        },
+        "turn": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Turn",
+          "type": "integer"
+        },
+        "phase": {
+          "maxLength": 2000,
+          "title": "Phase",
+          "type": "string"
+        },
+        "chain": {
+          "maximum": 64,
+          "minimum": 0,
+          "title": "Chain",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "event",
+        "occurrence",
+        "turn",
+        "phase",
+        "chain"
+      ],
+      "title": "Timing",
+      "type": "object"
+    },
+    "Variant": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 2000,
+          "title": "Name",
+          "type": "string"
+        },
+        "root": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Root",
+          "type": "string"
+        },
+        "watch_default": {
+          "default": false,
+          "title": "Watch Default",
+          "type": "boolean"
+        },
+        "setup": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Setup"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "root"
+      ],
+      "title": "Variant",
+      "type": "object"
+    },
+    "Window": {
+      "additionalProperties": false,
+      "properties": {
+        "turn": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Turn",
+          "type": "integer"
+        },
+        "phase": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Phase",
+          "type": "string"
+        },
+        "after_event": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "After Event",
+          "type": "string"
+        },
+        "occurrence": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Occurrence",
+          "type": "integer"
+        },
+        "chain": {
+          "maximum": 64,
+          "minimum": 0,
+          "title": "Chain",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "turn",
+        "phase",
+        "after_event",
+        "occurrence",
+        "chain"
+      ],
+      "title": "Window",
+      "type": "object"
+    },
+    "ZoneFact": {
+      "additionalProperties": false,
+      "properties": {
+        "copy": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Copy",
+          "type": "string"
+        },
+        "seat": {
+          "enum": [
+            "player",
+            "opponent"
+          ],
+          "title": "Seat",
+          "type": "string"
+        },
+        "zone": {
+          "enum": [
+            "deck",
+            "extra",
+            "hand",
+            "monster",
+            "spell",
+            "graveyard",
+            "banished"
+          ],
+          "title": "Zone",
+          "type": "string"
+        },
+        "position": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Position",
+          "type": "string"
+        }
+      },
+      "required": [
+        "copy",
+        "seat",
+        "zone",
+        "position"
+      ],
+      "title": "ZoneFact",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "ygolesson",
+      "title": "Format",
+      "type": "string"
+    },
+    "version": {
+      "const": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "title": {
+      "maxLength": 2000,
+      "title": "Title",
+      "type": "string"
+    },
+    "objective": {
+      "maxLength": 2000,
+      "title": "Objective",
+      "type": "string"
+    },
+    "provenance": {
+      "maxLength": 2000,
+      "title": "Provenance",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "playable"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "setup": {
+      "$ref": "#/$defs/Setup"
+    },
+    "graph": {
+      "$ref": "#/$defs/Graph"
+    },
+    "recording": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Recording"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "hints": {
+      "items": {
+        "$ref": "#/$defs/Hint"
+      },
+      "maxItems": 512,
+      "title": "Hints",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "id",
+    "revision",
+    "title",
+    "objective",
+    "provenance",
+    "status",
+    "setup",
+    "graph"
+  ],
+  "title": "LessonDocument",
+  "type": "object"
+}

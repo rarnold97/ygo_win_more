@@ -1,0 +1,298 @@
+using System;
+using System.Collections;
+using System.IO;
+using MDPro3.Lessons;
+using MDPro3.Servant;
+using Newtonsoft.Json.Linq;
+using UnityEngine;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
+
+namespace MDPro3
+{
+    public sealed class LessonBoard : MonoBehaviour
+    {
+        static LessonBoard instance;
+        Rect panelRect;
+        int capturedPointerFrame = -1;
+        Texture2D buttonTexture, buttonHover, titleLine;
+        LessonDocument document;
+        LessonDuel duel;
+        string variant = "", error = "";
+        bool hint, resetting, shortcuts;
+        Rect menuRect, closeRect, dialogRect;
+        readonly Rect[] actionRects = new Rect[4];
+        Texture2D[] icons;
+        Rect hintRect, retryRect, restartRect, variantRect;
+
+        public void Initialize()
+        {
+            instance = this;
+            buttonTexture = Resources.Load<Texture2D>("LessonHUD/GUI_CommonButtonS");
+            buttonHover = Resources.Load<Texture2D>("LessonHUD/GUI_CommonButtonS_Over");
+            titleLine = Resources.Load<Texture2D>("LessonHUD/GUI_CommonWindowDialog_TitleLine");
+            icons = new[] { Resources.Load<Texture2D>("LessonHUD/GUI_CommonIcon_Hint"), Resources.Load<Texture2D>("LessonHUD/GUI_Log_Return"), Resources.Load<Texture2D>("LessonHUD/GUI_CommonButtonPager_Arrow"), Resources.Load<Texture2D>("LessonHUD/GUI_CommonIcon_Arrow"), Resources.Load<Texture2D>("LessonHUD/GUI_CommonIcon_Close") };
+            titleLine = Whiten(titleLine);
+            for (int i = 0; i < icons.Length; i++) icons[i] = Whiten(icons[i]);
+            try
+            {
+                if (string.IsNullOrEmpty(Boot.LessonPath) || string.IsNullOrEmpty(Boot.LessonDataRoot) || !Path.IsPathRooted(Boot.LessonPath) || !Path.IsPathRooted(Boot.LessonDataRoot))
+                    throw new InvalidDataException("Lesson and data paths must be absolute.");
+                using var file = new FileStream(Boot.LessonPath, FileMode.Open, FileAccess.Read, FileShare.Read);
+                if (file.Length > 1048576) throw new InvalidDataException("Lesson exceeds 1 MiB.");
+                byte[] bytes = new byte[(int)file.Length];
+                int offset = 0, read;
+                while (offset < bytes.Length && (read = file.Read(bytes, offset, bytes.Length - offset)) > 0) offset += read;
+                if (offset != bytes.Length) throw new EndOfStreamException("Lesson file was truncated.");
+                document = LessonDocument.Parse(bytes);
+                foreach (JToken item in (JArray)document.Data["graph"]["variants"])
+                    if (variant == "" || (bool?)item["watch_default"] == true) variant = (string)item["id"];
+                Program.exitOnReturn = true;
+                OcgCore.condition = OcgCore.Condition.Duel;
+                OcgCore.isFirst = true;
+                Program.instance.ocgcore.returnServant = Program.instance.menu;
+                OcgCore.timeLimit = 0;
+                OcgCore.inPuzzle = true;
+                Program.instance.ShiftToServant(Program.instance.ocgcore);
+                OcgCore.handler = Respond;
+                StartVariant(variant);
+            }
+            catch (Exception ex) { error = ex.Message; }
+        }
+
+        Texture2D Whiten(Texture2D source)
+        {
+            if (source == null) return null;
+            Color32[] pixels = source.GetPixels32();
+            for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32(255, 255, 255, pixels[i].a);
+            Texture2D result = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false);
+            result.SetPixels32(pixels);
+            result.Apply();
+            return result;
+        }
+
+        void Receive(byte[] bytes)
+        {
+            byte[] packet = new byte[bytes.Length + 1];
+            packet[0] = 1;
+            bytes.CopyTo(packet, 1);
+            TcpHelper.AddDateJumoLine(packet);
+        }
+
+        void Respond(byte[] bytes) { if (!resetting) duel?.Respond(bytes); }
+
+        void StartVariant(string id)
+        {
+            duel?.Dispose(); duel = null;
+            variant = id; error = ""; hint = false;
+            try { duel = new LessonDuel(Boot.LessonDataRoot, document, id, Receive); }
+            catch (Exception ex) { error = ex.Message; }
+        }
+
+        IEnumerator Reset(string id)
+        {
+            resetting = true;
+            do
+            {
+                Program.instance.ocgcore.DisarmLessonResponse();
+                Program.instance.ocgcore.DuelBGManager.ClearResponse();
+                if (Program.instance.ocgcore.currentPopup != null)
+                {
+                    var popup = Program.instance.ocgcore.currentPopup;
+                    popup.whenQuitDo = null;
+                    popup.gameObject.SetActive(false);
+                    popup.Hide();
+                    Destroy(popup.gameObject);
+                }
+                Program.instance.ocgcore.messageDispatcher.playerResponed = true;
+                yield return null;
+            } while (OcgCore.packages.Count != 0);
+            Program.instance.ocgcore.DisarmLessonResponse();
+            StartVariant(id);
+            resetting = false;
+        }
+
+        IEnumerator Retry()
+        {
+            resetting = true;
+            while (OcgCore.packages.Count != 0) yield return null;
+            duel.RetryField();
+            resetting = false;
+        }
+
+        public static bool ContainsPointer(Vector2 screenPosition)
+        {
+            if (instance == null || !instance.isActiveAndEnabled) return false;
+            Vector2 guiPosition = new Vector2(screenPosition.x, Screen.height - screenPosition.y);
+            return instance.capturedPointerFrame == Time.frameCount || instance.panelRect.Contains(guiPosition) || (instance.shortcuts && instance.dialogRect.Contains(guiPosition));
+        }
+
+        void OnDestroy() { if (instance == this) instance = null; if (titleLine != null) Destroy(titleLine); if (icons != null) foreach (Texture2D icon in icons) if (icon != null) Destroy(icon); duel?.Dispose(); if (Boot.LessonMode) OcgCore.handler = null; }
+
+        void Update()
+        {
+#if ENABLE_INPUT_SYSTEM
+            if (duel == null) return;
+            LessonView view = duel.View;
+            bool available = !resetting && Program.instance.ocgcore.DuelBGManager.loaded;
+            float width = Mathf.Min(660, Screen.width - 20);
+            float left = (Screen.width - width) / 2;
+            float unit = Mathf.Min(80, (width - 55) / 5);
+            menuRect = new Rect(left + width - unit - 8, 12, unit, 34);
+            hintRect = new Rect(menuRect.x - unit * 4, 12, unit - 3, 34);
+            retryRect = new Rect(menuRect.x - unit * 3, 12, unit - 3, 34);
+            restartRect = new Rect(menuRect.x - unit * 2, 12, unit - 3, 34);
+            variantRect = new Rect(menuRect.x - unit, 12, unit - 3, 34);
+            dialogRect = new Rect(left + width - Mathf.Min(width - 16, 380), 52, Mathf.Min(width - 16, 372), 250);
+            closeRect = new Rect(dialogRect.xMax - 34, dialogRect.y + 8, 26, 26);
+            for (int i = 0; i < 4; i++) actionRects[i] = new Rect(dialogRect.x + 10, dialogRect.y + 43 + i * 48, dialogRect.width - 20, 44);
+            Vector2 pointer = Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
+            pointer.y = Screen.height - pointer.y;
+            bool click = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+            Keyboard keyboard = UserInput.InputFieldActivating() ? null : Keyboard.current;
+            if (click && (panelRect.Contains(pointer) || (shortcuts && dialogRect.Contains(pointer)))) capturedPointerFrame = Time.frameCount;
+            if ((keyboard != null && keyboard.f1Key.wasPressedThisFrame) || (click && menuRect.Contains(pointer)) || (shortcuts && click && closeRect.Contains(pointer))) shortcuts = !shortcuts;
+            bool dialogClick = shortcuts && click && dialogRect.Contains(pointer);
+            if ((click && hintRect.Contains(pointer)) || (dialogClick && actionRects[0].Contains(pointer)) || (keyboard != null && keyboard.hKey.wasPressedThisFrame))
+            {
+                hint = !hint;
+                shortcuts = false;
+            }
+            if (!available) return;
+            if (view.Held && ((click && retryRect.Contains(pointer)) || (dialogClick && actionRects[1].Contains(pointer)) || (keyboard != null && keyboard.tKey.wasPressedThisFrame)))
+            {
+                shortcuts = false;
+                StartCoroutine(Retry());
+            }
+            else if ((click && restartRect.Contains(pointer)) || (dialogClick && actionRects[2].Contains(pointer)) || (keyboard != null && keyboard.rKey.wasPressedThisFrame))
+            {
+                shortcuts = false;
+                StartCoroutine(Reset(variant));
+            }
+            else if ((click && variantRect.Contains(pointer)) || (dialogClick && actionRects[3].Contains(pointer)) || (keyboard != null && keyboard.vKey.wasPressedThisFrame))
+            {
+                shortcuts = false;
+                JArray variants = (JArray)document.Data["graph"]["variants"];
+                int index = 0;
+                for (int i = 0; i < variants.Count; i++) if ((string)variants[i]["id"] == variant) index = i;
+                StartCoroutine(Reset((string)variants[(index + 1) % variants.Count]["id"]));
+            }
+#endif
+        }
+
+        void OnGUI()
+        {
+            float width = Mathf.Min(660, Screen.width - 20);
+            float left = (Screen.width - width) / 2;
+            GUIStyle label = new GUIStyle(GUI.skin.label) { fontSize = 16, wordWrap = true };
+            label.normal.textColor = Color.white;
+            Color previous = GUI.color;
+            LessonView view = duel != null ? duel.View : null;
+            string objective = !shortcuts && hint && view != null ? (string)document.Data["title"] + " — " + (string)document.Data["objective"] : "";
+            string message = shortcuts ? "" : error != "" ? "Error: " + error : view == null ? "" :
+                view.Held ? view.Status + " Retry or restart?" : view.Error != "" ? "Error: " + view.Error :
+                !shortcuts && hint && !view.Complete ? view.Hint : "";
+            float textWidth = width - 20;
+            float objectiveHeight = objective != "" ? label.CalcHeight(new GUIContent(objective), textWidth) : 0;
+            float messageHeight = message != "" ? label.CalcHeight(new GUIContent(message), textWidth) : 0;
+            float height = 46 + objectiveHeight + messageHeight + (objectiveHeight > 0 && messageHeight > 0 ? 4 : 0) + (objectiveHeight > 0 || messageHeight > 0 ? 8 : 0);
+            panelRect = new Rect(left, 6, width, height);
+            GUI.color = new Color(.12f, .25f, .31f, .98f);
+            GUI.DrawTexture(panelRect, Texture2D.whiteTexture);
+            GUI.color = new Color(0.025f, 0.065f, 0.11f, 0.98f);
+            GUI.DrawTexture(new Rect(left + 1, 7, width - 2, height - 2), Texture2D.whiteTexture);
+            if (titleLine != null) { GUI.color = Color.white; GUI.DrawTexture(new Rect(left + 5, 6, width - 10, 4), titleLine); }
+            GUI.color = previous;
+            float textY = 50;
+            if (objectiveHeight > 0)
+            {
+                GUI.Label(new Rect(left + 10, textY, textWidth, objectiveHeight), objective, label);
+                textY += objectiveHeight + 4;
+            }
+            if (messageHeight > 0) GUI.Label(new Rect(left + 10, textY, textWidth, messageHeight), message, label);
+            if (duel == null) return;
+            string name = variant;
+            foreach (JToken item in (JArray)document.Data["graph"]["variants"])
+                if ((string)item["id"] == variant) name = (string)item["name"];
+            float statusWidth = Mathf.Max(0, hintRect.x - left - 15);
+            GUIStyle title = new GUIStyle(GUI.skin.label) { fontSize = 13, fontStyle = FontStyle.Bold, clipping = TextClipping.Clip };
+            title.normal.textColor = new Color(.95f, .79f, .39f);
+            GUIStyle subtitle = new GUIStyle(GUI.skin.label) { fontSize = 11, clipping = TextClipping.Clip };
+            subtitle.normal.textColor = new Color(.75f, .88f, .92f);
+            GUI.Label(new Rect(left + 10, 10, statusWidth, 18), name, title);
+            GUI.Label(new Rect(left + 10, 27, statusWidth, 18), view.Prompt, subtitle);
+            Rect[] buttons = { hintRect, retryRect, restartRect, variantRect, menuRect };
+            string[] keys = { "H", "T", "R", "V", "F1" };
+            string[] names = { "Hint", "Retry", "Restart", "Variant", "Guide" };
+            bool available = !resetting && Program.instance.ocgcore.DuelBGManager.loaded;
+            Vector2 mouse = Vector2.zero;
+#if ENABLE_INPUT_SYSTEM
+            if (Mouse.current != null) { mouse = Mouse.current.position.ReadValue(); mouse.y = Screen.height - mouse.y; }
+#endif
+            GUIStyle badge = new GUIStyle(GUI.skin.label) { fontSize = 10, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
+            badge.normal.textColor = Color.white;
+            GUIStyle rowTitle = new GUIStyle(GUI.skin.label) { fontSize = 13, fontStyle = FontStyle.Bold, clipping = TextClipping.Clip };
+            rowTitle.normal.textColor = Color.white;
+            GUIStyle rowDetail = new GUIStyle(GUI.skin.label) { fontSize = 11, clipping = TextClipping.Clip };
+            rowDetail.normal.textColor = new Color(.68f, .81f, .86f);
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                bool enabled = i == 0 || i == 4 || (available && (i != 1 || view.Held));
+                bool hovered = buttons[i].Contains(mouse);
+                GUI.color = enabled ? Color.white : new Color(.4f, .4f, .4f, .7f);
+                Texture2D surface = hovered && enabled && buttonHover != null ? buttonHover : buttonTexture;
+                if (surface != null) GUI.DrawTexture(buttons[i], surface, ScaleMode.StretchToFill);
+                else GUI.DrawTexture(buttons[i], Texture2D.whiteTexture);
+                GUI.color = enabled ? new Color(.24f, .70f, .78f) : new Color(.35f, .40f, .42f);
+                GUI.DrawTexture(new Rect(buttons[i].x + 3, buttons[i].yMax - 3, buttons[i].width - 6, 1), Texture2D.whiteTexture);
+                GUI.color = enabled ? (i == 0 ? new Color(1f, .82f, .40f) : new Color(.45f, .90f, .96f)) : new Color(.55f, .60f, .62f);
+                if (i < 4 && icons != null && icons[i] != null) GUI.DrawTexture(new Rect(buttons[i].x + 8, buttons[i].y + 7, 20, 20), icons[i], ScaleMode.ScaleToFit);
+                if (i == 4) GUI.color = Color.white;
+                if (i == 4) GUI.Label(new Rect(buttons[i].x + 5, buttons[i].y + 3, buttons[i].width - 30, 27), "GUIDE", badge);
+                Rect key = new Rect(buttons[i].xMax - 25, buttons[i].y + 7, 20, 20);
+                GUI.color = enabled ? new Color(.40f, .70f, .75f) : new Color(.35f, .38f, .39f);
+                GUI.DrawTexture(key, Texture2D.whiteTexture);
+                GUI.color = new Color(.06f, .14f, .18f);
+                GUI.DrawTexture(new Rect(key.x + 1, key.y + 1, key.width - 2, key.height - 2), Texture2D.whiteTexture);
+                GUI.color = enabled ? Color.white : Color.gray;
+                GUI.Label(key, keys[i], badge);
+            }
+            GUI.color = previous;
+            if (shortcuts)
+            {
+                GUI.color = new Color(.025f, .065f, .11f, .99f);
+                GUI.DrawTexture(dialogRect, Texture2D.whiteTexture);
+                GUI.color = new Color(.16f, .75f, .83f);
+                GUI.DrawTexture(new Rect(dialogRect.x, dialogRect.y, dialogRect.width, 2), Texture2D.whiteTexture);
+                GUI.color = Color.white;
+                GUI.Label(new Rect(dialogRect.x + 12, dialogRect.y + 5, dialogRect.width - 50, 20), "LESSON SHORTCUTS", title);
+                GUI.Label(new Rect(dialogRect.x + 12, dialogRect.y + 23, dialogRect.width - 50, 19), "Select an action or press its key", subtitle);
+                if (titleLine != null) GUI.DrawTexture(new Rect(dialogRect.x + 8, dialogRect.y + 39, dialogRect.width - 16, 3), titleLine);
+                GUI.color = new Color(.45f, .90f, .96f);
+                if (icons != null && icons[4] != null) GUI.DrawTexture(closeRect, icons[4], ScaleMode.ScaleToFit);
+                string[] details = { "Show or hide the lesson hint", "Retry the current held position", "Restart the current lesson", "Switch to the next variant" };
+                for (int i = 0; i < 4; i++)
+                {
+                    bool enabled = i == 0 || (available && (i != 1 || view.Held));
+                    GUI.color = enabled ? (actionRects[i].Contains(mouse) ? new Color(.12f, .38f, .48f) : new Color(.07f, .15f, .22f)) : new Color(.10f, .12f, .14f);
+                    GUI.DrawTexture(actionRects[i], Texture2D.whiteTexture);
+                    GUI.color = enabled ? (i == 0 ? new Color(1f, .82f, .40f) : new Color(.45f, .90f, .96f)) : new Color(.55f, .60f, .62f);
+                    if (icons != null && icons[i] != null) GUI.DrawTexture(new Rect(actionRects[i].x + 8, actionRects[i].y + 10, 24, 24), icons[i], ScaleMode.ScaleToFit);
+                    Rect key = new Rect(actionRects[i].xMax - 30, actionRects[i].y + 11, 22, 22);
+                    GUI.color = enabled ? new Color(.40f, .70f, .75f) : new Color(.35f, .38f, .39f);
+                    GUI.DrawTexture(key, Texture2D.whiteTexture);
+                    GUI.color = new Color(.06f, .14f, .18f);
+                    GUI.DrawTexture(new Rect(key.x + 1, key.y + 1, key.width - 2, key.height - 2), Texture2D.whiteTexture);
+                    GUI.color = enabled ? Color.white : Color.gray;
+                    GUI.Label(key, keys[i], badge);
+                    float rowWidth = Mathf.Max(0, actionRects[i].width - 82);
+                    GUI.Label(new Rect(actionRects[i].x + 40, actionRects[i].y + 3, rowWidth, 18), names[i], rowTitle);
+                    GUI.Label(new Rect(actionRects[i].x + 40, actionRects[i].y + 22, rowWidth, 17), details[i], rowDetail);
+                }
+                GUI.color = previous;
+            }
+
+        }
+    }
+}

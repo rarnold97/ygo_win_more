@@ -1,0 +1,388 @@
+diff --git a/Assets/Scripts/MDPro3/Duel/Message/DuelMessage.cs b/Assets/Scripts/MDPro3/Duel/Message/DuelMessage.cs
+index 2192d7dd..6d4edbc8 100644
+--- a/Assets/Scripts/MDPro3/Duel/Message/DuelMessage.cs
++++ b/Assets/Scripts/MDPro3/Duel/Message/DuelMessage.cs
+@@ -214,6 +214,18 @@ namespace MDPro3.Duel
+         protected override async UniTask GameMessage_ReloadField(BinaryReader reader)
+         {
+             ResetState();
++            if (Boot.LessonMode)
++            {
++                name_0 = name_0_c = "You";
++                name_1 = name_1_c = "Opponent";
++                isTag = false;
++                var ui = Core.GetUI<OcgCoreUI>();
++                ui.TextPlayer0Name.text = name_0_c;
++                ui.TextPlayer1Name.text = name_1_c;
++                Core.SetFace();
++                ui.AvatarPlayer0.enabled = ui.AvatarPlayer0.sprite != null;
++                ui.AvatarPlayer1.enabled = ui.AvatarPlayer1.sprite != null;
++            }
+ 
+             MasterRule = reader.ReadByte() + 1;
+             if (MasterRule > 255)
+@@ -2887,6 +2899,8 @@ namespace MDPro3.Duel
+             // 3    一张卡需要处理（强制发动）
+             // 4    多张卡需要处理（强制发动）
+ 
++            if (Boot.LessonMode && chainCards.Count == 1 && forceCount == 0)
++                handleFlag = 1;
+             switch (handleFlag)
+             {
+                 case 1:
+diff --git a/Assets/Scripts/MDPro3/Game/Boot.cs b/Assets/Scripts/MDPro3/Game/Boot.cs
+index c974fd5b..74aca457 100644
+--- a/Assets/Scripts/MDPro3/Game/Boot.cs
++++ b/Assets/Scripts/MDPro3/Game/Boot.cs
+@@ -26,9 +26,57 @@ namespace MDPro3
+ 
+         private readonly List<string> zips = new();
+ 
++        public static bool LessonMode;
++        public static string LessonPath, LessonDataRoot;
++
+         private void Start()
+         {
+             Application.targetFrameRate = 0;
++            string[] args = Environment.GetCommandLineArgs();
++            int lessonArg = Array.IndexOf(args, "--lesson");
++            int dataArg = Array.IndexOf(args, "--lesson-data");
++            string lessonPath = lessonArg >= 0 && lessonArg + 1 < args.Length ? args[lessonArg + 1] : "";
++            string dataRoot = dataArg >= 0 && dataArg + 1 < args.Length ? args[dataArg + 1] : "";
++#if !UNITY_EDITOR && UNITY_STANDALONE_OSX && MDPRO3_LESSON_PREVIEW
++            if (lessonArg < 0 && dataArg < 0 && Array.IndexOf(args, "--stock") < 0)
++            {
++                string packageRoot = Path.Combine(Application.dataPath, "Resources", "Practice");
++                string bundledLesson = Path.Combine(packageRoot, "herald-nibiru.ygolesson");
++                lessonPath = bundledLesson;
++                dataRoot = packageRoot;
++                lessonArg = 0;
++            }
++#endif
++            LessonMode = lessonArg >= 0 || dataArg >= 0;
++            if (LessonMode)
++            {
++                LessonPath = lessonPath;
++                LessonDataRoot = dataRoot;
++                string privateRoot = Path.Combine(Application.persistentDataPath, "LessonPreview");
++                Directory.CreateDirectory(privateRoot);
++                string sourceData = Path.Combine(Application.dataPath, "Data");
++                if (Directory.Exists(sourceData))
++                {
++                    foreach (string directory in Directory.GetDirectories(sourceData, "*", SearchOption.AllDirectories))
++                        Directory.CreateDirectory(Path.Combine(privateRoot, "Data", Path.GetRelativePath(sourceData, directory)));
++                    Directory.CreateDirectory(Path.Combine(privateRoot, "Data"));
++                    foreach (string file in Directory.GetFiles(sourceData, "*", SearchOption.AllDirectories))
++                    {
++                        string destination = Path.Combine(privateRoot, "Data", Path.GetRelativePath(sourceData, file));
++                        if (!File.Exists(destination)) File.Copy(file, destination);
++                    }
++                }
++                string art = Path.Combine(LessonDataRoot, "Art");
++                string pictures = Path.Combine(privateRoot, "Picture", "Art");
++                Directory.CreateDirectory(pictures);
++                if (Directory.Exists(art))
++                    foreach (string file in Directory.GetFiles(art, "*.jpg"))
++                        File.Copy(file, Path.Combine(pictures, Path.GetFileName(file)), true);
++                Directory.SetCurrentDirectory(privateRoot);
++                InitializeLanguage();
++                StartCoroutine(LoadMainSceneAsync());
++                return;
++            }
+ 
+ #if !UNITY_EDITOR && (UNITY_ANDROID || UNITY_IOS)
+             Environment.CurrentDirectory = Application.persistentDataPath;
+@@ -166,6 +214,11 @@ namespace MDPro3
+             Config.Set("Version", Application.version[..5]);
+             Config.Save();
+ 
++#if !UNITY_EDITOR && UNITY_STANDALONE_OSX
++            if (LessonMode)
++                Addressables.InternalIdTransformFunc = location => location.InternalId.StartsWith("StandaloneOSX/")
++                    ? Path.Combine(Application.dataPath, location.InternalId) : location.InternalId;
++#endif
+             var ini = Addressables.InitializeAsync();
+             while (!ini.IsDone)
+             {
+diff --git a/Assets/Scripts/MDPro3/Game/Program.cs b/Assets/Scripts/MDPro3/Game/Program.cs
+index 925eab27..18d01973 100644
+--- a/Assets/Scripts/MDPro3/Game/Program.cs
++++ b/Assets/Scripts/MDPro3/Game/Program.cs
+@@ -130,7 +130,7 @@ namespace MDPro3
+             ZipHelper.Initialize();
+             items.Initialize();
+             BanlistManager.Initialize();
+-            OnlineService.Initialize();
++            if (!Boot.LessonMode) OnlineService.Initialize();
+             CardImageLoader.Initialize();
+ 
+             InitializeAllManagers();
+@@ -139,6 +139,11 @@ namespace MDPro3
+ 
+         public void ReadParams()
+         {
++            if (Boot.LessonMode)
++            {
++                gameObject.AddComponent<LessonBoard>().Initialize();
++                return;
++            }
+             var args = Environment.GetCommandLineArgs();
+             //args = new string[11]
+             //{
+@@ -305,6 +310,9 @@ namespace MDPro3
+ 
+ #if UNITY_EDITOR
+             root = PATH_ROOT_EDITOR + root;
++#endif
++#if !UNITY_EDITOR && UNITY_STANDALONE_OSX
++            if (Boot.LessonMode) root = System.IO.Path.Combine(Application.dataPath, PATH_ROOT_MAC) + "/";
+ #endif
+         }
+ 
+diff --git a/Assets/Scripts/MDPro3/Servant/MainMenu.cs b/Assets/Scripts/MDPro3/Servant/MainMenu.cs
+index 116fa5b9..a7253984 100644
+--- a/Assets/Scripts/MDPro3/Servant/MainMenu.cs
++++ b/Assets/Scripts/MDPro3/Servant/MainMenu.cs
+@@ -27,7 +27,7 @@ namespace MDPro3.Servant
+             Program.instance.currentServant = this;
+             Program.instance.depth = 0;
+ 
+-            StartCoroutine(CheckUpdateAsync());
++            if (!Boot.LessonMode) StartCoroutine(CheckUpdateAsync());
+             LoadUI();
+         }
+ 
+@@ -51,7 +51,7 @@ namespace MDPro3.Servant
+         {
+             base.FirstLoadEvent();
+             servantUI.ResetUI();
+-            StartCoroutine(LoadMyCardNewsAsync());
++            if (!Boot.LessonMode) StartCoroutine(LoadMyCardNewsAsync());
+ 
+             EnsureButtonsWidth();
+             Program.instance.ReadParams();
+diff --git a/Assets/Scripts/MDPro3/Servant/OcgCore.cs b/Assets/Scripts/MDPro3/Servant/OcgCore.cs
+index 1b3addfb..c18eb0c6 100644
+--- a/Assets/Scripts/MDPro3/Servant/OcgCore.cs
++++ b/Assets/Scripts/MDPro3/Servant/OcgCore.cs
+@@ -714,13 +714,27 @@ namespace MDPro3.Servant
+                 allPackages.Add(p);
+         }
+ 
++        private bool lessonResponseArmed;
++        private int lessonPromptGeneration;
++        public int LessonPromptGeneration => lessonPromptGeneration;
++
++        public void DisarmLessonResponse()
++        {
++            lessonResponseArmed = false;
++            lessonPromptGeneration++;
++        }
++
+         public void SendReturn(byte[] buffer, float delay = 0f)
+         {
++            if (Boot.LessonMode && !lessonResponseArmed) return;
++            if (Boot.LessonMode) lessonResponseArmed = false;
++            int generation = lessonPromptGeneration;
+             handler?.Invoke(buffer);
+             DuelBGManager.ClearResponse();
+             DOTween.To(v => { }, 0, 0, delay).OnComplete(() =>
+             {
+-                messageDispatcher.playerResponed = true;
++                if (!Boot.LessonMode || generation == lessonPromptGeneration)
++                    messageDispatcher.playerResponed = true;
+             });
+         }
+ 
+@@ -965,6 +979,11 @@ namespace MDPro3.Servant
+ 
+                     var currentPackage = packages[0];
+                     currentMessage = (GameMessage)currentPackage.Function;
++                    if (Boot.LessonMode && (int)currentMessage >= 10 && (int)currentMessage <= 26)
++                    {
++                        lessonPromptGeneration++;
++                        lessonResponseArmed = true;
++                    }
+ 
+                     //if (currentMessage != GameMessage.UpdateData)
+                     //    Debug.Log($"GameMessage: {currentMessage}");
+diff --git a/Assets/Scripts/MDPro3/System/UserInput.cs b/Assets/Scripts/MDPro3/System/UserInput.cs
+index cbf15270..21c79e40 100644
+--- a/Assets/Scripts/MDPro3/System/UserInput.cs
++++ b/Assets/Scripts/MDPro3/System/UserInput.cs
+@@ -117,6 +117,9 @@ namespace MDPro3
+         private Vector2 lastMousePos;
+         private Vector2 cursorRestorePos;
+         private bool hasCursorRestorePos;
++        private bool lessonMousePress;
++        private bool lessonRightMousePress;
++        private bool lessonShieldCreated;
+ 
+         private Gamepad pad;
+         private Coroutine stopRumbleAfterTimeCoroutine;
+@@ -164,11 +167,25 @@ namespace MDPro3
+ 
+         private void Update()
+         {
++            if (Boot.LessonMode && !lessonShieldCreated)
++            {
++                lessonShieldCreated = true;
++                var shield = new GameObject("Lesson Pointer Shield", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster), typeof(Image), typeof(LessonPointerShield));
++                shield.transform.SetParent(transform, false);
++                var canvas = shield.GetComponent<Canvas>();
++                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
++                canvas.overrideSorting = true;
++                canvas.sortingOrder = short.MaxValue;
++                shield.GetComponent<Image>().color = Color.clear;
++            }
+             MoveInput = ApplyMoveDeadzone(moveAction.ReadValue<Vector2>());
+             MousePos = mouseAction.ReadValue<Vector2>();
+             LeftScrollWheel = leftScrollAction.ReadValue<Vector2>();
+             RightScrollWheel = rightScrollAction.ReadValue<Vector2>();
+ 
++            bool overLesson = Boot.LessonMode && Mouse.current != null && LessonBoard.ContainsPointer(Mouse.current.position.ReadValue());
++            if (overLesson)
++                HoverObject = null;
+             if (MousePos != lastMousePos)
+             {
+                 MouseMovedEvent();
+@@ -183,7 +200,8 @@ namespace MDPro3
+                 }
+             }
+ 
+-            WasCancelPressed = cancelAction.WasPressedThisFrame();
++            WasCancelPressed = cancelAction.WasPressedThisFrame()
++                && !(overLesson && Mouse.current != null && cancelAction.activeControl == Mouse.current.rightButton);
+ 
+             WasSubmitPressed = submitAction.WasPressedThisFrame();
+             WasGamepadButtonWestPressed = gamepadButtonWestAction.WasPressedThisFrame();
+@@ -201,14 +219,22 @@ namespace MDPro3
+ 
+             #region Mouse
+ 
+-            MouseLeftDown = leftClickAction.WasPressedThisFrame();
+-            MouseRightDown = rightClickAction.WasPressedThisFrame();
++            if (leftClickAction.WasPressedThisFrame())
++                lessonMousePress = overLesson;
++            MouseLeftDown = leftClickAction.WasPressedThisFrame() && !lessonMousePress;
++            if (rightClickAction.WasPressedThisFrame())
++                lessonRightMousePress = overLesson;
++            MouseRightDown = rightClickAction.WasPressedThisFrame() && !lessonRightMousePress;
+             MouseMiddleDown = middleClickAction.WasPressedThisFrame();
+-            MouseLeftPressing = leftClickAction.IsPressed();
++            MouseLeftPressing = leftClickAction.IsPressed() && !lessonMousePress;
+             MouseMiddlePressing = middleClickAction.IsPressed();
+-            MouseRightPressing = rightClickAction.IsPressed();
+-            MouseLeftUp = leftClickAction.WasReleasedThisFrame();
+-            MouseRightUp = rightClickAction.WasReleasedThisFrame();
++            MouseRightPressing = rightClickAction.IsPressed() && !lessonRightMousePress;
++            MouseLeftUp = leftClickAction.WasReleasedThisFrame() && !lessonMousePress;
++            if (leftClickAction.WasReleasedThisFrame())
++                lessonMousePress = false;
++            MouseRightUp = rightClickAction.WasReleasedThisFrame() && !lessonRightMousePress;
++            if (rightClickAction.WasReleasedThisFrame())
++                lessonRightMousePress = false;
+             MouseMiddleUp = middleClickAction.WasReleasedThisFrame();
+ 
+             lastMousePos = MousePos;
+@@ -227,6 +253,8 @@ namespace MDPro3
+         private void UpdateHoverObject()
+         {
+             HoverObject = null;
++            if (Boot.LessonMode && Mouse.current != null && LessonBoard.ContainsPointer(Mouse.current.position.ReadValue()))
++                return;
+             if (CameraMain.gameObject.activeInHierarchy
+                 && !EventSystem.current.IsPointerOverGameObject())
+             {
+diff --git a/Assets/Scripts/MDPro3/UI/ServantUI/OcgCoreUI.cs b/Assets/Scripts/MDPro3/UI/ServantUI/OcgCoreUI.cs
+index 390cf1ca..985a63a7 100644
+--- a/Assets/Scripts/MDPro3/UI/ServantUI/OcgCoreUI.cs
++++ b/Assets/Scripts/MDPro3/UI/ServantUI/OcgCoreUI.cs
+@@ -251,11 +251,21 @@ namespace MDPro3.UI.ServantUI
+ 
+         #region Popup
+ 
++        bool DiscardStaleLessonPopup(GameObject instance, int generation)
++        {
++            if (!Boot.LessonMode || generation == Program.instance.ocgcore.LessonPromptGeneration)
++                return false;
++            Addressables.ReleaseInstance(instance);
++            return true;
++        }
++
+         public void ShowPopupYesOrNo(List<string> selections, Action confirmAction, Action cancelAction)
+         {
++            int lessonGeneration = Program.instance.ocgcore.LessonPromptGeneration;
+             var handler = Addressables.InstantiateAsync("UI/PopupDuelYesOrNo.prefab");
+             handler.Completed += (result) =>
+             {
++                if (DiscardStaleLessonPopup(result.Result, lessonGeneration)) return;
+                 result.Result.transform.SetParent(RectPopup, false);
+                 var popupYesOrNo = result.Result.GetComponent<PopupDuelYesOrNo>();
+                 popupYesOrNo.exitable = false;
+@@ -268,9 +278,11 @@ namespace MDPro3.UI.ServantUI
+ 
+         public void ShowPopupPhase(List<string> selections)
+         {
++            int lessonGeneration = Program.instance.ocgcore.LessonPromptGeneration;
+             var handler = Addressables.InstantiateAsync("UI/PopupDuelPhase.prefab");
+             handler.Completed += (result) =>
+             {
++                if (DiscardStaleLessonPopup(result.Result, lessonGeneration)) return;
+                 result.Result.transform.SetParent(RectPopup, false);
+                 var popupPhase = result.Result.GetComponent<PopupDuelPhase>();
+                 popupPhase.exitable = true;
+@@ -283,9 +295,11 @@ namespace MDPro3.UI.ServantUI
+         {
+             if (string.IsNullOrEmpty(hint))
+                 hint = InterString.Get("请选择卡片");
++            int lessonGeneration = Program.instance.ocgcore.LessonPromptGeneration;
+             var handler = Addressables.InstantiateAsync("UI/PopupDuelSelectCard.prefab");
+             handler.Completed += (result) =>
+             {
++                if (DiscardStaleLessonPopup(result.Result, lessonGeneration)) return;
+                 result.Result.transform.SetParent(RectPopup, false);
+                 var popupSelectCard = result.Result.GetComponent<PopupDuelSelectCard>();
+                 popupSelectCard.exitable = exitable;
+@@ -300,9 +314,11 @@ namespace MDPro3.UI.ServantUI
+ 
+         public void ShowPopupPosition(int code, int count, int option1 = 1, int option2 = 2)
+         {
++            int lessonGeneration = Program.instance.ocgcore.LessonPromptGeneration;
+             var handler = Addressables.InstantiateAsync("UI/PopupDuelPosition.prefab");
+             handler.Completed += (result) =>
+             {
++                if (DiscardStaleLessonPopup(result.Result, lessonGeneration)) return;
+                 result.Result.transform.SetParent(RectPopup, false);
+                 var popupPosition = result.Result.GetComponent<PopupDuelPosition>();
+                 popupPosition.exitable = false;
+@@ -316,9 +332,11 @@ namespace MDPro3.UI.ServantUI
+ 
+         public void ShowPopupSelection(List<string> selections, List<int> responses)
+         {
++            int lessonGeneration = Program.instance.ocgcore.LessonPromptGeneration;
+             var handler = Addressables.InstantiateAsync("UI/PopupDuelSelection.prefab");
+             handler.Completed += (result) =>
+             {
++                if (DiscardStaleLessonPopup(result.Result, lessonGeneration)) return;
+                 result.Result.transform.SetParent(RectPopup, false);
+                 var popupSelection = result.Result.GetComponent<PopupDuelSelection>();
+                 popupSelection.exitable = false;
+diff --git a/Assets/Scripts/MDPro3/Utility/CardImageLoader.cs b/Assets/Scripts/MDPro3/Utility/CardImageLoader.cs
+index 78ab9096..2d0e540d 100644
+--- a/Assets/Scripts/MDPro3/Utility/CardImageLoader.cs
++++ b/Assets/Scripts/MDPro3/Utility/CardImageLoader.cs
+@@ -772,7 +772,13 @@ namespace MDPro3.Utility
+                 path = Program.PATH_ART + code + Program.EXPANSION_JPG;
+ 
+             if (!string.IsNullOrEmpty(path))
++            {
+                 path = Tools.GetPlatformFilePath(path);
++#if UNITY_STANDALONE_OSX && !UNITY_EDITOR
++                if (Boot.LessonMode)
++                    path = new System.Uri(path).AbsoluteUri;
++#endif
++            }
+ 
+             return path;
+         }

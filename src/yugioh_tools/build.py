@@ -27,6 +27,8 @@ from yugioh_tools.decks import to_ydk, to_ydke
 from yugioh_tools.editions import MetaEdition, MetaIndex, archive
 from yugioh_tools.evidence import Advice, Evidence, Release
 from yugioh_tools.handtraps import NoEffectiveBanlist, active_banlist
+from yugioh_tools.lessons import LessonDocument
+from yugioh_tools.lesson_index import generate_lessons
 from yugioh_tools.meta import check_public
 from yugioh_tools.models import (
     BanlistEntry,
@@ -509,8 +511,10 @@ def build_dataset(
     replays: ReplayBundle | None = None,
     study: StudyBundle | None = None,
     meta_root: Path | None = None,
+    lessons_root: Path | None = None,
 ) -> None:
     check_destination(destination, Path("data"))
+    check_destination(destination, lessons_root or Path("data/lessons"))
     if meta_root is not None:
         check_destination(destination, meta_root)
     dataset = Dataset.model_validate(dataset.model_dump())
@@ -565,6 +569,7 @@ def build_dataset(
     )
     backup: Path = destination.with_name(f".{destination.name}-{uuid4().hex}.previous")
     try:
+        generate_lessons(dataset, lessons_root or Path("data/lessons"), staging / "lessons", destination / "lessons")
         editions: Path = staging / "meta/editions"
         editions.mkdir(parents=True)
         index: MetaIndex = (
@@ -602,6 +607,9 @@ def build_dataset(
                 (staging / "art" / image.name).write_bytes(image_bytes)
         (staging / "content.json").write_text(
             dataset.model_dump_json(indent=2), encoding="utf-8"
+        )
+        (staging / "lesson-schema.json").write_text(
+            json.dumps(LessonDocument.model_json_schema(), indent=2), encoding="utf-8"
         )
         (staging / "schema.json").write_text(
             json.dumps(Dataset.model_json_schema(), indent=2), encoding="utf-8"

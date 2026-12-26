@@ -1,3 +1,5 @@
+import { LessonLibrary } from "./lessons/Library";
+import { Designer, type DesignerSession, type LessonCatalog } from "./lessons/Designer";
 import { Library } from "./duelingbook/Library";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
@@ -26,11 +28,24 @@ import type {MetaIndex} from './generated/metaIndex';
 import {editionPattern,metaHref} from './navigation';
 const builtInSections = ['overview','engines','combos','decklists','sources'];
 export default function App() {
+  const designerSession = useRef<DesignerSession | null>(null);
   const traversing = useRef(false);
   const forwardNavigation = useRef(false);
   const [hash, setHash] = useState(() => window.location.hash);
   const [lessonTarget, setLessonTarget] = useState<{ guideId: string; comboId: string } | null>(null);
   const [data, setData] = useState<Dataset | null>(null);
+  const [lessonCatalog, setLessonCatalog] = useState<LessonCatalog | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/generated/lessons/catalog.json', { signal: controller.signal }).then(r => {
+      if (!r.ok) throw Error('Catalog unavailable');
+      return r.json();
+    }).then((value: LessonCatalog) => {
+      if (value.format !== 'ygolesson-catalog' || value.version !== 1 || typeof value.locale !== 'string' || typeof value.revision !== 'string' || !Array.isArray(value.cards) || !value.cards.every(c => Number.isSafeInteger(c.passcode) && c.passcode > 0 && typeof c.name === 'string' && typeof c.text === 'string' && c.availability === 'unknown')) throw Error('Invalid catalog');
+      setLessonCatalog(value);
+    }).catch(() => {});
+    return () => controller.abort();
+  }, []);
   const [replayBundle, setReplayBundle] = useState<ReplayBundle>({ replays: [] });
   const [bundle, setBundle] = useState<StudyBundle>({});
   const [findings, setFindings] = useState<Finding[]>([]);
@@ -203,6 +218,8 @@ export default function App() {
         <p>Opening your field guide…</p>{metaEntry}
       </main>
     );
+  if (route.kind === "lesson-designer") return <main id="main-content"><Designer session={designerSession} dataset={data} catalog={lessonCatalog ?? {format: "ygolesson-catalog", version: 1, locale: "en", revision: "fallback", cards: (data.cards ?? []).map(card => ({passcode: card.id, name: card.name, text: card.text ?? "", availability: "unknown" as const}))}} /></main>;
+  if (route.kind === "lesson-library") return <LessonLibrary />;
   const cards = data.cards ?? [],
     guides = data.guides ?? [];
   const guide = owner.kind === 'guide' ? guides.find(g => g.id === owner.id) : undefined;
@@ -263,6 +280,8 @@ export default function App() {
           {!!guide?.variants?.length && (validGuide || globalTool) && <a href={guideHref(guide.id,'variants',variant)}>Variants</a>}
           <a href={replayHome}><span aria-hidden="true">↗</span>Toon replays</a>
           <a href="#lessons"><span aria-hidden="true">↗</span>Duel lessons</a>
+          <a href="#lesson-library"><span aria-hidden="true">↗</span>Lesson library</a>
+          <a href="#lesson-designer"><span aria-hidden="true">↗</span>Lesson designer</a>
           <a href="#glossary"><span aria-hidden="true">↗</span>Card Glossary</a>
         </nav>
         <div className="sidebar-bottom">

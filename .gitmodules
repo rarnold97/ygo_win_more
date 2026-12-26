@@ -1,0 +1,8 @@
+[submodule "extern/mdpro3-assetbundles"]
+	path = extern/mdpro3-assetbundles
+	url = https://code.moenext.com/sherry_chaos/mdpro3-assetbundles.git
+	update = none
+[submodule "extern/ygo-advanced-probability-calculator-web"]
+	path = extern/ygo-advanced-probability-calculator-web
+	url = https://github.com/SeyTi01/ygo-advanced-probability-calculator-web.git
+	update = none

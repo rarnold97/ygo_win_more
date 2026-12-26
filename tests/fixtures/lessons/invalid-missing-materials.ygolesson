@@ -1,0 +1,73 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "example",
+  "revision": 1,
+  "title": "Example",
+  "objective": "Practice",
+  "provenance": "Synthetic",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "copy-one",
+          "passcode": 1
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "copy-one"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "test"
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "first",
+        "actor": "player",
+        "action": "other",
+        "copy": "copy-one",
+        "unresolved": "Choose in MDPro3",
+        "presentation": {
+          "x": 1
+        },
+        "materials": [
+          "absent"
+        ]
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Main",
+        "root": "first"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "first",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

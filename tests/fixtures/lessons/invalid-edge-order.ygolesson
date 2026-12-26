@@ -1,0 +1,119 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "example",
+  "revision": 1,
+  "title": "Example",
+  "objective": "Practice",
+  "provenance": "Synthetic",
+  "status": "playable",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "copy-one",
+          "passcode": 1
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "copy-one"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "test"
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "first",
+        "actor": "player",
+        "action": "other",
+        "copy": "copy-one",
+        "unresolved": "Choose in MDPro3",
+        "presentation": {
+          "x": 1
+        }
+      },
+      {
+        "id": "two",
+        "actor": "player",
+        "action": "pass"
+      },
+      {
+        "id": "three",
+        "actor": "player",
+        "action": "pass"
+      }
+    ],
+    "edges": [
+      {
+        "id": "one",
+        "source": "first",
+        "target": "two",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "two",
+        "source": "first",
+        "target": "three",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Main",
+        "root": "first"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "first",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  },
+  "recording": {
+    "graph_revision": 1,
+    "setup_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "engine_fingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+    "paths": [
+      {
+        "variant": "main",
+        "decisions": [
+          {
+            "node": "first",
+            "prompt": "Synthetic",
+            "choices": [],
+            "events": [],
+            "outcomes": []
+          }
+        ]
+      }
+    ]
+  }
+}

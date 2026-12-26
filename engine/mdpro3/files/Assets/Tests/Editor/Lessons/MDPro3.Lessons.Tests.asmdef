@@ -1,0 +1,21 @@
+{
+  "name": "MDPro3.Lessons.Tests",
+  "rootNamespace": "MDPro3.Lessons.Tests",
+  "references": [
+    "MDPro3.Lessons",
+    "Unity.Newtonsoft.Json"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Mono.Data.Sqlite.dll",
+    "nunit.framework.dll",
+    "Newtonsoft.Json.dll"
+  ]
+}

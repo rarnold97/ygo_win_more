@@ -1,0 +1,13 @@
+Welcome to the Herald and Nibiru practice preview
+
+Double-click MDPro3.app to open the self-contained preview. Lesson.command opens the sibling editable lesson draft. Use Variant (V) to cycle Early Nibiru, Late Nibiru, and Uninterrupted. Switching routes restarts practice.
+
+Open Guide with its toolbar button or F1 to see the shortcuts. Toolbar keycaps show H for Hint, T for Retry, R for Restart, V for Variant, and F1 for Guide. T retries only when a choice is held.
+
+The lesson uses the original 3D duel field. Click cards and use their normal duel controls. Follow the on-screen lesson choices and hints to advance through each decision.
+
+Try Normal Summon Junk Forward first. It is legal, so the preview should hold the decision. Click Retry, then Special Summon Junk Forward. Special Summon each Gilasaurus, then Normal Summon Effect Veiler. Choose face-up Attack and a legal monster zone when prompted.
+
+Special Summon Herald of the Arc Light. Veiler is the tuner and Junk Forward is the other material. Select Junk Forward when asked, then choose face-up Attack. In Early Nibiru, choose Herald's response to negate Nibiru. In Late Nibiru, summon Hat Tricker before responding. The uninterrupted route passes both Nibiru windows and leaves Herald on the field.
+
+A held choice is a lesson deviation. An error stops the preview and should be reported. Please note confusing choices, hints, layout, artwork, controls, and any unexpected result. This local draft has automated core tests for its three routes. Broader lessons and full authoring remain unfinished.

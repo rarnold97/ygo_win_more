@@ -239,6 +239,7 @@ else:
             if evidence
             else None,
             meta_root=None if args.dataset else args.data,
+            lessons_root=args.data / "lessons",
             replays=None if args.dataset else load_replays(args.data, dataset),
         )
     print(

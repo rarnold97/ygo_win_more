@@ -1,0 +1,402 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "herald-nibiru-exercise",
+  "revision": 1,
+  "title": "Herald and Nibiru: three response lines",
+  "objective": "Practice the early and late Nibiru windows and the uninterrupted line. Confirm timing and all choices in MDPro3.",
+  "provenance": "Synthetic private teaching draft; native core traces and local preview tests are evidence, not a verified or published lesson.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "junk-forward",
+          "passcode": 56410040
+        },
+        {
+          "id": "gilasaurus-one",
+          "passcode": 45894482
+        },
+        {
+          "id": "gilasaurus-two",
+          "passcode": 45894482
+        },
+        {
+          "id": "effect-veiler",
+          "passcode": 97268402
+        },
+        {
+          "id": "hat-tricker",
+          "passcode": 31292357
+        },
+        {
+          "id": "player-draw-filler",
+          "passcode": 97268402
+        }
+      ],
+      "extra": [
+        {
+          "id": "herald",
+          "passcode": 79606837
+        }
+      ],
+      "opening": [
+        "junk-forward",
+        "gilasaurus-one",
+        "gilasaurus-two",
+        "effect-veiler",
+        "hat-tricker"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "nibiru",
+          "passcode": 27204311
+        },
+        {
+          "id": "opponent-draw-filler",
+          "passcode": 97268402
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "nibiru"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Local preview: core default rule, turn one; opening hands injected in listed order. One extra Effect Veiler per deck reserved for regular draws."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "junk",
+        "actor": "player",
+        "action": "summon",
+        "copy": "junk-forward",
+        "note": "Special Summon Junk Forward, choosing face-up Attack Position.",
+        "placement": "any",
+        "position": "faceup_attack",
+        "effect": "special"
+      },
+      {
+        "id": "gila-one",
+        "actor": "player",
+        "action": "summon",
+        "copy": "gilasaurus-one",
+        "note": "Special Summon the first Gilasaurus, choosing face-up Attack Position.",
+        "placement": "any",
+        "position": "faceup_attack",
+        "effect": "special"
+      },
+      {
+        "id": "gila-two",
+        "actor": "player",
+        "action": "summon",
+        "copy": "gilasaurus-two",
+        "note": "Special Summon the second Gilasaurus, choosing face-up Attack Position.",
+        "placement": "any",
+        "position": "faceup_attack",
+        "effect": "special"
+      },
+      {
+        "id": "veiler",
+        "actor": "player",
+        "action": "summon",
+        "copy": "effect-veiler",
+        "note": "Normal Summon Effect Veiler, choosing face-up Attack Position.",
+        "placement": "any",
+        "position": "faceup_attack",
+        "effect": "normal"
+      },
+      {
+        "id": "synchro",
+        "actor": "player",
+        "action": "summon",
+        "copy": "herald",
+        "note": "Synchro Summon Herald of the Arc Light using Effect Veiler and Junk Forward, then choose face-up Attack Position.",
+        "placement": "any",
+        "position": "faceup_attack",
+        "materials": [
+          "effect-veiler",
+          "junk-forward"
+        ],
+        "effect": "special"
+      },
+      {
+        "id": "early-nibiru",
+        "actor": "opponent",
+        "action": "activate",
+        "copy": "nibiru",
+        "note": "Select Nibiru at the first legal response after Herald.",
+        "timing": {
+          "after": "synchro",
+          "event": "summon",
+          "occurrence": 5,
+          "turn": 1,
+          "phase": "main1",
+          "chain": 0
+        },
+        "effect": "hand effect"
+      },
+      {
+        "id": "early-negate",
+        "actor": "player",
+        "action": "activate",
+        "copy": "herald",
+        "note": "Select Herald to negate Nibiru and confirm its tribute cost and outcome.",
+        "effect": "negate activation",
+        "costs": [
+          "herald"
+        ]
+      },
+      {
+        "id": "first-pass",
+        "actor": "opponent",
+        "action": "pass",
+        "copy": null,
+        "note": "Pass the first legal Nibiru response after Herald.",
+        "timing": {
+          "after": "synchro",
+          "event": "summon",
+          "occurrence": 5,
+          "turn": 1,
+          "phase": "main1",
+          "chain": 0
+        },
+        "choices": [
+          "nibiru"
+        ],
+        "effect": "hand effect"
+      },
+      {
+        "id": "hat",
+        "actor": "player",
+        "action": "summon",
+        "copy": "hat-tricker",
+        "note": "Special Summon Hat Tricker, choosing face-up Attack Position.",
+        "placement": "any",
+        "position": "faceup_attack",
+        "effect": "special"
+      },
+      {
+        "id": "late-nibiru",
+        "actor": "opponent",
+        "action": "activate",
+        "copy": "nibiru",
+        "note": "Select Nibiru at the later response after Hat Tricker.",
+        "timing": {
+          "after": "hat",
+          "event": "summon",
+          "occurrence": 6,
+          "turn": 1,
+          "phase": "main1",
+          "chain": 0
+        },
+        "effect": "hand effect"
+      },
+      {
+        "id": "late-negate",
+        "actor": "player",
+        "action": "activate",
+        "copy": "herald",
+        "note": "Select Herald to negate Nibiru and confirm its tribute cost and outcome.",
+        "effect": "negate activation",
+        "costs": [
+          "herald"
+        ]
+      },
+      {
+        "id": "second-pass",
+        "actor": "opponent",
+        "action": "pass",
+        "copy": null,
+        "note": "Pass the later Nibiru response.",
+        "timing": {
+          "after": "hat",
+          "event": "summon",
+          "occurrence": 6,
+          "turn": 1,
+          "phase": "main1",
+          "chain": 0
+        },
+        "choices": [
+          "nibiru"
+        ],
+        "effect": "hand effect"
+      }
+    ],
+    "edges": [
+      {
+        "id": "prefix-1",
+        "source": "junk",
+        "target": "gila-one",
+        "variants": [
+          "early",
+          "late",
+          "uninterrupted"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "prefix-2",
+        "source": "gila-one",
+        "target": "gila-two",
+        "variants": [
+          "early",
+          "late",
+          "uninterrupted"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "prefix-3",
+        "source": "gila-two",
+        "target": "veiler",
+        "variants": [
+          "early",
+          "late",
+          "uninterrupted"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "prefix-4",
+        "source": "veiler",
+        "target": "synchro",
+        "variants": [
+          "early",
+          "late",
+          "uninterrupted"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "early-window",
+        "source": "synchro",
+        "target": "early-nibiru",
+        "variants": [
+          "early"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "early-response",
+        "source": "early-nibiru",
+        "target": "early-negate",
+        "variants": [
+          "early"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "first-window-pass",
+        "source": "synchro",
+        "target": "first-pass",
+        "variants": [
+          "late",
+          "uninterrupted"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "pass-hat",
+        "source": "first-pass",
+        "target": "hat",
+        "variants": [
+          "late",
+          "uninterrupted"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "late-window",
+        "source": "hat",
+        "target": "late-nibiru",
+        "variants": [
+          "late"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "late-response",
+        "source": "late-nibiru",
+        "target": "late-negate",
+        "variants": [
+          "late"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "late-window-pass",
+        "source": "hat",
+        "target": "second-pass",
+        "variants": [
+          "uninterrupted"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "early",
+        "name": "Early Nibiru",
+        "root": "junk",
+        "watch_default": true
+      },
+      {
+        "id": "late",
+        "name": "Late Nibiru",
+        "root": "junk",
+        "watch_default": false
+      },
+      {
+        "id": "uninterrupted",
+        "name": "Uninterrupted",
+        "root": "junk",
+        "watch_default": false
+      }
+    ],
+    "starts": [
+      {
+        "id": "early-after-herald",
+        "name": "After Herald, before response",
+        "node": "early-nibiru",
+        "variant": "early"
+      },
+      {
+        "id": "late-after-herald",
+        "name": "After Herald, before response",
+        "node": "first-pass",
+        "variant": "late"
+      },
+      {
+        "id": "uninterrupted-after-herald",
+        "name": "After Herald, before response",
+        "node": "first-pass",
+        "variant": "uninterrupted"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

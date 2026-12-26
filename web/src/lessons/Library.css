@@ -1,0 +1,18 @@
+.lesson-library { box-sizing: border-box; min-height: 100vh; max-width: 1440px; margin: auto; padding: 0 clamp(1.2rem, 5vw, 5rem) 5rem; color: #ece4d7; background: #151818; }
+.lesson-library-nav { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.5rem 0; border-bottom:1px solid #41433d; font-size:.72rem; letter-spacing:.1em; }
+.lesson-library a { color:#dec58f; }
+.lesson-library-nav span { color:#a6a99c; }
+.lesson-library-hero { padding:clamp(3rem,8vw,7rem) 0 4rem; border-bottom:1px solid #41433d; }
+.lesson-library-kicker,.lesson-library-empty span { color:#d2b679; font-size:.72rem; letter-spacing:.15em; font-weight:700; }
+.lesson-library h1 { margin:.5rem 0 1.2rem; font: 500 clamp(2.6rem,6vw,5.4rem)/1.02 Georgia,serif; }
+.lesson-library h1 em { color:#d6bd88; font-weight:400; }
+.lesson-library p { color:#bcbfb4; line-height:1.6; max-width:50rem; }
+.lesson-library-cta { display:inline-block; margin-top:1rem; padding:.85rem 1.1rem; color:#171916 !important; background:#d9c08c; text-decoration:none; font-weight:700; }
+.lesson-library h2 { margin-top:3rem; font: 500 2rem Georgia,serif; }
+.lesson-library label { display:block; margin:2rem 0; color:#d7d5c9; }
+.lesson-library input { box-sizing:border-box; display:block; width:min(100%,32rem); margin-top:.6rem; padding:.8rem; background:#242925; border:1px solid #585f50; color:#fff; }
+.lesson-library article,.lesson-library-empty { border:1px solid #4a5046; background:#202521; padding:clamp(1.2rem,3vw,2rem); margin:1rem 0; overflow-wrap:anywhere; }
+.lesson-library article h2 { margin:0; font-size:1.5rem; }
+.lesson-library-empty h3 { font:500 1.7rem Georgia,serif; margin:.7rem 0; }
+.lesson-library details { border-top:1px solid #4a5046; margin-top:1rem; padding-top:1rem; }
+@media(max-width:600px) { .lesson-library-nav span { display:none; } .lesson-library-nav { font-size:.65rem; } }
