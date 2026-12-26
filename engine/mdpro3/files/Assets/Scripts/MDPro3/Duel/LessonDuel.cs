@@ -28,7 +28,10 @@ namespace MDPro3.Lessons
         private readonly LessonView view = new LessonView();
         private int summons, turn, phase, chain;
         private string lastSummon = "";
-        private bool opponentActivated, negated, chainEnded;
+        private bool opponentActivated, negated, chainEnded, added, opponentResolved, opponentDiscarded;
+        private string lastActivation = "", lastMove = "", expectedAdd = "", interruptionCopy = "";
+        private bool searchInterruption;
+        private int interruptionLink;
         private readonly HashSet<string> expectedField = new HashSet<string>();
         private bool disposed;
         public LessonView View => view;
@@ -64,13 +67,13 @@ namespace MDPro3.Lessons
                 string id = (string)check["id"], actor = (string)check["actor"], action = (string)check["action"];
                 if (!visited.Add(id) || check["unresolved"] != null && check["unresolved"].Type != JTokenType.Null) throw new InvalidDataException("Unsupported or cyclic lesson path");
                 if (action == "summon") { if (actor != "player" || ((string)check["effect"] != "normal" && (string)check["effect"] != "special") || (string)check["position"] != "faceup_attack" || (string)check["placement"] != "any") throw new InvalidDataException("Unsupported summon specification"); }
-                else if (actor == "opponent" && (action == "activate" || action == "pass")) { var t = check["timing"]; if (t == null || (string)t["event"] != "summon" || (string)t["phase"] != "main1" || (int?)t["turn"] != 1 || (int?)t["chain"] != 0 || t["after"] == null) throw new InvalidDataException("Unsupported opponent timing"); }
-                else if (actor != "player" || action != "activate") throw new InvalidDataException("Unsupported lesson action");
+                else if (actor == "opponent" && (action == "activate" || action == "pass")) { var t = check["timing"]; if (t == null || !new[] { "summon", "activate", "move" }.Contains((string)t["event"]) || (string)t["phase"] != "main1" || (int?)t["turn"] != 1 || !new[] { 0, 1 }.Contains((int?)t["chain"] ?? -1) || t["after"] == null) throw new InvalidDataException("Unsupported opponent timing"); }
+                else if (actor != "player" || (action != "activate" && action != "select")) throw new InvalidDataException("Unsupported lesson action");
                 var links = document.Data["graph"]["edges"].Where(x => (string)x["source"] == id && x["variants"].Any(v => (string)v == variant)).ToArray();
                 if (links.Length > 1) throw new InvalidDataException("Ambiguous lesson path");
                 check = links.Length == 0 ? null : document.Data["graph"]["nodes"].Single(x => (string)x["id"] == (string)links[0]["target"]);
             }
-            pendingSummon = null; summons = turn = phase = chain = 0; lastSummon = ""; opponentActivated = negated = chainEnded = false; expectedField.Clear(); prompt = null; answers.Clear(); log.Clear();
+            pendingSummon = null; summons = turn = phase = chain = 0; lastSummon = ""; opponentActivated = negated = chainEnded = added = opponentResolved = opponentDiscarded = false; lastActivation = lastMove = expectedAdd = interruptionCopy = ""; searchInterruption = false; interruptionLink = 0; expectedField.Clear(); prompt = null; answers.Clear(); log.Clear();
             view.Held = view.Complete = false; view.Error = view.Status = view.Prompt = view.Hint = ""; view.Choices = Array.Empty<string>();
             tracker = new LessonTracker(document);
             duel = Dll.create_duel((uint)setup["seed"]); if (duel == IntPtr.Zero) throw new InvalidOperationException("Could not create duel");
@@ -151,10 +154,13 @@ namespace MDPro3.Lessons
         {
             try
             {
+                int emptyResults = 0;
                 for (int work = 0; work < 2000; work++)
                 {
                     uint result = unchecked((uint)Dll.process(duel)); int length = Dll.get_message(duel, buffer); resources.ThrowIfFailed();
-                    if (length <= 0 || length > 262144) throw new InvalidDataException("Invalid native message length");
+                    if (length == 0 && ++emptyResults <= 9) continue;
+                    if (length > 0) emptyResults = 0;
+                    if (length <= 0 || length > 262144) throw new InvalidDataException("Invalid native message length: " + length + " result " + result);
                     byte[] bytes = new byte[length]; Marshal.Copy(buffer, bytes, 0, length);
                     if ((result & 0x10000000) != 0)
                     {
@@ -162,17 +168,18 @@ namespace MDPro3.Lessons
                         var labels = new List<string>();
                         if (prompt.Message == 11)
                         {
-                            if (node == null) { if (opponentActivated && (!negated || !chainEnded)) throw new InvalidDataException("Expected negation did not resolve"); var actual = new HashSet<string>(tracker.VisibleCards().Where(c => c.Seat == 0 && c.Zone == "monster").Select(c => tracker.Find(c.Seat, 4, c.Sequence))); if (!actual.SetEquals(expectedField)) throw new InvalidDataException("Final field differs from the lesson"); Record("Stable final field verified"); view.Complete = true; view.Prompt = "Practice complete"; view.Choices = Array.Empty<string>(); view.PromptId = ++serial; Refresh(); return; }
-                            if (pendingSummon != null || (string)node["actor"] != "player" || (string)node["action"] != "summon") throw new InvalidDataException("Expected lesson action was not offered");
+                            if (node == null) { if (opponentActivated && (!chainEnded || (interruptionLink > 0 ? !opponentResolved || !opponentDiscarded || (searchInterruption ? !negated || added : !added) : !negated))) throw new InvalidDataException("Expected interruption outcome did not resolve"); var actual = new HashSet<string>(tracker.VisibleCards().Where(c => c.Seat == 0 && c.Zone == "monster").Select(c => tracker.Find(c.Seat, 4, c.Sequence))); if (!actual.SetEquals(expectedField)) throw new InvalidDataException("Final field differs from the lesson"); Record("Stable final field verified"); view.Complete = true; view.Prompt = "Practice complete"; view.Choices = Array.Empty<string>(); view.PromptId = ++serial; Refresh(); return; }
+                            if (pendingSummon != null || (string)node["actor"] != "player" || !new[] { "summon", "activate" }.Contains((string)node["action"])) throw new InvalidDataException("Expected lesson action was not offered");
                             foreach (var option in prompt.Options)
                             {
                                 var choice = option; int kind = choice.Value & 0xffff;
                                 string name = choice.Code == 0 ? (kind == 6 ? "Battle Phase" : "End Phase") : resources.Name(choice.Code);
                                 labels.Add((kind == 0 ? "Normal Summon " : kind == 1 ? "Special Summon " : kind == 5 ? "Activate " : "Choose ") + name + (choice.Code == 0 ? "" : " (" + (choice.Location == 2 ? "hand" : choice.Location == 64 ? "extra" : "zone") + " #" + (choice.Sequence + 1) + ")"));
                                 string id = choice.Code == 0 ? "" : tracker.Find(choice.Controller, choice.Location, choice.Sequence);
-                                bool match = id == (string)node["copy"] && ((string)node["effect"] == "normal" ? kind == 0 : (string)node["effect"] == "special" && kind == 1);
+                                bool activate = (string)node["action"] == "activate";
+                                bool match = id == (string)node["copy"] && (activate ? kind == 5 && (long)choice.Description == (long)choice.Code * 16 : (string)node["effect"] == "normal" ? kind == 0 : (string)node["effect"] == "special" && kind == 1);
                                 responses.Add(BitConverter.GetBytes(PromptCodec.IdleResponse(prompt, choice)));
-                                answers.Add(() => HoldOrSubmit(match, () => { pendingSummon = node; Submit(PromptCodec.IdleResponse(prompt, choice)); }));
+                                answers.Add(() => HoldOrSubmit(match, () => { if (activate) { lastActivation = (string)node["id"]; expectedAdd = (string)((JArray)node["targets"] ?? new JArray()).FirstOrDefault() ?? ""; Advance(); } else pendingSummon = node; Submit(PromptCodec.IdleResponse(prompt, choice)); }));
                             }
                             if (labels.Count == 0) throw new InvalidDataException("No legal lesson choices"); Present("Choose an action", labels); return;
                         }
@@ -180,8 +187,8 @@ namespace MDPro3.Lessons
                         {
                             if (prompt.Player == 1)
                             {
-                                var timing = node?["timing"]; bool due = node != null && (string)node["actor"] == "opponent" && timing != null && (int?)timing["occurrence"] == summons && (string)timing["after"] == lastSummon && (int?)timing["turn"] == turn && (string)timing["phase"] == "main1" && phase == 4 && (int?)timing["chain"] == chain;
-                                if (!due) { if (node != null && (string)node["actor"] == "opponent" && timing != null && summons > (int)timing["occurrence"]) throw new InvalidDataException("Missed authored opponent window"); Submit(PromptCodec.ChainResponse(prompt, null)); continue; }
+                                var timing = node?["timing"]; bool due = node != null && (string)node["actor"] == "opponent" && timing != null && ((string)timing["event"] == "summon" ? (int?)timing["occurrence"] == summons && (string)timing["after"] == lastSummon : (string)timing["event"] == "activate" ? (string)timing["after"] == lastActivation : (string)timing["event"] == "move" && added && (string)timing["after"] == lastMove) && (int?)timing["turn"] == turn && (string)timing["phase"] == "main1" && phase == 4 && (int?)timing["chain"] == chain;
+                                if (!due) { if (node != null && (string)node["actor"] == "opponent" && timing != null && (string)timing["event"] == "summon" && summons > (int)timing["occurrence"]) throw new InvalidDataException("Missed authored opponent window"); Submit(PromptCodec.ChainResponse(prompt, null)); continue; }
                                 if ((string)node["action"] == "pass")
                                 {
                                     var choices = (JArray)node["choices"];
@@ -191,11 +198,12 @@ namespace MDPro3.Lessons
                                     Submit(PromptCodec.ChainResponse(prompt, null)); Record("Opponent passed the authored response window"); Advance(); continue;
                                 }
                                 if ((string)node["effect"] != "hand effect") throw new InvalidDataException("Unsupported opponent effect");
-                                var option = prompt.Options.SingleOrDefault(x => tracker.Find(x.Controller, x.Location, x.Sequence) == (string)node["copy"] && (long)x.Description == (long)x.Code * 16);
+                                var option = prompt.Options.SingleOrDefault(x => tracker.Find(x.Controller, x.Location, x.Sequence) == (string)node["copy"] && ((long)x.Description == (long)x.Code * 16 || x.Description == 0));
                                 if (option == null) { Submit(PromptCodec.ChainResponse(prompt, null)); continue; }
+                                if ((string)timing["event"] != "summon") { searchInterruption = (string)timing["event"] == "activate"; interruptionLink = chain + 1; interruptionCopy = (string)node["copy"]; }
                                 Submit(PromptCodec.ChainResponse(prompt, option)); opponentActivated = true; chainEnded = false; Record("Opponent activated " + resources.Name(option.Code)); Advance(); continue;
                             }
-                            bool expected = node != null && (string)node["actor"] == "player" && (string)node["action"] == "activate";
+                            bool expected = node != null && (string)node["actor"] == "player" && (string)node["action"] == "activate" && (string)node["effect"] == "negate activation";
                             if (!expected) { Submit(PromptCodec.ChainResponse(prompt, null)); continue; }
                             foreach (var option in prompt.Options)
                             {
@@ -232,6 +240,16 @@ namespace MDPro3.Lessons
                         }
                         if (prompt.Message == 15 || prompt.Message == 23)
                         {
+                            if (pendingSummon == null && node != null && (string)node["action"] == "select" && prompt.Message == 15)
+                            {
+                                for (int i = 0; i < prompt.Options.Count; i++)
+                                {
+                                    int index = i; var option = prompt.Options[i]; string id = tracker.Find(option.Controller, option.Location, option.Sequence);
+                                    labels.Add("Select " + resources.Name(option.Code)); responses.Add(PromptCodec.CardResponse(prompt, index));
+                                    answers.Add(() => HoldOrSubmit(id == (string)node["copy"], () => { lastMove = (string)node["id"]; expectedAdd = (string)node["copy"]; Advance(); Submit(PromptCodec.CardResponse(prompt, index)); }));
+                                }
+                                Present("Choose a card", labels); return;
+                            }
                             if (pendingSummon == null) throw new InvalidDataException("Unexpected card selection");
                             var materials = ((JArray)pendingSummon["materials"] ?? new JArray()).Select(x => (string)x).ToArray();
                             if (materials.Length == 0) throw new InvalidDataException("Lesson has no authored materials");
@@ -256,17 +274,23 @@ namespace MDPro3.Lessons
                         {
                             case 1: throw new InvalidDataException("Core rejected the previous response");
                             case 2: size = 7; break;
+                            case 31: if (offset + 4 > bytes.Length) throw new InvalidDataException("Truncated reveal"); size = 4 + bytes[offset+3] * 7; break;
+                            case 33: if (offset + 3 > bytes.Length || bytes[offset+2] > 1) throw new InvalidDataException("Unsupported hand shuffle"); size = 3 + bytes[offset+2] * 4; break;
                             case 40: size = 2; turn++; break;
                             case 41: size = 3; if (offset + size > bytes.Length) throw new InvalidDataException("Truncated phase"); phase = bytes[offset+1] | (bytes[offset+2] << 8); break;
                             case 50:
                                 size = 17; if (offset + size > bytes.Length) throw new InvalidDataException("Truncated move");
+                                if (bytes[offset+5] == 0 && bytes[offset+6] == 1 && bytes[offset+9] == 0 && bytes[offset+10] == 2 && tracker.Find(0, 1, bytes[offset+7]) == expectedAdd) added = true;
+                                if (bytes[offset+5] == 1 && bytes[offset+6] == 2 && bytes[offset+9] == 1 && bytes[offset+10] == 16 && tracker.Find(1, 2, bytes[offset+7]) == interruptionCopy) opponentDiscarded = true;
                                 tracker.Move(bytes[offset+5], bytes[offset+6], bytes[offset+7], bytes[offset+9], bytes[offset+10], bytes[offset+11], bytes[offset+12]); break;
                             case 60: case 62: size = 9; break;
                             case 61: case 63:
                                 size = 1; summons++; if (pendingSummon != null) { lastSummon = (string)pendingSummon["id"]; foreach (JToken material in (JArray)pendingSummon["materials"] ?? new JArray()) expectedField.Remove((string)material); expectedField.Add((string)pendingSummon["copy"]); Record("Summoned " + resources.Name((int)document.Data["setup"]["player"]["main"].Concat(document.Data["setup"]["player"]["extra"]).Single(x => (string)x["id"] == (string)pendingSummon["copy"])["passcode"])); Advance(); pendingSummon = null; } break;
                             case 70: size = 17; break;
                             case 71: size = 2; if (offset + size > bytes.Length) throw new InvalidDataException("Truncated chain"); chain = bytes[offset+1]; break;
-                            case 72: case 73: case 76: size = 2; break;
+                            case 72: size = 2; break;
+                            case 73: size = 2; if (opponentActivated && bytes[offset+1] == interruptionLink) opponentResolved = true; break;
+                            case 76: size = 2; if (opponentActivated && bytes[offset+1] == 1) negated = true; break;
                             case 75: size = 2; if (offset + size > bytes.Length) throw new InvalidDataException("Truncated negation"); if (opponentActivated && bytes[offset+1] == 1) { negated = true; Record("Opponent activation was negated"); } break;
                             case 74: size = 1; chain = 0; chainEnded = true; break;
                             default: throw new InvalidDataException("Unsupported native message " + msg);

@@ -1,0 +1,112 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-bait-field-search",
+  "revision": 1,
+  "title": "Bait negation before the Field search",
+  "objective": "Use a separate searcher or Rabbit first to draw out an answer and preserve the Field Spell\u2019s limited search uses.",
+  "provenance": "Trif Gaming, The Ultimate Toon Master Class, lesson and transcript lines 11:624-633; 12:695-708.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 45536531
+        },
+        {
+          "id": "player-card-2",
+          "passcode": 7293697
+        },
+        {
+          "id": "player-card-3",
+          "passcode": 32236916
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-card-1",
+          "passcode": 14558127
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "opponent",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "Going second with Perfect Toon World and a separate Field Spell search against known negation."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "Use a separate searcher or Rabbit first to draw out an answer and preserve the Field Spell\u2019s limited search uses."
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "Activate Perfect Toon World if the earlier push is stopped and the field permits; the source does not guarantee the opponent responds."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

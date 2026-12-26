@@ -1,0 +1,112 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-illusionist-after-ash",
+  "revision": 1,
+  "title": "Use Illusionist after Ash",
+  "objective": "Use Illusionist to access Mind Scan if its requirements are satisfied and a subsequent push remains.",
+  "provenance": "Trif Gaming, The Ultimate Toon Master Class, lesson and transcript lines 59:3866-3871.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 7293697
+        },
+        {
+          "id": "player-card-2",
+          "passcode": 34314989
+        },
+        {
+          "id": "player-card-3",
+          "passcode": 34298391
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-card-1",
+          "passcode": 14558127
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "Perfect Toon World\u2019s search is stopped by Ash Blossom and Dark-Eyes Illusionist Faceless Mage is already available."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "Use Illusionist to access Mind Scan if its requirements are satisfied and a subsequent push remains."
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "Inspect the revealed hand before committing the next push; the complete hand and board are not supplied."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

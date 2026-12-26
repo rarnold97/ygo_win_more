@@ -1,0 +1,110 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-fuwalos-droll-mirror",
+  "revision": 1,
+  "title": "Fuwalos Droll Mirror",
+  "objective": "Do not automatically activate Droll after drawing: consider it only with an answer to Tinia, Welcome Home or June Pride.",
+  "provenance": "Historical master class lesson 31, lines 4873\u20134877. Partial decision draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 42141493
+        },
+        {
+          "id": "droll",
+          "passcode": 94145021
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption",
+        "droll"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "copy": null,
+        "unresolved": "Exact prior state, timing and legal sequence require reconstruction.",
+        "note": "In the historical mirror, activate Fuwalos in Standby if legal; the opponent subsequently searches."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact prior state, timing and legal sequence require reconstruction.",
+        "note": "Do not automatically activate Droll after drawing: consider it only with an answer to Tinia, Welcome Home or June Pride.",
+        "copy": "interruption"
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact prior state, timing and legal sequence require reconstruction.",
+        "note": "Droll may suppress your own later draws while leaving an Elfnote route available."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-fuwalos-droll-mirror"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-fuwalos-droll-mirror"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-fuwalos-droll-mirror",
+        "name": "Fuwalos Droll Mirror",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-fuwalos-droll-mirror"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

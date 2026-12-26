@@ -1,0 +1,110 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-droll-regina",
+  "revision": 1,
+  "title": "Droll Regina",
+  "objective": "Use Regina-supported Elfnote interaction to prevent the Welcome Home follow-up resolving, if the required setup exists.",
+  "provenance": "Historical master class lesson 31, lines 4867\u20134871. Partial decision draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 56651978
+        },
+        {
+          "id": "droll",
+          "passcode": 94145021
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption",
+        "droll"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "copy": null,
+        "unresolved": "Exact prior state, timing and legal sequence require reconstruction.",
+        "note": "After the first search resolves in the historical mirror, activate Droll when legal."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact prior state, timing and legal sequence require reconstruction.",
+        "note": "Use Regina-supported Elfnote interaction to prevent the Welcome Home follow-up resolving, if the required setup exists.",
+        "copy": "interruption"
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact prior state, timing and legal sequence require reconstruction.",
+        "note": "The specific Lucina or Fortuna route depends on the available Elfnote and board."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-droll-regina"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-droll-regina"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-droll-regina",
+        "name": "Droll Regina",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-droll-regina"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

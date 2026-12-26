@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h13-nib-save-dharc",
+  "revision": 1,
+  "title": "Save Dharc and Medius against Nibiru",
+  "objective": "With Vidolium available, use Theorealized Medius early and forgo the Fire draw to keep Dharc available. If Nibiru clears the field, revive Nervedo with Vidolium and use Nervedo and the token for Dharc before continuing.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-13, lines 2523–2529. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Reconstruct the field and verify the stated material and effect timing."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Reconstruct the field and verify the stated material and effect timing.",
+        "note": "With Vidolium available, use Theorealized Medius early and forgo the Fire draw to keep Dharc available. If Nibiru clears the field, revive Nervedo with Vidolium and use Nervedo and the token for Dharc before continuing."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h13-nib-save-dharc",
+        "name": "Save Dharc and Medius against Nibiru",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h13-nib-save-dharc"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,121 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-save-rabbit-banish",
+  "revision": 1,
+  "title": "Save Rabbit\u2019s banish for Veiler",
+  "objective": "Do not banish Rabbit on Illusionist merely to cycle it; let Mind Scan arrive and inspect the hand, then declare the relevant hand trap.",
+  "provenance": "Trif Gaming, The Ultimate Toon Master Class, lesson and transcript lines 11:640-650; 38:2643-2648.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 45536531
+        },
+        {
+          "id": "player-card-2",
+          "passcode": 7293697
+        },
+        {
+          "id": "player-card-3",
+          "passcode": 34314989
+        },
+        {
+          "id": "player-card-4",
+          "passcode": 34298391
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-card-1",
+          "passcode": 97268402
+        },
+        {
+          "id": "opponent-card-2",
+          "passcode": 10045474
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "Perfect Toon World and Rabbit are established, Illusionist is resolving to place Mind Scan, and Veiler or Imperm has not been checked."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "Do not banish Rabbit on Illusionist merely to cycle it; let Mind Scan arrive and inspect the hand, then declare the relevant hand trap.",
+        "copy": "player-card-1"
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "If the opponent chains eligible monster negation, use the available Field Spell banish at resolution where legal; otherwise use Mind Scan and preserve the response. Exact chain and positions are unspecified."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

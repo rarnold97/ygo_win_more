@@ -1,0 +1,132 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-regina-purulia-zero-draw",
+  "revision": 1,
+  "title": "Regina and Welcome Home under Purulia",
+  "objective": "Chain Regina by sending Peacock; follow the source’s Synchro line and search Welcome Home with Peacock.",
+  "provenance": "Historical lesson 10, lines 1403–1421. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "regina",
+          "passcode": 56651978
+        },
+        {
+          "id": "peacock",
+          "passcode": 12375297
+        },
+        {
+          "id": "wind",
+          "passcode": 62368221
+        },
+        {
+          "id": "citrinitas",
+          "passcode": 37279096
+        },
+        {
+          "id": "fuwalos",
+          "passcode": 42141493
+        },
+        {
+          "id": "welcome",
+          "passcode": 64491754
+        },
+        {
+          "id": "lull",
+          "passcode": 36709484
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "purulia",
+          "passcode": 84192580
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "purulia"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial teaching state. Card locations, timing and native engine availability require verification; inventory sourced from data/cards.json."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "The opponent activates Purulia in the Draw Phase with Regina, Peacock, Wind, Citrinitas and Fuwalos in hand."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "Chain Regina by sending Peacock; follow the source’s Synchro line and search Welcome Home with Peacock."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "Use Wind for the second Citrinitas and choose Past Lull rather than summoning Theorealized Medius from hand; verify timing and all required resources."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-regina-purulia-zero-draw"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-regina-purulia-zero-draw"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-regina-purulia-zero-draw",
+        "name": "Regina and Welcome Home under Purulia",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-regina-purulia-zero-draw"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

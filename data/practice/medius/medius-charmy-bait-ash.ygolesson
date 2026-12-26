@@ -1,0 +1,116 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-charmy-bait-ash",
+  "revision": 1,
+  "title": "Bait Ash before Fuwalos",
+  "objective": "When appropriate, use Purulia or Meowls first to draw out Ash before Fuwalos.",
+  "provenance": "Historical lesson 6, lines 793–797. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "purulia",
+          "passcode": 84192580
+        },
+        {
+          "id": "meowls",
+          "passcode": 87126721
+        },
+        {
+          "id": "fuwalos",
+          "passcode": 42141493
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "ash",
+          "passcode": 14558127
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "ash"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "Going second, your hand has Fuwalos and another applicable Mulcharmy; the opponent may hold Ash."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "Activate Purulia or Meowls when it meaningfully pressures the opponent and its activation is legal."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "If Ash is used on that effect, assess a legal window for Fuwalos. The opponent may hold Ash, so this is a conditional plan, not a guaranteed resolution."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-charmy-bait-ash"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-charmy-bait-ash"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-charmy-bait-ash",
+        "name": "Bait Ash before Fuwalos",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-charmy-bait-ash"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

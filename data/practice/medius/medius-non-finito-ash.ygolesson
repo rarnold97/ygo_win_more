@@ -1,0 +1,124 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-non-finito-ash",
+  "revision": 1,
+  "title": "Non-Finito through Ash",
+  "objective": "After Ash stops Non-Finito, Normal Summon a hand trap and make Purification Power Patron.",
+  "provenance": "Historical lesson 13, lines 2291–2310. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "nervedo",
+          "passcode": 17473466
+        },
+        {
+          "id": "fuwalos",
+          "passcode": 42141493
+        }
+      ],
+      "extra": [
+        {
+          "id": "non-finito",
+          "passcode": 74631897
+        },
+        {
+          "id": "purification",
+          "passcode": 31822037
+        }
+      ],
+      "opening": [
+        "nervedo",
+        "fuwalos"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-0",
+          "passcode": 14558127
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "card-0"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved. Cards sourced from data/cards.json may be unavailable in the native engine; availability and placement require verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact preceding field, chain and legal timing are not reconstructed.",
+        "note": "Non-Finito attempts to set a spell; the opponent responds with Ash Blossom."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact effect choices and legal sequence depend on the missing state.",
+        "note": "Normal Summon Fuwalos if available and use it with Non-Finito to Link Summon Purification Power Patron."
+      },
+      {
+        "id": "outcome",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome is conditional and not engine verified.",
+        "note": "Nervedo in the GY supplies a Power Patron for the bridge; exact zones and continuation require reconstruction."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "medius-non-finito-ash"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "decision",
+        "target": "outcome",
+        "variants": [
+          "medius-non-finito-ash"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-non-finito-ash",
+        "name": "Non-Finito through Ash",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-non-finito-ash"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

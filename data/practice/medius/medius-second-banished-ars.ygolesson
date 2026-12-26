@@ -1,0 +1,109 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-second-banished-ars",
+  "revision": 1,
+  "title": "Banish Ars Magna before opposing Links",
+  "objective": "Where the hand and prior sequence permit, banish Ars Magna cards early enough to use their interaction with opposing Link Summons.",
+  "provenance": "Historical master class lines 3181\u20133195; partial decision draft, not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "finite",
+          "passcode": 36270527
+        },
+        {
+          "id": "corruption",
+          "passcode": 62368221
+        },
+        {
+          "id": "division",
+          "passcode": 99753860
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial inventory of relevant Ars Magna cards; their locations and opponent Link state are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact preceding field, chain and legal timing are not reconstructed.",
+        "note": "Going second, after passing the Droll decision, the opponent still has Link plays available."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact effect choices and legal sequence depend on the missing state.",
+        "note": "Where the hand and prior sequence permit, banish Ars Magna cards early enough to use their interaction with opposing Link Summons."
+      },
+      {
+        "id": "outcome",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome is conditional and not engine verified.",
+        "note": "This is a strategic decision; the opponent board and exact triggers are unresolved."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "medius-second-banished-ars"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "decision",
+        "target": "outcome",
+        "variants": [
+          "medius-second-banished-ars"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-second-banished-ars",
+        "name": "Banish Ars Magna before opposing Links",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-second-banished-ars"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

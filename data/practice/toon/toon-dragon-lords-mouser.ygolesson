@@ -1,0 +1,103 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-dragon-lords-mouser",
+  "revision": 1,
+  "title": "Send Mouser with Double Dragon Lords",
+  "objective": "Use Double Dragon Lords, sending Mouser to the Graveyard as cost, when both its bounce and Mouser\u2019s resulting effect can be useful.",
+  "provenance": "Trif Gaming, The Ultimate Toon Master Class, lesson and transcript lines 22:1746-1748.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [
+        {
+          "id": "player-card-1",
+          "passcode": 65711558
+        },
+        {
+          "id": "player-card-2",
+          "passcode": 33781156
+        }
+      ],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "On the opponent\u2019s turn Double Dragon Lords and Mouser are on the field, and an opposing face-up card can be targeted."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "Use Double Dragon Lords, sending Mouser to the Graveyard as cost, when both its bounce and Mouser\u2019s resulting effect can be useful."
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "Resolve the bounce and the triggered effect in their legal windows; the opposing monsters, chain and targets are not given."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

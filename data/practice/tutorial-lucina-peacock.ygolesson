@@ -1,0 +1,139 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "tutorial-lucina-peacock",
+  "revision": 1,
+  "title": "Lucina into Peacock",
+  "objective": "Learn the Medius / Elfnote opener: Special Summon Lucina, search Elfnote Power Patron (Peacock), then Normal Summon Peacock.",
+  "provenance": "Synthetic training setup; post-October Medius Lesson 54, lines 299–308.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "lucina",
+          "passcode": 13597785
+        },
+        {
+          "id": "peacock",
+          "passcode": 12375297
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "lucina"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-filler",
+          "passcode": 97268402
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Fixed synthetic setup."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "summon",
+        "actor": "player",
+        "action": "summon",
+        "copy": "lucina",
+        "effect": "special",
+        "placement": "any",
+        "position": "faceup_attack",
+        "note": "Special Summon Elfnote Lucina in the center zone, saving your Normal Summon for Peacock."
+      },
+      {
+        "id": "search",
+        "actor": "player",
+        "action": "activate",
+        "copy": "lucina",
+        "effect": "search",
+        "note": "Activate Lucina’s search to find Elfnote Power Patron (Peacock).",
+        "targets": [
+          "peacock"
+        ]
+      },
+      {
+        "id": "select",
+        "actor": "player",
+        "action": "select",
+        "copy": "peacock",
+        "note": "Choose Elfnote Power Patron (Peacock) to add to your hand."
+      },
+      {
+        "id": "normal",
+        "actor": "player",
+        "action": "summon",
+        "copy": "peacock",
+        "effect": "normal",
+        "placement": "any",
+        "position": "faceup_attack",
+        "note": "Normal Summon Peacock next to Lucina. Their levels help set up your next Extra Deck play."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "summon",
+        "target": "search",
+        "variants": [
+          "tutorial-lucina-peacock"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "search",
+        "target": "select",
+        "variants": [
+          "tutorial-lucina-peacock"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-2",
+        "source": "select",
+        "target": "normal",
+        "variants": [
+          "tutorial-lucina-peacock"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "tutorial-lucina-peacock",
+        "name": "Lucina into Peacock",
+        "root": "summon",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "summon",
+        "variant": "tutorial-lucina-peacock"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

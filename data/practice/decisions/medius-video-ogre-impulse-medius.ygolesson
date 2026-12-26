@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-video-ogre-impulse-medius",
+  "revision": 1,
+  "title": "Opponent chooses Ogre over Impulse",
+  "objective": "In the reported game, the opponent held both Ogre and Impulse when Medius was summoned and chose Ogre; consider the Impulse attribute restriction before selecting the response.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_post_banlist_yt_transcript.md, medius-video, lines 61–67. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact chain, board, legal responses and the continuation are not reconstructed."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact chain, board, legal responses and the continuation are not reconstructed.",
+        "note": "In the reported game, the opponent held both Ogre and Impulse when Medius was summoned and chose Ogre; consider the Impulse attribute restriction before selecting the response."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-video-ogre-impulse-medius",
+        "name": "Opponent chooses Ogre over Impulse",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-video-ogre-impulse-medius"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

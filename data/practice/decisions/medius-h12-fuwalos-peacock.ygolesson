@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h12-fuwalos-peacock",
+  "revision": 1,
+  "title": "Peacock search under Fuwalos",
+  "objective": "When Fuwalos is activated on Lucina, search Peacock and build Dragster, then use the Ars Magna line and Purification while limiting draws. Hold Past Lull instead of giving further draws.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-12, lines 2139–2169. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact draw accounting and field require verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact draw accounting and field require verification.",
+        "note": "When Fuwalos is activated on Lucina, search Peacock and build Dragster, then use the Ars Magna line and Purification while limiting draws. Hold Past Lull instead of giving further draws."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h12-fuwalos-peacock",
+        "name": "Peacock search under Fuwalos",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h12-fuwalos-peacock"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

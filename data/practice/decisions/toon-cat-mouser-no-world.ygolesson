@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-cat-mouser-no-world",
+  "revision": 1,
+  "title": "Use Cat with Mouser after World is removed",
+  "objective": "If Perfect Toon World has been removed, consider Cat tributing your own Mouser when legal, preserving a possible graveyard interaction.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-22, lines 1769–1773. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Cat effect requirements, Mouser trigger and timing need verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Cat effect requirements, Mouser trigger and timing need verification.",
+        "note": "If Perfect Toon World has been removed, consider Cat tributing your own Mouser when legal, preserving a possible graveyard interaction."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-cat-mouser-no-world",
+        "name": "Use Cat with Mouser after World is removed",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-cat-mouser-no-world"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

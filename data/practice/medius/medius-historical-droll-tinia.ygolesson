@@ -1,0 +1,104 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-historical-droll-tinia",
+  "revision": 1,
+  "title": "Historical Droll: first search Tinia",
+  "objective": "Where the hand permits, make the first search Tinia using Peacock, then adapt when Droll resolves.",
+  "provenance": "Historical lesson 16, lines 3269\u20133295. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 94145021
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "copy": "interruption",
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "The opponent can activate Droll after the first search."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "Where the hand permits, make the first search Tinia using Peacock, then adapt when Droll resolves."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "Tinia can access Welcome Home under Droll; the exact follow-up and legality depend on the opening."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-historical-droll-tinia"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-historical-droll-tinia"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-historical-droll-tinia",
+        "name": "Droll & Lock Bird",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-historical-droll-tinia"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

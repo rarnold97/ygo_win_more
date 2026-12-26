@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h12-droll-past-lull",
+  "revision": 1,
+  "title": "Past Lull before Droll",
+  "objective": "Without a Tinia first-search starter, search Past Lull with Theorealized Medius; after Droll, summon Fortuna and use Past Lull into Medius and Nervedo, then access June Pride without searching.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-12, lines 2093–2135. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Full field and legality of the described continuation need verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Full field and legality of the described continuation need verification.",
+        "note": "Without a Tinia first-search starter, search Past Lull with Theorealized Medius; after Droll, summon Fortuna and use Past Lull into Medius and Nervedo, then access June Pride without searching."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h12-droll-past-lull",
+        "name": "Past Lull before Droll",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h12-droll-past-lull"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

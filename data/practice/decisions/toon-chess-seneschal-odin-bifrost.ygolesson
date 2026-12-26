@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-chess-seneschal-odin-bifrost",
+  "revision": 1,
+  "title": "Choose Odin with Bifrost",
+  "objective": "When Seneschal offers Odin, preserve it in the Extra Deck if Bifrost is already in hand; without Bifrost, the author recommends summoning Odin as a 4000 ATK body.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-44, lines 2908–2911. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact Seneschal effect, board and available Bifrost materials require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact Seneschal effect, board and available Bifrost materials require reconstruction.",
+        "note": "When Seneschal offers Odin, preserve it in the Extra Deck if Bifrost is already in hand; without Bifrost, the author recommends summoning Odin as a 4000 ATK body."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-chess-seneschal-odin-bifrost",
+        "name": "Choose Odin with Bifrost",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-chess-seneschal-odin-bifrost"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

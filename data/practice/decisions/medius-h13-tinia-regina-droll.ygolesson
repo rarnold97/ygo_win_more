@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h13-tinia-regina-droll",
+  "revision": 1,
+  "title": "Search Regina before Droll",
+  "objective": "With Tinia, Peacock, Treasure and Earth, hold Welcome Home while checking for Fuwalos, then use Tinia and Peacock for Strelitzia and search Regina before Droll. The source expects Regina to preserve follow-up if Droll resolves.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-13, lines 2589–2603. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Reconstruct the exact Droll continuation and timing."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Reconstruct the exact Droll continuation and timing.",
+        "note": "With Tinia, Peacock, Treasure and Earth, hold Welcome Home while checking for Fuwalos, then use Tinia and Peacock for Strelitzia and search Regina before Droll. The source expects Regina to preserve follow-up if Droll resolves."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h13-tinia-regina-droll",
+        "name": "Search Regina before Droll",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h13-tinia-regina-droll"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

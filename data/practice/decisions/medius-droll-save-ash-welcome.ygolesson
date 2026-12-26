@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-droll-save-ash-welcome",
+  "revision": 1,
+  "title": "Droll then save Ash for Welcome Home",
+  "objective": "After an opposing search resolves, use Droll when legal and save Ash for a later eligible Welcome Home rather than spending interaction on Medius earlier.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-7, lines 891–895. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The initial search, exact chain, opponent's hand and later activation are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The initial search, exact chain, opponent's hand and later activation are unspecified.",
+        "note": "After an opposing search resolves, use Droll when legal and save Ash for a later eligible Welcome Home rather than spending interaction on Medius earlier."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-droll-save-ash-welcome",
+        "name": "Droll then save Ash for Welcome Home",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-droll-save-ash-welcome"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

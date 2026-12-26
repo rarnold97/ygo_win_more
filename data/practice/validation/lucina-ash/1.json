@@ -1,0 +1,17 @@
+{
+  "sha256": "57d7a84f6d7eb00a1d5b81e1bdeef4266073ea76263a9e7a7324a334bddb15f6",
+  "engine": "lesson-runtime-v2",
+  "unity": "6000.0.24f1",
+  "variants": {
+    "lucina-ash": {
+      "status": "passed",
+      "outcome": "3D: Ash chain 2, no add, Lucina remained, clock 23:59:17."
+    }
+  },
+  "art": [
+    12375297,
+    13597785,
+    14558127,
+    97268402
+  ]
+}

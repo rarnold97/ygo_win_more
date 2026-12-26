@@ -1,0 +1,108 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-l32-nib-before-multiply",
+  "revision": 1,
+  "title": "Nibiru before Multiply",
+  "objective": "When Nibiru is legal, consider using it before putting Multiply on your own field so it is not lost to Nibiru.",
+  "provenance": "Historical lesson 32, lines 4961\u20134965. Partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "godos",
+          "passcode": 68144894
+        },
+        {
+          "id": "nib",
+          "passcode": 27204311
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "godos",
+        "nib"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial inventory; exact hand, field, turn, chain and legal activation conditions remain unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "With Nibiru, Godos and Kuriboh - Multiply!, watch the opponent commit summons."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "When Nibiru is legal, consider using it before putting Multiply on your own field so it is not lost to Nibiru."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Afterward deploy Godos on a legal search and aim for Regina, or a Level 6 Elfnote if Regina is unavailable."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-l32-nib-before-multiply"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-l32-nib-before-multiply"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-l32-nib-before-multiply",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-l32-nib-before-multiply"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

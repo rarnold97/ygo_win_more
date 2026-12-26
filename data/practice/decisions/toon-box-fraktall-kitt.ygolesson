@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-box-fraktall-kitt",
+  "revision": 1,
+  "title": "Evil Box against Fraktall and Kitt",
+  "objective": "Against Toon Tri-Brigade, use Evil Box to return Fraktall, then use Perfect Toon World to reset Box and potentially return Kitt as well.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-51, lines 3582–3584. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact chain windows and graveyard targets need reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact chain windows and graveyard targets need reconstruction.",
+        "note": "Against Toon Tri-Brigade, use Evil Box to return Fraktall, then use Perfect Toon World to reset Box and potentially return Kitt as well."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-box-fraktall-kitt",
+        "name": "Evil Box against Fraktall and Kitt",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-box-fraktall-kitt"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

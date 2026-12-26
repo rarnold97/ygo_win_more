@@ -1,0 +1,105 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-rolad-fuwalos-curtain",
+  "revision": 1,
+  "title": "Hold Fuwalos for Dark Magical Curtain",
+  "objective": "Against Rolad, consider holding Mulcharmy Fuwalos until the opponent activates Dark Magical Curtain.",
+  "provenance": "Historical master class lesson 44, lines 5669\u20135679. Partial decision draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 42141493
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "copy": null,
+        "unresolved": "Exact prior state, timing and legal sequence require reconstruction.",
+        "note": "The opponent enters Main Phase and activates Dark Magical Curtain; the exact opening and prior actions are unknown."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact prior state, timing and legal sequence require reconstruction.",
+        "note": "Consider chaining Mulcharmy Fuwalos to Curtain instead of activating it in the Draw Phase.",
+        "copy": "interruption"
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact prior state, timing and legal sequence require reconstruction.",
+        "note": "Curtain can summon Dark Magician; the instructor expects a Fuwalos draw. Confirm timing and activation conditions in the actual duel."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-rolad-fuwalos-curtain"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-rolad-fuwalos-curtain"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-rolad-fuwalos-curtain",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-rolad-fuwalos-curtain"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,106 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "matchup-murakumo-bodies",
+  "revision": 1,
+  "title": "Respect Murakumo before committing bodies",
+  "objective": "Consider committing one body at a time and holding Multiply until a more favorable window.",
+  "provenance": "Historical lesson 44, lines 5661\u20135669; partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-1",
+          "passcode": 68144894
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-0",
+          "passcode": 19899073
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial relevant card inventory; locations, hands and prior state are not reconstructed."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "note": "Against Mitsurugi or Rolad, turn-zero effects can put several bodies on your field while Murakumo is a threat.",
+        "unresolved": "Exact board, chain and legal window are unknown."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "note": "Consider committing one body at a time and holding Multiply until a more favorable window.",
+        "unresolved": "Exact choices and legal activation require reconstruction."
+      },
+      {
+        "id": "outcome",
+        "actor": "player",
+        "action": "other",
+        "note": "The source warns that a board of five bodies can be punished; actual opposing access and effects remain unknown.",
+        "unresolved": "Outcome is conditional and not engine verified."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "matchup-murakumo-bodies"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "decision",
+        "target": "outcome",
+        "variants": [
+          "matchup-murakumo-bodies"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "matchup-murakumo-bodies",
+        "name": "Respect Murakumo before committing bodies",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "matchup-murakumo-bodies"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

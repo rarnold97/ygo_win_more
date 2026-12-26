@@ -1,0 +1,103 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-nib-token-dharc",
+  "revision": 1,
+  "title": "Using a Nibiru token with Dharc",
+  "objective": "If the stated resources remain available, use Vidolium to summon Nervedo and use Nervedo with the token for Dharc.",
+  "provenance": "Historical master class lines 2857\u20132861; partial decision draft, not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-0",
+          "passcode": 27204311
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "card-0"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact preceding field, chain and legal timing are not reconstructed.",
+        "note": "Nibiru resolves after two Level 8 monsters are committed."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact effect choices and legal sequence depend on the missing state.",
+        "note": "If the stated resources remain available, use Vidolium to summon Nervedo and use Nervedo with the token for Dharc."
+      },
+      {
+        "id": "outcome",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome is conditional and not engine verified.",
+        "note": "Exact graveyard, token position and legal materials require reconstruction."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "medius-nib-token-dharc"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "decision",
+        "target": "outcome",
+        "variants": [
+          "medius-nib-token-dharc"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-nib-token-dharc",
+        "name": "Using a Nibiru token with Dharc",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-nib-token-dharc"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h12-ash-nib-past-lull",
+  "revision": 1,
+  "title": "Past Lull after Ash with Nibiru risk",
+  "objective": "After Ash stops Medius, Vidolium searches Peacock; after reaching Purification and two Level 8s, search Past Lull instead of Theorealized Medius. If Nibiru resolves, summon the second Medius and use it with the token for Dharc; otherwise make Number 90 first.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-12, lines 2219–2257. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Source revises the earlier Peacock search from Welcome Home to Lucina depending on the draw; exact state needs reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Source revises the earlier Peacock search from Welcome Home to Lucina depending on the draw; exact state needs reconstruction.",
+        "note": "After Ash stops Medius, Vidolium searches Peacock; after reaching Purification and two Level 8s, search Past Lull instead of Theorealized Medius. If Nibiru resolves, summon the second Medius and use it with the token for Dharc; otherwise make Number 90 first."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h12-ash-nib-past-lull",
+        "name": "Past Lull after Ash with Nibiru risk",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h12-ash-nib-past-lull"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

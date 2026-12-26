@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-purulia-ash-tri-halfboard",
+  "revision": 1,
+  "title": "Tri-Brigade half board after Purulia and Ash",
+  "objective": "If Purulia is active and Ash stops the Toon starter, use Fraktall and graveyard Tri-Brigade effects to build a half board without further hand summons.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-38, lines 2608–2615. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact starter, board and legal sequence are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact starter, board and legal sequence are unspecified.",
+        "note": "If Purulia is active and Ash stops the Toon starter, use Fraktall and graveyard Tri-Brigade effects to build a half board without further hand summons."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-purulia-ash-tri-halfboard",
+        "name": "Tri-Brigade half board after Purulia and Ash",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-purulia-ash-tri-halfboard"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

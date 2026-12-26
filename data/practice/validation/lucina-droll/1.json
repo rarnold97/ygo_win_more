@@ -1,0 +1,17 @@
+{
+  "sha256": "c0b2551b7a633830e4695a4bc1a1a48a785bc5aaa01d6e32958bebc2330aef89",
+  "engine": "lesson-runtime-v2",
+  "unity": "6000.0.24f1",
+  "variants": {
+    "lucina-droll": {
+      "status": "passed",
+      "outcome": "3D: Droll after Peacock, Peacock retained, Lucina remained, clock 23:59:23."
+    }
+  },
+  "art": [
+    12375297,
+    13597785,
+    94145021,
+    97268402
+  ]
+}

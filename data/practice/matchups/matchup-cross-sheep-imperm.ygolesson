@@ -1,0 +1,106 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "matchup-cross-sheep-imperm",
+  "revision": 1,
+  "title": "Imperm on Cross-Sheep",
+  "objective": "Consider holding Infinite Impermanence for an important legal Cross-Sheep effect rather than using it automatically on the first monster.",
+  "provenance": "Historical lesson 44, lines 5697\u20135700; partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-0",
+          "passcode": 10045474
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [
+        {
+          "id": "card-1",
+          "passcode": 50277355
+        }
+      ],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial relevant card inventory; locations, hands and prior state are not reconstructed."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "note": "The Rolad opponent uses Cross-Sheep as part of a Link-heavy sequence.",
+        "unresolved": "Exact board, chain and legal window are unknown."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "note": "Consider holding Infinite Impermanence for an important legal Cross-Sheep effect rather than using it automatically on the first monster.",
+        "unresolved": "Exact choices and legal activation require reconstruction."
+      },
+      {
+        "id": "outcome",
+        "actor": "player",
+        "action": "other",
+        "note": "Whether this stops their line depends on the effect, chain, opponent extenders and Imperm legality.",
+        "unresolved": "Outcome is conditional and not engine verified."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "matchup-cross-sheep-imperm"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "decision",
+        "target": "outcome",
+        "variants": [
+          "matchup-cross-sheep-imperm"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "matchup-cross-sheep-imperm",
+        "name": "Imperm on Cross-Sheep",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "matchup-cross-sheep-imperm"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

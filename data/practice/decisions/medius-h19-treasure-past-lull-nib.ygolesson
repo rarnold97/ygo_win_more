@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h19-treasure-past-lull-nib",
+  "revision": 1,
+  "title": "Past Lull before Nibiru",
+  "objective": "With Treasure and Fuwalos as the only push, do not use Accel revival before Tinia; search Past Lull rather than Theorealized Medius to establish Medius in the GY before a possible Nibiru.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-19, lines 3781–3815. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Source summon count and exact Purification sequence need verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Source summon count and exact Purification sequence need verification.",
+        "note": "With Treasure and Fuwalos as the only push, do not use Accel revival before Tinia; search Past Lull rather than Theorealized Medius to establish Medius in the GY before a possible Nibiru."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h19-treasure-past-lull-nib",
+        "name": "Past Lull before Nibiru",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h19-treasure-past-lull-nib"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

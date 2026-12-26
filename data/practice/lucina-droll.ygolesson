@@ -1,0 +1,150 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "lucina-droll",
+  "revision": 1,
+  "title": "Droll after Elfnote Power Patron is added",
+  "objective": "Special Summon Lucina and activate her search; observe the opponent’s Droll after Peacock is added.",
+  "provenance": "Synthetic training setup; source data/duel/lucina-droll.json; post-Oct Lesson 55 line 438.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "lucina",
+          "passcode": 13597785
+        },
+        {
+          "id": "peacock",
+          "passcode": 12375297
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "lucina"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 94145021
+        },
+        {
+          "id": "opponent-filler",
+          "passcode": 97268402
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Fixed synthetic setup."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "summon",
+        "actor": "player",
+        "action": "summon",
+        "copy": "lucina",
+        "effect": "special",
+        "placement": "any",
+        "position": "faceup_attack",
+        "note": "Special Summon Lucina in the center zone."
+      },
+      {
+        "id": "search",
+        "actor": "player",
+        "action": "activate",
+        "copy": "lucina",
+        "effect": "search",
+        "note": "Activate Lucina’s search.",
+        "targets": [
+          "peacock"
+        ]
+      },
+      {
+        "id": "select",
+        "actor": "player",
+        "action": "select",
+        "copy": "peacock",
+        "note": "Select Peacock to add."
+      },
+      {
+        "id": "interrupt",
+        "actor": "opponent",
+        "action": "activate",
+        "copy": "interruption",
+        "effect": "hand effect",
+        "timing": {
+          "after": "select",
+          "event": "move",
+          "occurrence": 1,
+          "turn": 1,
+          "phase": "main1",
+          "chain": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "summon",
+        "target": "search",
+        "variants": [
+          "lucina-droll"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "search",
+        "target": "select",
+        "variants": [
+          "lucina-droll"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-2",
+        "source": "select",
+        "target": "interrupt",
+        "variants": [
+          "lucina-droll"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "lucina-droll",
+        "name": "Lucina vs Droll & Lock Bird",
+        "root": "summon",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "summon",
+        "variant": "lucina-droll"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

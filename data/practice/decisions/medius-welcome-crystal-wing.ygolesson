@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-welcome-crystal-wing",
+  "revision": 1,
+  "title": "Welcome Home before Crystal Wing",
+  "objective": "Before summoning Medius into an opposing Crystal Wing, activate Welcome Home and summon Medius in the center to protect it from destruction; negation may still occur.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-3, lines 391–391. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact board, chain and subsequent play require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact board, chain and subsequent play require reconstruction.",
+        "note": "Before summoning Medius into an opposing Crystal Wing, activate Welcome Home and summon Medius in the center to protect it from destruction; negation may still occur."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-welcome-crystal-wing",
+        "name": "Welcome Home before Crystal Wing",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-welcome-crystal-wing"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

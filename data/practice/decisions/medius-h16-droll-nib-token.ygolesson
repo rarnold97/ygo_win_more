@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h16-droll-nib-token",
+  "revision": 1,
+  "title": "Droll and Nibiru after Strelitzia",
+  "objective": "After Tinia is searched and Droll resolves, use Strelitzia to summon Peacock; if Nibiru follows, remove the token with Medius in the GY and summon Tinia. Keep the trap available for a potential Imperm.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-16, lines 3279–3315. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Confirm token removal and trap timing; source describes Imperm as a hypothetical."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Confirm token removal and trap timing; source describes Imperm as a hypothetical.",
+        "note": "After Tinia is searched and Droll resolves, use Strelitzia to summon Peacock; if Nibiru follows, remove the token with Medius in the GY and summon Tinia. Keep the trap available for a potential Imperm."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h16-droll-nib-token",
+        "name": "Droll and Nibiru after Strelitzia",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h16-droll-nib-token"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

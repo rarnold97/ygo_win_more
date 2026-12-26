@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-godos-opponent-regina-stopped",
+  "revision": 1,
+  "title": "Multiply after Godos Regina is stopped",
+  "objective": "Wait for an opposing Medius or Regina to reach the graveyard before considering Godos; if the summoned Regina is stopped, use an available Multiply to access Peacock and June Pride when legal.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-8, lines 1097–1097. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Opposing graveyard, interruption, timing and continuation are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Opposing graveyard, interruption, timing and continuation are unspecified.",
+        "note": "Wait for an opposing Medius or Regina to reach the graveyard before considering Godos; if the summoned Regina is stopped, use an available Multiply to access Peacock and June Pride when legal."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-godos-opponent-regina-stopped",
+        "name": "Multiply after Godos Regina is stopped",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-godos-opponent-regina-stopped"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

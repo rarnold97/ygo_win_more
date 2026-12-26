@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-fraktall-toon-ogre-ash",
+  "revision": 1,
+  "title": "Fraktall after Ogre and Ash",
+  "objective": "After Ogre destroys Perfect Toon World and Ash stops Rabbit, use Fraktall to establish Kitt; even if Kitt is stopped, Rabbit and Kitt can reach Mouser and Bearbrumm can recover Rabbit.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-24, lines 2098–2104. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Specific Kitt interruption and exact Link sequence need reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Specific Kitt interruption and exact Link sequence need reconstruction.",
+        "note": "After Ogre destroys Perfect Toon World and Ash stops Rabbit, use Fraktall to establish Kitt; even if Kitt is stopped, Rabbit and Kitt can reach Mouser and Bearbrumm can recover Rabbit."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-fraktall-toon-ogre-ash",
+        "name": "Fraktall after Ogre and Ash",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-fraktall-toon-ogre-ash"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

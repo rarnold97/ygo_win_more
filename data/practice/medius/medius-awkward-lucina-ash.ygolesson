@@ -1,0 +1,103 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-awkward-lucina-ash",
+  "revision": 1,
+  "title": "Awkward Lucina hand through Ash",
+  "objective": "After Ash stops Lucina, use the second Lucina and Tinia to continue with Ars Magna Citrinitas.",
+  "provenance": "Historical master class lesson 21, lines 4133\u20134145. Partial study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-0",
+          "passcode": 14558127
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "card-0"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact preceding field, chain and legal timing are not reconstructed.",
+        "note": "The illustrated hand has two Elfnote Lucina, Elfnote Tinia and two Infinite Impermanence; the opponent uses Ash Blossom on Lucina."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact effect choices and legal sequence depend on the missing state.",
+        "note": "Tribute the first Lucina, Special Summon Tinia using the second Lucina, and use Tinia to access Ars Magna Citrinitas rather than Welcome Home."
+      },
+      {
+        "id": "outcome",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome is conditional and not engine verified.",
+        "note": "If Ghost Ogre stops the Spell, use Lucina and Tinia alongside the two Impermanence; otherwise seek a Power Patron rather than an Ars Magna monster."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "medius-awkward-lucina-ash"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "decision",
+        "target": "outcome",
+        "variants": [
+          "medius-awkward-lucina-ash"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-awkward-lucina-ash",
+        "name": "Medius search through Ash and Imperm",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-awkward-lucina-ash"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -28,6 +28,7 @@ namespace MDPro3.Lessons
         {
             byte[] packet = new byte[size];
             Array.Copy(bytes, offset, packet, 0, size);
+            if (packet[0] == 33 && packet[1] == 1) Array.Clear(packet, 3, packet.Length - 3);
             if (packet[0] == 50 && ((packet[10] & 3) != 0 || (packet[12] & 10) != 0))
                 Array.Clear(packet, 1, 4);
             receive(packet);

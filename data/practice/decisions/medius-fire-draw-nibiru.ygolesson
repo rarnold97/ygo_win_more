@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-fire-draw-nibiru",
+  "revision": 1,
+  "title": "Draw with Fire in response to Nibiru",
+  "objective": "With Mediclius, Citrinitas and Fire in the described position, consider chaining Fire for its draw when Nibiru is activated, then assess Medius token removal.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-11, lines 1611–1613. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact chain, costs, zones and legality require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact chain, costs, zones and legality require reconstruction.",
+        "note": "With Mediclius, Citrinitas and Fire in the described position, consider chaining Fire for its draw when Nibiru is activated, then assess Medius token removal."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-fire-draw-nibiru",
+        "name": "Draw with Fire in response to Nibiru",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-fire-draw-nibiru"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

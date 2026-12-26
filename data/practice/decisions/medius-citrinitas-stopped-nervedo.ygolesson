@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-citrinitas-stopped-nervedo",
+  "revision": 1,
+  "title": "Recover Ars Magna access after Citrinitas is stopped",
+  "objective": "If Citrinitas is stopped and Nervedo is available, consider summoning Theorealized Medius from Nervedo and using a qualifying banish to regain Ars Magna access.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-4, lines 519–523. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The interruption, exact materials, legal banish and remaining board require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The interruption, exact materials, legal banish and remaining board require reconstruction.",
+        "note": "If Citrinitas is stopped and Nervedo is available, consider summoning Theorealized Medius from Nervedo and using a qualifying banish to regain Ars Magna access."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-citrinitas-stopped-nervedo",
+        "name": "Recover Ars Magna access after Citrinitas is stopped",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-citrinitas-stopped-nervedo"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

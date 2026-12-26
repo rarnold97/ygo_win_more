@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-update-emergency-peacock",
+  "revision": 1,
+  "title": "Emergency and Peacock into Locusts",
+  "objective": "Use the described Synchro Emergency and Peacock route to make Desert Locusts and search Regina, then consider Zalen if the required bodies remain.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class_post_october_banlist.md, medius-update-51, lines 98–106. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact opponent window, zones, materials and Regina cost are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact opponent window, zones, materials and Regina cost are unspecified.",
+        "note": "Use the described Synchro Emergency and Peacock route to make Desert Locusts and search Regina, then consider Zalen if the required bodies remain."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-update-emergency-peacock",
+        "name": "Emergency and Peacock into Locusts",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-update-emergency-peacock"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

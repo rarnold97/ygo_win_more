@@ -1,0 +1,113 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-multiply-strelitzia-regina",
+  "revision": 1,
+  "title": "Multiply into four-material Strelitzia",
+  "objective": "Use Peacock and the three Multiplies to Synchro Summon Strelitzia, then search Regina and revive Peacock with Strelitzia.",
+  "provenance": "Historical lesson 37, lines 5259\u20135277. Partial study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "multiply",
+          "passcode": 14965712
+        },
+        {
+          "id": "peacock",
+          "passcode": 12375297
+        },
+        {
+          "id": "regina",
+          "passcode": 56651978
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "multiply",
+        "peacock",
+        "regina"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial illustrative inventory; zones, opening hands, exact board, timing and legal activations require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "In a simplified game state, use successive Multiply effects to assemble three Multiplies and Peacock."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Use Peacock and the three Multiplies to Synchro Summon Strelitzia, then search Regina and revive Peacock with Strelitzia."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Use Regina, sending Peacock, to summon the Elfnote needed for the remaining push; the source selects Fortuna as an example."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-multiply-strelitzia-regina"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-multiply-strelitzia-regina"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-multiply-strelitzia-regina",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-multiply-strelitzia-regina"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

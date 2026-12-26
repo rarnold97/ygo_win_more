@@ -1,0 +1,118 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-droll-tenki-first",
+  "revision": 1,
+  "title": "Search Fraktall before a Field search",
+  "objective": "Activate Tenki first to add Tri-Brigade Fraktall when this preserves a playable engine under Droll.",
+  "provenance": "Trif Gaming, The Ultimate Toon Master Class, lesson and transcript lines 38:2620-2625.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 57103969
+        },
+        {
+          "id": "player-card-2",
+          "passcode": 87209160
+        },
+        {
+          "id": "player-card-3",
+          "passcode": 32236916
+        },
+        {
+          "id": "player-card-4",
+          "passcode": 89997728
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-card-1",
+          "passcode": 94145021
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "The hand contains Fire Formation - Tenki and Field Spell searchers but no productive play if the first search only finds Perfect Toon World and Droll resolves."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "activate",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "Activate Tenki first to add Tri-Brigade Fraktall when this preserves a playable engine under Droll.",
+        "copy": "player-card-1",
+        "effect": "Activate Tenki and add an eligible Beast-Warrior"
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "If Droll resolves, use available Tri-Brigade effects without further additions; the exact Extra Deck and graveyard are unspecified."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

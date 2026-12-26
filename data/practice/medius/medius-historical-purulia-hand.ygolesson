@@ -1,0 +1,104 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-historical-purulia-hand",
+  "revision": 1,
+  "title": "Historical Purulia: limit hand summons",
+  "objective": "Review whether the hand can use graveyard or Deck summons instead of committing multiple monsters from hand.",
+  "provenance": "Historical lesson 18, lines 3613\u20133645. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 84192580
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "copy": "interruption",
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "The opponent activates Purulia in the Standby Phase."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "Review whether the hand can use graveyard or Deck summons instead of committing multiple monsters from hand."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "This can reduce Purulia draws; which summons trigger it depends on the actual sequence."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-historical-purulia-hand"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-historical-purulia-hand"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-historical-purulia-hand",
+        "name": "Mulcharmy Purulia",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-historical-purulia-hand"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

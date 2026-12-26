@@ -1,0 +1,235 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "tutorial-medius-one-card",
+  "revision": 1,
+  "title": "Tutorial \u00b7 Medius one-card route",
+  "objective": "Use Strelitzia and choose a finish based on the available bodies: Shooting Riser or Diabell. Preserve usable zones and spells for the opponent turn.",
+  "provenance": "Post-October master class lesson 54; partial teaching draft, not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "medius",
+          "passcode": 97556336
+        },
+        {
+          "id": "peacock",
+          "passcode": 12375297
+        },
+        {
+          "id": "fortuna",
+          "passcode": 85976588
+        },
+        {
+          "id": "rhapsodia",
+          "passcode": 24092792
+        },
+        {
+          "id": "regina",
+          "passcode": 56651978
+        }
+      ],
+      "extra": [
+        {
+          "id": "pluto",
+          "passcode": 37706769
+        },
+        {
+          "id": "strelitzia",
+          "passcode": 42302563
+        },
+        {
+          "id": "riser",
+          "passcode": 68431965
+        },
+        {
+          "id": "diabell",
+          "passcode": 14307929
+        }
+      ],
+      "opening": [
+        "medius"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Partial teaching inventory; missing cards, zones and prior events require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "step-1",
+        "actor": "player",
+        "action": "summon",
+        "note": "1. Summon Medius the Pure and use it to bring out Elfnote Power Patron; the Level 1 connects the Power Patron and Elfnote engines.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction.",
+        "copy": "medius"
+      },
+      {
+        "id": "step-2",
+        "actor": "player",
+        "action": "summon",
+        "note": "2. Use Medius and Peacock to Synchro Summon The Executor of the Underworld - Pluto. Peacock searches Elfnote Fortuna in this no-other-engine example.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction.",
+        "copy": "pluto"
+      },
+      {
+        "id": "step-3",
+        "actor": "player",
+        "action": "other",
+        "note": "3. Use the available bodies to make Purification Power Patron. Its exact materials and intermediate placements require reconstruction.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction."
+      },
+      {
+        "id": "step-4",
+        "actor": "player",
+        "action": "other",
+        "note": "4. With literally no other relevant card, the source uses Medius rather than saving it: Past Lull needs an Elfnote, Artmage or DoomZ card on the field. With another enabling card, reassess and preserve Medius for Nibiru recovery.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction.",
+        "copy": "medius"
+      },
+      {
+        "id": "step-5",
+        "actor": "player",
+        "action": "other",
+        "note": "5. Resolve the Ars Magna sequence and summon its two monsters; draw, and make Number 90 if playing it. The precise searches and material state are not specified here.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction."
+      },
+      {
+        "id": "step-6",
+        "actor": "player",
+        "action": "activate",
+        "note": "6. Summon Fortuna and place Elfnotes: Rhapsodia of Madness, then clear space for the next Elfnote bodies.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction.",
+        "copy": "fortuna"
+      },
+      {
+        "id": "step-7",
+        "actor": "player",
+        "action": "activate",
+        "note": "7. Use Regina to summon a Level 1 Power Patron, then Synchro Summon Strelitzia with Regina and that Level 1.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction.",
+        "copy": "regina"
+      },
+      {
+        "id": "step-8",
+        "actor": "player",
+        "action": "activate",
+        "note": "8. Use Strelitzia and choose a finish based on the available bodies: Shooting Riser or Diabell. Preserve usable zones and spells for the opponent turn.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction.",
+        "copy": "strelitzia"
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "step-1",
+        "target": "step-2",
+        "variants": [
+          "tutorial-medius-one-card"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "step-2",
+        "target": "step-3",
+        "variants": [
+          "tutorial-medius-one-card"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-2",
+        "source": "step-3",
+        "target": "step-4",
+        "variants": [
+          "tutorial-medius-one-card"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-3",
+        "source": "step-4",
+        "target": "step-5",
+        "variants": [
+          "tutorial-medius-one-card"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-4",
+        "source": "step-5",
+        "target": "step-6",
+        "variants": [
+          "tutorial-medius-one-card"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-5",
+        "source": "step-6",
+        "target": "step-7",
+        "variants": [
+          "tutorial-medius-one-card"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-6",
+        "source": "step-7",
+        "target": "step-8",
+        "variants": [
+          "tutorial-medius-one-card"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "tutorial-medius-one-card",
+        "name": "Medius one-card route",
+        "root": "step-1",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "step-1",
+        "variant": "tutorial-medius-one-card"
+      }
+    ],
+    "goals": [
+      {
+        "id": "learning-goal",
+        "node": "step-8",
+        "caption": "Reach the described decision point",
+        "kind": "event",
+        "value": "other"
+      }
+    ]
+  },
+  "recording": null
+}

@@ -24,6 +24,7 @@ from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 from yugioh_tools.duel.core import Duel, GameplayCard, InvalidChoice, Setup, SourceChanged, SourceError, SourceStamp, source_stamp, load_setups, read_cards, resolve_database
 from yugioh_tools.duel.lessons import Lesson, lesson_catalog, load_lessons
 from yugioh_tools.duel.session import Command, Session, SessionConflict, View
+from yugioh_tools.duel.practice import CardCheckRequest, LaunchRequest, Practice, PracticeError
 
 
 class CreateRequest(BaseModel):
@@ -246,6 +247,8 @@ class DuelServer(ThreadingHTTPServer):
         if address[0] != '127.0.0.1':
             raise ValueError('The duel server must bind to IPv4 loopback')
         self.dist: Path = dist.resolve()
+        package: str | None = os.environ.get('YGOTOOLS_MDPRO3_ROOT')
+        self.practice: Practice = Practice(Path(__file__).resolve().parents[3], Path(package) if package else None)
         self.lessons: dict[str, Lesson] | None = lessons  # type: ignore[assignment]
         self.registry_lock: threading.RLock = threading.RLock()
         self.startup_condition: threading.Condition = threading.Condition(self.registry_lock)
@@ -340,6 +343,12 @@ class DuelHandler(BaseHTTPRequestHandler):
         if not self.check_origin(False):
             return
         path: str = urlsplit(self.path).path
+        if path == '/api/practice':
+            try:
+                self.respond_json(200, self.server.practice.catalog())
+            except (OSError, ValueError):
+                self.reject(503, 'unavailable', 'Practice catalog is unavailable.')
+            return
         if path == '/api/duel/lessons':
             try:
                 if self.server.lessons is None:
@@ -449,21 +458,68 @@ class DuelHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self) -> None:
+        path: str = urlsplit(self.path).path
         if not self.check_origin(True):
             return
+        quick: bool = path == '/api/practice/check-cards'
         if self.headers.get_all('Transfer-Encoding', []):
-            self.reject(400, 'malformed', 'Invalid request body.')
+            if quick:
+                self.respond_json(400, {'cardsValid': False, 'reason': 'Invalid request body.'})
+            elif path == '/api/practice/validate':
+                self.respond_json(400, {'valid': False, 'reason': 'Invalid request body.'})
+            else:
+                self.reject(400, 'malformed', 'Invalid request body.')
             return
         lengths: list[str] = self.headers.get_all('Content-Length', [])
         if len(lengths) != 1 or not lengths[0].isascii() or not lengths[0].isdigit():
-            self.reject(400, 'malformed', 'A valid Content-Length is required.')
+            if quick:
+                self.respond_json(400, {'cardsValid': False, 'reason': 'A valid Content-Length is required.'})
+            elif path == '/api/practice/validate':
+                self.respond_json(400, {'valid': False, 'reason': 'A valid Content-Length is required.'})
+            else:
+                self.reject(400, 'malformed', 'A valid Content-Length is required.')
             return
         length: int = int(lengths[0])
-        if length > 16384 or self.headers.get_content_type() != 'application/json' or len(self.headers.get_all('Content-Type', [])) != 1:
-            self.reject(400, 'malformed', 'Expected a JSON body of at most 16 KiB.')
+        limit: int = 1048576 if path == '/api/practice/validate' else 16384
+        if length > limit or self.headers.get_content_type() != 'application/json' or len(self.headers.get_all('Content-Type', [])) != 1:
+            if quick:
+                self.respond_json(400, {'cardsValid': False, 'reason': 'Expected a JSON body of at most 16 KiB.'})
+            elif path == '/api/practice/validate':
+                self.respond_json(400, {'valid': False, 'reason': 'Expected a JSON body of at most 1 MiB.'})
+            else:
+                self.reject(400, 'malformed', 'Expected a JSON body of at most 16 KiB.')
+            return
+        raw: bytes = self.rfile.read(length)
+        if quick:
+            try:
+                def unique_cards(pairs: list[tuple[str, object]]) -> dict[str, object]:
+                    result: dict[str, object] = {}
+                    for key, value in pairs:
+                        if key in result:
+                            raise ValueError('Duplicate key.')
+                        result[key] = value
+                    return result
+                request: CardCheckRequest = CardCheckRequest.model_validate(json.loads(raw, object_pairs_hook=unique_cards))
+            except (ValueError, UnicodeError):
+                self.respond_json(400, {'cardsValid': False, 'reason': 'Invalid card request.'})
+                return
+            try:
+                self.server.practice.check_cards([(request.main, request.extra)])
+            except PracticeError as error:
+                self.respond_json(error.status, {'cardsValid': False, 'reason': str(error)})
+                return
+            self.respond_json(200, {'cardsValid': True})
+            return
+        if path == '/api/practice/validate':
+            try:
+                self.server.practice.validate(raw)
+            except PracticeError as error:
+                self.respond_json(error.status, {'valid': False, 'reason': str(error)})
+                return
+            self.respond_json(200, {'valid': True})
             return
         try:
-            body: object = json.loads(self.rfile.read(length))
+            body: object = json.loads(raw)
             if not isinstance(body, dict):
                 raise ValueError('JSON object required')
         except (ValueError, UnicodeError):
@@ -471,7 +527,9 @@ class DuelHandler(BaseHTTPRequestHandler):
             return
         path: str = urlsplit(self.path).path
         try:
-            if path == '/api/duel/sessions':
+            if path == '/api/practice/launch':
+                LaunchRequest.model_validate(body)
+            elif path == '/api/duel/sessions':
                 CreateRequest.model_validate(body)
             elif path == '/api/duel/command':
                 command_adapter.validate_python(body)
@@ -482,6 +540,15 @@ class DuelHandler(BaseHTTPRequestHandler):
             self.reject(400, 'malformed', 'Invalid request fields.')
             return
         try:
+            if path == '/api/practice/launch':
+                launch: LaunchRequest = LaunchRequest.model_validate(body)
+                try:
+                    self.server.practice.launch(launch.lessonId, launch.revision)
+                except PracticeError as error:
+                    self.reject(error.status, 'unavailable', str(error))
+                    return
+                self.respond_json(202, {'status': 'launched', 'lessonId': launch.lessonId, 'revision': launch.revision})
+                return
             if path == '/api/duel/sessions':
                 request: CreateRequest = CreateRequest.model_validate(body)
                 expected: SourceStamp | None = None

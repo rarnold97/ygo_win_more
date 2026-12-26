@@ -1,0 +1,108 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-mediclius-nibiru-protection",
+  "revision": 1,
+  "title": "Protect Mediclius from Nibiru",
+  "objective": "Arrange two monsters Mediclius points to before the opponent uses Nibiru.",
+  "provenance": "Historical lesson 4, lines 531–537. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [
+        {
+          "id": "mediclius",
+          "passcode": 4063756
+        }
+      ],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "nibiru",
+          "passcode": 27204311
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "nibiru"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved. Cards sourced from data/cards.json may be unavailable in the native engine; availability and placement require verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "Mediclius is on the field and the opponent can threaten Nibiru once its summon condition is met."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "Where legal and available, place two monsters in zones Mediclius points to before exposing the board to Nibiru."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "The source says Mediclius remains after Nibiru; exact zones, timing and protection must be verified in the reconstructed state."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-mediclius-nibiru-protection"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-mediclius-nibiru-protection"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-mediclius-nibiru-protection",
+        "name": "Protect Mediclius from Nibiru",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-mediclius-nibiru-protection"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h13-treasure-droll",
+  "revision": 1,
+  "title": "Treasure and Tinia through Droll",
+  "objective": "After Lucina searches Tinia and Droll resolves, send Nervedo with Pendulum Treasure to summon Peacock, make Strelitzia and Crystal Wing, and then summon Tinia.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-13, lines 2391–2409. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact timing and remaining board need reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact timing and remaining board need reconstruction.",
+        "note": "After Lucina searches Tinia and Droll resolves, send Nervedo with Pendulum Treasure to summon Peacock, make Strelitzia and Crystal Wing, and then summon Tinia."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h13-treasure-droll",
+        "name": "Treasure and Tinia through Droll",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h13-treasure-droll"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

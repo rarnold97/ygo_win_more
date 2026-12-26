@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-kitt-field-ash-chimera",
+  "revision": 1,
+  "title": "Kitt after Field Spell Ash",
+  "objective": "After Ash negates Perfect Toon World, use Kitt into Mouser, send Bucephalus and Nervall, and use Fraktall to send Cat for Chimera on the opponent turn.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-25, lines 2198–2245. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The source abbreviates the Mind Scan and Chimera timing; verify legal sequence and locations."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The source abbreviates the Mind Scan and Chimera timing; verify legal sequence and locations.",
+        "note": "After Ash negates Perfect Toon World, use Kitt into Mouser, send Bucephalus and Nervall, and use Fraktall to send Cat for Chimera on the opponent turn."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-kitt-field-ash-chimera",
+        "name": "Kitt after Field Spell Ash",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-kitt-field-ash-chimera"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

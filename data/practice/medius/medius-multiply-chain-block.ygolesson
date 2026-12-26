@@ -1,0 +1,103 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-multiply-chain-block",
+  "revision": 1,
+  "title": "Chain-blocking Multiply",
+  "objective": "The source describes S:P Little Knight banishing Multiply at Chain Link 1 with a banished Ars Magna summoning at Chain Link 2.",
+  "provenance": "Historical lesson 37, lines 5217\u20135223. Partial study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "multiply",
+          "passcode": 14965712
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "multiply"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial illustrative inventory; zones, opening hands, exact board, timing and legal activations require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Kuriboh - Multiply! is on the field and the opponent attempts to remove it."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "The source describes S:P Little Knight banishing Multiply at Chain Link 1 with a banished Ars Magna summoning at Chain Link 2."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "It also describes Murakumo destruction with Habakiri adding at Chain Link 2; check precise effects, timing and chain legality."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-multiply-chain-block"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-multiply-chain-block"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-multiply-chain-block",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-multiply-chain-block"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

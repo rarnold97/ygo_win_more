@@ -1,0 +1,112 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-box-recycle-followup",
+  "revision": 1,
+  "title": "Choose Evil Box recycling for follow-up",
+  "objective": "Prioritize Illusionist and Shuraig when appropriate, adjusting to recycle Perfect Toon World first if that enables a useful Rabbit search.",
+  "provenance": "Trif Gaming, The Ultimate Toon Master Class, lesson and transcript lines 30:2403-2424.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 8915275
+        },
+        {
+          "id": "player-card-2",
+          "passcode": 34314989
+        },
+        {
+          "id": "player-card-4",
+          "passcode": 7293697
+        }
+      ],
+      "extra": [
+        {
+          "id": "player-card-3",
+          "passcode": 99726621
+        }
+      ],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "Evil Box can recycle cards while the Toon Tri-Brigade player needs future Toon and Extra Deck resources."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "Prioritize Illusionist and Shuraig when appropriate, adjusting to recycle Perfect Toon World first if that enables a useful Rabbit search."
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "On the opponent\u2019s turn, consider Rabbit, World or Bearbrumm according to the remaining hand and available legal targets."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

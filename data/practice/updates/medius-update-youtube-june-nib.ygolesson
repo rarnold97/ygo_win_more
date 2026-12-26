@@ -1,0 +1,110 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-update-youtube-june-nib",
+  "revision": 1,
+  "title": "June Pride and Nibiru exposure",
+  "objective": "Avoid committing to that route solely for a larger board when it exposes the hand to Nibiru.",
+  "provenance": "Post-October YouTube transcript, 41\u201344; partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-0",
+          "passcode": 13597785
+        },
+        {
+          "id": "card-1",
+          "passcode": 12375297
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-2",
+          "passcode": 27204311
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial relevant card inventory; locations, hands and prior state are not reconstructed."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "note": "After revealing Lucina, the source considers a Power Patron route into June Pride with weak remaining cards.",
+        "unresolved": "Exact board, chain and legal window are unknown."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "note": "Avoid committing to that route solely for a larger board when it exposes the hand to Nibiru.",
+        "unresolved": "Exact choices and legal activation require reconstruction."
+      },
+      {
+        "id": "outcome",
+        "actor": "player",
+        "action": "other",
+        "note": "The exact prior board and summon count are not stated; the opponent does not know the rest of the hand.",
+        "unresolved": "Outcome is conditional and not engine verified."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "medius-update-youtube-june-nib"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "decision",
+        "target": "outcome",
+        "variants": [
+          "medius-update-youtube-june-nib"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-update-youtube-june-nib",
+        "name": "June Pride and Nibiru exposure",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-update-youtube-june-nib"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

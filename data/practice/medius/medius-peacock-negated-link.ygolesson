@@ -1,0 +1,121 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-peacock-negated-link",
+  "revision": 1,
+  "title": "Link after Peacock is negated",
+  "objective": "The source states that Peacock’s restriction is negated along with its effect: use Medius and Peacock to Link Summon Purification Power Patron.",
+  "provenance": "Historical lesson 12, lines 1885–1893. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "medius",
+          "passcode": 97556336
+        },
+        {
+          "id": "peacock",
+          "passcode": 12375297
+        },
+        {
+          "id": "theorealized",
+          "passcode": 90875418
+        }
+      ],
+      "extra": [
+        {
+          "id": "purification",
+          "passcode": 31822037
+        }
+      ],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "veiler",
+          "passcode": 97268402
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "veiler"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial teaching state. Card locations, timing and native engine availability require verification; inventory sourced from data/cards.json."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "Medius and Peacock are available and the opponent negates Peacock with Veiler or Imperm."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "The source states that Peacock’s restriction is negated along with its effect: use Medius and Peacock to Link Summon Purification Power Patron."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "Search Theorealized Medius and continue if legal and resources permit; exact timing and board must be verified."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-peacock-negated-link"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-peacock-negated-link"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-peacock-negated-link",
+        "name": "Link after Peacock is negated",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-peacock-negated-link"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

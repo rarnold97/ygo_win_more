@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-rabbit-imperm-field-ash",
+  "revision": 1,
+  "title": "Rabbit through Imperm and Ash",
+  "objective": "With Rabbit and Perfect Toon World, summon Rabbit first to draw Imperm, then activate the Field Spell; if Ash stops it, banish Rabbit and continue, choosing Cat or a reduced endboard.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-12, lines 680–693. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact Field Spell activation and banish timing must be verified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact Field Spell activation and banish timing must be verified.",
+        "note": "With Rabbit and Perfect Toon World, summon Rabbit first to draw Imperm, then activate the Field Spell; if Ash stops it, banish Rabbit and continue, choosing Cat or a reduced endboard."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-rabbit-imperm-field-ash",
+        "name": "Rabbit through Imperm and Ash",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-rabbit-imperm-field-ash"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

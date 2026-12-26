@@ -1,0 +1,238 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "tutorial-riser-diabell-half-board",
+  "revision": 1,
+  "title": "Tutorial \u00b7 Riser and Diabell half-board",
+  "objective": "Use Fortuna when appropriate and choose Juraishin\u2019s field removal according to the opposing board. None of these interactions is guaranteed to resolve.",
+  "provenance": "Post-October master class lesson 54; partial teaching draft, not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "rhapsodia",
+          "passcode": 24092792
+        },
+        {
+          "id": "regina",
+          "passcode": 56651978
+        },
+        {
+          "id": "lucina",
+          "passcode": 13597785
+        },
+        {
+          "id": "fortuna",
+          "passcode": 85976588
+        }
+      ],
+      "extra": [
+        {
+          "id": "riser",
+          "passcode": 68431965
+        },
+        {
+          "id": "diabell",
+          "passcode": 14307929
+        },
+        {
+          "id": "strelitzia",
+          "passcode": 42302563
+        },
+        {
+          "id": "locusts",
+          "passcode": 63410069
+        },
+        {
+          "id": "zalen",
+          "passcode": 4891376
+        },
+        {
+          "id": "juraishin",
+          "passcode": 78693036
+        }
+      ],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Partial teaching inventory; missing cards, zones and prior events require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "step-1",
+        "actor": "player",
+        "action": "other",
+        "note": "1. Start from the source\u2019s partial board: Shooting Riser at Level 3 after sending Level 4 Medius, Diabell at Level 8, and Rhapsodia available. The exact preceding board and hand are not supplied.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction."
+      },
+      {
+        "id": "step-2",
+        "actor": "player",
+        "action": "activate",
+        "note": "2. On the opponent turn, use Regina early when legal. Resolve June Pride before Strelitzia when possible to put additional Elfnote bodies on the field.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction.",
+        "copy": "regina"
+      },
+      {
+        "id": "step-3",
+        "actor": "player",
+        "action": "summon",
+        "note": "3. June Pride brings back Strelitzia and Lucina; Strelitzia summons Fortuna. Its effect lowers Level 4 or higher monsters by 3 and locks you into Synchros.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction.",
+        "copy": "strelitzia"
+      },
+      {
+        "id": "step-4",
+        "actor": "player",
+        "action": "activate",
+        "note": "4. Use Lucina at a useful legal opponent action. Riser remains Level 3 while Lucina is now Level 3, making a Level 6 Synchro available.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction.",
+        "copy": "lucina"
+      },
+      {
+        "id": "step-5",
+        "actor": "player",
+        "action": "summon",
+        "note": "5. Use the Level 3 Riser and used Lucina for Desert Locusts at a legal Synchro opportunity; use Locusts\u2019 effect.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction.",
+        "copy": "locusts"
+      },
+      {
+        "id": "step-6",
+        "actor": "player",
+        "action": "activate",
+        "note": "6. At an appropriate legal window, send an available spell or trap with Diabell for Zalen. Keep Rhapsodia if another legal send is available and its follow-up matters.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction.",
+        "copy": "diabell"
+      },
+      {
+        "id": "step-7",
+        "actor": "player",
+        "action": "summon",
+        "note": "7. After the relevant effects are used, turn the Level 5 Diabell and Level 6 Locusts into Juraishin, if the legal Synchro window and materials remain available.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction.",
+        "copy": "juraishin"
+      },
+      {
+        "id": "step-8",
+        "actor": "player",
+        "action": "activate",
+        "note": "8. Use Fortuna when appropriate and choose Juraishin\u2019s field removal according to the opposing board. None of these interactions is guaranteed to resolve.",
+        "unresolved": "Partial teaching state; legal timing, materials, zones and omitted cards require reconstruction.",
+        "copy": "fortuna"
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "step-1",
+        "target": "step-2",
+        "variants": [
+          "tutorial-riser-diabell-half-board"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "step-2",
+        "target": "step-3",
+        "variants": [
+          "tutorial-riser-diabell-half-board"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-2",
+        "source": "step-3",
+        "target": "step-4",
+        "variants": [
+          "tutorial-riser-diabell-half-board"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-3",
+        "source": "step-4",
+        "target": "step-5",
+        "variants": [
+          "tutorial-riser-diabell-half-board"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-4",
+        "source": "step-5",
+        "target": "step-6",
+        "variants": [
+          "tutorial-riser-diabell-half-board"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-5",
+        "source": "step-6",
+        "target": "step-7",
+        "variants": [
+          "tutorial-riser-diabell-half-board"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-6",
+        "source": "step-7",
+        "target": "step-8",
+        "variants": [
+          "tutorial-riser-diabell-half-board"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "tutorial-riser-diabell-half-board",
+        "name": "Riser and Diabell half-board",
+        "root": "step-1",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "step-1",
+        "variant": "tutorial-riser-diabell-half-board"
+      }
+    ],
+    "goals": [
+      {
+        "id": "learning-goal",
+        "node": "step-8",
+        "caption": "Reach the described decision point",
+        "kind": "event",
+        "value": "other"
+      }
+    ]
+  },
+  "recording": null
+}

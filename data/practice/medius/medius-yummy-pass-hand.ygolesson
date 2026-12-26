@@ -1,0 +1,113 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-yummy-pass-hand",
+  "revision": 1,
+  "title": "Passing with hand traps against Yummy",
+  "objective": "Consider passing rather than committing the sole Medius push into likely disruption.",
+  "provenance": "Historical lesson 29, lines 4707\u20134715. Partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "nib",
+          "passcode": 27204311
+        },
+        {
+          "id": "ash",
+          "passcode": 14558127
+        },
+        {
+          "id": "fuwalos",
+          "passcode": 42141493
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "nib",
+        "ash",
+        "fuwalos"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial inventory; exact turn, field, chain and legal activation conditions remain unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "The illustrated hand has Medius, Ars Magna Division, Nibiru, Ash and Fuwalos against a Yummy opponent known to play many hand traps."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Consider passing rather than committing the sole Medius push into likely disruption."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Retain the three hand traps for the opposing turn and seek additional engine later; the source also cautions that passing is not always correct."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-yummy-pass-hand"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-yummy-pass-hand"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-yummy-pass-hand",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-yummy-pass-hand"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

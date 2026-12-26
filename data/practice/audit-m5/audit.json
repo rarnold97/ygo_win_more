@@ -1,0 +1,170 @@
+{
+  "medius-historical-14": {
+    "review": "Lines 2805–2813 cover Regina versus Purulia; 2843–2869 cover Ash, Imperm and Nibiru; 2987–3025 cover three-handtrap recovery. Lines 2947–2959 summarize general sequencing.",
+    "refs": [
+      "medius-ash-imperm-nib-risk",
+      "medius-first-regina-purulia",
+      "medius-nib-token-dharc",
+      "medius-three-handtraps-recovery"
+    ],
+    "new": [
+      [
+        "medius-h14-regina-link-ash",
+        "Citrinitas after Regina and Link stopped",
+        "2823–2835",
+        "After Regina is stopped and Ash negates Purification, use the saved Citrinitas to search Theorealized Medius and then Past Lull.",
+        "Exact first negation and board state are not specified."
+      ],
+      [
+        "medius-h14-link-past-lull-droll",
+        "Past Lull first against Droll",
+        "2837–2841",
+        "If Purification resolves, search Past Lull first, leaving Citrinitas available to turn on its summon condition. If Droll follows, summon Medius and Peacock via Past Lull.",
+        "The later board and legality need reconstruction."
+      ],
+      [
+        "medius-h14-fortuna-ash-tinia-imperm",
+        "Treasure after Ash on Past Lull",
+        "2895–2915",
+        "After Ash stops Past Lull, send Nervedo with Treasure for Peacock and search Tinia via Strelitzia. If Tinia is Impermed on summon, link it with Strelitzia into Purification.",
+        "Veiler and trap dodge timing requires verification."
+      ],
+      [
+        "medius-h14-terminus-droll-tinia",
+        "Terminus before Tinia",
+        "2963–2981",
+        "With Tinia already in hand, use Terminus to search Medius first. If Medius and Tinia are stopped, use them for Purification with a Power Patron already in the GY.",
+        "The source mentions several different interruptions without specifying their full chain sequence."
+      ]
+    ]
+  },
+  "medius-historical-15": {
+    "review": "Lines 3061–3071 and 3181–3213 cover Lucina pressure, banished Ars Magna and Dharc bait; 3217–3229 list generic hand-trap combinations without a full timing window.",
+    "refs": [
+      "medius-second-banished-ars",
+      "medius-second-dharc-bait",
+      "medius-second-lucina-pressure"
+    ],
+    "new": [
+      [
+        "medius-h15-regina-chain-earth",
+        "Chain Regina to Earth banish",
+        "3093–3099",
+        "In the described mirror replay, chain Regina when opposing Earth targets Peacock for banishment; the opponent then uses Diactorus on Regina.",
+        "Exact target positions and chain legality need verification."
+      ],
+      [
+        "medius-h15-vidolium-mediclius",
+        "Bait Mediclius with Vidolium",
+        "3105–3119",
+        "Place Vidolium before summoning Theorealized Medius; after the opponent banishes Vidolium, use the resulting Theorealized Medius trigger to find Earth while avoiding Citrinitas into Mediclius.",
+        "The opponent may banish earlier; the source says that alternative loses, so reconstruct both timing and state."
+      ],
+      [
+        "medius-h15-ars-wp-sp",
+        "Ars Magna response to W:P Link",
+        "3123–3139",
+        "When opposing W:P links into S:P and targets Theorealized Medius, use the other Ars Magna summon triggered by the Link. Continue with Past Lull and Peacock after the opponent spends interaction.",
+        "Exact chain order and remaining pointed zones need verification."
+      ]
+    ]
+  },
+  "medius-historical-16": {
+    "review": "Lines 3269–3295 repeat Tinia first against Droll; 3381–3397 is another first-search Tinia example. Lines 3401–3405 give general opposing Droll and second-interruption advice.",
+    "refs": [
+      "medius-historical-droll-tinia",
+      "lucina-droll"
+    ],
+    "new": [
+      [
+        "medius-h16-droll-nib-token",
+        "Droll and Nibiru after Strelitzia",
+        "3279–3315",
+        "After Tinia is searched and Droll resolves, use Strelitzia to summon Peacock; if Nibiru follows, remove the token with Medius in the GY and summon Tinia. Keep the trap available for a potential Imperm.",
+        "Confirm token removal and trap timing; source describes Imperm as a hypothetical."
+      ],
+      [
+        "medius-h16-nib-sp-nonfinito",
+        "Save Non-Finito against Nibiru",
+        "3325–3355",
+        "With Nervedo, Vidolium and Fuwalos, leave Vidolium unused while making S:P and Peacock; if Nibiru is used, use S:P to save Non-Finito, then build through Citrinitas and Purification.",
+        "Exact S:P targets and chain timing need reconstruction."
+      ],
+      [
+        "medius-h16-droll-june-pride",
+        "Choose June Pride under Droll",
+        "3359–3377",
+        "After Peacock searches Tinia and Droll resolves, make June Pride before Crystal Wing to access Regina and continue the described Elfnote setup.",
+        "The full state and legal Synchro sequence need verification."
+      ]
+    ]
+  },
+  "medius-historical-17": {
+    "review": "Lines 3421–3427 and 3593–3605 explain the two- or three-draw budget, Dragster versus Strelitzia and holding the trap for Nibiru. Lines 3433–3448 cover the historical Dragster search decision.",
+    "refs": [
+      "medius-historical-fuwalos-dragster",
+      "medius-fuwalos-budget"
+    ],
+    "new": [
+      [
+        "medius-h17-fuwalos-welcome-third",
+        "Welcome Home for a third Fuwalos draw",
+        "3475–3505",
+        "With Lucina and Welcome Home in the described Fuwalos line, accept a third draw to send Fire with Welcome Home for Fortuna, then use Rhapsodia to summon Tinia. On the opponent turn sequence Peacock before Purification if legal.",
+        "The source revises the starting-hand search; exact board and draw count need verification."
+      ],
+      [
+        "medius-h17-fuwalos-strelitzia-nib",
+        "Strelitzia and saved trap under Fuwalos",
+        "3533–3573",
+        "With Lucina, Tinia, Welcome Home and Earth, choose Strelitzia over Dragster for Nibiru resilience and hold the trap through the turn while limiting Fuwalos draws.",
+        "The stated summons and draw count require reconstruction."
+      ]
+    ]
+  },
+  "medius-historical-18": {
+    "review": "Lines 3613–3645 describe the Purulia hand-summon budget; 3721–3745 give a zero-draw hand and conditional starter choice. Lines 3649–3653 mention Nibiru generally without a detailed response.",
+    "refs": [
+      "medius-historical-purulia-hand"
+    ],
+    "new": [
+      [
+        "medius-h18-purulia-two-draw-nib",
+        "Two Purulia draws and Nibiru",
+        "3681–3705",
+        "Under Purulia, summon Lucina and later Theorealized Medius for two draws, discard Fortuna for later revival, and use Medius from the GY. If Nibiru follows, the source proposes Vidolium reviving Theorealized Medius and making Dharc.",
+        "The source draws Vidolium mid-line; exact state, timing and Dharc materials require reconstruction."
+      ],
+      [
+        "medius-h18-purulia-nonfinito",
+        "Non-Finito first under Purulia",
+        "3719–3745",
+        "With Nervedo, Fire, Treasure and hand traps, start Non-Finito by discarding Treasure and retain the Normal Summon if it is interrupted; avoid hand summons to give no Purulia draws.",
+        "The source does not specify the interruption or its subsequent recovery."
+      ]
+    ]
+  },
+  "medius-historical-19": {
+    "review": "Lines 3769–3775 and 3823–3855 repeat preserving Medius for Nibiru token removal; 3843–3851 add a conditional Ars Magna draw and Vidolium revival.",
+    "refs": [
+      "medius-historical-nib-token",
+      "medius-sp-chain-nibiru"
+    ],
+    "new": [
+      [
+        "medius-h19-treasure-past-lull-nib",
+        "Past Lull before Nibiru",
+        "3781–3815",
+        "With Treasure and Fuwalos as the only push, do not use Accel revival before Tinia; search Past Lull rather than Theorealized Medius to establish Medius in the GY before a possible Nibiru.",
+        "Source summon count and exact Purification sequence need verification."
+      ],
+      [
+        "medius-h19-nib-ars-draw",
+        "Ars Magna response to Nibiru",
+        "3835–3851",
+        "After establishing Mediclius with two bodies, chain the available Ars Magna effect to Nibiru to banish and draw; revive Theorealized Medius with Vidolium and use Medius to remove the token.",
+        "Exact Ars Magna identity, chain and field positions are not fully specified."
+      ]
+    ]
+  }
+}

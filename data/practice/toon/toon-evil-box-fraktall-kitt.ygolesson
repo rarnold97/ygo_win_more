@@ -1,0 +1,112 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-evil-box-fraktall-kitt",
+  "revision": 1,
+  "title": "Use Evil Box against Tri-Brigade grave effects",
+  "objective": "When legal, use Evil Box to return Fraktall from the Graveyard; if Perfect Toon World banishes and returns Box during the first effect, consider another use after Kitt activates its effect and an eligible Kitt remains in the Graveyard.",
+  "provenance": "Trif Gaming, The Ultimate Toon Master Class, lesson and transcript lines 22:1746-1752.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 8915275
+        },
+        {
+          "id": "player-card-2",
+          "passcode": 7293697
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-card-1",
+          "passcode": 87209160
+        },
+        {
+          "id": "opponent-card-2",
+          "passcode": 56196385
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "The opponent sends Tri-Brigade Fraktall to the Graveyard to activate its effect while Evil Box is available."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "When legal, use Evil Box to return Fraktall from the Graveyard; if Perfect Toon World banishes and returns Box during the first effect, consider another use after Kitt activates its effect and an eligible Kitt remains in the Graveyard."
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "The source describes two separate windows, not a negation of Fraktall. Check both activation conditions, available targets, chain timing and the Field Spell\u2019s once-per-name banish restriction."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

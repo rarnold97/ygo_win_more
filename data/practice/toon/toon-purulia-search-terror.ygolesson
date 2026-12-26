@@ -1,0 +1,122 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-purulia-search-terror",
+  "revision": 1,
+  "title": "Search Terror instead of summoning Box",
+  "objective": "Accept the draws for Rabbit and Cat when worthwhile, but search Toon Terror directly with Perfect Toon World rather than Special Summoning Evil Box from hand.",
+  "provenance": "Trif Gaming, The Ultimate Toon Master Class, lesson and transcript lines 12:742-745; 38:2608-2615.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 45536531
+        },
+        {
+          "id": "player-card-2",
+          "passcode": 72921536
+        },
+        {
+          "id": "player-card-3",
+          "passcode": 7293697
+        },
+        {
+          "id": "player-card-4",
+          "passcode": 53094821
+        },
+        {
+          "id": "player-card-5",
+          "passcode": 8915275
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-card-1",
+          "passcode": 84192580
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "Mulcharmy Purulia has resolved and Rabbit and Animimicat are the desired hand summons."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "activate",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "Accept the draws for Rabbit and Cat when worthwhile, but search Toon Terror directly with Perfect Toon World rather than Special Summoning Evil Box from hand.",
+        "copy": "player-card-3",
+        "effect": "Add an eligible Toon card"
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "Finish the partial board while counting any other hand summons; Cat may access Box later if its effect and the position allow."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

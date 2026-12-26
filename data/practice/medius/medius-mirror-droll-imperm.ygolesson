@@ -1,0 +1,105 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-mirror-droll-imperm",
+  "revision": 1,
+  "title": "Historical mirror: Droll plus Imperm",
+  "objective": "With Droll plus Imperm, hold Imperm for the first relevant Tinia, Regina or June Pride; if Welcome Home starts the line, reserve it for Regina or June Pride.",
+  "provenance": "Historical lesson 31, lines 4855\u20134865. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 94145021
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "copy": null,
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "In the historical mirror, the opponent lets the first search resolve and activates Droll."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "With Droll plus Imperm, hold Imperm for the first relevant Tinia, Regina or June Pride; if Welcome Home starts the line, reserve it for Regina or June Pride.",
+        "copy": "interruption"
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "The advice is conditional on drawing both and legal windows; the opponent may have extra plays."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-mirror-droll-imperm"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-mirror-droll-imperm"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-mirror-droll-imperm",
+        "name": "Droll & Lock Bird",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-mirror-droll-imperm"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

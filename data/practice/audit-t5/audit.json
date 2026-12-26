@@ -1,0 +1,175 @@
+{
+  "toon-39": {
+    "review": "Lines 2653–2676 cover Super Poly, Bandito and layered bodies; Fuwalos pivots to a Toon half board, and 2676 recycles Illusionist for Cat.",
+    "refs": [
+      "toon-bandito-wide-board",
+      "toon-super-poly-cat",
+      "toon-fuwalos-toon-half-board",
+      "toon-box-recycle-followup"
+    ],
+    "new": []
+  },
+  "toon-40": {
+    "review": "Lines 2689–2703 discuss defense positions and Fraktall into Impulse; 2714–2730 save Ogre for Rage and Veiler for Firelord. Lines 2734–2737 assert a niche Firelord replacement ruling requiring verification; 2754–2756 repeat holding Cat for a targeted card, and 2766–2773 choose Mind Scan and Terror targets.",
+    "refs": [
+      "toon-unchained-ogre-rage",
+      "toon-unchained-veiler-firelord",
+      "toon-impulse-fraktall-first",
+      "toon-rage-chain-cat"
+    ],
+    "new": [
+      [
+        "toon-unchained-mind-scan-extender",
+        "Call the Unchained extender",
+        "2766–2773",
+        "Use Mind Scan on an identified Shara or Sharvara extender and reserve Toon Terror for a Spell, or for Kamra when appropriate, while preserving Cat for another action.",
+        "Exact revealed hand, chain and legality of selected interruption require reconstruction."
+      ]
+    ]
+  },
+  "toon-41": {
+    "review": "Lines 2793–2810 pair Field denial and Veiler, including Rabbit return after its banish; 2815–2823 explain using the opponents World for Toon names but tributing your own monster. Lines 2824–2827 discuss grind generally.",
+    "refs": [
+      "toon-combine-negation-field-denial",
+      "toon-save-rabbit-banish"
+    ],
+    "new": [
+      [
+        "toon-opponent-world-cat-mouser",
+        "Use opposing World with Cat",
+        "2815–2823",
+        "With the opponent controlling Perfect Toon World, Chimera can revive Cat to make its Toon name live for Mind Scan; use your own Mouser as Cat tribute in the described simplified state.",
+        "Exact graveyard, board, targets and chain require reconstruction."
+      ]
+    ]
+  },
+  "toon-42": {
+    "review": "Lines 2835–2847 cover resource counts and Evil Box recycling; 2852–2860 combine Field denial with Veiler or save Ogre and Imperm for Mouser.",
+    "refs": [
+      "toon-mirror-ogre-imperm-mouser",
+      "toon-box-recycle-followup",
+      "toon-combine-negation-field-denial"
+    ],
+    "new": []
+  },
+  "toon-43": {
+    "review": "Lines 2868–2870 address Lucina bouncing Rabbit and Fortuna bouncing World; 2873–2884 discuss early negation and Bearbrumm after stopped Mouser; 2886 covers Typhoon.",
+    "refs": [
+      "toon-elfnote-typhoon-trap",
+      "toon-rabbit-negated",
+      "toon-bearbrumm-through-negation"
+    ],
+    "new": [
+      [
+        "toon-fortuna-bounce-world",
+        "Replay World after Fortuna bounce",
+        "2868–2870",
+        "If Fortuna bounces Perfect Toon World, activate it again and use another available search, subject to its per-turn limit.",
+        "Exact chain, remaining search count and board require reconstruction."
+      ]
+    ]
+  },
+  "toon-44": {
+    "review": "Lines 2899–2907 discuss optional answers and two Exciton uses through Bastion; 2909–2911 choose Odin when facing Seneschal; remaining advice is general matchup construction.",
+    "refs": [
+      "toon-chess-exciton-bastion"
+    ],
+    "new": [
+      [
+        "toon-chess-seneschal-odin-bifrost",
+        "Choose Odin with Bifrost",
+        "2908–2911",
+        "When Seneschal offers Odin, preserve it in the Extra Deck if Bifrost is already in hand; without Bifrost, the author recommends summoning Odin as a 4000 ATK body.",
+        "Exact Seneschal effect, board and available Bifrost materials require reconstruction."
+      ]
+    ]
+  },
+  "toon-45": {
+    "review": "Lines 2933–2997 collect explicitly unofficial rulings: Field activation, World banish and Super Poly, battle and control changes, summon negation, Skill Drain, Soul Crossing and Rivalry. These need head judge verification and do not establish current TCG legality.",
+    "refs": [
+      "toon-super-poly-cat",
+      "toon-field-activation-veidos",
+      "toon-rabbit-negated"
+    ],
+    "new": [
+      [
+        "toon-world-summon-negation",
+        "World and negated summons",
+        "2974–2978",
+        "Do not attempt to banish a monster being Normal or Special Summoned in response to Solemn Judgment; the notes distinguish already face-up Gemini or Flip Summon attempts.",
+        "Unofficial OCG guidance; exact monster and TCG ruling need verification."
+      ],
+      [
+        "toon-world-soul-crossing-return",
+        "World return before Soul Crossing tribute",
+        "2988–2991",
+        "A Toon banished before Soul Crossing resolves returns before its subsequent Tribute Summon, so it can still be tributed.",
+        "Unofficial OCG guidance; exact board and TCG ruling need verification."
+      ],
+      [
+        "toon-world-battle-destruction",
+        "World after damage calculation",
+        "2961–2965",
+        "If an effect activates after damage calculation while a Toon is being destroyed by battle, the notes say World can banish it before it is sent to the graveyard, leaving it safe on return.",
+        "Unofficial OCG guidance and exact damage-step activation need verification."
+      ],
+      [
+        "toon-world-skill-drain-negation",
+        "World against continuous negation",
+        "2979–2982",
+        "The notes distinguish banishing a natural Toon to evade Skill Drain from negation already applied by Droplet, and say negated Rabbit or Cat cannot become Toons for this purpose.",
+        "Unofficial OCG guidance; exact chain and TCG ruling need verification."
+      ],
+      [
+        "toon-world-mst-save-monster",
+        "Protect a Toon when World is destroyed",
+        "2948–2949",
+        "Before MST resolves against Perfect Toon World, banish an eligible Toon; the notes say it returns even after World is destroyed and avoids destruction tied to World leaving.",
+        "Unofficial OCG guidance, applicable monster and TCG ruling require verification."
+      ],
+      [
+        "toon-world-control-return",
+        "Banish a borrowed Toon",
+        "2966–2973",
+        "The notes distinguish a temporarily borrowed Rabbit, which returns to its owner after the banish breaks the control effect, from a permanently taken or summoned Rabbit that remains with its controller.",
+        "Unofficial OCG guidance; exact control effect, ownership and TCG ruling require verification."
+      ],
+      [
+        "toon-world-rivalry-return",
+        "World return into Rivalry",
+        "2993–2996",
+        "If Rivalry resolves while an incompatible Toon is banished by World, the notes say the returning monster goes to the graveyard; Regulus negation creates a turn-order-dependent variation.",
+        "Unofficial OCG guidance, exact types, turn order and TCG ruling require verification."
+      ]
+    ]
+  },
+  "toon-46": {
+    "review": "Lines 2998–3096 discuss Ryzeal deck construction, siding and Ext quality; no concrete interruption decision beyond existing Ext-before-Rabbit study.",
+    "refs": [
+      "toon-ryzeal-ext-before-rabbit"
+    ],
+    "new": []
+  },
+  "toon-47": {
+    "review": "Partial: lines 3098–3216 describe combo variant construction, attributes and siding; no concrete interruption chain.",
+    "refs": [],
+    "new": []
+  },
+  "toon-48": {
+    "review": "Lines 3217–3304 describe FTK construction and uninterrupted route; 3267–3269 say pivot to a half board if Mind Scan reveals the FTK cannot proceed, without a particular opposing hand.",
+    "refs": [
+      "toon-mind-scan-hold"
+    ],
+    "new": []
+  },
+  "toon-49": {
+    "review": "Lines 3306–3384 give Ars Magna variant decklist, bridges and siding; no concrete opponent interruption window.",
+    "refs": [],
+    "new": []
+  },
+  "toon-50": {
+    "review": "Lines 3385–3471 describe Yummy variant construction, uninterrupted bridges and endboard, with no specific interruption window.",
+    "refs": [],
+    "new": []
+  }
+}

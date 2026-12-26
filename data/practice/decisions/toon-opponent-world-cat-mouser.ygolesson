@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-opponent-world-cat-mouser",
+  "revision": 1,
+  "title": "Use opposing World with Cat",
+  "objective": "With the opponent controlling Perfect Toon World, Chimera can revive Cat to make its Toon name live for Mind Scan; use your own Mouser as Cat tribute in the described simplified state.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-41, lines 2815–2823. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact graveyard, board, targets and chain require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact graveyard, board, targets and chain require reconstruction.",
+        "note": "With the opponent controlling Perfect Toon World, Chimera can revive Cat to make its Toon name live for Mind Scan; use your own Mouser as Cat tribute in the described simplified state."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-opponent-world-cat-mouser",
+        "name": "Use opposing World with Cat",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-opponent-world-cat-mouser"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

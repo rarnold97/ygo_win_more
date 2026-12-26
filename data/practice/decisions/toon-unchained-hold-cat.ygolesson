@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-unchained-hold-cat",
+  "revision": 1,
+  "title": "Hold Cat against Unchained interaction",
+  "objective": "With Rabbit, Cat and Illusionist against Unchained, consider linking Rabbit and Cat into Mouser without using Cat first, retaining Illusionist for a later recovery.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-20, lines 1435–1440. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The opposing Link effect, chain, timing and legal recovery must be verified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The opposing Link effect, chain, timing and legal recovery must be verified.",
+        "note": "With Rabbit, Cat and Illusionist against Unchained, consider linking Rabbit and Cat into Mouser without using Cat first, retaining Illusionist for a later recovery."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-unchained-hold-cat",
+        "name": "Hold Cat against Unchained interaction",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-unchained-hold-cat"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

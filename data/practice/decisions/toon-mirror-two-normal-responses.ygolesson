@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-mirror-two-normal-responses",
+  "revision": 1,
+  "title": "Answer both Toon Normal Summons",
+  "objective": "Call Perfect Toon World with Mind Scan, book the opposing Rabbit with Cooky Yummy Way, then bounce their next summoned monster with Double Dragon Lords. This spends two interactions on their two Normal Summons.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-8, lines 446–455. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact hand, chain windows and further opposing pushes are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact hand, chain windows and further opposing pushes are unspecified.",
+        "note": "Call Perfect Toon World with Mind Scan, book the opposing Rabbit with Cooky Yummy Way, then bounce their next summoned monster with Double Dragon Lords. This spends two interactions on their two Normal Summons."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-mirror-two-normal-responses",
+        "name": "Answer both Toon Normal Summons",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-mirror-two-normal-responses"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

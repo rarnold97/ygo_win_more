@@ -118,6 +118,107 @@ export function Designer({
   );
 
   const [error, setError] = useState("");
+  const [checking, setChecking] = useState(false);
+  const [automaticError, setAutomaticError] = useState("");
+  const [cardNotice, setCardNotice] = useState("");
+  const cardRequest = useRef(0);
+  const checkingRef = useRef(false);
+  const currentDocument = useRef("");
+  currentDocument.current = JSON.stringify(doc);
+  const rejectedDocument = useRef("");
+  const validationQueue = useRef<Promise<void>>(Promise.resolve());
+  const inFlight = useRef<{ document: string; promise: Promise<void> } | null>(
+    null,
+  );
+  const validate = (serialized: string): Promise<void> => {
+    if (inFlight.current?.document === serialized)
+      return inFlight.current.promise;
+    const promise = validationQueue.current
+      .catch(() => {})
+      .then(async () => {
+        if (currentDocument.current !== serialized)
+          throw Error(
+            "The lesson changed during validation. Check it again before exporting.",
+          );
+        let response: Response;
+        try {
+          response = await fetch("/api/practice/validate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: new TextEncoder().encode(serialized),
+          });
+        } catch {
+          throw Error(
+            "Engine validation is offline. Start the local server and try again.",
+          );
+        }
+        if (currentDocument.current !== serialized)
+          throw Error(
+            "The lesson changed during validation. Check it again before exporting.",
+          );
+        if (response.status !== 200 && response.status !== 422)
+          throw Error(
+            `Engine validation unavailable (HTTP ${response.status}). Check the local server and try again.`,
+          );
+        let result: unknown;
+        try {
+          result = await response.json();
+        } catch {
+          throw Error(
+            "Engine validation returned invalid JSON. Check the local server and try again.",
+          );
+        }
+        if (currentDocument.current !== serialized)
+          throw Error(
+            "The lesson changed during validation. Check it again before exporting.",
+          );
+        if (
+          response.status === 422 &&
+          result &&
+          typeof result === "object" &&
+          "valid" in result &&
+          result.valid === false &&
+          "reason" in result &&
+          typeof result.reason === "string"
+        ) {
+          if (
+            doc.graph.nodes.every(
+              (n) =>
+                !n.unresolved &&
+                n.action !== "other" &&
+                (n.action === "select" || !!n.copy) &&
+                ((n.action !== "summon" && n.action !== "activate") ||
+                  !!n.effect),
+            )
+          ) {
+            rejectedDocument.current = serialized;
+          }
+          throw Error(
+            `Engine rejected this lesson: ${result.reason}. Correct the steps and check again.`,
+          );
+        }
+        if (
+          response.status !== 200 ||
+          !result ||
+          typeof result !== "object" ||
+          Array.isArray(result) ||
+          Object.keys(result).length !== 1 ||
+          !("valid" in result) ||
+          result.valid !== true
+        )
+          throw Error(
+            "Engine validation returned an invalid response. Check the local server and try again.",
+          );
+      });
+    validationQueue.current = promise;
+    inFlight.current = { document: serialized, promise };
+    void promise
+      .finally(() => {
+        if (inFlight.current?.promise === promise) inFlight.current = null;
+      })
+      .catch(() => {});
+    return promise;
+  };
   const [hintNotice, setHintNotice] = useState("");
   const [catalogOverride, setCatalog] = useState<LessonCatalog | null>(
     () => session?.current?.catalogOverride ?? null,
@@ -275,8 +376,14 @@ export function Designer({
         d.graph.nodes.find((n) => n.id === target.id)!,
         {
           copy: copies.length === 1 ? copies[0].id : null,
+          presentation: {
+            ...(target.presentation ?? {}),
+            selected_card_name:
+              localCatalog.cards.find((c) => c.passcode === passcode)?.name ??
+              String(passcode),
+          },
           effect: null,
-          unresolved: "Select in MDPro3",
+          unresolved: target.action === "select" ? null : "Select in MDPro3",
           catalog_locale: safeCatalogToken(localCatalog.locale, 32)
             ? localCatalog.locale
             : null,
@@ -296,7 +403,71 @@ export function Designer({
           : "",
     );
   };
-  const setDeck = (seat: "player" | "opponent", deck: Deck) => {
+  const checkCards = (
+    main: number[],
+    extra: number[],
+  ): boolean | Promise<boolean> => {
+    if (
+      window.location.protocol !== "http:" ||
+      window.location.hostname !== "127.0.0.1"
+    ) {
+      setCardNotice(
+        "Card legality is unverified. Start the local server to check this draft.",
+      );
+      return true;
+    }
+    const snapshot = currentDocument.current,
+      request = cardRequest.current;
+    return (async () => {
+      try {
+        const response = await fetch("/api/practice/check-cards", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ main, extra }),
+        });
+        if (response.status === 503) throw Error("unavailable");
+        const result: unknown = await response.json();
+        if (
+          currentDocument.current !== snapshot ||
+          cardRequest.current !== request
+        )
+          return false;
+        if (
+          (response.status === 400 || response.status === 422) &&
+          result &&
+          typeof result === "object" &&
+          "cardsValid" in result &&
+          result.cardsValid === false &&
+          "reason" in result &&
+          typeof result.reason === "string"
+        ) {
+          setError(`Deck rejected: ${result.reason}`);
+          return false;
+        }
+        if (
+          response.status !== 200 ||
+          !result ||
+          typeof result !== "object" ||
+          !("cardsValid" in result) ||
+          result.cardsValid !== true
+        )
+          throw Error("unavailable");
+        setCardNotice("");
+        return true;
+      } catch {
+        if (
+          currentDocument.current !== snapshot ||
+          cardRequest.current !== request
+        )
+          return false;
+        setCardNotice(
+          "Card legality is unverified. Start the local server to check this draft.",
+        );
+        return true;
+      }
+    })();
+  };
+  const setDeck = async (seat: "player" | "opponent", deck: Deck) => {
     const main = deck.main ?? [],
       extra = deck.extra ?? [];
     const all = [...main, ...extra];
@@ -319,6 +490,18 @@ export function Designer({
       );
       return;
     }
+    const snapshot = JSON.stringify(doc),
+      request = ++cardRequest.current;
+    const check = checkCards(main, extra);
+    const accepted = typeof check === "boolean" ? check : await check;
+    if (
+      request !== cardRequest.current ||
+      currentDocument.current !== snapshot
+    ) {
+      setError("The lesson changed while checking the deck. Try again.");
+      return;
+    }
+    if (!accepted) return;
     edit((d) => {
       const convert = (ids: number[]) =>
         ids.map((passcode) => ({ id: newId("copy"), passcode }));
@@ -384,12 +567,151 @@ export function Designer({
           throw Error("Invalid catalog");
         setCatalog(value);
       } else {
-        setDeck(kind, parseDeck(new TextDecoder().decode(bytes)));
+        await setDeck(kind, parseDeck(new TextDecoder().decode(bytes)));
         return;
       }
       setError("");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not read file");
+    }
+  };
+  const localIssues: string[] = [];
+  const reachability = new Map<string, typeof doc.graph.variants>();
+  const outgoing = new Map<string, typeof doc.graph.edges>();
+  for (const edge of doc.graph.edges)
+    outgoing.set(edge.source, [...(outgoing.get(edge.source) ?? []), edge]);
+  for (const variant of doc.graph.variants) {
+    const pending = [variant.root],
+      seen = new Set<string>();
+    while (pending.length) {
+      const id = pending.pop()!;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      reachability.set(id, [...(reachability.get(id) ?? []), variant]);
+      for (const edge of outgoing.get(id) ?? [])
+        if (edge.variants.includes(variant.id)) pending.push(edge.target);
+    }
+  }
+  for (const step of doc.graph.nodes) {
+    if (!step.copy) continue;
+    const variants = reachability.get(step.id) ?? [];
+    for (const variant of variants) {
+      const setup = variant.setup ?? doc.setup;
+      const owned = [...setup[step.actor].main, ...setup[step.actor].extra];
+      const copy = owned.find((c) => c.id === step.copy);
+      if (!copy) {
+        localIssues.push(
+          `Step ${step.id}: card copy is not in the ${step.actor} deck for variant ${variant.name}.`,
+        );
+        continue;
+      }
+      const entry = localCatalog.cards.find(
+        (c) => c.passcode === copy.passcode,
+      );
+      if (
+        entry &&
+        (entry.availability === "missing-script" ||
+          entry.availability === "catalog-only")
+      )
+        localIssues.push(
+          `Step ${step.id}: ${entry.name} is not available to the local engine.`,
+        );
+      const knownCard = dataset.cards?.find((c) => c.id === copy.passcode);
+      if (
+        step.action === "summon" &&
+        knownCard?.card_type &&
+        /spell|trap/i.test(knownCard.card_type)
+      )
+        localIssues.push(
+          `Step ${step.id}: ${knownCard.name} is not a monster and cannot be summoned.`,
+        );
+      if (
+        step.action === "summon" &&
+        step.effect &&
+        !["normal", "special"].includes(step.effect)
+      )
+        localIssues.push(
+          `Step ${step.id}: unsupported summon kind ${step.effect}.`,
+        );
+    }
+  }
+  const complete = doc.graph.nodes.every(
+    (n) =>
+      !n.unresolved &&
+      n.action !== "other" &&
+      (n.action === "select" || !!n.copy) &&
+      ((n.action !== "summon" && n.action !== "activate") || !!n.effect),
+  );
+  useEffect(() => {
+    const serialized = JSON.stringify(doc);
+    setAutomaticError("");
+    if (
+      !complete ||
+      localIssues.length ||
+      window.location.protocol !== "http:" ||
+      window.location.hostname !== "127.0.0.1"
+    )
+      return;
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      void validate(serialized).catch((error: unknown) => {
+        if (
+          !cancelled &&
+          currentDocument.current === serialized &&
+          rejectedDocument.current === serialized
+        )
+          setAutomaticError(
+            error instanceof Error
+              ? error.message
+              : "Engine rejected this lesson.",
+          );
+      });
+    }, 500);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [doc, complete, localIssues.join("\n")]);
+  const checkAndExport = async () => {
+    if (checkingRef.current) return;
+    const serialized = JSON.stringify(doc);
+    if (localIssues.length) {
+      setError(localIssues[0]);
+      return;
+    }
+    const bytes = new TextEncoder().encode(serialized);
+    try {
+      parseLesson(bytes);
+      if (
+        window.location.protocol !== "http:" ||
+        window.location.hostname !== "127.0.0.1"
+      )
+        throw Error(
+          "Engine validation requires the local http://127.0.0.1 server. Open the designer there and try again.",
+        );
+      checkingRef.current = true;
+      setChecking(true);
+      setError("");
+      await validate(serialized);
+      if (currentDocument.current !== serialized)
+        throw Error(
+          "The lesson changed during validation. Check it again before exporting.",
+        );
+      rejectedDocument.current = "";
+      downloadFile(
+        `${doc.title.replace(/[^a-z0-9_-]+/gi, "-") || "lesson"}.ygolesson`,
+        bytes,
+        "application/json",
+      );
+    } catch (e) {
+      setError(
+        e instanceof Error
+          ? e.message
+          : "Engine validation failed. Check the local server and try again.",
+      );
+    } finally {
+      checkingRef.current = false;
+      setChecking(false);
     }
   };
   const exportDoc = () => {
@@ -426,7 +748,7 @@ export function Designer({
       const bytes = new TextEncoder().encode(JSON.stringify(doc));
       parseLesson(bytes);
       downloadFile(
-        `${doc.title.replace(/[^a-z0-9_-]+/gi, "-") || "lesson"}.ygolesson`,
+        `${doc.title.replace(/[^a-z0-9_-]+/gi, "-") || "lesson"}.draft.ygolesson`,
         bytes,
         "application/json",
       );
@@ -454,6 +776,33 @@ export function Designer({
             : [],
         ),
       ].find((c) => c.id === node.copy)?.passcode,
+  );
+  const supportedEffects: Array<{ id: string; label: string }> = [];
+  if (
+    node.action === "activate" &&
+    node.actor === "player" &&
+    card?.passcode === 13597785
+  )
+    supportedEffects.push({ id: "search", label: "Search" });
+  if (
+    node.action === "activate" &&
+    node.actor === "opponent" &&
+    card &&
+    [14558127, 94145021, 27204311].includes(card.passcode)
+  )
+    supportedEffects.push({ id: "hand effect", label: "Hand effect" });
+  if (
+    node.action === "activate" &&
+    node.actor === "player" &&
+    card?.passcode === 79606837
+  )
+    supportedEffects.push({
+      id: "negate activation",
+      label: "Negate activation",
+    });
+  const draftEffects = (card?.effects ?? []).filter(
+    (effect) =>
+      !supportedEffects.some((supported) => supported.id === effect.id),
   );
   return (
     <section className="lesson-studio">
@@ -512,12 +861,28 @@ export function Designer({
             }
           />
         </label>
-        <button className="gold" onClick={exportDoc}>
-          Export draft
+        <button
+          className="gold"
+          onClick={() => void checkAndExport()}
+          disabled={checking}
+        >
+          {checking ? "Checking…" : "Check & export"}
         </button>
+        <button onClick={exportDoc}>Export draft</button>
       </header>
       {error && <p role="alert">{error}</p>}
+      {localIssues.map((issue) => (
+        <p role="alert" key={issue}>
+          {issue}
+        </p>
+      ))}
+      {automaticError && <p role="alert">{automaticError}</p>}
       {hintNotice && <p role="status">{hintNotice}</p>}
+      {cardNotice && <p role="status">{cardNotice}</p>}
+      <p>
+        Draft exports are unchecked work in progress. Use Check &amp; export for
+        engine validation.
+      </p>
       {settings && (
         <div className="studio-dialog-backdrop">
           <div
@@ -581,7 +946,7 @@ export function Designer({
                       const deck = dataset.decks?.find(
                         (d) => d.id === e.target.value,
                       );
-                      if (deck) setDeck(seat, deck);
+                      if (deck) void setDeck(seat, deck);
                     }}
                   >
                     <option value="">Select deck</option>
@@ -863,6 +1228,10 @@ export function Designer({
                                 ...doc.setup.opponent.extra,
                               ].find((copy) => copy.id === n.copy)?.passcode,
                           )?.name ||
+                            (typeof n.presentation?.selected_card_name ===
+                            "string"
+                              ? n.presentation.selected_card_name
+                              : "") ||
                             n.note ||
                             n.unresolved ||
                             n.id}
@@ -940,7 +1309,7 @@ export function Designer({
                   ? "This step uses distinct setups; add copies to each applicable setup first."
                   : undefined
               }
-              onClick={() => {
+              onClick={async () => {
                 const passcode = pendingCard;
                 const applicableVariant = applicable(node.id)[0];
                 const targetSetup = applicableVariant?.setup ?? doc.setup;
@@ -954,6 +1323,27 @@ export function Designer({
                   setError("Deck copy limit reached.");
                   return;
                 }
+                const snapshot = JSON.stringify(doc),
+                  request = ++cardRequest.current;
+                const check = checkCards(
+                  [
+                    ...targetSetup[node.actor].main.map((c) => c.passcode),
+                    passcode,
+                  ],
+                  targetSetup[node.actor].extra.map((c) => c.passcode),
+                );
+                const accepted =
+                  typeof check === "boolean" ? check : await check;
+                if (
+                  request !== cardRequest.current ||
+                  currentDocument.current !== snapshot
+                ) {
+                  setError(
+                    "The lesson changed while checking the deck. Try again.",
+                  );
+                  return;
+                }
+                if (!accepted) return;
                 const copy = { id: newId("copy"), passcode };
                 edit((d) => {
                   const setup =
@@ -965,7 +1355,8 @@ export function Designer({
                     {
                       copy: copy.id,
                       effect: null,
-                      unresolved: "Select in MDPro3",
+                      unresolved:
+                        node.action === "select" ? null : "Select in MDPro3",
                       catalog_locale: safeCatalogToken(localCatalog.locale, 32)
                         ? localCatalog.locale
                         : null,
@@ -1012,7 +1403,8 @@ export function Designer({
                   actor: e.target.value as Node["actor"],
                   copy: null,
                   effect: null,
-                  unresolved: "Select in MDPro3",
+                  unresolved:
+                    node.action === "select" ? null : "Select in MDPro3",
                 })
               }
             >
@@ -1046,7 +1438,14 @@ export function Designer({
             <select
               value={node.action}
               onChange={(e) =>
-                update({ action: e.target.value as Node["action"] })
+                update({
+                  action: e.target.value as Node["action"],
+                  effect: null,
+                  unresolved:
+                    e.target.value === "select" ? null : "Select in MDPro3",
+                  placement: null,
+                  position: null,
+                })
               }
             >
               {[
@@ -1062,33 +1461,69 @@ export function Designer({
               ))}
             </select>
           </label>
-          <label>
-            Effect
-            <select
-              value={node.effect ?? ""}
-              onChange={(e) =>
-                update({
-                  effect: safeCatalogToken(e.target.value, 128)
-                    ? e.target.value
-                    : null,
-                  unresolved: e.target.value ? null : "Select in MDPro3",
-                })
-              }
-            >
-              <option value="">Select in MDPro3</option>
-              {node.effect &&
-                !card?.effects?.some((e) => e.id === node.effect) && (
-                  <option value={node.effect}>
-                    Unknown effect: {node.effect}
+          {node.action === "summon" && (
+            <label>
+              Summon kind
+              <select
+                value={node.effect ?? ""}
+                onChange={(e) =>
+                  update({
+                    effect: e.target.value || null,
+                    unresolved: e.target.value ? null : "Select in MDPro3",
+                    placement: e.target.value ? "any" : node.placement,
+                    position: e.target.value ? "faceup_attack" : node.position,
+                  })
+                }
+              >
+                <option value="">Select in MDPro3</option>
+                <option value="normal">Normal summon</option>
+                <option value="special">Special summon</option>
+              </select>
+            </label>
+          )}
+          {node.action !== "summon" && (
+            <label>
+              Effect
+              <select
+                value={node.effect ?? ""}
+                onChange={(e) =>
+                  update({
+                    effect:
+                      supportedEffects.some(
+                        (effect) => effect.id === e.target.value,
+                      ) ||
+                      draftEffects.some(
+                        (effect) => effect.id === e.target.value,
+                      )
+                        ? e.target.value
+                        : null,
+                    unresolved: e.target.value ? null : "Select in MDPro3",
+                  })
+                }
+              >
+                <option value="">Select in MDPro3</option>
+                {node.effect &&
+                  !supportedEffects.some(
+                    (effect) => effect.id === node.effect,
+                  ) &&
+                  !draftEffects.some((effect) => effect.id === node.effect) && (
+                    <option value={node.effect}>
+                      Unknown effect: {node.effect}
+                    </option>
+                  )}
+                {supportedEffects.map((effect) => (
+                  <option key={effect.id} value={effect.id}>
+                    {effect.label}
                   </option>
-                )}
-              {card?.effects?.map((e) => (
-                <option key={e.id} value={e.id}>
-                  {e.label}
-                </option>
-              ))}
-            </select>
-          </label>
+                ))}
+                {draftEffects.map((effect) => (
+                  <option key={effect.id} value={effect.id}>
+                    {effect.label} (unverified draft)
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           {(
             [
               "unresolved",

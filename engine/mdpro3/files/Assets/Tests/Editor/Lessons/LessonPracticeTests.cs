@@ -227,4 +227,46 @@ public class LessonPracticeTests
         if (!interrupted) Assert.That(view.Cards.Any(c => c.Seat == 0 && c.Zone == "monster" && c.Sequence == 5 && c.Name == "Herald of the Arc Light"), Is.True, "Herald should remain in extra monster zone 6");
         if (interrupted) Assert.That(chainDeviation, Is.True, "Expected a legal pass at the Herald chain");
     }
+    [TestCase("lucina-ash")]
+    [TestCase("lucina-droll")]
+    public void LucinaInterruptionCompletesWithObservedOutcome(string variant)
+    {
+        string root = Root();
+        string fixtures = Environment.GetEnvironmentVariable("LESSON_LUCINA_FIXTURES");
+        LessonDocument document = LessonDocument.Parse(File.ReadAllBytes(Path.Combine(fixtures, variant + ".ygolesson")));
+        using var session = new Session(root, document, variant);
+        LessonView view = session.View;
+        for (int step = 0; step < 40 && !view.Complete; step++)
+        {
+            Assert.That(view.Error, Is.Empty, view.Error);
+            string target = view.Prompt == "Choose an action" ? (view.Log.Any(x => x.StartsWith("Summoned ")) ? "Activate Elfnote Lucina" : "Special Summon Elfnote Lucina") : view.Prompt == "Choose a monster zone" ? "Your monster zone 3" : view.Prompt == "Choose a position" ? "Face-up Attack" : view.Prompt == "Choose a card" ? "Elfnote Power Patron" : "UNEXPECTED";
+            session.Choose(view.PromptId, Choice(view, target));
+        }
+        Assert.That(view.Error, Is.Empty, view.Error);
+        Assert.That(view.Complete, Is.True);
+        Assert.That(view.Log.Any(x => x.Contains("Opponent activated")), Is.True);
+    }
+    [Test]
+    public void LucinaTutorialLeavesBothMonstersOnField()
+    {
+        string root = Root();
+        string fixtures = Environment.GetEnvironmentVariable("LESSON_LUCINA_FIXTURES");
+        LessonDocument document = LessonDocument.Parse(File.ReadAllBytes(Path.Combine(fixtures, "tutorial-lucina-peacock.ygolesson")));
+        using var session = new Session(root, document, "tutorial-lucina-peacock");
+        LessonView view = session.View;
+        for (int step = 0; step < 40 && !view.Complete; step++)
+        {
+            Assert.That(view.Error, Is.Empty, view.Error);
+            int summons = view.Log.Count(x => x.StartsWith("Summoned "));
+            string target = view.Prompt == "Choose an action" ? (summons == 0 ? "Special Summon Elfnote Lucina" : summons == 1 && !view.Cards.Any(c => c.Passcode == 12375297 && c.Zone == "hand") ? "Activate Elfnote Lucina" : "Normal Summon Elfnote Power Patron") : view.Prompt == "Choose a monster zone" ? (summons == 0 ? "Your monster zone 3" : "Your monster zone") : view.Prompt == "Choose a position" ? "Face-up Attack" : view.Prompt == "Choose a card" ? "Elfnote Power Patron" : "UNEXPECTED";
+            session.Choose(view.PromptId, Choice(view, target));
+        }
+        Assert.That(view.Error, Is.Empty, view.Error);
+        Assert.That(view.Complete, Is.True);
+        var monsters = view.Cards.Where(c => c.Seat == 0 && c.Zone == "monster").ToArray();
+        Assert.That(monsters.Length, Is.EqualTo(2));
+        Assert.That(monsters.Any(c => c.Passcode == 13597785 && c.Sequence == 2), Is.True);
+        Assert.That(monsters.Any(c => c.Passcode == 12375297), Is.True);
+    }
+
 }

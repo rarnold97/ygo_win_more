@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-world-summon-negation",
+  "revision": 1,
+  "title": "World and negated summons",
+  "objective": "Do not attempt to banish a monster being Normal or Special Summoned in response to Solemn Judgment; the notes distinguish already face-up Gemini or Flip Summon attempts.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-45, lines 2974–2978. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Unofficial OCG guidance; exact monster and TCG ruling need verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Unofficial OCG guidance; exact monster and TCG ruling need verification.",
+        "note": "Do not attempt to banish a monster being Normal or Special Summoned in response to Solemn Judgment; the notes distinguish already face-up Gemini or Flip Summon attempts."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-world-summon-negation",
+        "name": "World and negated summons",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-world-summon-negation"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

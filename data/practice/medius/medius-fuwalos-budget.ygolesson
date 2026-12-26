@@ -1,0 +1,104 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-fuwalos-budget",
+  "revision": 1,
+  "title": "Mulcharmy Fuwalos decision",
+  "objective": "Limit draws by choosing one Synchro and Purification Power Patron; evaluate the actual hand before a third draw.",
+  "provenance": "Training draft: post October lesson 55, lines 426\u2013432. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 42141493
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "copy": "interruption",
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "Opponent activates Fuwalos before the turn player commits to Special Summons."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "Limit draws by choosing one Synchro and Purification Power Patron; evaluate the actual hand before a third draw."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "The opponent can draw for qualifying summons. Resolve Ars Magna resources where available; exact board and draw outcomes are unresolved."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-fuwalos-budget"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-fuwalos-budget"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-fuwalos-budget",
+        "name": "Mulcharmy Fuwalos",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-fuwalos-budget"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

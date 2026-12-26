@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-update-riser-black-rose",
+  "revision": 1,
+  "title": "Riser into Black Rose after other interaction",
+  "objective": "In the non-Locusts build, consider a legal Shooting Riser Synchro into Black Rose after Zalen, the trap and Elfnote interactions have been used.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class_post_october_banlist.md, medius-update-52, lines 215–215. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Materials, opposing board, timing and Black Rose outcome are not specified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Materials, opposing board, timing and Black Rose outcome are not specified.",
+        "note": "In the non-Locusts build, consider a legal Shooting Riser Synchro into Black Rose after Zalen, the trap and Elfnote interactions have been used."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-update-riser-black-rose",
+        "name": "Riser into Black Rose after other interaction",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-update-riser-black-rose"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

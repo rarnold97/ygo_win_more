@@ -1,0 +1,107 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-recover-box-after-break",
+  "revision": 1,
+  "title": "Recover Evil Box for the grind",
+  "objective": "When follow-up is needed, consider using Illusionist to recover and Special Summon Evil Box so Box can recycle Toon resources.",
+  "provenance": "Trif Gaming, The Ultimate Toon Master Class, lesson and transcript lines 58:3847-3859.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 8915275
+        },
+        {
+          "id": "player-card-2",
+          "passcode": 34314989
+        },
+        {
+          "id": "player-card-3",
+          "passcode": 7293697
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "Evil Box has reached the Graveyard after the board is broken and Dark-Eyes Illusionist Faceless Mage remains accessible."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "When follow-up is needed, consider using Illusionist to recover and Special Summon Evil Box so Box can recycle Toon resources."
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "The line depends on legal targets, an available Illusionist effect and resources; if lethal is available, the source allows prioritizing it."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

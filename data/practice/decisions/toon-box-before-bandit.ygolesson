@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-box-before-bandit",
+  "revision": 1,
+  "title": "Use Box before Bandit",
+  "objective": "If Mind Scan reveals The Great Gallant Bandit, consider using available Evil Box effects before the opponent can remove Box and Cat, subject to priority and legal targets.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-22, lines 1782–1786. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The exact priority window, targets and Bandit activation require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The exact priority window, targets and Bandit activation require reconstruction.",
+        "note": "If Mind Scan reveals The Great Gallant Bandit, consider using available Evil Box effects before the opponent can remove Box and Cat, subject to priority and legal targets."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-box-before-bandit",
+        "name": "Use Box before Bandit",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-box-before-bandit"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -229,7 +229,9 @@
   text-decoration: none;
 }
 .lesson-studio header {
-  height: 82px;
+  min-height: 82px;
+  height: auto;
+  flex-wrap: wrap;
   padding: 12px 28px;
 }
 .lesson-studio header h1 {

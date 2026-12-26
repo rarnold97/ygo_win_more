@@ -1,0 +1,125 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-yaccine-kitt-imperm",
+  "revision": 1,
+  "title": "Recover when Kitt is Impermed",
+  "objective": "Link Kitt into Salamangreat Almiraj, send Tri-Brigade Springans Kitt via Kitt, revive Nervall and continue through Nervall\u2019s field effect.",
+  "provenance": "Yaccine, Toon Tri-Brigade combos, transcript lines 47-52.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 87209160
+        },
+        {
+          "id": "player-card-2",
+          "passcode": 56196385
+        },
+        {
+          "id": "player-card-4",
+          "passcode": 19304410
+        },
+        {
+          "id": "player-card-5",
+          "passcode": 14816857
+        }
+      ],
+      "extra": [
+        {
+          "id": "player-card-3",
+          "passcode": 60303265
+        },
+        {
+          "id": "player-card-6",
+          "passcode": 47163170
+        }
+      ],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-card-1",
+          "passcode": 10045474
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "Tri-Brigade Kitt is Normal Summoned and its effect banishing one is stopped by Infinite Impermanence; Fraktall started the line."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "Link Kitt into Salamangreat Almiraj, send Tri-Brigade Springans Kitt via Kitt, revive Nervall and continue through Nervall\u2019s field effect."
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "The creator notes Bearbrumm requires two discards. Confirm the precise available materials and zone permissions before play."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

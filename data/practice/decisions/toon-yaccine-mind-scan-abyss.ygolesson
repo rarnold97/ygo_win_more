@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-yaccine-mind-scan-abyss",
+  "revision": 1,
+  "title": "Call Abyss Dragon before Rabbit banish",
+  "objective": "Place Mind Scan and call Abyss Dragon Swordsoul before blinking Rabbit, to avoid the described response that banishes Rabbit and the Field Spell.",
+  "provenance": "video_transcripts/toon/yaccine_toon_tri_brigade_combos_video_yt.md, yaccine, lines 12–19. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Verify card identity and activation timing against the source and rules."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Verify card identity and activation timing against the source and rules.",
+        "note": "Place Mind Scan and call Abyss Dragon Swordsoul before blinking Rabbit, to avoid the described response that banishes Rabbit and the Field Spell."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-yaccine-mind-scan-abyss",
+        "name": "Call Abyss Dragon before Rabbit banish",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-yaccine-mind-scan-abyss"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

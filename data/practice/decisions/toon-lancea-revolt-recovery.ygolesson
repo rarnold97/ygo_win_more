@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-lancea-revolt-recovery",
+  "revision": 1,
+  "title": "Revolt setup under Lancea",
+  "objective": "Post-side, under Lancea, send Bearbrumm with Mouser to search Revolt and rely on Toons until Revolt can access Omen and Mouser.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-38, lines 2616–2619. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Verify Lancea timing and whether the Revolt sequence occurs after its restriction expires."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Verify Lancea timing and whether the Revolt sequence occurs after its restriction expires.",
+        "note": "Post-side, under Lancea, send Bearbrumm with Mouser to search Revolt and rely on Toons until Revolt can access Omen and Mouser."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-lancea-revolt-recovery",
+        "name": "Revolt setup under Lancea",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-lancea-revolt-recovery"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

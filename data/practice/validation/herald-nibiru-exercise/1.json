@@ -1,0 +1,27 @@
+{
+  "sha256": "0607cc39bfdb05530190676a299a62e702ec174ca08e8554d62d67dbafe54c1b",
+  "engine": "lesson-runtime-v2",
+  "unity": "6000.0.24f1",
+  "variants": {
+    "early": {
+      "status": "passed",
+      "outcome": "Early Nibiru interrupted; native EditMode tests passed."
+    },
+    "late": {
+      "status": "passed",
+      "outcome": "Late Nibiru interrupted; native EditMode tests passed."
+    },
+    "uninterrupted": {
+      "status": "passed",
+      "outcome": "Uninterrupted; Herald remains in the extra monster zone; native EditMode tests passed."
+    }
+  },
+  "art": [
+    27204311,
+    31292357,
+    45894482,
+    56410040,
+    79606837,
+    97268402
+  ]
+}

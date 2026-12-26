@@ -1,0 +1,165 @@
+{
+  "medius-update-49": {
+    "review": "Lines 14–28 preview changes and later lessons; no distinct interruption window.",
+    "refs": [],
+    "new": []
+  },
+  "medius-update-50": {
+    "review": "Lines 36–46 explain lost Tinia and stopped Link-2 half-board limitations without a reconstructed response.",
+    "refs": [],
+    "new": []
+  },
+  "medius-update-51": {
+    "review": "Lines 70–96 describe the updated Riser/Locusts half-board and alternatives if June Pride is stopped; 98–116 discuss Emergency, Impulse and Multiply.",
+    "refs": [
+      "tutorial-riser-diabell-half-board"
+    ],
+    "new": [
+      [
+        "medius-update-impulse-fire-conversion",
+        "Use Elfnote before Impulse restriction",
+        "107–110",
+        "Use Regina and June Pride before Impulse when legal; on your turn consider Theorealize to change June Pride's attribute before using its effect under the restriction.",
+        "Exact chain, attribute, restriction and legal effects must be verified."
+      ],
+      [
+        "medius-update-emergency-multiply-chain",
+        "Chain Emergency with Multiply",
+        "111–114",
+        "In the described opponent monster-effect window, consider Multiply followed by Synchro Emergency to reach Wheel Synchron and the Locusts line.",
+        "The exact chain, summon timing, costs and legal materials need reconstruction."
+      ],
+      [
+        "medius-update-emergency-peacock",
+        "Emergency and Peacock into Locusts",
+        "98–106",
+        "Use the described Synchro Emergency and Peacock route to make Desert Locusts and search Regina, then consider Zalen if the required bodies remain.",
+        "Exact opponent window, zones, materials and Regina cost are unspecified."
+      ]
+    ]
+  },
+  "medius-update-52": {
+    "review": "Lines 175–178 weigh Number 90 against Dharc; 215 suggests Riser into Black Rose after other interruptions are used. Other passages describe deck slots and matchups.",
+    "refs": [
+      "medius-update-number90-slot"
+    ],
+    "new": [
+      [
+        "medius-update-riser-black-rose",
+        "Riser into Black Rose after other interaction",
+        "215–215",
+        "In the non-Locusts build, consider a legal Shooting Riser Synchro into Black Rose after Zalen, the trap and Elfnote interactions have been used.",
+        "Materials, opposing board, timing and Black Rose outcome are not specified."
+      ]
+    ]
+  },
+  "medius-update-53": {
+    "review": "Lines 245–282 describe siding and attribute restrictions; 288–293 distinguish Ogre on turn-zero Regina and setting Impulse against Chess. The Chess E4 and Impulse decisions overlap later updated drafts.",
+    "refs": [
+      "medius-update-chess-e4-ash",
+      "medius-chess-impulse-punisher"
+    ],
+    "new": [
+      [
+        "medius-update-ogre-turn-zero-regina",
+        "Ogre on opposing turn-zero Regina",
+        "287–289",
+        "When an opposing Regina activates on your turn, consider Ghost Ogre if its activation and destruction requirements are satisfied.",
+        "The exact effect, chain, board and resulting continuation are unspecified."
+      ]
+    ]
+  },
+  "medius-update-54": {
+    "review": "Lines 302–310 and 369 explain post-Nibiru trap and Medius recovery; 386–408 describe Riser/Diabell half-board, while 420 changes priority when extra Elfnotes exist. The historical token line is a related but different board.",
+    "refs": [
+      "tutorial-lucina-peacock",
+      "tutorial-guide-lucina-to-photon-lord",
+      "tutorial-guide-lucina-to-theorealized-medius",
+      "tutorial-medius-one-card",
+      "tutorial-riser-diabell-half-board",
+      "medius-historical-nib-token"
+    ],
+    "new": [
+      [
+        "medius-update-vidolium-before-trap",
+        "Use Vidolium before trap",
+        "320–323",
+        "Consider using Vidolium before committing the trap to Fortuna so a response to Vidolium is known before the trap is used.",
+        "The specific interruption, card zones and resulting branch are unspecified."
+      ],
+      [
+        "medius-update-locusts-before-bounce",
+        "Locusts before an Elfnote bounce",
+        "397–420",
+        "When extra Elfnote bodies permit, consider resolving Desert Locusts before using Lucina or Fortuna to return a card, so the discard happens first.",
+        "Exact opponent hand, legal summon window, body availability and selection require reconstruction."
+      ],
+      [
+        "medius-update-full-board-breaker-locusts",
+        "Adapt full board after board breaker",
+        "324–330",
+        "If Bandit or another breaker removes cards from the described full board, consider using Strelitzia and Desert Locusts before making Juraishin rather than preserving the original endboard plan.",
+        "The removed cards, chain, levels and legal materials are unspecified."
+      ]
+    ]
+  },
+  "medius-update-55": {
+    "review": "Lines 427–431 update the Fuwalos budget; 433–440 cover Purulia, Droll and Nib recovery after Tinia loss. These differ from historical Synchro lines.",
+    "refs": [
+      "lucina-droll",
+      "medius-fuwalos-budget",
+      "medius-nibiru-recovery",
+      "medius-purulia-welcome",
+      "medius-update-droll-welcome"
+    ],
+    "new": []
+  },
+  "medius-update-56": {
+    "review": "Lines 459–466 discuss E4 responses; 470–486 count Punisher effects and the Impulse conflict. No further fixed hand or chain is specified.",
+    "refs": [
+      "medius-chess-impulse-punisher",
+      "medius-update-chess-e4-ash",
+      "medius-update-chess-punisher-effects"
+    ],
+    "new": []
+  },
+  "medius-update-57": {
+    "review": "Lines 493–507 recommend early negations; 543–544 identify Peacock graveyard interaction as a distinct timing.",
+    "refs": [
+      "medius-mirror-negation-pushes",
+      "medius-update-mirror-negation"
+    ],
+    "new": [
+      [
+        "medius-update-meister-peacock-search",
+        "Meister the Peacock search",
+        "542–544",
+        "Against the described Lucina or Medius start, consider allowing the initial action and using Skull Meister on Peacock’s eligible graveyard effect after it is used as Synchro material.",
+        "The specific graveyard trigger, chain, search target and opponent continuation are unspecified."
+      ]
+    ]
+  },
+  "medius-update-58": {
+    "review": "Lines 567–594 recap deckbuilding choices and an experimental Veiler-to-Punisher line; no specific interruption window or opponent response is given.",
+    "refs": [],
+    "new": []
+  },
+  "medius-video": {
+    "review": "Lines 34–40 describe holding Welcome Home after Lucina Veiler; 41–44 warn against early June Pride into Nibiru. Lines 99–103 discuss post-Nib recovery and 250–265 repeat Chess/Punisher priorities.",
+    "refs": [
+      "medius-veiler-lucina",
+      "medius-update-youtube-june-nib",
+      "medius-nibiru-recovery",
+      "medius-update-chess-punisher-effects"
+    ],
+    "new": [
+      [
+        "medius-video-ogre-impulse-medius",
+        "Opponent chooses Ogre over Impulse",
+        "61–67",
+        "In the reported game, the opponent held both Ogre and Impulse when Medius was summoned and chose Ogre; consider the Impulse attribute restriction before selecting the response.",
+        "Exact chain, board, legal responses and the continuation are not reconstructed."
+      ]
+    ]
+  }
+}

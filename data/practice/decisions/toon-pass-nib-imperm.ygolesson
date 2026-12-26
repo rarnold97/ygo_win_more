@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-pass-nib-imperm",
+  "revision": 1,
+  "title": "Pass on Toon board against Nibiru and Imperm",
+  "objective": "If Mind Scan reveals held Nibiru and Imperm after the earlier exchanges, consider passing on the Toon position instead of committing to Mouser; respond to Imperm on Cat with World when legal.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-23, lines 1962–1967. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Current turn, exact chain and Toon status at activation and resolution need verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Current turn, exact chain and Toon status at activation and resolution need verification.",
+        "note": "If Mind Scan reveals held Nibiru and Imperm after the earlier exchanges, consider passing on the Toon position instead of committing to Mouser; respond to Imperm on Cat with World when legal."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-pass-nib-imperm",
+        "name": "Pass on Toon board against Nibiru and Imperm",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-pass-nib-imperm"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

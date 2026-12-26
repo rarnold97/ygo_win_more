@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-sp-chain-nibiru",
+  "revision": 1,
+  "title": "Chain S:P to Nibiru",
+  "objective": "If Nibiru is activated in the described S:P position, consider chaining S:P to banish itself and Theorealized Medius, subject to the actual legal targets and chain.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-11, lines 1603–1607. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Confirm the chain, available targets, Nibiru resolution and return timing; the notes do not fully specify them."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Confirm the chain, available targets, Nibiru resolution and return timing; the notes do not fully specify them.",
+        "note": "If Nibiru is activated in the described S:P position, consider chaining S:P to banish itself and Theorealized Medius, subject to the actual legal targets and chain."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-sp-chain-nibiru",
+        "name": "Chain S:P to Nibiru",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-sp-chain-nibiru"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

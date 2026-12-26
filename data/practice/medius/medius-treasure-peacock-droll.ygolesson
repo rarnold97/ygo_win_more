@@ -1,0 +1,115 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-treasure-peacock-droll",
+  "revision": 1,
+  "title": "Pendulum Treasure after stopped Elfnote",
+  "objective": "Use Pendulum Treasure to access Nervedo and summon Peacock rather than defaulting to a Medius search.",
+  "provenance": "Historical lesson 40, lines 5383\u20135395. Partial study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "treasure",
+          "passcode": 26237713
+        },
+        {
+          "id": "peacock",
+          "passcode": 12375297
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "treasure",
+        "peacock"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "droll",
+          "passcode": 94145021
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "droll"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial illustrative inventory; zones, opening hands, exact board, timing and legal activations require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "An opponent stops the initial Elfnote push while Pendulum Treasure remains available."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Use Pendulum Treasure to access Nervedo and summon Peacock rather than defaulting to a Medius search."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Make Accel Synchro Stardust Dragon and seek Tinia as the first Elfnote search to prepare for Droll; exact state and chain require reconstruction."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-treasure-peacock-droll"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-treasure-peacock-droll"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-treasure-peacock-droll",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-treasure-peacock-droll"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

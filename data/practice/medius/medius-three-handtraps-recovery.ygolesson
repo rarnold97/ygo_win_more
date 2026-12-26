@@ -1,0 +1,108 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-three-handtraps-recovery",
+  "revision": 1,
+  "title": "Recovery after three hand traps",
+  "objective": "Use the remaining Link-2 and Past Lull access to seek further resources; prioritize Earth over the spell in this specific position.",
+  "provenance": "Historical master class lines 2987\u20133007; partial decision draft, not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-0",
+          "passcode": 14558127
+        },
+        {
+          "id": "card-1",
+          "passcode": 10045474
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "card-0",
+        "card-1"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact preceding field, chain and legal timing are not reconstructed.",
+        "note": "The historical example has already spent its Medius and Ars Magna pushes through three hand traps."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact effect choices and legal sequence depend on the missing state.",
+        "note": "Use the remaining Link-2 and Past Lull access to seek further resources; prioritize Earth over the spell in this specific position."
+      },
+      {
+        "id": "outcome",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome is conditional and not engine verified.",
+        "note": "The source describes a Mediclius line with Ash and Imperm retained; draw and actual resources determine whether it is available."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "medius-three-handtraps-recovery"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "decision",
+        "target": "outcome",
+        "variants": [
+          "medius-three-handtraps-recovery"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-three-handtraps-recovery",
+        "name": "Recovery after three hand traps",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-three-handtraps-recovery"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,259 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "tutorial-historical-nervedo-ars",
+  "revision": 1,
+  "title": "Tutorial \u00b7 Historical Nervedo to Number 90",
+  "objective": "Follow the historical Nervedo and Imperm route to the Rank 8.",
+  "provenance": "Historical master class lesson 13, lines 2291\u20132330; study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-17473466",
+          "passcode": 17473466
+        },
+        {
+          "id": "card-10045474",
+          "passcode": 10045474
+        },
+        {
+          "id": "card-37279096",
+          "passcode": 37279096
+        },
+        {
+          "id": "card-36270527",
+          "passcode": 36270527
+        },
+        {
+          "id": "card-99753860",
+          "passcode": 99753860
+        },
+        {
+          "id": "card-62368221",
+          "passcode": 62368221
+        },
+        {
+          "id": "card-90875418",
+          "passcode": 90875418
+        },
+        {
+          "id": "card-36709484",
+          "passcode": 36709484
+        }
+      ],
+      "extra": [
+        {
+          "id": "card-74631897",
+          "passcode": 74631897
+        },
+        {
+          "id": "card-31822037",
+          "passcode": 31822037
+        },
+        {
+          "id": "card-4063756",
+          "passcode": 4063756
+        },
+        {
+          "id": "card-8165596",
+          "passcode": 8165596
+        }
+      ],
+      "opening": [
+        "card-17473466",
+        "card-10045474"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Historical example with Nervedo and Imperm; other opening cards and exact draw are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "step-1",
+        "actor": "player",
+        "action": "other",
+        "note": "1. Discard Infinite Impermanence and Tribute Nervedo from hand to Special Summon Artmage Non-Finito. Nervedo enters the GY as a Power Patron.",
+        "unresolved": "Exact legal timing, zones and prior state require reconstruction."
+      },
+      {
+        "id": "step-2",
+        "actor": "player",
+        "action": "other",
+        "note": "2. Use Non-Finito to Set Citrinitas; activate it and add the Finite and the Infinite (Earth).",
+        "unresolved": "Exact legal timing, zones and prior state require reconstruction."
+      },
+      {
+        "id": "step-3",
+        "actor": "player",
+        "action": "other",
+        "note": "3. Banish Earth from hand to add Division and the Union (Fire), then banish Fire to Special Summon Earth.",
+        "unresolved": "Exact legal timing, zones and prior state require reconstruction."
+      },
+      {
+        "id": "step-4",
+        "actor": "player",
+        "action": "other",
+        "note": "4. Link Non-Finito and Earth into Purification Power Patron; Fire Special Summons itself from banishment on the Link Summon.",
+        "unresolved": "Exact legal timing, zones and prior state require reconstruction."
+      },
+      {
+        "id": "step-5",
+        "actor": "player",
+        "action": "other",
+        "note": "5. Purification adds Theorealized Medius; Special Summon it while Purification is present and add Theorealize Past Lull.",
+        "unresolved": "Exact legal timing, zones and prior state require reconstruction."
+      },
+      {
+        "id": "step-6",
+        "actor": "player",
+        "action": "other",
+        "note": "6. Use Fire to banish Earth from the GY and draw. Theorealized Medius triggers on the banish to add Corruption and the Purification (Wind).",
+        "unresolved": "Exact legal timing, zones and prior state require reconstruction."
+      },
+      {
+        "id": "step-7",
+        "actor": "player",
+        "action": "other",
+        "note": "7. Banish Wind to add a second Citrinitas; save this copy because the source says the spell cannot be used now.",
+        "unresolved": "Exact legal timing, zones and prior state require reconstruction."
+      },
+      {
+        "id": "step-8",
+        "actor": "player",
+        "action": "other",
+        "note": "8. Link Purification and Fire into Mediclius. Wind and Earth Special Summon themselves from banishment.",
+        "unresolved": "Exact legal timing, zones and prior state require reconstruction."
+      },
+      {
+        "id": "step-9",
+        "actor": "player",
+        "action": "other",
+        "note": "9. Overlay the two Level 8 Ars Magna monsters for Number 90: Galaxy-Eyes Photon Lord. Keep Past Lull for follow-up.",
+        "unresolved": "Exact legal timing, zones and prior state require reconstruction."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "step-1",
+        "target": "step-2",
+        "variants": [
+          "tutorial-historical-nervedo-ars"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "step-2",
+        "target": "step-3",
+        "variants": [
+          "tutorial-historical-nervedo-ars"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-2",
+        "source": "step-3",
+        "target": "step-4",
+        "variants": [
+          "tutorial-historical-nervedo-ars"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-3",
+        "source": "step-4",
+        "target": "step-5",
+        "variants": [
+          "tutorial-historical-nervedo-ars"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-4",
+        "source": "step-5",
+        "target": "step-6",
+        "variants": [
+          "tutorial-historical-nervedo-ars"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-5",
+        "source": "step-6",
+        "target": "step-7",
+        "variants": [
+          "tutorial-historical-nervedo-ars"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-6",
+        "source": "step-7",
+        "target": "step-8",
+        "variants": [
+          "tutorial-historical-nervedo-ars"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-7",
+        "source": "step-8",
+        "target": "step-9",
+        "variants": [
+          "tutorial-historical-nervedo-ars"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "tutorial-historical-nervedo-ars",
+        "name": "Historical Nervedo route",
+        "root": "step-1",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "step-1",
+        "variant": "tutorial-historical-nervedo-ars"
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal",
+        "node": "step-9",
+        "caption": "Reach Number 90 and retain Past Lull",
+        "kind": "event",
+        "value": "other"
+      }
+    ]
+  },
+  "recording": null
+}

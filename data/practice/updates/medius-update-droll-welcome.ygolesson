@@ -1,0 +1,114 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-update-droll-welcome",
+  "revision": 1,
+  "title": "Droll preparation with Welcome Home",
+  "objective": "Lucina first searches Peacock. If Peacock can subsequently search before Droll resolves and the opponent allows it, consider searching Welcome Home to prepare for Droll. Do not attempt that search after Droll has resolved.",
+  "provenance": "Post-October Lesson 55, 437\u2013440; partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-0",
+          "passcode": 13597785
+        },
+        {
+          "id": "card-1",
+          "passcode": 12375297
+        },
+        {
+          "id": "card-2",
+          "passcode": 64491754
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-3",
+          "passcode": 94145021
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial relevant card inventory; locations, hands and prior state are not reconstructed."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "note": "Lucina searches Peacock first; the opponent may respond with Droll after that search.",
+        "unresolved": "Exact board, chain and legal window are unknown."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "note": "Lucina first searches Peacock. If Peacock can subsequently search before Droll resolves and the opponent allows it, consider searching Welcome Home to prepare for Droll. Do not attempt that search after Droll has resolved.",
+        "unresolved": "Exact choices and legal activation require reconstruction."
+      },
+      {
+        "id": "outcome",
+        "actor": "player",
+        "action": "other",
+        "note": "The source ties the value of this option to a Synchro-focused Extra Deck; actual timing and follow-up depend on the hand.",
+        "unresolved": "Outcome is conditional and not engine verified."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "medius-update-droll-welcome"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "decision",
+        "target": "outcome",
+        "variants": [
+          "medius-update-droll-welcome"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-update-droll-welcome",
+        "name": "Droll preparation with Welcome Home",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-update-droll-welcome"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

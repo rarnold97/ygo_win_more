@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-map-cat-field-ash-ogre",
+  "revision": 1,
+  "title": "Recover Cat after Ash and Ogre",
+  "objective": "With Map, Cat, Bifrost and Perfect Toon World, bait negation with search spells. If Ash and Ogre stop Field Spell pushes, use Cat to reach Rabbit and prioritize Evil Box for the remaining body.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-12, lines 733–741. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Source compresses the two negations and normal summons; reconstruct the legal sequence."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Source compresses the two negations and normal summons; reconstruct the legal sequence.",
+        "note": "With Map, Cat, Bifrost and Perfect Toon World, bait negation with search spells. If Ash and Ogre stop Field Spell pushes, use Cat to reach Rabbit and prioritize Evil Box for the remaining body."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-map-cat-field-ash-ogre",
+        "name": "Recover Cat after Ash and Ogre",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-map-cat-field-ash-ogre"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

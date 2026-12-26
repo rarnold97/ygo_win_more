@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h18-purulia-nonfinito",
+  "revision": 1,
+  "title": "Non-Finito first under Purulia",
+  "objective": "With Nervedo, Fire, Treasure and hand traps, start Non-Finito by discarding Treasure and retain the Normal Summon if it is interrupted; avoid hand summons to give no Purulia draws.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-18, lines 3719–3745. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The source does not specify the interruption or its subsequent recovery."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The source does not specify the interruption or its subsequent recovery.",
+        "note": "With Nervedo, Fire, Treasure and hand traps, start Non-Finito by discarding Treasure and retain the Normal Summon if it is interrupted; avoid hand summons to give no Purulia draws."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h18-purulia-nonfinito",
+        "name": "Non-Finito first under Purulia",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h18-purulia-nonfinito"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

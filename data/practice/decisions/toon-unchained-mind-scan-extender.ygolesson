@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-unchained-mind-scan-extender",
+  "revision": 1,
+  "title": "Call the Unchained extender",
+  "objective": "Use Mind Scan on an identified Shara or Sharvara extender and reserve Toon Terror for a Spell, or for Kamra when appropriate, while preserving Cat for another action.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-40, lines 2766–2773. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact revealed hand, chain and legality of selected interruption require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact revealed hand, chain and legality of selected interruption require reconstruction.",
+        "note": "Use Mind Scan on an identified Shara or Sharvara extender and reserve Toon Terror for a Spell, or for Kamra when appropriate, while preserving Cat for another action."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-unchained-mind-scan-extender",
+        "name": "Call the Unchained extender",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-unchained-mind-scan-extender"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

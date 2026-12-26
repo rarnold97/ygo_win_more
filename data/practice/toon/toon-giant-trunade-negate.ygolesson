@@ -1,0 +1,106 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-giant-trunade-negate",
+  "revision": 1,
+  "title": "Negate a stoppable board breaker",
+  "objective": "Use a legal negate such as Toon Terror if its activation requirements are met and preserving the back row is worth the trade.",
+  "provenance": "Trif Gaming, The Ultimate Toon Master Class, lesson and transcript lines 13:757-759.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 53094821
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-card-1",
+          "passcode": 42703248
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "opponent",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "The opponent activates Giant Trunade while an appropriate Toon negate is available."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "activate",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "Use a legal negate such as Toon Terror if its activation requirements are met and preserving the back row is worth the trade.",
+        "copy": "player-card-1",
+        "effect": "Negate an eligible Spell activation"
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "Resolve the chain and assess remaining threats; a specific field, set timing and other negates were not provided."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-bifrost-before-rabbit",
+  "revision": 1,
+  "title": "Bifrost before Rabbit against Ash and Imperm",
+  "objective": "With Rabbit and Bifrost, consider Bifrost first to draw Ash before committing Rabbit against a possible Imperm.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-23, lines 1937–1939. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Actual opponent hand, Bifrost target and response remain unknown."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Actual opponent hand, Bifrost target and response remain unknown.",
+        "note": "With Rabbit and Bifrost, consider Bifrost first to draw Ash before committing Rabbit against a possible Imperm."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-bifrost-before-rabbit",
+        "name": "Bifrost before Rabbit against Ash and Imperm",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-bifrost-before-rabbit"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

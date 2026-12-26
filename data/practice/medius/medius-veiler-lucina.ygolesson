@@ -1,0 +1,113 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-veiler-lucina",
+  "revision": 1,
+  "title": "Veiler on Lucina",
+  "objective": "Assess the remaining hand after Effect Veiler is used on Lucina.",
+  "provenance": "Post-banlist YouTube transcript lines 33\u201340. Partial decision; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "lucina",
+          "passcode": 13597785
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "lucina"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 97268402
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "summon",
+        "actor": "player",
+        "action": "summon",
+        "copy": "lucina",
+        "unresolved": "Exact pre-summon state and placement are not supplied.",
+        "note": "Lucina is summoned."
+      },
+      {
+        "id": "veiler",
+        "actor": "opponent",
+        "action": "activate",
+        "copy": "interruption",
+        "effect": "hand effect",
+        "unresolved": "Exact response window and effect target require engine verification.",
+        "note": "The opponent uses Effect Veiler on Lucina after its summon."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The hand and precise path to Crocodragon are not fully supplied.",
+        "note": "In the cited game, the player suspected more interaction and held Welcome Home instead of activating it, later using it as discard for Crocodragon."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "summon",
+        "target": "veiler",
+        "variants": [
+          "medius-veiler-lucina"
+        ],
+        "kind": "opponent",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "veiler",
+        "target": "decision",
+        "variants": [
+          "medius-veiler-lucina"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-veiler-lucina",
+        "name": "Veiler on Lucina",
+        "root": "summon",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "summon",
+        "variant": "medius-veiler-lucina"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

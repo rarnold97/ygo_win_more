@@ -1,0 +1,125 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-past-lull-nibiru",
+  "revision": 1,
+  "title": "Past Lull as Nibiru recovery",
+  "objective": "If strongly prioritizing recovery from Nibiru and no other push exists, choose Past Lull rather than Theorealized Medius.",
+  "provenance": "Historical lesson 11, lines 1591–1595. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "regina",
+          "passcode": 56651978
+        },
+        {
+          "id": "lull",
+          "passcode": 36709484
+        },
+        {
+          "id": "medius",
+          "passcode": 97556336
+        },
+        {
+          "id": "theorealized",
+          "passcode": 90875418
+        }
+      ],
+      "extra": [
+        {
+          "id": "purification",
+          "passcode": 31822037
+        }
+      ],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "nibiru",
+          "passcode": 27204311
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "nibiru"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial teaching state. Card locations, timing and native engine availability require verification; inventory sourced from data/cards.json."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "In the one-card Regina line Purification searches while the opponent threatens Nibiru."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "If strongly prioritizing recovery from Nibiru and no other push exists, choose Past Lull rather than Theorealized Medius."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "Past Lull summons Medius, which can access Theorealized Medius; preserve Medius to deal with the token when needed. The result depends on the interruption window."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-past-lull-nibiru"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-past-lull-nibiru"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-past-lull-nibiru",
+        "name": "Past Lull as Nibiru recovery",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-past-lull-nibiru"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}
