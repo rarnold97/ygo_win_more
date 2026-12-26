@@ -1,0 +1,101 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-update-chess-punisher-effects",
+  "revision": 1,
+  "title": "Punisher and the Chess effect limit",
+  "objective": "Count monster effects and plan whether Punisher can be summoned early enough to use its effects and attack for game.",
+  "provenance": "Post-October Lesson 56, 470\u2013477; partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [
+        {
+          "id": "card-0",
+          "passcode": 60465049
+        }
+      ],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial relevant card inventory; locations, hands and prior state are not reconstructed."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "note": "Against Chess, an opportunity arises to summon Psychic End Punisher while monster effects are constrained.",
+        "unresolved": "Exact board, chain and legal window are unknown."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "note": "Count monster effects and plan whether Punisher can be summoned early enough to use its effects and attack for game.",
+        "unresolved": "Exact choices and legal activation require reconstruction."
+      },
+      {
+        "id": "outcome",
+        "actor": "player",
+        "action": "other",
+        "note": "The source gives an example with Punisher arriving around the third effect; damage, restrictions and field state remain unresolved.",
+        "unresolved": "Outcome is conditional and not engine verified."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "medius-update-chess-punisher-effects"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "decision",
+        "target": "outcome",
+        "variants": [
+          "medius-update-chess-punisher-effects"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-update-chess-punisher-effects",
+        "name": "Punisher and the Chess effect limit",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-update-chess-punisher-effects"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-self-ogre-shuraig",
+  "revision": 1,
+  "title": "Use Ogre on your own Shuraig",
+  "objective": "In the reported simplified position, consider the described self-Ogre line to send Shuraig to the grave after its effect, only if the activation is legal.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-21, lines 1654–1659. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The source does not fully establish Ogre activation conditions, chain and materials; verify before practicing."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The source does not fully establish Ogre activation conditions, chain and materials; verify before practicing.",
+        "note": "In the reported simplified position, consider the described self-Ogre line to send Shuraig to the grave after its effect, only if the activation is legal."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-self-ogre-shuraig",
+        "name": "Use Ogre on your own Shuraig",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-self-ogre-shuraig"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

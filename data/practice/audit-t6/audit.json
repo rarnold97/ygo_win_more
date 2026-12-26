@@ -1,0 +1,135 @@
+{
+  "toon-51": {
+    "review": "Lines 3472\u20133560 discuss list and going-second options; 3563\u20133584 cover Evil Box before Field activation, hand-informed rank choice, and Box versus Fraktall.",
+    "refs": [
+      "toon-evil-box-before-world",
+      "toon-ophion-protect-answer"
+    ],
+    "new": [
+      [
+        "toon-box-fraktall-kitt",
+        "Evil Box against Fraktall and Kitt",
+        "3582\u20133584",
+        "Against Toon Tri-Brigade, use Evil Box to return Fraktall, then use Perfect Toon World to reset Box and potentially return Kitt as well.",
+        "Exact chain windows and graveyard targets need reconstruction."
+      ]
+    ]
+  },
+  "toon-52": {
+    "review": "Lines 3589\u20133704 evaluate card and Extra Deck options; 3634 generically mentions negating the Unchained Link-4, covered by the existing Firelord scenario.",
+    "refs": [
+      "toon-unchained-veiler-firelord"
+    ],
+    "new": []
+  },
+  "toon-53": {
+    "review": "Lines 3705\u20133716 discuss Charmy card choice and siding philosophy; no specific interruption window.",
+    "refs": [],
+    "new": []
+  },
+  "toon-54": {
+    "review": "Lines 3718\u20133790 give siding patterns and general field-denial plus negation advice, not a fixed chain.",
+    "refs": [
+      "toon-combine-negation-field-denial"
+    ],
+    "new": []
+  },
+  "toon-55": {
+    "review": "Lines 3791\u20133807 give combat and OTK calculations and fallback removal, without a specific opposing interruption.",
+    "refs": [],
+    "new": []
+  },
+  "toon-56": {
+    "review": "Lines 3809\u20133829 discuss removal and choosing different Cat and Anima targets.",
+    "refs": [
+      "toon-cat-anima-separate-targets"
+    ],
+    "new": []
+  },
+  "toon-57": {
+    "review": "Lines 3831\u20133843 discuss Ophion and protecting it against matchup answers; Impulse restriction on LIGHT summons is a general constraint.",
+    "refs": [
+      "toon-ophion-protect-answer"
+    ],
+    "new": []
+  },
+  "toon-58": {
+    "review": "Lines 3845\u20133864 cover Evil Box recycling and recovery after board removal.",
+    "refs": [
+      "toon-recover-box-after-break"
+    ],
+    "new": []
+  },
+  "toon-59": {
+    "review": "Lines 3866\u20133872 cover Illusionist and Mind Scan after Ash on Field Spell.",
+    "refs": [
+      "toon-illusionist-after-ash",
+      "toon-early-mind-scan"
+    ],
+    "new": []
+  },
+  "toon-60": {
+    "review": "Lines 3874\u20133881 discuss variant selection by matchup, without a fixed interruption decision.",
+    "refs": [],
+    "new": []
+  },
+  "toon-61": {
+    "review": "Lines 3883\u20133928 recap the course, variants and planned updates; no distinct interruption window.",
+    "refs": [],
+    "new": []
+  },
+  "toon-62": {
+    "review": "Lines 3929\u20133934 are goodbye and update information, with no decision window.",
+    "refs": [],
+    "new": []
+  },
+  "toon-63": {
+    "review": "Lines 3936\u20133986 list replay links by matchup; the text does not describe their contents.",
+    "refs": [],
+    "new": []
+  },
+  "yaccine": {
+    "review": "Lines 45\u201379 cover Fraktall through Kitt or Ferrijit Imperm; 12\u201319 describe calling Abyss Dragon Swordsoul before Rabbit is banished. Lines 80\u201392 begin the Nervall combo. Lines 93\u2013123 are uninterrupted Kitt combo and list advice; 124\u2013133 describe double Fraktall and paired negation; 157\u2013161 describe Onari against Slicer; 175\u2013176 describe Typhoon plus negation.",
+    "refs": [
+      "toon-yaccine-ferrijit-imperm",
+      "toon-yaccine-kitt-imperm"
+    ],
+    "new": [
+      [
+        "toon-yaccine-mind-scan-abyss",
+        "Call Abyss Dragon before Rabbit banish",
+        "12\u201319",
+        "Place Mind Scan and call Abyss Dragon Swordsoul before blinking Rabbit, to avoid the described response that banishes Rabbit and the Field Spell.",
+        "Verify card identity and activation timing against the source and rules."
+      ],
+      [
+        "toon-yaccine-double-fraktall-ash",
+        "Second Fraktall after Ash",
+        "124\u2013127",
+        "When the first Fraktall is Ashed and a second is in hand, Normal Summon the second Fraktall and banish one to continue.",
+        "Available graveyard material and subsequent line are unspecified."
+      ],
+      [
+        "toon-yaccine-mind-scan-two-negates",
+        "Hold second negate for Mouser",
+        "129\u2013133",
+        "With Veiler and Imperm against an early Mind Scan, hold the card not named by Mind Scan for the opponent\u2019s Mouser bridge.",
+        "Exact opponent board and activation timing are not specified."
+      ],
+      [
+        "toon-yaccine-onari-slicer",
+        "Onari against revealed Slicer",
+        "156\u2013161",
+        "After hand knowledge reveals Gordian Slicer, choose Onari as the last Tri-Brigade summon to protect the Field Zone from targeting.",
+        "Confirm card names and legal targeting protection from the noisy transcript."
+      ],
+      [
+        "toon-yaccine-typhoon-mouser",
+        "Typhoon Mind Scan before Mouser negate",
+        "172\u2013176",
+        "Use Typhoon on Mind Scan and save Veiler or Imperm for Mouser if the opponent bridges to it.",
+        "Exact chain timing and board require reconstruction."
+      ]
+    ]
+  }
+}

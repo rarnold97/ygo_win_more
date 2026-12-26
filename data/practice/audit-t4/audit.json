@@ -1,0 +1,171 @@
+{
+  "toon-24": {
+    "review": "Lines 2010\u20132012 cover Fraktall first against Impulse; 2026\u20132038 discuss Kitt and Imperm; 2098\u20132114 describe Toon pushes stopped before Bearbrumm recovery.",
+    "refs": [
+      "toon-fuwalos-winged-beast",
+      "toon-impulse-fraktall-first",
+      "toon-bearbrumm-revive-toon",
+      "toon-yaccine-kitt-imperm"
+    ],
+    "new": [
+      [
+        "toon-fraktall-toon-ogre-ash",
+        "Fraktall after Ogre and Ash",
+        "2098\u20132104",
+        "After Ogre destroys Perfect Toon World and Ash stops Rabbit, use Fraktall to establish Kitt; even if Kitt is stopped, Rabbit and Kitt can reach Mouser and Bearbrumm can recover Rabbit.",
+        "Specific Kitt interruption and exact Link sequence need reconstruction."
+      ]
+    ]
+  },
+  "toon-25": {
+    "review": "Lines 2138\u20132190 describe Kitt after Ash or Fuwalos; 2198\u20132250 cover a negated Field Spell and conditional Kitt lines. Lines 2266\u20132271 describe Ferrijit after Imperm.",
+    "refs": [
+      "toon-fuwalos-winged-beast",
+      "toon-yaccine-kitt-imperm"
+    ],
+    "new": [
+      [
+        "toon-kitt-field-ash-chimera",
+        "Kitt after Field Spell Ash",
+        "2198\u20132245",
+        "After Ash negates Perfect Toon World, use Kitt into Mouser, send Bucephalus and Nervall, and use Fraktall to send Cat for Chimera on the opponent turn.",
+        "The source abbreviates the Mind Scan and Chimera timing; verify legal sequence and locations."
+      ],
+      [
+        "toon-ferrijit-imperm-mouser",
+        "Mouser after Ferrijit Imperm",
+        "2266\u20132270",
+        "If Ferrijit is Impermed while holding Kitt, use Mouser and chain Ferrijit as described to return Kitt for reuse.",
+        "Exact materials and chain legality require reconstruction."
+      ]
+    ]
+  },
+  "toon-26": {
+    "review": "Lines 2282\u20132286 address Purulia, Fuwalos and Impulse; 2291\u20132316 detail Ogre, Ash and Veiler; 2319\u20132331 repeat sequencing and bait.",
+    "refs": [
+      "toon-fuwalos-revolt-trade",
+      "toon-impulse-fraktall-first",
+      "toon-purulia-search-terror",
+      "toon-yaccine-kitt-imperm"
+    ],
+    "new": [
+      [
+        "toon-field-ogre-ash-mouser-veiler",
+        "Fraktall after two Fields and Mouser Veiler",
+        "2291\u20132316",
+        "After Ogre and Ash stop two Field Spells, send Nervall with Fraktall to search Kitt, then use Snatchy to reach Mouser. If Veiler stops Mouser, use Kitt and Springans Kitt to continue toward Omen and Cat.",
+        "Exact chain, field and resource counts require reconstruction."
+      ]
+    ]
+  },
+  "toon-27": {
+    "review": "Lines 2337\u20132344 repeat saving Rabbit banish against Veiler or Imperm; 2351\u20132354 discuss Super Polymerization and mention Counter Traps generically. Lines 2346\u20132350 are combat damage.",
+    "refs": [
+      "toon-save-rabbit-banish",
+      "toon-super-poly-cat"
+    ],
+    "new": []
+  },
+  "toon-28": {
+    "review": "Lines 2359\u20132383 explain summon locks and Accesscode before Mouser; no further specific interruption is described.",
+    "refs": [
+      "toon-accesscode-before-mouser"
+    ],
+    "new": []
+  },
+  "toon-29": {
+    "review": "Lines 2388\u20132396 describe Bifrost banish cost maintaining Omen access through negation; compare Lancea cost timing.",
+    "refs": [
+      "toon-lancea-bifrost-cost"
+    ],
+    "new": [
+      [
+        "toon-bifrost-ash-omen",
+        "Omen access after Bifrost is Ashed",
+        "2388\u20132396",
+        "Banish an eligible Beast or Beast-Warrior with Bifrost cost so that, even if Bifrost is negated, Mouser can send Omen and reach Animimicat.",
+        "The interruption and subsequent Mouser board are described generally, not as a complete chain."
+      ]
+    ]
+  },
+  "toon-30": {
+    "review": "Lines 2403\u20132424 discuss Box recycling priorities and a free Field Spell search exception; these are follow-up planning rather than a distinct opposing interruption.",
+    "refs": [
+      "toon-box-recycle-followup"
+    ],
+    "new": []
+  },
+  "toon-31": {
+    "review": "Lines 2426\u20132442 discuss deck size and starter ratios, with no specific interruption decision.",
+    "refs": [],
+    "new": []
+  },
+  "toon-32": {
+    "review": "Lines 2449\u20132469 cover Illusionist recovery, negated Mouser and Bearbrumm/Accesscode kill lines; 2470\u20132475 give general damage arithmetic.",
+    "refs": [
+      "toon-stopped-mouser-otk",
+      "toon-accesscode-before-mouser"
+    ],
+    "new": []
+  },
+  "toon-33": {
+    "review": "Lines 2481\u20132488 cover Bearbrumm revival of Toon bodies and trading one Fuwalos draw for Revolt; 2489\u20132491 rank cards.",
+    "refs": [
+      "toon-bearbrumm-revive-toon",
+      "toon-fuwalos-revolt-trade"
+    ],
+    "new": []
+  },
+  "toon-34": {
+    "review": "Lines 2498\u20132509 explain Fuwalos as Winged Beast, including a Normal Summon after Kitt is interrupted; 2510\u20132512 are card selection theory.",
+    "refs": [
+      "toon-fuwalos-winged-beast"
+    ],
+    "new": []
+  },
+  "toon-35": {
+    "review": "Lines 2514\u20132534 discuss starter counts and deck construction, with no specific interruption window.",
+    "refs": [],
+    "new": []
+  },
+  "toon-36": {
+    "review": "Lines 2535\u20132554 discuss Kerass and Revolt deckbuilding choices; no fixed interruption window.",
+    "refs": [],
+    "new": []
+  },
+  "toon-37": {
+    "review": "Lines 2556\u20132576 discuss hand-trap ratios and general tradeoffs, without a specific timing or response.",
+    "refs": [],
+    "new": []
+  },
+  "toon-38": {
+    "review": "Lines 2586\u20132606 cover Fuwalos draw trades and Super Poly, 2608\u20132615 Purulia, 2616\u20132618 Lancea, 2620\u20132625 Droll, 2626\u20132639 field protection and Impulse, and 2643\u20132648 saved Rabbit banish.",
+    "refs": [
+      "toon-droll-tenki-first",
+      "toon-fuwalos-revolt-trade",
+      "toon-fuwalos-toon-half-board",
+      "toon-impulse-fraktall-first",
+      "toon-lancea-bifrost-cost",
+      "toon-purulia-search-terror",
+      "toon-save-rabbit-banish",
+      "toon-skull-meister-fraktall",
+      "toon-super-poly-cat"
+    ],
+    "new": [
+      [
+        "toon-purulia-ash-tri-halfboard",
+        "Tri-Brigade half board after Purulia and Ash",
+        "2608\u20132615",
+        "If Purulia is active and Ash stops the Toon starter, use Fraktall and graveyard Tri-Brigade effects to build a half board without further hand summons.",
+        "Exact starter, board and legal sequence are unspecified."
+      ],
+      [
+        "toon-lancea-revolt-recovery",
+        "Revolt setup under Lancea",
+        "2616\u20132619",
+        "Post-side, under Lancea, send Bearbrumm with Mouser to search Revolt and rely on Toons until Revolt can access Omen and Mouser.",
+        "Verify Lancea timing and whether the Revolt sequence occurs after its restriction expires."
+      ]
+    ]
+  }
+}

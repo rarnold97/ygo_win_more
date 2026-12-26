@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h13-treasure-fuwalos",
+  "revision": 1,
+  "title": "Treasure target after Fuwalos",
+  "objective": "If Fuwalos is already active, the source favors sending Vidolium or Jupredo with Treasure for Terminus rather than sending Nervedo. If Fuwalos follows Nervedo instead, accept an extra draw and aim for the limited-draw board.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-13, lines 2675–2681. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The second branch lacks a fully specified board and draw timing."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The second branch lacks a fully specified board and draw timing.",
+        "note": "If Fuwalos is already active, the source favors sending Vidolium or Jupredo with Treasure for Terminus rather than sending Nervedo. If Fuwalos follows Nervedo instead, accept an extra draw and aim for the limited-draw board."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h13-treasure-fuwalos",
+        "name": "Treasure target after Fuwalos",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h13-treasure-fuwalos"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h14-regina-link-ash",
+  "revision": 1,
+  "title": "Citrinitas after Regina and Link stopped",
+  "objective": "After Regina is stopped and Ash negates Purification, use the saved Citrinitas to search Theorealized Medius and then Past Lull.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-14, lines 2823–2835. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact first negation and board state are not specified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact first negation and board state are not specified.",
+        "note": "After Regina is stopped and Ash negates Purification, use the saved Citrinitas to search Theorealized Medius and then Past Lull."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h14-regina-link-ash",
+        "name": "Citrinitas after Regina and Link stopped",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h14-regina-link-ash"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

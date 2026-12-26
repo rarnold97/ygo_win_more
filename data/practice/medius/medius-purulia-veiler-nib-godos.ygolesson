@@ -1,0 +1,118 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-purulia-veiler-nib-godos",
+  "revision": 1,
+  "title": "Purulia and Godos in the mirror",
+  "objective": "Consider Nibiru once June Pride is summoned, subject to its conditions; if Regina enters later, deploy Godos on a search.",
+  "provenance": "Historical master class lesson 20, lines 3965\u20134005. Partial study draft, not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "purulia",
+          "passcode": 84192580
+        },
+        {
+          "id": "veiler",
+          "passcode": 97268402
+        },
+        {
+          "id": "nib",
+          "passcode": 27204311
+        },
+        {
+          "id": "godos",
+          "passcode": 68144894
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "purulia",
+        "veiler",
+        "nib",
+        "godos"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Illustrative card inventory only; exact hands, board, turn, chain and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Activate Purulia when legal; if Regina is chained in Standby, Veiler cannot be used there."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Consider Nibiru once June Pride is summoned, subject to its conditions; if Regina enters later, deploy Godos on a search."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "When Regina is used for Synchro and tries to return, consider Godos targeting it; if June Pride responds, Veiler it if legal."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-purulia-veiler-nib-godos"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-purulia-veiler-nib-godos"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-purulia-veiler-nib-godos",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-purulia-veiler-nib-godos"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

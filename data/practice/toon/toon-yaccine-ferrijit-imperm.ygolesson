@@ -1,0 +1,117 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-yaccine-ferrijit-imperm",
+  "revision": 1,
+  "title": "Imperm Ferrijit to cut the Toon bridge",
+  "objective": "As the opposing player, use Impermanence on Ferrijit\u2019s effect to Special Summon Animimicat from hand, rather than spending it on Kitt or Mouser earlier in this example.",
+  "provenance": "Yaccine, Toon Tri-Brigade combos, transcript lines 64-78.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 10045474
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-card-2",
+          "passcode": 72921536
+        },
+        {
+          "id": "opponent-card-3",
+          "passcode": 56196385
+        }
+      ],
+      "extra": [
+        {
+          "id": "opponent-card-1",
+          "passcode": 26847978
+        },
+        {
+          "id": "opponent-card-4",
+          "passcode": 33781156
+        }
+      ],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "A Fraktall line has reached Tri-Brigade Ferrijit the Barren Blossom with Animimicat in hand and the opponent holds Infinite Impermanence."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "As the opposing player, use Impermanence on Ferrijit\u2019s effect to Special Summon Animimicat from hand, rather than spending it on Kitt or Mouser earlier in this example."
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "The creator continues on Tri-Brigade interruptions and uses Ferrijit to cycle Cat; two discards and the available Extra Deck are prerequisites. Reconstruct the precise chain and position."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

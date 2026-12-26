@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-fraktall-negated-kitt-fuwalos",
+  "revision": 1,
+  "title": "Normal Fuwalos after Kitt is negated",
+  "objective": "If a summoned Kitt is negated in the Fraktall line and Fuwalos is in hand, Normal Summon Fuwalos to access Mouser.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-17, lines 998–1002. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The source does not specify the negation, full board or material legality."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The source does not specify the negation, full board or material legality.",
+        "note": "If a summoned Kitt is negated in the Fraktall line and Fuwalos is in hand, Normal Summon Fuwalos to access Mouser."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-fraktall-negated-kitt-fuwalos",
+        "name": "Normal Fuwalos after Kitt is negated",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-fraktall-negated-kitt-fuwalos"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

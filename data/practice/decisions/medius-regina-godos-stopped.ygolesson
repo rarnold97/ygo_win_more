@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-regina-godos-stopped",
+  "revision": 1,
+  "title": "Regina before Godos",
+  "objective": "Use Regina first to check for interaction; if stopped, consider Godos to summon the opponent’s Medius and access Peacock.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-3, lines 439–441. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Opponent graveyard, legal activation and continuation are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Opponent graveyard, legal activation and continuation are unspecified.",
+        "note": "Use Regina first to check for interaction; if stopped, consider Godos to summon the opponent’s Medius and access Peacock."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-regina-godos-stopped",
+        "name": "Regina before Godos",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-regina-godos-stopped"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

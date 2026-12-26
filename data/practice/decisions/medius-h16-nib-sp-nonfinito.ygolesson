@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h16-nib-sp-nonfinito",
+  "revision": 1,
+  "title": "Save Non-Finito against Nibiru",
+  "objective": "With Nervedo, Vidolium and Fuwalos, leave Vidolium unused while making S:P and Peacock; if Nibiru is used, use S:P to save Non-Finito, then build through Citrinitas and Purification.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-16, lines 3325–3355. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact S:P targets and chain timing need reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact S:P targets and chain timing need reconstruction.",
+        "note": "With Nervedo, Vidolium and Fuwalos, leave Vidolium unused while making S:P and Peacock; if Nibiru is used, use S:P to save Non-Finito, then build through Citrinitas and Purification."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h16-nib-sp-nonfinito",
+        "name": "Save Non-Finito against Nibiru",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h16-nib-sp-nonfinito"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h12-nib-normal-theorealized",
+  "revision": 1,
+  "title": "Normal Theorealized after Nibiru",
+  "objective": "After the Lucina and Ars Magna line, if Nibiru clears the field after Mediclius, Normal Summon the searched Theorealized Medius and use it with the token for Purification. Search Past Lull to continue through Medius and Nervedo.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-12, lines 1967–1999. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Reconstruct the full pre-Nibiru field and legal Link materials."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Reconstruct the full pre-Nibiru field and legal Link materials.",
+        "note": "After the Lucina and Ars Magna line, if Nibiru clears the field after Mediclius, Normal Summon the searched Theorealized Medius and use it with the token for Purification. Search Past Lull to continue through Medius and Nervedo."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h12-nib-normal-theorealized",
+        "name": "Normal Theorealized after Nibiru",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h12-nib-normal-theorealized"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

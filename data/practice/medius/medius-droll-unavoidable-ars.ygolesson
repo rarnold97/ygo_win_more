@@ -1,0 +1,108 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-droll-unavoidable-ars",
+  "revision": 1,
+  "title": "Commit Ars Magna when Droll is unavoidable",
+  "objective": "Recognize that the hand cannot avoid Droll; after Terminus searches Medius and Droll is used, consider committing the available Ars Magna route.",
+  "provenance": "Historical lesson 29, lines 4731\u20134735. Partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "fuwalos",
+          "passcode": 42141493
+        },
+        {
+          "id": "wind",
+          "passcode": 62368221
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "fuwalos",
+        "wind"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial inventory; exact turn, field, chain and legal activation conditions remain unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "The illustrated hand has Wind, Fuwalos, Theorealized Medius, Terminus and Past Lull but no way to establish an Elfnote before searching."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Recognize that the hand cannot avoid Droll; after Terminus searches Medius and Droll is used, consider committing the available Ars Magna route."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Assess remaining legal summons and resources rather than assuming a successful board through Droll."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-droll-unavoidable-ars"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-droll-unavoidable-ars"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-droll-unavoidable-ars",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-droll-unavoidable-ars"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

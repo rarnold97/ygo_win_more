@@ -1,0 +1,152 @@
+{
+  "medius-historical-6": {
+    "review": "Lines 751 and 761–769 discuss interrupted access and deckbuilding redundancy without a specific chain. Lines 797 describe Charmy bait; 783 gives general first-search Droll guidance.",
+    "refs": [
+      "medius-charmy-bait-ash",
+      "medius-historical-droll-tinia"
+    ],
+    "new": [
+      [
+        "medius-theorealize-grave-bait",
+        "Bait interaction with Theorealize",
+        "773–777",
+        "Going second, consider banishing Theorealize from the graveyard to change an available monster into a DARK Spellcaster even without a DMOD target, to threaten a play and draw out an interruption.",
+        "The opponent's interaction, graveyard state, legal target and actual response are unspecified."
+      ]
+    ]
+  },
+  "medius-historical-7": {
+    "review": "Lines 893–913 present paired Droll and Nibiru interactions; lines 871–889 and 943–965 primarily explain hand-trap selection. The Nibiru/Imperm and Nibiru/Ash branches overlap existing mirror decisions.",
+    "refs": [
+      "medius-mirror-nib-imperm",
+      "medius-mirror-nib-ash",
+      "medius-droll-regina"
+    ],
+    "new": [
+      [
+        "medius-droll-save-ash-welcome",
+        "Droll then save Ash for Welcome Home",
+        "891–895",
+        "After an opposing search resolves, use Droll when legal and save Ash for a later eligible Welcome Home rather than spending interaction on Medius earlier.",
+        "The initial search, exact chain, opponent's hand and later activation are unspecified."
+      ],
+      [
+        "medius-imperm-jupiter-breaker",
+        "Save Imperm for Jupiter",
+        "919–925",
+        "When Imperm is the only hand trap, consider holding it into your turn as a board breaker; the historical example used it on Jupiter.",
+        "The opposing board, exact timing and remaining nine interactions are not provided."
+      ]
+    ]
+  },
+  "medius-historical-8": {
+    "review": "Lines 1011 and 1063 cover Regina/Ash/Multiply; 1047–1049 covers Imperm and Nibiru. Lines 1039–1045 specify Meowls timing, and 1149 specifies an opposing Mitsurugi interaction; remaining passages primarily cover siding and generic card choices.",
+    "refs": [
+      "medius-regina-ash-multiply",
+      "medius-mirror-nib-imperm"
+    ],
+    "new": [
+      [
+        "medius-meowls-two-ars-triggers",
+        "Wait for two Ars Magna summons",
+        "1039–1045",
+        "Hold Meowls until the opponent makes Mediclius and triggers both banished Ars Magna summons, rather than revealing it for a single draw, when that chain and activation are legal.",
+        "Exact chain order, activation legality and draws require verification."
+      ],
+      [
+        "medius-multiply-mitsurugi-turn",
+        "Save Multiply for Mitsurugi board",
+        "1147–1149",
+        "Against the described Mitsurugi interaction, consider saving Multiply for your own turn; respond to an eligible action and use its follow-up to draw out Murakumo while accessing Peacock.",
+        "Exact board, chain and each legal activation require reconstruction."
+      ],
+      [
+        "medius-godos-opponent-regina-stopped",
+        "Multiply after Godos Regina is stopped",
+        "1097–1097",
+        "Wait for an opposing Medius or Regina to reach the graveyard before considering Godos; if the summoned Regina is stopped, use an available Multiply to access Peacock and June Pride when legal.",
+        "Opposing graveyard, interruption, timing and continuation are unspecified."
+      ]
+    ]
+  },
+  "medius-historical-9": {
+    "review": "Lines 1211–1213 explain Number 90 as Nibiru insulation; 1225–1233 describe Theorealized Medius and Diactorus under Fuwalos. Most remaining text is Extra Deck theory rather than a specific window.",
+    "refs": [
+      "medius-fuwalos-budget"
+    ],
+    "new": [
+      [
+        "medius-accel-peacock-ash-chain",
+        "Protect Peacock search with Accel",
+        "1257–1259",
+        "When the described simultaneous effects trigger, consider placing Accel’s draw to protect Peacock’s search from Ash, subject to the actual trigger ordering and rules.",
+        "Exact summon, chain ordering and legality are not specified."
+      ]
+    ]
+  },
+  "medius-historical-10": {
+    "review": "Lines 1309–1317 check Fuwalos with Medius; 1405–1421 respond to Purulia with Regina and Welcome Home. Lines 1371–1381 compare Nibiru insulation and Regina versus Junoldo; 1335–1339 overlaps the Nib token recovery draft.",
+    "refs": [
+      "medius-normal-medius-fuwalos",
+      "medius-regina-purulia-zero-draw",
+      "medius-purulia-welcome",
+      "medius-historical-nib-token",
+      "medius-mediclius-nibiru-protection"
+    ],
+    "new": [
+      [
+        "medius-regina-search-nib-second-trap",
+        "Search Regina against Nib plus interaction",
+        "1371–1381",
+        "In the described hand, consider searching Regina instead of Junoldo to retain another Elfnote push if Nibiru is followed by a second hand trap against Tinia.",
+        "Exact timing of Nibiru, second interruption and resulting recovery need reconstruction."
+      ]
+    ]
+  },
+  "medius-historical-11": {
+    "review": "Lines 1493–1497 weigh Lucina searches against Droll and negation; 1591–1595 compares Past Lull against Nibiru. Lines 1521–1533, 1665–1717 preserve Medius for a Nib token; 1781–1789 repeats the first-search Droll decision. Most remaining text is an uninterrupted combo.",
+    "refs": [
+      "medius-past-lull-nibiru",
+      "lucina-droll",
+      "medius-historical-nib-token",
+      "medius-mediclius-nibiru-protection"
+    ],
+    "new": [
+      [
+        "medius-sp-chain-nibiru",
+        "Chain S:P to Nibiru",
+        "1603–1607",
+        "If Nibiru is activated in the described S:P position, consider chaining S:P to banish itself and Theorealized Medius, subject to the actual legal targets and chain.",
+        "Confirm the chain, available targets, Nibiru resolution and return timing; the notes do not fully specify them."
+      ],
+      [
+        "medius-fire-draw-nibiru",
+        "Draw with Fire in response to Nibiru",
+        "1611–1613",
+        "With Mediclius, Citrinitas and Fire in the described position, consider chaining Fire for its draw when Nibiru is activated, then assess Medius token removal.",
+        "Exact chain, costs, zones and legality require reconstruction."
+      ],
+      [
+        "medius-tinia-after-treasure-ash",
+        "Tinia after Nervedo is Ashed",
+        "1637–1657",
+        "After Ash stops the Nervedo line, choose between Tinia placing Citrinitas for Medius and Welcome Home for Droll resilience; preserve the later Welcome Home push if available.",
+        "The opponent’s remaining interruption, exact chain and complete continuation are uncertain."
+      ],
+      [
+        "medius-nervedo-lucina-double-negation",
+        "Bridge after Non-Finito and Lucina are stopped",
+        "1735–1745",
+        "With the described Lucina and Nervedo hand, use Nervedo to establish a Power Patron in the graveyard; if Non-Finito is Impermed and Lucina is Ashed, consider linking their bodies into Purification.",
+        "Precise timing, targets and legal continuation after both negations need verification."
+      ],
+      [
+        "medius-regina-peacock-harmonia",
+        "Avoid Peacock activation into Harmonia",
+        "1565–1577",
+        "After Regina summons Peacock in the stated grind game, consider making Strelitzia without activating Peacock’s level effect when concerned about Harmonia; choose Tinia on the search if Droll remains unchecked.",
+        "Harmonia availability, activation timing and remaining hand are unspecified."
+      ]
+    ]
+  }
+}

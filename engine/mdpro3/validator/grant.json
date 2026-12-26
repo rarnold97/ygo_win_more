@@ -1,0 +1,100 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "castor-summon-test",
+  "revision": 1,
+  "title": "Castor additional summon",
+  "objective": "Exercise additional normal summon legality",
+  "provenance": "Synthetic validator fixture",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "castor",
+          "passcode": 79785958
+        },
+        {
+          "id": "mandragora",
+          "passcode": 8814959
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "castor",
+        "mandragora"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-filler",
+          "passcode": 97268402
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Fixed synthetic setup."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "summon",
+        "actor": "player",
+        "action": "summon",
+        "copy": "castor",
+        "effect": "normal",
+        "placement": "any",
+        "position": "faceup_attack"
+      },
+      {
+        "id": "normal",
+        "actor": "player",
+        "action": "summon",
+        "copy": "mandragora",
+        "effect": "normal",
+        "placement": "any",
+        "position": "faceup_attack"
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "summon",
+        "target": "normal",
+        "variants": [
+          "castor-summon-test"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "castor-summon-test",
+        "name": "Lucina into Peacock",
+        "root": "summon",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "summon",
+        "variant": "castor-summon-test"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

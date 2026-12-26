@@ -1,0 +1,115 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-fuwalos-preserve-ars",
+  "revision": 1,
+  "title": "Preserve Ars Magna interruptions under Fuwalos",
+  "objective": "Use the Ars Magna route and consider retaining Earth and Wind as banish interactions rather than converting them into Number 90.",
+  "provenance": "Historical master class lesson 36, lines 5155\u20135201. Partial study draft, not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "earth",
+          "passcode": 36270527
+        },
+        {
+          "id": "wind",
+          "passcode": 62368221
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "earth",
+        "wind"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "fuwalos",
+          "passcode": 42141493
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "fuwalos"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Illustrative card inventory only; exact hands, board, turn, chain and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "The opponent has activated Fuwalos; evaluate the Medius, Regina, Welcome Home and Citrinitas hand and the draw budget."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Use the Ars Magna route and consider retaining Earth and Wind as banish interactions rather than converting them into Number 90."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "The source considers two or sometimes three draws, a Synchro choice, and a second Citrinitas as a Regina cost; exact zones and additional hand traps matter."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-fuwalos-preserve-ars"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-fuwalos-preserve-ars"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-fuwalos-preserve-ars",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-fuwalos-preserve-ars"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

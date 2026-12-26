@@ -1,0 +1,103 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-nib-dharc-selene-tinia",
+  "revision": 1,
+  "title": "Nib token into Dharc and Selene",
+  "objective": "Use the token and Medius for Dharc, revive an appropriate opposing monster, and continue into Selene.",
+  "provenance": "Historical lesson 41, lines 5469\u20135473; lesson 33, lines 4995\u20135003. Partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "nib",
+          "passcode": 27204311
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "nib"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial inventory; exact hand, field, turn, chain and legal activation conditions remain unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "After Nibiru removes Tinia and gives you a token, check that Medius and the required opposing graveyard target are available."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Use the token and Medius for Dharc, revive an appropriate opposing monster, and continue into Selene."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Use Selene to revive Tinia if its requirements are met; the source also suggests Dharc crashing into an attack-position Nibiru for Vidolium."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-nib-dharc-selene-tinia"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-nib-dharc-selene-tinia"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-nib-dharc-selene-tinia",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-nib-dharc-selene-tinia"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

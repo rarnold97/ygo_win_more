@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-meowls-two-ars-triggers",
+  "revision": 1,
+  "title": "Wait for two Ars Magna summons",
+  "objective": "Hold Meowls until the opponent makes Mediclius and triggers both banished Ars Magna summons, rather than revealing it for a single draw, when that chain and activation are legal.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-8, lines 1039–1045. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact chain order, activation legality and draws require verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact chain order, activation legality and draws require verification.",
+        "note": "Hold Meowls until the opponent makes Mediclius and triggers both banished Ars Magna summons, rather than revealing it for a single draw, when that chain and activation are legal."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-meowls-two-ars-triggers",
+        "name": "Wait for two Ars Magna summons",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-meowls-two-ars-triggers"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

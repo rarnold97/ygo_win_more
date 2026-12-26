@@ -1,0 +1,194 @@
+{
+  "medius-historical-30": {
+    "review": "Lines 4765–4847 discuss deck options; 4809–4813 describes protecting Angelechy against S:P with Veiler.",
+    "refs": [
+      "medius-angelechy-veiler-sp"
+    ],
+    "new": []
+  },
+  "medius-historical-31": {
+    "review": "Lines 4857–4911 detail Droll and Nib pairings, Fuwalos/Droll matchup choices, and baby hand trap combinations; the cited studies cover these choices.",
+    "refs": [
+      "medius-droll-ash",
+      "medius-droll-ogre",
+      "medius-droll-regina",
+      "medius-fuwalos-droll-mirror",
+      "medius-fuwalos-droll-rolad",
+      "medius-mirror-droll-imperm",
+      "medius-mirror-nib-ash",
+      "medius-mirror-nib-imperm",
+      "medius-mirror-ogre-veiler",
+      "medius-mirror-three-negations",
+      "medius-rolad-nib-imperm"
+    ],
+    "new": []
+  },
+  "medius-historical-32": {
+    "review": "Lines 4923–4973 discuss Godos cost, Ash recovery, Regina add-back, Fuwalos/Droll and Nib before Multiply. Lines 4977–4981 describe generic turn-one pressure and repeat lesson 20.",
+    "refs": [
+      "medius-l32-godos-medius-ash",
+      "medius-l32-godos-regina-addback",
+      "medius-l32-nib-before-multiply",
+      "medius-mirror-godos-cost",
+      "medius-fuwalos-droll-mirror",
+      "medius-godos-medius-after-ash",
+      "medius-godos-regina-synchro-lock",
+      "medius-regina-ash-multiply"
+    ],
+    "new": []
+  },
+  "medius-historical-33": {
+    "review": "Lines 4993–5017 explain Dharc, Selene and Accesscode; 4995 and 5011 describe recovering Tinia after Nib, covered by existing studies.",
+    "refs": [
+      "medius-nib-dharc-selene-tinia",
+      "medius-nib-token-dharc"
+    ],
+    "new": []
+  },
+  "medius-historical-34": {
+    "review": "Lines 5037–5045 select Theorealize over Past Lull under Fuwalos; 5051–5053 discuss Ash and exhausted spell names as deck construction rather than a specified interaction.",
+    "refs": [
+      "medius-fuwalos-budget"
+    ],
+    "new": []
+  },
+  "medius-historical-35": {
+    "review": "Lines 5077–5107 cover spell ratios and Fuwalos planning; 5111–5113 describe opposing S:P removing Citrinitas before its effect, leaving a second copy usable.",
+    "refs": [],
+    "new": [
+      [
+        "medius-citrinitas-sp-before-effect",
+        "Citrinitas removed before search",
+        "5109–5113",
+        "When the opponent uses I:P into S:P to banish Citrinitas on activation before its search effect, use another copy later if accessible; the search effect has not yet been used. Non-Finito and another body may force the S:P interaction first.",
+        "Exact opposing board, chain, and access to the second copy remain unspecified."
+      ]
+    ]
+  },
+  "medius-historical-36": {
+    "review": "Lines 5129–5157 compare full combo and simplified states; 5165–5201 demonstrate preserving Ars Magna interruptions through Fuwalos and accepting draws, including second spell as Regina cost.",
+    "refs": [
+      "medius-fuwalos-preserve-ars",
+      "medius-fuwalos-budget"
+    ],
+    "new": []
+  },
+  "medius-historical-37": {
+    "review": "Lines 5219–5237 address chain blocking Multiply and Godos into June Pride; 5259–5277 demonstrate four-material Strelitzia. Lines 5243–5253 and 5289–5297 repeat turn-one Multiply pressure with unspecified opposing interaction.",
+    "refs": [
+      "medius-multiply-chain-block",
+      "medius-multiply-godos-june-pride",
+      "medius-multiply-strelitzia-regina"
+    ],
+    "new": []
+  },
+  "medius-historical-38": {
+    "review": "Lines 5315–5331 cover Godos after Ash, borrowed-card cost and Regina add-back forcing a Synchro lock; all repeat earlier studies.",
+    "refs": [
+      "medius-godos-medius-after-ash",
+      "medius-godos-regina-synchro-lock",
+      "medius-mirror-godos-cost"
+    ],
+    "new": []
+  },
+  "medius-historical-39": {
+    "review": "Lines 5347–5375 assess Bandit construction and Charmy support without a concrete interruption state.",
+    "refs": [],
+    "new": []
+  },
+  "medius-historical-40": {
+    "review": "Lines 5383–5413 use Treasure and Peacock after a stopped Elfnote to reach Tinia before Droll; remaining checklist is general.",
+    "refs": [
+      "medius-treasure-peacock-droll",
+      "medius-historical-droll-tinia"
+    ],
+    "new": []
+  },
+  "medius-historical-41": {
+    "review": "Lines 5421–5437 repeat four-material Strelitzia from lesson 37; 5461–5473 cover Dharc crash and Nib token recovery, while other bridges are generic.",
+    "refs": [
+      "medius-nib-dharc-selene-tinia",
+      "medius-second-dharc-bait",
+      "medius-multiply-strelitzia-regina"
+    ],
+    "new": []
+  },
+  "medius-historical-42": {
+    "review": "Lines 5493–5521 and 5535–5577 discuss siding and Albaz; 5523–5527 describe holding Multiply for the turn against Mitsurugi.",
+    "refs": [
+      "matchup-branded-albaz-answer"
+    ],
+    "new": [
+      [
+        "medius-mitsurugi-save-multiply",
+        "Save Multiply against Mitsurugi",
+        "5523–5527",
+        "Hold Multiply until your turn against pure Mitsurugi, then summon it when an opposing card activates and use it on Futsu effects. If Murakumo clears one Multiply, the author treats the spent removal as a useful trade.",
+        "Exact board, chain and availability of Futsu or Murakumo are unspecified."
+      ]
+    ]
+  },
+  "medius-historical-43": {
+    "review": "Lines 5611–5619 advise banished Ars before the opposing Purification Link and repeat Droll/Imperm and Nib/Imperm pairings; other points are general strategy.",
+    "refs": [
+      "medius-second-banished-ars",
+      "medius-mirror-droll-imperm",
+      "medius-mirror-nib-imperm"
+    ],
+    "new": []
+  },
+  "medius-historical-44": {
+    "review": "Lines 5663–5679 address Murakumo body management and Fuwalos on Curtain; 5691–5713 cover early Ars, Cross-Sheep, Firewall and Godos targets. Unspecified Godos targets remain general.",
+    "refs": [
+      "matchup-cross-sheep-imperm",
+      "matchup-firewall-imperm",
+      "matchup-godos-silvia",
+      "matchup-murakumo-bodies",
+      "medius-rolad-fuwalos-curtain",
+      "medius-second-banished-ars"
+    ],
+    "new": []
+  },
+  "medius-historical-45": {
+    "review": "Lines 5733–5741 cover early banished Ars and conserving Regina; 5753–5763 give specific sequencing choices through a weak opposing board.",
+    "refs": [
+      "medius-second-banished-ars"
+    ],
+    "new": [
+      [
+        "medius-rogue-scale-before-effect",
+        "Scale before committing Vidolium",
+        "5757–5761",
+        "Scale a Power Patron without using its effect, enabling Theorealized Medius while potentially preserving Vidolium as a further push if destroyed. The opponent must answer the relevant effect rather than simply use a monster-effect negate on Theorealized Medius.",
+        "Exact opposing answer, legal chain and continuation are unspecified."
+      ],
+      [
+        "medius-rogue-past-lull-before-citrinitas",
+        "Past Lull before Citrinitas",
+        "5763–5763",
+        "With Past Lull and Citrinitas against a weak board, activate Past Lull first so an opposing negate does not immediately negate and destroy Citrinitas.",
+        "Opponent board, negate and resulting resolution are unspecified."
+      ]
+    ]
+  },
+  "medius-historical-46": {
+    "review": "Lines 5775–5939 recap siding and decision trees: Tinia before Droll, Nib token recovery, Fuwalos and early banished Ars repeat existing studies. Lines 5941–5959 describe future materials rather than a window.",
+    "refs": [
+      "medius-fuwalos-budget",
+      "medius-historical-droll-tinia",
+      "medius-historical-nib-token",
+      "medius-second-banished-ars"
+    ],
+    "new": []
+  },
+  "medius-historical-47": {
+    "review": "Line 5945 identifies the replay library; external links only, contents not inspected.",
+    "refs": [],
+    "new": []
+  },
+  "medius-historical-48": {
+    "review": "Line 5947 describes the locals vlog library; external links only, contents not inspected.",
+    "refs": [],
+    "new": []
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-cat-impulse-survives",
+  "revision": 1,
+  "title": "Cat survives Impulse",
+  "objective": "If Cat is hit by Impulse with no Trap in the opponent graveyard and a Field Spell remains, preserve Cat as an interaction on their turn in a simplified game.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-2, lines 61–67. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact board, chain and later opposing action are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact board, chain and later opposing action are unspecified.",
+        "note": "If Cat is hit by Impulse with no Trap in the opponent graveyard and a Field Spell remains, preserve Cat as an interaction on their turn in a simplified game."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-cat-impulse-survives",
+        "name": "Cat survives Impulse",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-cat-impulse-survives"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

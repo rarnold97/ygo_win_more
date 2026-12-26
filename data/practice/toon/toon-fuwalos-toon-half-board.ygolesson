@@ -1,0 +1,116 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-fuwalos-toon-half-board",
+  "revision": 1,
+  "title": "Choose the Toon half board under Fuwalos",
+  "objective": "Favor Toon lines over unnecessary Extra Deck summons and evaluate the draws each summon would give.",
+  "provenance": "Trif Gaming, The Ultimate Toon Master Class, lesson and transcript lines 12:673-677; 38:2587-2595.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 34298391
+        },
+        {
+          "id": "player-card-2",
+          "passcode": 72921536
+        },
+        {
+          "id": "player-card-3",
+          "passcode": 8915275
+        },
+        {
+          "id": "player-card-4",
+          "passcode": 53094821
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-card-1",
+          "passcode": 42141493
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "Mulcharmy Fuwalos has resolved and the Toon half board is sufficient against the hand revealed by Mind Scan."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "Favor Toon lines over unnecessary Extra Deck summons and evaluate the draws each summon would give."
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "Stop with the available Toon interactions if adequate; draw counts depend on the exact summons and Fuwalos conditions."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

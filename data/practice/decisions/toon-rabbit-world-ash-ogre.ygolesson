@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-rabbit-world-ash-ogre",
+  "revision": 1,
+  "title": "Rabbit and World through Ash and Ogre",
+  "objective": "In the described two-card hand, start Rabbit, then use World after Ash; if Ogre answers World, banish Rabbit and pursue Cat before later selecting Mind Scan.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-23, lines 1941–1960. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact chain, Field Spell resolution and the later search require verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact chain, Field Spell resolution and the later search require verification.",
+        "note": "In the described two-card hand, start Rabbit, then use World after Ash; if Ogre answers World, banish Rabbit and pursue Cat before later selecting Mind Scan."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-rabbit-world-ash-ogre",
+        "name": "Rabbit and World through Ash and Ogre",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-rabbit-world-ash-ogre"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

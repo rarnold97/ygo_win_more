@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-bifrost-ash-omen",
+  "revision": 1,
+  "title": "Omen access after Bifrost is Ashed",
+  "objective": "Banish an eligible Beast or Beast-Warrior with Bifrost cost so that, even if Bifrost is negated, Mouser can send Omen and reach Animimicat.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-29, lines 2388–2396. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The interruption and subsequent Mouser board are described generally, not as a complete chain."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The interruption and subsequent Mouser board are described generally, not as a complete chain.",
+        "note": "Banish an eligible Beast or Beast-Warrior with Bifrost cost so that, even if Bifrost is negated, Mouser can send Omen and reach Animimicat."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-bifrost-ash-omen",
+        "name": "Omen access after Bifrost is Ashed",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-bifrost-ash-omen"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

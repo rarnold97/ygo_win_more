@@ -1,0 +1,120 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-normal-medius-fuwalos",
+  "revision": 1,
+  "title": "Normal Medius into Fuwalos",
+  "objective": "If the opponent activates Fuwalos, use Medius to add Junoldo rather than Special Summon a Power Patron in the illustrated hand.",
+  "provenance": "Historical lesson 10, lines 1309–1317. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "medius",
+          "passcode": 97556336
+        },
+        {
+          "id": "lucina",
+          "passcode": 13597785
+        },
+        {
+          "id": "earth",
+          "passcode": 36270527
+        },
+        {
+          "id": "junoldo",
+          "passcode": 10266279
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "fuwalos",
+          "passcode": 42141493
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "fuwalos"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial teaching state. Card locations, timing and native engine availability require verification; inventory sourced from data/cards.json."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "The source hand contains Medius, Lucina, Earth, Imperm and Nibiru; Normal Summon Medius and check for Fuwalos."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "If the opponent activates Fuwalos, use Medius to add Junoldo rather than Special Summon a Power Patron in the illustrated hand."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "Use Junoldo with Lucina and consider Ars Magna pushes while tracking Fuwalos draws; the rest of the sequence is not reconstructed."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-normal-medius-fuwalos"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-normal-medius-fuwalos"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-normal-medius-fuwalos",
+        "name": "Normal Medius into Fuwalos",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-normal-medius-fuwalos"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

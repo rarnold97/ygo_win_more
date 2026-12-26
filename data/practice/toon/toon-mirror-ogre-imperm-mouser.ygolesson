@@ -1,0 +1,113 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-mirror-ogre-imperm-mouser",
+  "revision": 1,
+  "title": "Save Ogre and Imperm for Mouser",
+  "objective": "Hold the pair for Mind Scan and Mouser; if Mind Scan declares Imperm, answer Mind Scan with Ogre when legal, then negate Mouser.",
+  "provenance": "Trif Gaming, The Ultimate Toon Master Class, lesson and transcript lines 42:2852-2860.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 59438930
+        },
+        {
+          "id": "player-card-2",
+          "passcode": 10045474
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-card-1",
+          "passcode": 34298391
+        }
+      ],
+      "extra": [
+        {
+          "id": "opponent-card-2",
+          "passcode": 33781156
+        }
+      ],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "Facing Toon Tri-Brigade with Ghost Ogre and Infinite Impermanence, the available pair cannot stop the existing Toon push."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "Hold the pair for Mind Scan and Mouser; if Mind Scan declares Imperm, answer Mind Scan with Ogre when legal, then negate Mouser."
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "This depends on the opponent choosing that sequence and Ogre being legal; use earlier interaction if the hand warrants it."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

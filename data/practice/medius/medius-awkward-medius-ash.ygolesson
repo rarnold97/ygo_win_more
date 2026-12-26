@@ -1,0 +1,103 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-awkward-medius-ash",
+  "revision": 1,
+  "title": "Medius stopped by Ash",
+  "objective": "Activate Vidolium and use it to Special Summon Nervedo from the hand, then trigger Vidolium.",
+  "provenance": "Historical lesson 21, lines 4093\u20134109. Partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "ash",
+          "passcode": 14558127
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "ash"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial inventory; exact turn, field, chain and legal activation conditions remain unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Normal Summon Medius and use its effect; the opponent responds with Ash Blossom."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Activate Vidolium and use it to Special Summon Nervedo from the hand, then trigger Vidolium."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Consider Terminus to put a Power Patron in the GY and access Theorealized Medius; evaluate Purification follow-up."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-awkward-medius-ash"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-awkward-medius-ash"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-awkward-medius-ash",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-awkward-medius-ash"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,135 @@
+{
+  "toon-9": {
+    "review": "Lines 494\u2013525 cover Rabbit first, early Mind Scan, the exception when no third push remains, and Mouser bait against Ogre and Veiler; 526\u2013532 are course orientation.",
+    "refs": [
+      "toon-early-mind-scan",
+      "toon-ogre-veiler-mouser"
+    ],
+    "new": []
+  },
+  "toon-10": {
+    "review": "Lines 537\u2013559 cover field-first going second and Rabbit-first going first; lines 588\u2013590 introduce baiting Rage before Cat. Lines 591\u2013614 discuss body counts, combat and siding; 615\u2013618 discuss mirror field availability without a specific interruption window.",
+    "refs": [
+      "toon-go-second-field-first",
+      "toon-rage-chain-cat"
+    ],
+    "new": [
+      [
+        "toon-rabbit-before-field-ash-ogre",
+        "Rabbit before Field against Ash and Ogre",
+        "547\u2013554",
+        "Going first with Rabbit and Perfect Toon World, summon Rabbit first to draw Ash, then activate the Field Spell; if Ogre hits the Field Spell, use Rabbit in response as described.",
+        "Exact chain and field interaction require verification."
+      ]
+    ]
+  },
+  "toon-11": {
+    "review": "Lines 625\u2013639 cover baiting negation and placing the Field Spell against Veidos; 641\u2013650 save Rabbit banish for Veiler or Imperm; 651\u2013656 cover Super Polymerization. Lines 657\u2013666 are combat lines rather than interruption windows.",
+    "refs": [
+      "toon-bait-field-search",
+      "toon-save-rabbit-banish",
+      "toon-super-poly-cat",
+      "toon-field-activation-veidos"
+    ],
+    "new": []
+  },
+  "toon-12": {
+    "review": "Lines 673\u2013677, 695\u2013709, 710\u2013725 and 742\u2013745 cover Fuwalos, baiting searches, the Nibiru summon limit and Purulia respectively.",
+    "refs": [
+      "toon-bait-field-search",
+      "toon-fuwalos-toon-half-board",
+      "toon-nibiru-four-summons",
+      "toon-purulia-search-terror"
+    ],
+    "new": [
+      [
+        "toon-rabbit-imperm-field-ash",
+        "Rabbit through Imperm and Ash",
+        "680\u2013693",
+        "With Rabbit and Perfect Toon World, summon Rabbit first to draw Imperm, then activate the Field Spell; if Ash stops it, banish Rabbit and continue, choosing Cat or a reduced endboard.",
+        "Exact Field Spell activation and banish timing must be verified."
+      ],
+      [
+        "toon-map-cat-field-ash-ogre",
+        "Recover Cat after Ash and Ogre",
+        "733\u2013741",
+        "With Map, Cat, Bifrost and Perfect Toon World, bait negation with search spells. If Ash and Ogre stop Field Spell pushes, use Cat to reach Rabbit and prioritize Evil Box for the remaining body.",
+        "Source compresses the two negations and normal summons; reconstruct the legal sequence."
+      ]
+    ]
+  },
+  "toon-13": {
+    "review": "Lines 753\u2013759 cover wide boards against Bandito and negating Trunade; 761\u2013769 discuss matchup and variant theory without a separate fixed window.",
+    "refs": [
+      "toon-bandito-wide-board",
+      "toon-giant-trunade-negate"
+    ],
+    "new": []
+  },
+  "toon-14": {
+    "review": "Lines 779\u2013790 repeat early Mind Scan and pivoting from Mouser when Ogre and Veiler are visible; 793\u2013810 are matchup study guidance.",
+    "refs": [
+      "toon-early-mind-scan",
+      "toon-ogre-veiler-mouser"
+    ],
+    "new": []
+  },
+  "toon-15": {
+    "review": "Lines 814\u2013826 and 834\u2013840 address Evil Box recycling and recovery; 829\u2013833 discuss deck construction and 841\u2013846 are course navigation.",
+    "refs": [
+      "toon-box-recycle-followup",
+      "toon-recover-box-after-break"
+    ],
+    "new": []
+  },
+  "toon-16": {
+    "review": "Lines 855\u2013867 compare variants and Fuwalos; 877\u2013880 discuss Lancea and Bifrost timing. Line 858 gives a distinct Chimera recovery after Bandito.",
+    "refs": [
+      "toon-fuwalos-toon-half-board",
+      "toon-lancea-bifrost-cost"
+    ],
+    "new": [
+      [
+        "toon-chimera-revive-bandito-box",
+        "Revive Evil Box after Bandito",
+        "855\u2013859",
+        "If Bandito removes Evil Box in the Toon Tri-Brigade setup, use Chimera the King of Phantom Beasts to banish itself and revive Evil Box.",
+        "Exact board and timing of Chimera activation need verification."
+      ],
+      [
+        "toon-lancea-tri-bait",
+        "Use Tri-Brigade pushes under Lancea",
+        "877\u2013880",
+        "Under Lancea, use available Tri-Brigade pushes first to draw opposing hand traps, preserving the Toon push for Cat and traps.",
+        "No specific opponent response or complete board is supplied."
+      ]
+    ]
+  },
+  "toon-17": {
+    "review": "Lines 887\u2013951 introduce variants and list the deck; no distinct interruption window is specified in this portion. Lines 952\u20131027 focus on deck construction; 991\u2013993 report an unresolved simulator-dependent interaction for negated Cat, and 1001 describes a conditional extender.",
+    "refs": [],
+    "new": [
+      [
+        "toon-illusionist-revive-removed",
+        "Revive a removed Toon going second",
+        "962\u2013967",
+        "After the opponent removes Rabbit or Cat, use Illusionist to revive the removed monster; the source also suggests delaying Cat while using Mouser to draw interaction.",
+        "Removal timing, resource locations and the specific opposing board are unspecified."
+      ],
+      [
+        "toon-fraktall-negated-kitt-fuwalos",
+        "Normal Fuwalos after Kitt is negated",
+        "998\u20131002",
+        "If a summoned Kitt is negated in the Fraktall line and Fuwalos is in hand, Normal Summon Fuwalos to access Mouser.",
+        "The source does not specify the negation, full board or material legality."
+      ]
+    ]
+  },
+  "toon-18": {
+    "review": "Lines 1029\u20131093 and 1107\u20131121 are decklist and grind theory; 1095\u20131106 describe prioritizing Illusionist recycling when opposing interaction stops Toon access, without a specified chain.",
+    "refs": [
+      "toon-recover-box-after-break"
+    ],
+    "new": []
+  }
+}

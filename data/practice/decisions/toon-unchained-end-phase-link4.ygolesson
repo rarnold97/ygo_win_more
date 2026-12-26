@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-unchained-end-phase-link4",
+  "revision": 1,
+  "title": "Negate Unchained Link-4",
+  "objective": "Consider Veiler, Imperm or Mourner against the described Unchained Link-4 before its End Phase summons when legal.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-20, lines 1479–1483. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The specific Link-4, activation window and opponent board are not identified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The specific Link-4, activation window and opponent board are not identified.",
+        "note": "Consider Veiler, Imperm or Mourner against the described Unchained Link-4 before its End Phase summons when legal."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-unchained-end-phase-link4",
+        "name": "Negate Unchained Link-4",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-unchained-end-phase-link4"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

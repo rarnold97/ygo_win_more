@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-nervedo-lucina-double-negation",
+  "revision": 1,
+  "title": "Bridge after Non-Finito and Lucina are stopped",
+  "objective": "With the described Lucina and Nervedo hand, use Nervedo to establish a Power Patron in the graveyard; if Non-Finito is Impermed and Lucina is Ashed, consider linking their bodies into Purification.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-11, lines 1735–1745. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Precise timing, targets and legal continuation after both negations need verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Precise timing, targets and legal continuation after both negations need verification.",
+        "note": "With the described Lucina and Nervedo hand, use Nervedo to establish a Power Patron in the graveyard; if Non-Finito is Impermed and Lucina is Ashed, consider linking their bodies into Purification."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-nervedo-lucina-double-negation",
+        "name": "Bridge after Non-Finito and Lucina are stopped",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-nervedo-lucina-double-negation"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

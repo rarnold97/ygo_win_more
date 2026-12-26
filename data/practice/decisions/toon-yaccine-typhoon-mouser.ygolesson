@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-yaccine-typhoon-mouser",
+  "revision": 1,
+  "title": "Typhoon Mind Scan before Mouser negate",
+  "objective": "Use Typhoon on Mind Scan and save Veiler or Imperm for Mouser if the opponent bridges to it.",
+  "provenance": "video_transcripts/toon/yaccine_toon_tri_brigade_combos_video_yt.md, yaccine, lines 172–176. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact chain timing and board require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact chain timing and board require reconstruction.",
+        "note": "Use Typhoon on Mind Scan and save Veiler or Imperm for Mouser if the opponent bridges to it."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-yaccine-typhoon-mouser",
+        "name": "Typhoon Mind Scan before Mouser negate",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-yaccine-typhoon-mouser"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

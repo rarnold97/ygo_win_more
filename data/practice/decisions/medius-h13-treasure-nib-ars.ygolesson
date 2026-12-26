@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h13-treasure-nib-ars",
+  "revision": 1,
+  "title": "Ars Magna recovers after Nibiru",
+  "objective": "From Treasure and Earth, summon Peacock via Nervedo and search Tinia; after Nibiru removes Croc and Tinia, use Earth into Wind and link Wind with the token into Purification. Use Past Lull and Selene to recover Tinia.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-13, lines 2679–2725. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Verify token material legality, zones and precise chain order."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Verify token material legality, zones and precise chain order.",
+        "note": "From Treasure and Earth, summon Peacock via Nervedo and search Tinia; after Nibiru removes Croc and Tinia, use Earth into Wind and link Wind with the token into Purification. Use Past Lull and Selene to recover Tinia."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h13-treasure-nib-ars",
+        "name": "Ars Magna recovers after Nibiru",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h13-treasure-nib-ars"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-rogue-past-lull-before-citrinitas",
+  "revision": 1,
+  "title": "Past Lull before Citrinitas",
+  "objective": "With Past Lull and Citrinitas against a weak board, activate Past Lull first so an opposing negate does not immediately negate and destroy Citrinitas.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-45, lines 5763–5763. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Opponent board, negate and resulting resolution are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Opponent board, negate and resulting resolution are unspecified.",
+        "note": "With Past Lull and Citrinitas against a weak board, activate Past Lull first so an opposing negate does not immediately negate and destroy Citrinitas."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-rogue-past-lull-before-citrinitas",
+        "name": "Past Lull before Citrinitas",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-rogue-past-lull-before-citrinitas"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

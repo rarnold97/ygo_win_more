@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h19-nib-ars-draw",
+  "revision": 1,
+  "title": "Ars Magna response to Nibiru",
+  "objective": "After establishing Mediclius with two bodies, chain the available Ars Magna effect to Nibiru to banish and draw; revive Theorealized Medius with Vidolium and use Medius to remove the token.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-19, lines 3835–3851. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact Ars Magna identity, chain and field positions are not fully specified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact Ars Magna identity, chain and field positions are not fully specified.",
+        "note": "After establishing Mediclius with two bodies, chain the available Ars Magna effect to Nibiru to banish and draw; revive Theorealized Medius with Vidolium and use Medius to remove the token."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h19-nib-ars-draw",
+        "name": "Ars Magna response to Nibiru",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h19-nib-ars-draw"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

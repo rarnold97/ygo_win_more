@@ -1,0 +1,108 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-power-patron-nib-godos",
+  "revision": 1,
+  "title": "Nib before Godos against Power Patron",
+  "objective": "After their Pendulum Summon, use Nibiru when legal; if Vidolium can revive and search, deploy Godos on that search.",
+  "provenance": "Historical master class lesson 20, lines 3913\u20133923. Partial study draft, not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "nib",
+          "passcode": 27204311
+        },
+        {
+          "id": "godos",
+          "passcode": 68144894
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "nib",
+        "godos"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Illustrative card inventory only; exact hands, board, turn, chain and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Assess the opponent\u2019s scales and likely next search before committing your turn-zero bodies."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "After their Pendulum Summon, use Nibiru when legal; if Vidolium can revive and search, deploy Godos on that search."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Without a later search, the source considers Godos on Beyond the Pendulum and chaining Nibiru; the ensuing Pendulum Summon remains a risk."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-power-patron-nib-godos"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-power-patron-nib-godos"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-power-patron-nib-godos",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-power-patron-nib-godos"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,120 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-earth-wind-after-droll-check",
+  "revision": 1,
+  "title": "Earth and Wind after checking Droll",
+  "objective": "After the Droll check, use Earth to find Wind and the spell in a going-first hand.",
+  "provenance": "Historical lesson 5, lines 641–649. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "earth",
+          "passcode": 36270527
+        },
+        {
+          "id": "wind",
+          "passcode": 62368221
+        },
+        {
+          "id": "citrinitas",
+          "passcode": 37279096
+        },
+        {
+          "id": "fire",
+          "passcode": 99753860
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "droll",
+          "passcode": 94145021
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "droll"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved. Cards sourced from data/cards.json may be unavailable in the native engine; availability and placement require verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "You have access to only the Earth Ars Magna card, are going first, and have already tested for Droll."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "If not pursuing the OTK, use Earth to find Wind, then use Wind to access the spell."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "The spell can find Fire, which can summon Earth; exact search windows and availability require a reconstructed hand."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-earth-wind-after-droll-check"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-earth-wind-after-droll-check"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-earth-wind-after-droll-check",
+        "name": "Earth and Wind after checking Droll",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-earth-wind-after-droll-check"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

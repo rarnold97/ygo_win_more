@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h15-ars-wp-sp",
+  "revision": 1,
+  "title": "Ars Magna response to W:P Link",
+  "objective": "When opposing W:P links into S:P and targets Theorealized Medius, use the other Ars Magna summon triggered by the Link. Continue with Past Lull and Peacock after the opponent spends interaction.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-15, lines 3123–3139. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact chain order and remaining pointed zones need verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact chain order and remaining pointed zones need verification.",
+        "note": "When opposing W:P links into S:P and targets Theorealized Medius, use the other Ars Magna summon triggered by the Link. Continue with Past Lull and Peacock after the opponent spends interaction."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h15-ars-wp-sp",
+        "name": "Ars Magna response to W:P Link",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h15-ars-wp-sp"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

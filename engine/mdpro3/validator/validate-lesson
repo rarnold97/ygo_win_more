@@ -1,0 +1,10 @@
+#!/bin/bash
+if [ "$#" -ne 0 ]; then printf '%s\n' '{"valid":false,"reason":"Arguments are not accepted"}'; exit 0; fi
+base="$(cd "$(dirname "$0")" && pwd)"
+unity=$(cat "$base/validator/unity-contents-path")
+export MONO_PATH="$base/validator"
+export DYLD_LIBRARY_PATH="$base/MDPro3.app/Contents/Plugins:$unity/Frameworks/MonoBleedingEdge/MonoEmbedRuntime/osx"
+export LESSON_VALIDATOR_ROOT="$base"
+result=$("$unity/MonoBleedingEdge/bin/mono" "$base/validator/validator.exe" 3>&1 1>/dev/null 2>/dev/null)
+status=$?
+if [ "$status" -ne 0 ] || [ -z "$result" ]; then exit 1; else printf '%s\n' "$result"; fi

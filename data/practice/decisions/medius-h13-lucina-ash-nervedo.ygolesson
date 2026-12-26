@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h13-lucina-ash-nervedo",
+  "revision": 1,
+  "title": "Nervedo after Lucina is stopped",
+  "objective": "After Ash stops Lucina, discard Imperm and tribute Nervedo for Non-Finito, then use Lucina and Non-Finito for Purification before activating Citrinitas. The source also considers Imperm on Lucina and Ash on Purification, leaving Citrinitas as another push.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-13, lines 2493–2511. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The two interruption variants diverge from the uninterrupted continuation and require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The two interruption variants diverge from the uninterrupted continuation and require reconstruction.",
+        "note": "After Ash stops Lucina, discard Imperm and tribute Nervedo for Non-Finito, then use Lucina and Non-Finito for Purification before activating Citrinitas. The source also considers Imperm on Lucina and Ash on Purification, leaving Citrinitas as another push."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h13-lucina-ash-nervedo",
+        "name": "Nervedo after Lucina is stopped",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h13-lucina-ash-nervedo"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

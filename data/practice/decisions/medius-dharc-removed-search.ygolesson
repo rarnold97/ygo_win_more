@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-dharc-removed-search",
+  "revision": 1,
+  "title": "Dharc removal search",
+  "objective": "If the opposing effect removes Dharc, check whether Dharc’s search trigger and its conditions apply; consider Junoldo, Vidolium or Nervedo as described.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-3, lines 459–459. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Removal details, trigger legality and board are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Removal details, trigger legality and board are unspecified.",
+        "note": "If the opposing effect removes Dharc, check whether Dharc’s search trigger and its conditions apply; consider Junoldo, Vidolium or Nervedo as described."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-dharc-removed-search",
+        "name": "Dharc removal search",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-dharc-removed-search"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

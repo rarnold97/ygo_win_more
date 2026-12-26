@@ -1,0 +1,144 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-historical-fuwalos-dragster",
+  "revision": 1,
+  "title": "Historical Fuwalos: Dragster decision",
+  "objective": "With Welcome Home already in hand, search Peacock with Lucina and make Dragster under Fuwalos.",
+  "provenance": "Historical lesson 17, lines 3433–3448. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "lucina",
+          "passcode": 13597785
+        },
+        {
+          "id": "welcome",
+          "passcode": 64491754
+        },
+        {
+          "id": "fuwalos",
+          "passcode": 42141493
+        },
+        {
+          "id": "nibiru",
+          "passcode": 27204311
+        },
+        {
+          "id": "droll",
+          "passcode": 94145021
+        },
+        {
+          "id": "peacock",
+          "passcode": 12375297
+        },
+        {
+          "id": "tinia",
+          "passcode": 59581480
+        }
+      ],
+      "extra": [
+        {
+          "id": "dragster",
+          "passcode": 33158448
+        }
+      ],
+      "opening": [
+        "lucina",
+        "welcome",
+        "fuwalos",
+        "nibiru",
+        "droll"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 42141493
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "copy": "interruption",
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "The illustrated hand contains Lucina, Welcome Home, Fuwalos, Nibiru and Droll; the opponent activates Fuwalos after Lucina."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "Search Peacock, Normal Summon it, then Synchro Summon Dragster, giving the opponent one draw."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "Peacock searches Tinia in the described line; weigh the extra draws before activating Welcome Home."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-historical-fuwalos-dragster"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-historical-fuwalos-dragster"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-historical-fuwalos-dragster",
+        "name": "Historical Fuwalos: Dragster decision",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-historical-fuwalos-dragster"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

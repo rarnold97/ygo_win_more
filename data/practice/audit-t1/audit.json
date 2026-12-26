@@ -1,0 +1,90 @@
+{
+  "toon-1": {
+    "review": "Lines 3–23 introduce the course and variants, without an interruption window.",
+    "refs": [],
+    "new": []
+  },
+  "toon-2": {
+    "review": "Lines 30–87 cover Rabbit before Cat, negation, Droll, Veidos and Field Spell protection; 91 and 140 describe Exciton twice through Bastion. Lines 109–145 describe Evil Box and Rank 4 options generally.",
+    "refs": [
+      "toon-combine-negation-field-denial",
+      "toon-field-activation-veidos",
+      "toon-place-around-droll",
+      "toon-rabbit-before-cat",
+      "toon-rabbit-negated",
+      "toon-chess-exciton-bastion"
+    ],
+    "new": [
+      [
+        "toon-cat-impulse-survives",
+        "Cat survives Impulse",
+        "61–67",
+        "If Cat is hit by Impulse with no Trap in the opponent graveyard and a Field Spell remains, preserve Cat as an interaction on their turn in a simplified game.",
+        "Exact board, chain and later opposing action are unspecified."
+      ]
+    ]
+  },
+  "toon-3": {
+    "review": "Lines 148–174 compare playstyles; 171 describes choosing a route after seeing the hand, without a specified opposing hand.",
+    "refs": [
+      "toon-mind-scan-hold"
+    ],
+    "new": []
+  },
+  "toon-4": {
+    "review": "Lines 176–226 compare variant routes and board construction. Lines 203–204 start Ext before Rabbit to force interaction; 218–220 revisit the Mind Scan route.",
+    "refs": [
+      "toon-ryzeal-ext-before-rabbit",
+      "toon-mind-scan-hold"
+    ],
+    "new": []
+  },
+  "toon-5": {
+    "review": "Lines 227–261 discuss banlist-related consistency, extra deck and variant tradeoffs; 250 warns against four-material Alembertian in general, without a specific interaction state.",
+    "refs": [],
+    "new": []
+  },
+  "toon-6": {
+    "review": "Lines 269–286 cover Mind Scan before Rabbit returns; 299 repeats Rabbit extra Normal through interaction. Lines 331–342 compare half boards after Ash; 367–370 cover Super Poly and Bandito; remaining material is combo and variant discussion.",
+    "refs": [
+      "toon-bandito-briefcase",
+      "toon-field-search-ash",
+      "toon-mind-scan-hold",
+      "toon-rabbit-negated",
+      "toon-super-poly-cat",
+      "toon-illusionist-after-ash"
+    ],
+    "new": []
+  },
+  "toon-7": {
+    "review": "Lines 384–425 describe siding theory; 426–427 pairs Field denial with monster negation in the mirror.",
+    "refs": [
+      "toon-combine-negation-field-denial"
+    ],
+    "new": []
+  },
+  "toon-8": {
+    "review": "Lines 435–452 prioritize Detonator or Ophion by matchup; 455 describes two Normal Summon responses, 456–465 Bandito layering and held hand traps, and 473–475 Chess calls.",
+    "refs": [
+      "toon-mind-scan-hold",
+      "toon-ophion-protect-answer",
+      "toon-bandito-wide-board"
+    ],
+    "new": [
+      [
+        "toon-mirror-two-normal-responses",
+        "Answer both Toon Normal Summons",
+        "446–455",
+        "Call Perfect Toon World with Mind Scan, book the opposing Rabbit with Cooky Yummy Way, then bounce their next summoned monster with Double Dragon Lords. This spends two interactions on their two Normal Summons.",
+        "Exact hand, chain windows and further opposing pushes are unspecified."
+      ],
+      [
+        "toon-chess-mind-scan-problem",
+        "Choose a Chess call and response",
+        "473–475",
+        "When Mind Scan reveals Chess cards, call Angelechy Problem if it is their sole push, or call Opposition and reserve Shuraig or Double Dragon Lords for Problem.",
+        "Exact hand, targets, legal chain and outcome are unspecified."
+      ]
+    ]
+  }
+}

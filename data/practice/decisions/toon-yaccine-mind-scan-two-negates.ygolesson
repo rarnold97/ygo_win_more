@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-yaccine-mind-scan-two-negates",
+  "revision": 1,
+  "title": "Hold second negate for Mouser",
+  "objective": "With Veiler and Imperm against an early Mind Scan, hold the card not named by Mind Scan for the opponent’s Mouser bridge.",
+  "provenance": "video_transcripts/toon/yaccine_toon_tri_brigade_combos_video_yt.md, yaccine, lines 129–133. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact opponent board and activation timing are not specified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact opponent board and activation timing are not specified.",
+        "note": "With Veiler and Imperm against an early Mind Scan, hold the card not named by Mind Scan for the opponent’s Mouser bridge."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-yaccine-mind-scan-two-negates",
+        "name": "Hold second negate for Mouser",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-yaccine-mind-scan-two-negates"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

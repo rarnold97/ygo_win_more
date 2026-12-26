@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-illusionist-revive-removed",
+  "revision": 1,
+  "title": "Revive a removed Toon going second",
+  "objective": "After the opponent removes Rabbit or Cat, use Illusionist to revive the removed monster; the source also suggests delaying Cat while using Mouser to draw interaction.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-17, lines 962–967. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Removal timing, resource locations and the specific opposing board are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Removal timing, resource locations and the specific opposing board are unspecified.",
+        "note": "After the opponent removes Rabbit or Cat, use Illusionist to revive the removed monster; the source also suggests delaying Cat while using Mouser to draw interaction."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-illusionist-revive-removed",
+        "name": "Revive a removed Toon going second",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-illusionist-revive-removed"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

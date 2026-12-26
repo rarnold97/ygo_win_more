@@ -1,0 +1,112 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-combine-negation-field-denial",
+  "revision": 1,
+  "title": "Combine monster negation with Field denial",
+  "objective": "Use spell interaction to keep the Field Spell off the board and Veiler or Imperm on Rabbit before the Field Spell arrives.",
+  "provenance": "Trif Gaming, The Ultimate Toon Master Class, lesson and transcript lines 2:82-84; 7:427.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 97268402
+        },
+        {
+          "id": "player-card-2",
+          "passcode": 10045474
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-card-1",
+          "passcode": 45536531
+        },
+        {
+          "id": "opponent-card-2",
+          "passcode": 7293697
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "The opponent is trying to establish a Field Spell and Funny Dark Rabbit; monster negation and a way to stop the spell are available."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "Use spell interaction to keep the Field Spell off the board and Veiler or Imperm on Rabbit before the Field Spell arrives."
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "The two interactions work together; the transcript does not specify a concrete chain or full hands."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

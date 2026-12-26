@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-radiant-purulia-route",
+  "revision": 1,
+  "title": "Choose Radiant or Tri-Brigade under Purulia",
+  "objective": "Under Purulia, consider Chant for MST and Tenki for a Tri-Brigade route; with Rabbit, weigh the two described draws against setting Toon Terror.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-19, lines 1191–1195. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact hand, activation timing and draw count require verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact hand, activation timing and draw count require verification.",
+        "note": "Under Purulia, consider Chant for MST and Tenki for a Tri-Brigade route; with Rabbit, weigh the two described draws against setting Toon Terror."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-radiant-purulia-route",
+        "name": "Choose Radiant or Tri-Brigade under Purulia",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-radiant-purulia-route"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

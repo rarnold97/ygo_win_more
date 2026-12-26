@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-theorealize-grave-bait",
+  "revision": 1,
+  "title": "Bait interaction with Theorealize",
+  "objective": "Going second, consider banishing Theorealize from the graveyard to change an available monster into a DARK Spellcaster even without a DMOD target, to threaten a play and draw out an interruption.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-6, lines 773–777. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The opponent's interaction, graveyard state, legal target and actual response are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The opponent's interaction, graveyard state, legal target and actual response are unspecified.",
+        "note": "Going second, consider banishing Theorealize from the graveyard to change an available monster into a DARK Spellcaster even without a DMOD target, to threaten a play and draw out an interruption."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-theorealize-grave-bait",
+        "name": "Bait interaction with Theorealize",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-theorealize-grave-bait"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

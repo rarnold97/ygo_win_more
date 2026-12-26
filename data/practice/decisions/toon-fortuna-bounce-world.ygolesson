@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-fortuna-bounce-world",
+  "revision": 1,
+  "title": "Replay World after Fortuna bounce",
+  "objective": "If Fortuna bounces Perfect Toon World, activate it again and use another available search, subject to its per-turn limit.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-43, lines 2868–2870. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact chain, remaining search count and board require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact chain, remaining search count and board require reconstruction.",
+        "note": "If Fortuna bounces Perfect Toon World, activate it again and use another available search, subject to its per-turn limit."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-fortuna-bounce-world",
+        "name": "Replay World after Fortuna bounce",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-fortuna-bounce-world"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

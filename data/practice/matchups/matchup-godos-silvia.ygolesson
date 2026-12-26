@@ -1,0 +1,106 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "matchup-godos-silvia",
+  "revision": 1,
+  "title": "Godos on Silvia in the graveyard",
+  "objective": "After interacting with Quartet, consider Hecahands Godos to Special Summon Silvia from the opponent\u2019s GY when its requirements are met.",
+  "provenance": "Historical lesson 44, lines 5707\u20135714; partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-0",
+          "passcode": 68144894
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [
+        {
+          "id": "card-1",
+          "passcode": 46396218
+        }
+      ],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial relevant card inventory; locations, hands and prior state are not reconstructed."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "note": "The opponent has put Azamina Ilia Silvia in the GY and advances toward Charmer Quartet.",
+        "unresolved": "Exact board, chain and legal window are unknown."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "note": "After interacting with Quartet, consider Hecahands Godos to Special Summon Silvia from the opponent\u2019s GY when its requirements are met.",
+        "unresolved": "Exact choices and legal activation require reconstruction."
+      },
+      {
+        "id": "outcome",
+        "actor": "player",
+        "action": "other",
+        "note": "The GY target, available zone, timing and later banishment need verification in the actual state.",
+        "unresolved": "Outcome is conditional and not engine verified."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "matchup-godos-silvia"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "decision",
+        "target": "outcome",
+        "variants": [
+          "matchup-godos-silvia"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "matchup-godos-silvia",
+        "name": "Godos on Silvia in the graveyard",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "matchup-godos-silvia"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

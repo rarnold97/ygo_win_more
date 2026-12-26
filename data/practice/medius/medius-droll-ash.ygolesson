@@ -1,0 +1,110 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-droll-ash",
+  "revision": 1,
+  "title": "Droll Ash",
+  "objective": "Hold Ash for Welcome Home or Regina, rather than using it on the first search.",
+  "provenance": "Historical master class lesson 31, lines 4867\u20134869. Partial decision draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 14558127
+        },
+        {
+          "id": "droll",
+          "passcode": 94145021
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption",
+        "droll"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "copy": null,
+        "unresolved": "Exact prior state, timing and legal sequence require reconstruction.",
+        "note": "After the first search resolves in the historical mirror, activate Droll when legal."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact prior state, timing and legal sequence require reconstruction.",
+        "note": "Hold Ash for Welcome Home or Regina, rather than using it on the first search.",
+        "copy": "interruption"
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact prior state, timing and legal sequence require reconstruction.",
+        "note": "If the follow-up is negated, the opponent may lose an important route under Droll; other resources remain unknown."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-droll-ash"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-droll-ash"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-droll-ash",
+        "name": "Droll Ash",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-droll-ash"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

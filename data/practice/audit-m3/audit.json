@@ -1,0 +1,81 @@
+{
+  "medius-historical-20": {
+    "review": "Lines 3921\u20133947 cover Nib before Godos and June Pride choices; 3967\u20134005 discuss Purulia, Nib and Godos on Regina, explicitly correcting the proposed illegal June Pride theft. Lines 4011\u20134025 cover Multiply and Imperm; 4033\u20134041 repeat Multiply after Regina is stopped. Lines 4053\u20134077 describe a turn-one follow-up against a half board.",
+    "refs": [
+      "medius-multiply-imperm-fuwalos",
+      "medius-power-patron-nib-godos",
+      "medius-purulia-veiler-nib-godos",
+      "medius-mirror-godos-cost"
+    ],
+    "new": [
+      [
+        "medius-multiply-dharc-half-board",
+        "Multiply through a half board",
+        "4053\u20134077",
+        "With Multiply, Godos and Regina remaining, make Dharc and respond to opposing interaction by using Multiply, retaining a copy until the last can summon Peacock. The author then uses their Medius and Selene to continue through the half board.",
+        "Exact opposing board, interaction and legal chain remain unspecified."
+      ]
+    ]
+  },
+  "medius-historical-21": {
+    "review": "Lines 4093\u20134109 address Medius through Ash; 4115\u20134129 Regina through Imperm; 4133\u20134175 the double-Lucina Ash hand and subsequent Nib exposure. Lines 4179\u20134183 suggest taking a draw in a lost state without a specified chain.",
+    "refs": [
+      "medius-awkward-lucina-ash",
+      "medius-awkward-medius-ash",
+      "medius-regina-peacock-imperm"
+    ],
+    "new": []
+  },
+  "medius-historical-22": {
+    "review": "Lines 4187\u20134251 give general OTK and bait sequencing; no specific opponent interaction or board is specified.",
+    "refs": [],
+    "new": []
+  },
+  "medius-historical-23": {
+    "review": "Lines 4257\u20134293 discuss resource retention; Nib token recovery at 4271 overlaps the existing study.",
+    "refs": [
+      "medius-historical-nib-token"
+    ],
+    "new": []
+  },
+  "medius-historical-24": {
+    "review": "Lines 4295\u20134347 compare variants and card choices without a concrete interruption window.",
+    "refs": [],
+    "new": []
+  },
+  "medius-historical-25": {
+    "review": "Lines 4389\u20134461 demonstrate the hand-rip route and Nib check with two Level 8s; late Nib recovery uses Medius and Regina. The rest is deck construction and uninterrupted combo.",
+    "refs": [
+      "medius-hand-rip-nib-check",
+      "medius-historical-nib-token"
+    ],
+    "new": []
+  },
+  "medius-historical-26": {
+    "review": "Lines 4511\u20134581 discuss Artmage construction; the Imperm conditional at 4571 permits linking rather than a Fusion lock but supplies no board or specific activation.",
+    "refs": [],
+    "new": []
+  },
+  "medius-historical-27": {
+    "review": "Lines 4583\u20134657 evaluate Rolad construction and side-deck tradeoffs without a concrete interruption window.",
+    "refs": [],
+    "new": []
+  },
+  "medius-historical-28": {
+    "review": "Lines 4667\u20134681 discuss avoiding Synchro locks, with Droll as an exception covered by the existing Tinia study; S:P description is general.",
+    "refs": [
+      "medius-historical-droll-tinia"
+    ],
+    "new": []
+  },
+  "medius-historical-29": {
+    "review": "Lines 4691\u20134705 cover Tinia first against Droll; 4709\u20134715 passing against Yummy; 4731\u20134735 an unavoidable Droll; 4747\u20134753 draw budgeting under Fuwalos. Other sequencing and Junoldo points are general.",
+    "refs": [
+      "medius-droll-unavoidable-ars",
+      "medius-yummy-pass-hand",
+      "medius-fuwalos-budget",
+      "medius-historical-droll-tinia"
+    ],
+    "new": []
+  }
+}

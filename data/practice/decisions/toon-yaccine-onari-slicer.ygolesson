@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-yaccine-onari-slicer",
+  "revision": 1,
+  "title": "Onari against revealed Slicer",
+  "objective": "After hand knowledge reveals Gordian Slicer, choose Onari as the last Tri-Brigade summon to protect the Field Zone from targeting.",
+  "provenance": "video_transcripts/toon/yaccine_toon_tri_brigade_combos_video_yt.md, yaccine, lines 156–161. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Confirm card names and legal targeting protection from the noisy transcript."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Confirm card names and legal targeting protection from the noisy transcript.",
+        "note": "After hand knowledge reveals Gordian Slicer, choose Onari as the last Tri-Brigade summon to protect the Field Zone from targeting."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-yaccine-onari-slicer",
+        "name": "Onari against revealed Slicer",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-yaccine-onari-slicer"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

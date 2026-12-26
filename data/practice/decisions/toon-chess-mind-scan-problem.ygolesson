@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-chess-mind-scan-problem",
+  "revision": 1,
+  "title": "Choose a Chess call and response",
+  "objective": "When Mind Scan reveals Chess cards, call Angelechy Problem if it is their sole push, or call Opposition and reserve Shuraig or Double Dragon Lords for Problem.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-8, lines 473–475. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact hand, targets, legal chain and outcome are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact hand, targets, legal chain and outcome are unspecified.",
+        "note": "When Mind Scan reveals Chess cards, call Angelechy Problem if it is their sole push, or call Opposition and reserve Shuraig or Double Dragon Lords for Problem."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-chess-mind-scan-problem",
+        "name": "Choose a Chess call and response",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-chess-mind-scan-problem"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

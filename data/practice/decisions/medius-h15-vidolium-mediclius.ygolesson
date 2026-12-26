@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h15-vidolium-mediclius",
+  "revision": 1,
+  "title": "Bait Mediclius with Vidolium",
+  "objective": "Place Vidolium before summoning Theorealized Medius; after the opponent banishes Vidolium, use the resulting Theorealized Medius trigger to find Earth while avoiding Citrinitas into Mediclius.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-15, lines 3105–3119. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The opponent may banish earlier; the source says that alternative loses, so reconstruct both timing and state."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The opponent may banish earlier; the source says that alternative loses, so reconstruct both timing and state.",
+        "note": "Place Vidolium before summoning Theorealized Medius; after the opponent banishes Vidolium, use the resulting Theorealized Medius trigger to find Earth while avoiding Citrinitas into Mediclius."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h15-vidolium-mediclius",
+        "name": "Bait Mediclius with Vidolium",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h15-vidolium-mediclius"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

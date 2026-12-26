@@ -1,0 +1,108 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-ash-imperm-nib-risk",
+  "revision": 1,
+  "title": "Medius search through Ash and Imperm",
+  "objective": "Use Past Lull to summon Medius and choose Vidolium rather than another Special Summon when Nibiru exposure is the concern; preserve Medius for later.",
+  "provenance": "Historical master class lines 2843\u20132855; partial decision draft, not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-0",
+          "passcode": 14558127
+        },
+        {
+          "id": "card-1",
+          "passcode": 10045474
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "card-0",
+        "card-1"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact preceding field, chain and legal timing are not reconstructed.",
+        "note": "The opponent has used Ash on the Link-2 and Imperm in the line."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact effect choices and legal sequence depend on the missing state.",
+        "note": "Use Past Lull to summon Medius and choose Vidolium rather than another Special Summon when Nibiru exposure is the concern; preserve Medius for later."
+      },
+      {
+        "id": "outcome",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome is conditional and not engine verified.",
+        "note": "This is conditional on the specific hand and available Medius effect."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "medius-ash-imperm-nib-risk"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "decision",
+        "target": "outcome",
+        "variants": [
+          "medius-ash-imperm-nib-risk"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-ash-imperm-nib-risk",
+        "name": "Medius search through Ash and Imperm",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-ash-imperm-nib-risk"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

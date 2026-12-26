@@ -1,0 +1,133 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-nervedo-before-droll",
+  "revision": 1,
+  "title": "Nervedo before the Droll window",
+  "objective": "Establish Non-Finito and Peacock before the first search, then search Tinia.",
+  "provenance": "Historical lesson 4, lines 489–493. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "medius",
+          "passcode": 97556336
+        },
+        {
+          "id": "nervedo",
+          "passcode": 17473466
+        },
+        {
+          "id": "peacock",
+          "passcode": 12375297
+        },
+        {
+          "id": "tinia",
+          "passcode": 59581480
+        },
+        {
+          "id": "citrinitas",
+          "passcode": 37279096
+        }
+      ],
+      "extra": [
+        {
+          "id": "nonfinito",
+          "passcode": 74631897
+        },
+        {
+          "id": "accel",
+          "passcode": 30983281
+        }
+      ],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "droll",
+          "passcode": 94145021
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "droll"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved. Cards sourced from data/cards.json may be unavailable in the native engine; availability and placement require verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "Medius resolves to summon Nervedo; the opponent may use Droll after a search."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "Summon Non-Finito, use Nervedo to bring out Peacock and set Citrinitas with Non-Finito before searching."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "Synchro into Accel and search Tinia with Peacock; if Droll follows, evaluate the Tinia continuation. The complete board and chain order remain unresolved."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-nervedo-before-droll"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-nervedo-before-droll"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-nervedo-before-droll",
+        "name": "Nervedo before the Droll window",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-nervedo-before-droll"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

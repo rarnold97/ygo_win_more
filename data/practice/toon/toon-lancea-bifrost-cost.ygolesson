@@ -1,0 +1,115 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-lancea-bifrost-cost",
+  "revision": 1,
+  "title": "Banish for Bifrost before Lancea",
+  "objective": "Consider Bifrost early and pay its banish cost before Lancea resolves, when the necessary cards and activation conditions are present.",
+  "provenance": "Trif Gaming, The Ultimate Toon Master Class, lesson and transcript lines 38:2616-2618.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 32236916
+        },
+        {
+          "id": "player-card-3",
+          "passcode": 40975243
+        }
+      ],
+      "extra": [
+        {
+          "id": "player-card-2",
+          "passcode": 47163170
+        }
+      ],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-card-1",
+          "passcode": 34267821
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "Artifact Lancea is known or suspected and Rainbow Bridge Bifrost is available before its restriction applies."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "activate",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "Consider Bifrost early and pay its banish cost before Lancea resolves, when the necessary cards and activation conditions are present.",
+        "copy": "player-card-1",
+        "effect": "Activate Bifrost and pay its banish cost"
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "If Lancea resolves first, pivot to Toon lines and consider accessing Revolt via Bearbrumm; do not assume Lancea cannot be chained or is already exhausted."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

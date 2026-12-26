@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-bait-before-mouser",
+  "revision": 1,
+  "title": "Bait before committing Mouser",
+  "objective": "If expecting one or two hand traps, consider presenting another Tri-Brigade push before committing Rabbit and Cat to Mouser; if a Fraktall remains, reassess whether Mouser can absorb a response.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-20, lines 1374–1381. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The available hand traps, graveyard materials and opponent response are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The available hand traps, graveyard materials and opponent response are unspecified.",
+        "note": "If expecting one or two hand traps, consider presenting another Tri-Brigade push before committing Rabbit and Cat to Mouser; if a Fraktall remains, reassess whether Mouser can absorb a response."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-bait-before-mouser",
+        "name": "Bait before committing Mouser",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-bait-before-mouser"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

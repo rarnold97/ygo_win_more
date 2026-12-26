@@ -1,0 +1,104 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-purulia-welcome",
+  "revision": 1,
+  "title": "Post-banlist Purulia: search Welcome Home",
+  "objective": "If Peacock can search and the list contains Welcome Home, consider searching it to preserve the Elfnote line.",
+  "provenance": "Training draft: post October lesson 55, lines 433\u2013436. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 84192580
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "copy": "interruption",
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "Opponent activates Purulia in Standby Phase before the player commits to their line."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "If Peacock can search and the list contains Welcome Home, consider searching it to preserve the Elfnote line."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "The subsequent Link and Synchro line depends on the opening hand and available materials; exact board is unresolved."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-purulia-welcome"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-purulia-welcome"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-purulia-welcome",
+        "name": "Mulcharmy Purulia",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-purulia-welcome"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

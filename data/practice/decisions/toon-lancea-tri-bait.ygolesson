@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-lancea-tri-bait",
+  "revision": 1,
+  "title": "Use Tri-Brigade pushes under Lancea",
+  "objective": "Under Lancea, use available Tri-Brigade pushes first to draw opposing hand traps, preserving the Toon push for Cat and traps.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-16, lines 877–880. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "No specific opponent response or complete board is supplied."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "No specific opponent response or complete board is supplied.",
+        "note": "Under Lancea, use available Tri-Brigade pushes first to draw opposing hand traps, preserving the Toon push for Cat and traps."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-lancea-tri-bait",
+        "name": "Use Tri-Brigade pushes under Lancea",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-lancea-tri-bait"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

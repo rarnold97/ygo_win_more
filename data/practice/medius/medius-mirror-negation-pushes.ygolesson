@@ -1,0 +1,105 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-mirror-negation-pushes",
+  "revision": 1,
+  "title": "Effect Veiler decision",
+  "objective": "Consider a legal negation hand trap on an early engine effect and assess their remaining pushes.",
+  "provenance": "Post October lesson 57, lines 490\u2013510. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 97268402
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "copy": null,
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "A post-banlist mirror opponent without Pendulum Treasure starts through a monster effect."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "Consider a legal negation hand trap on an early engine effect and assess their remaining pushes.",
+        "copy": "interruption"
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "The author argues multiple negations can exhaust these builds; this is matchup advice, not a guaranteed stop."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-mirror-negation-pushes"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-mirror-negation-pushes"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-mirror-negation-pushes",
+        "name": "Effect Veiler",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-mirror-negation-pushes"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,133 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "lucina-ash",
+  "revision": 1,
+  "title": "Ash Blossom on Lucina’s search",
+  "objective": "Special Summon Lucina and activate her search; observe the opponent’s Ash Blossom negate the search.",
+  "provenance": "Synthetic training setup; source data/duel/lucina-ash.json.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "lucina",
+          "passcode": 13597785
+        },
+        {
+          "id": "peacock",
+          "passcode": 12375297
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "lucina"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 14558127
+        },
+        {
+          "id": "opponent-filler",
+          "passcode": 97268402
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Fixed synthetic setup."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "summon",
+        "actor": "player",
+        "action": "summon",
+        "copy": "lucina",
+        "effect": "special",
+        "placement": "any",
+        "position": "faceup_attack",
+        "note": "Special Summon Lucina in the center zone."
+      },
+      {
+        "id": "search",
+        "actor": "player",
+        "action": "activate",
+        "copy": "lucina",
+        "effect": "search",
+        "note": "Activate Lucina’s search.",
+        "targets": [
+          "peacock"
+        ]
+      },
+      {
+        "id": "interrupt",
+        "actor": "opponent",
+        "action": "activate",
+        "copy": "interruption",
+        "effect": "hand effect",
+        "timing": {
+          "after": "search",
+          "event": "activate",
+          "occurrence": 1,
+          "turn": 1,
+          "phase": "main1",
+          "chain": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "summon",
+        "target": "search",
+        "variants": [
+          "lucina-ash"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "search",
+        "target": "interrupt",
+        "variants": [
+          "lucina-ash"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "lucina-ash",
+        "name": "Lucina vs Ash Blossom",
+        "root": "summon",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "summon",
+        "variant": "lucina-ash"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

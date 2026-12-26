@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-imperm-jupiter-breaker",
+  "revision": 1,
+  "title": "Save Imperm for Jupiter",
+  "objective": "When Imperm is the only hand trap, consider holding it into your turn as a board breaker; the historical example used it on Jupiter.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-7, lines 919–925. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The opposing board, exact timing and remaining nine interactions are not provided."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The opposing board, exact timing and remaining nine interactions are not provided.",
+        "note": "When Imperm is the only hand trap, consider holding it into your turn as a board breaker; the historical example used it on Jupiter."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-imperm-jupiter-breaker",
+        "name": "Save Imperm for Jupiter",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-imperm-jupiter-breaker"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

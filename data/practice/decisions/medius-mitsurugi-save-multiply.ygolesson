@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-mitsurugi-save-multiply",
+  "revision": 1,
+  "title": "Save Multiply against Mitsurugi",
+  "objective": "Hold Multiply until your turn against pure Mitsurugi, then summon it when an opposing card activates and use it on Futsu effects. If Murakumo clears one Multiply, the author treats the spent removal as a useful trade.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-42, lines 5523–5527. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact board, chain and availability of Futsu or Murakumo are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact board, chain and availability of Futsu or Murakumo are unspecified.",
+        "note": "Hold Multiply until your turn against pure Mitsurugi, then summon it when an opposing card activates and use it on Futsu effects. If Murakumo clears one Multiply, the author treats the spent removal as a useful trade."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-mitsurugi-save-multiply",
+        "name": "Save Multiply against Mitsurugi",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-mitsurugi-save-multiply"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

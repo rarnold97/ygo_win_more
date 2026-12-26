@@ -1,0 +1,104 @@
+{
+  "medius-historical-12": {
+    "review": "Lines 1853\u20131855 and 1893 cover Tinia against Droll and negated Peacock; 2041\u20132049 is an uninterrupted example. Lines 2053\u20132063 repeat Lucina-first Droll sequencing; 2071\u20132085, 2093\u20132135, 2139\u20132189 and 2219\u20132257 describe distinct conditional decisions. Lines 2193\u20132209 describe the resulting opponent-turn sequence, not a specified opposing action.",
+    "refs": [
+      "medius-peacock-negated-link",
+      "medius-historical-droll-tinia"
+    ],
+    "new": [
+      [
+        "medius-h12-patient-nib-mediclius",
+        "Delay Tinia against patient Nibiru",
+        "1923\u20131937",
+        "With Dharc, Theorealized Medius and Fire in the described line, use Dharc and Theorealized Medius for Mediclius before summoning Tinia. If Nibiru follows, use Medius in the GY to remove the token and continue with Tinia.",
+        "Exact positions and legality of the token recovery require reconstruction."
+      ],
+      [
+        "medius-h12-nib-normal-theorealized",
+        "Normal Theorealized after Nibiru",
+        "1967\u20131999",
+        "After the Lucina and Ars Magna line, if Nibiru clears the field after Mediclius, Normal Summon the searched Theorealized Medius and use it with the token for Purification. Search Past Lull to continue through Medius and Nervedo.",
+        "Reconstruct the full pre-Nibiru field and legal Link materials."
+      ],
+      [
+        "medius-h12-nib-save-medius",
+        "Save Medius before Nibiru",
+        "2071\u20132085",
+        "Normal Summon Medius without activating its effect and Link it with Lucina, leaving Medius in the GY. If Nibiru resolves, recycle Fuwalos to summon Medius and use Dharc with the token if needed.",
+        "Exact chain timing and continuation require reconstruction."
+      ],
+      [
+        "medius-h12-droll-past-lull",
+        "Past Lull before Droll",
+        "2093\u20132135",
+        "Without a Tinia first-search starter, search Past Lull with Theorealized Medius; after Droll, summon Fortuna and use Past Lull into Medius and Nervedo, then access June Pride without searching.",
+        "Full field and legality of the described continuation need verification."
+      ],
+      [
+        "medius-h12-fuwalos-peacock",
+        "Peacock search under Fuwalos",
+        "2139\u20132169",
+        "When Fuwalos is activated on Lucina, search Peacock and build Dragster, then use the Ars Magna line and Purification while limiting draws. Hold Past Lull instead of giving further draws.",
+        "Exact draw accounting and field require verification."
+      ],
+      [
+        "medius-h12-ash-nib-past-lull",
+        "Past Lull after Ash with Nibiru risk",
+        "2219\u20132257",
+        "After Ash stops Medius, Vidolium searches Peacock; after reaching Purification and two Level 8s, search Past Lull instead of Theorealized Medius. If Nibiru resolves, summon the second Medius and use it with the token for Dharc; otherwise make Number 90 first.",
+        "Source revises the earlier Peacock search from Welcome Home to Lucina depending on the draw; exact state needs reconstruction."
+      ]
+    ]
+  },
+  "medius-historical-13": {
+    "review": "Lines 2291\u20132295 cover Non-Finito through Ash; lines 2299\u20132385 and 2413\u20132491 primarily describe uninterrupted combo routes. Lines 2391\u20132409 contrast Treasure as a Fuwalos extender with Nervedo into Peacock after Droll. Lines 2589\u20132603 search Regina before Droll with Tinia and Peacock; 2675\u20132693 compare Treasure routes against Fuwalos and Droll; 2697\u20132725 show recovery after Nibiru. Lines 2531\u20132583 and 2605\u20132669 mainly continue uninterrupted lines; 2763 is generic recovery advice.",
+    "refs": [
+      "medius-non-finito-ash",
+      "tutorial-historical-nervedo-ars"
+    ],
+    "new": [
+      [
+        "medius-h13-treasure-droll",
+        "Treasure and Tinia through Droll",
+        "2391\u20132409",
+        "After Lucina searches Tinia and Droll resolves, send Nervedo with Pendulum Treasure to summon Peacock, make Strelitzia and Crystal Wing, and then summon Tinia.",
+        "Exact timing and remaining board need reconstruction."
+      ],
+      [
+        "medius-h13-lucina-ash-nervedo",
+        "Nervedo after Lucina is stopped",
+        "2493\u20132511",
+        "After Ash stops Lucina, discard Imperm and tribute Nervedo for Non-Finito, then use Lucina and Non-Finito for Purification before activating Citrinitas. The source also considers Imperm on Lucina and Ash on Purification, leaving Citrinitas as another push.",
+        "The two interruption variants diverge from the uninterrupted continuation and require reconstruction."
+      ],
+      [
+        "medius-h13-nib-save-dharc",
+        "Save Dharc and Medius against Nibiru",
+        "2523\u20132529",
+        "With Vidolium available, use Theorealized Medius early and forgo the Fire draw to keep Dharc available. If Nibiru clears the field, revive Nervedo with Vidolium and use Nervedo and the token for Dharc before continuing.",
+        "Reconstruct the field and verify the stated material and effect timing."
+      ],
+      [
+        "medius-h13-tinia-regina-droll",
+        "Search Regina before Droll",
+        "2589\u20132603",
+        "With Tinia, Peacock, Treasure and Earth, hold Welcome Home while checking for Fuwalos, then use Tinia and Peacock for Strelitzia and search Regina before Droll. The source expects Regina to preserve follow-up if Droll resolves.",
+        "Reconstruct the exact Droll continuation and timing."
+      ],
+      [
+        "medius-h13-treasure-nib-ars",
+        "Ars Magna recovers after Nibiru",
+        "2679\u20132725",
+        "From Treasure and Earth, summon Peacock via Nervedo and search Tinia; after Nibiru removes Croc and Tinia, use Earth into Wind and link Wind with the token into Purification. Use Past Lull and Selene to recover Tinia.",
+        "Verify token material legality, zones and precise chain order."
+      ],
+      [
+        "medius-h13-treasure-fuwalos",
+        "Treasure target after Fuwalos",
+        "2675\u20132681",
+        "If Fuwalos is already active, the source favors sending Vidolium or Jupredo with Treasure for Terminus rather than sending Nervedo. If Fuwalos follows Nervedo instead, accept an extra draw and aim for the limited-draw board.",
+        "The second branch lacks a fully specified board and draw timing."
+      ]
+    ]
+  }
+}

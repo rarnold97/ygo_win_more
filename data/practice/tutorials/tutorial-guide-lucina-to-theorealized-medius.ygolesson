@@ -1,0 +1,175 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "tutorial-guide-lucina-to-theorealized-medius",
+  "revision": 1,
+  "title": "Tutorial \u00b7 Lucina alone \u2192 Theorealized Medius",
+  "objective": "Stop at the completed Purification search; this is an opening bridge, not a full endboard.",
+  "provenance": "data/guides/trif-medius.json combo lucina-to-theorealized-medius; study draft, not an engine recording.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-13597785",
+          "passcode": 13597785
+        },
+        {
+          "id": "card-12375297",
+          "passcode": 12375297
+        },
+        {
+          "id": "card-85976588",
+          "passcode": 85976588
+        },
+        {
+          "id": "card-24092792",
+          "passcode": 24092792
+        },
+        {
+          "id": "card-90875418",
+          "passcode": 90875418
+        }
+      ],
+      "extra": [
+        {
+          "id": "card-42302563",
+          "passcode": 42302563
+        },
+        {
+          "id": "card-31822037",
+          "passcode": 31822037
+        }
+      ],
+      "opening": [
+        "card-13597785"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Your Main Phase, no prior summons or effect use, empty field. Four unspecified non-engine hand cards; required targets remain in a partial Deck and Extra Deck. No opponent response in the demonstrated line."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "step-1",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-13597785",
+        "note": "1. Special Summon Lucina to center; Lucina searches Peacock Lesson 54 lines 299\u2013308; card text supplies exact placement, material and restriction details.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      },
+      {
+        "id": "step-2",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-12375297",
+        "note": "2. Normal Summon Peacock; do not change Levels; Synchro Lucina + Peacock into Strelitzia; Peacock searches Fortuna Lesson 54 lines 299\u2013308; card text supplies exact placement, material and restriction details.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      },
+      {
+        "id": "step-3",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-85976588",
+        "note": "3. Special Summon Fortuna to center; Fortuna places Rhapsodia face-up Lesson 54 lines 299\u2013308; card text supplies exact placement, material and restriction details.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      },
+      {
+        "id": "step-4",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-42302563",
+        "note": "4. Link Strelitzia + Fortuna into Purification Lesson 54 lines 299\u2013308; card text supplies exact placement, material and restriction details.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      },
+      {
+        "id": "step-5",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-13597785",
+        "note": "5. Purification searches Theorealized Medius Lesson 54 lines 299\u2013308; card text supplies exact placement, material and restriction details.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "step-1",
+        "target": "step-2",
+        "variants": [
+          "tutorial-guide-lucina-to-theorealized-medius"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "step-2",
+        "target": "step-3",
+        "variants": [
+          "tutorial-guide-lucina-to-theorealized-medius"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-2",
+        "source": "step-3",
+        "target": "step-4",
+        "variants": [
+          "tutorial-guide-lucina-to-theorealized-medius"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-3",
+        "source": "step-4",
+        "target": "step-5",
+        "variants": [
+          "tutorial-guide-lucina-to-theorealized-medius"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "tutorial-guide-lucina-to-theorealized-medius",
+        "name": "Lucina alone \u2192 Theorealized Medius",
+        "root": "step-1",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "step-1",
+        "variant": "tutorial-guide-lucina-to-theorealized-medius"
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal",
+        "node": "step-5",
+        "caption": "Stop at the completed Purification search; this is an opening bridge, not a full endboard.",
+        "kind": "event",
+        "value": "other"
+      }
+    ]
+  },
+  "recording": null
+}

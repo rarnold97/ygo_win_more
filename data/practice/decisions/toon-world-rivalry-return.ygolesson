@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-world-rivalry-return",
+  "revision": 1,
+  "title": "World return into Rivalry",
+  "objective": "If Rivalry resolves while an incompatible Toon is banished by World, the notes say the returning monster goes to the graveyard; Regulus negation creates a turn-order-dependent variation.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-45, lines 2993–2996. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Unofficial OCG guidance, exact types, turn order and TCG ruling require verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Unofficial OCG guidance, exact types, turn order and TCG ruling require verification.",
+        "note": "If Rivalry resolves while an incompatible Toon is banished by World, the notes say the returning monster goes to the graveyard; Regulus negation creates a turn-order-dependent variation."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-world-rivalry-return",
+        "name": "World return into Rivalry",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-world-rivalry-return"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h17-fuwalos-strelitzia-nib",
+  "revision": 1,
+  "title": "Strelitzia and saved trap under Fuwalos",
+  "objective": "With Lucina, Tinia, Welcome Home and Earth, choose Strelitzia over Dragster for Nibiru resilience and hold the trap through the turn while limiting Fuwalos draws.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-17, lines 3533–3573. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The stated summons and draw count require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The stated summons and draw count require reconstruction.",
+        "note": "With Lucina, Tinia, Welcome Home and Earth, choose Strelitzia over Dragster for Nibiru resilience and hold the trap through the turn while limiting Fuwalos draws."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h17-fuwalos-strelitzia-nib",
+        "name": "Strelitzia and saved trap under Fuwalos",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h17-fuwalos-strelitzia-nib"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

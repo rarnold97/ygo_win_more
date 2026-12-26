@@ -173,12 +173,41 @@ For browser tests, install Chromium with `PLAYWRIGHT_BROWSERS_PATH=../.cache/pla
 
 ## MDPro3 lessons
 
-The `#lesson-designer` exports drafts, and `#lesson-library` starts empty. The included Herald/Nibiru example runs separately in the native MDPro3 preview, as documented in the engine guide. Production playable publication awaits desktop validation. No `ygolesson` URL handler is shipped.
+The `#lesson-designer` exports drafts. The public `#lesson-library` starts empty; the local site lists native practice lessons and drafts. The included Herald/Nibiru example runs separately in the native MDPro3 preview, as documented in the engine guide. Production playable publication awaits desktop validation. No `ygolesson` URL handler is shipped.
 
-See the [MDPro3 engine guide](engine/mdpro3/README.md) for lesson setup. The optional asset bundles are pinned at `extern/mdpro3-assetbundles` and occupy approximately 29 GB in the existing checkout. Recursive submodule updates skip them by default. To opt in, run:
+See the [interruption lesson guide](docs/interruption-lessons.md) and [MDPro3 engine guide](engine/mdpro3/README.md) for lesson setup. The optional asset bundles are pinned at `extern/mdpro3-assetbundles` and occupy approximately 29 GB in the existing checkout. Recursive submodule updates skip them by default. To opt in, run:
 
 ```sh
 git submodule update --init --checkout extern/mdpro3-assetbundles
 ```
 
 If you already have a clone at that path at the pinned commit, you can use it without moving it or downloading it again. If it is at another commit or contains changes you want to preserve, back it up or move it elsewhere before initializing the submodule; Git may refuse to clone into an existing directory. The probability calculator reference is also skipped by default and can be initialized explicitly with `git submodule update --init --checkout extern/ygo-advanced-probability-calculator-web`.
+
+For local native practice, set `YGOTOOLS_MDPRO3_ROOT` to the folder containing
+`MDPro3.app`, `Data/script.zip`, `Data/locales/en-US/cards.cdb`, and `Art`.
+The package must also contain `lesson-runtime-v2.txt` with exactly
+`lesson-runtime-v2` followed by a newline; generate this marker only after verified staging of a compatible build. Older preview builds are incompatible.
+Build the local site as described above, then run `uv run python -m yugioh_tools.duel`
+and open `http://127.0.0.1:8765/#lesson-library`. Native lessons are launched
+only when selected explicitly; draft lessons are available for review without
+being treated as verified native exercises.
+
+To edit a lesson locally, open `http://127.0.0.1:8765/#lesson-designer` and use **Open lesson** to load a `.ygolesson`, including the examples in `engine/mdpro3/examples/designer/`. **Check & export** checks a completed lesson before export; saving a partial draft leaves it unverified for review. New exports are checked against the repository's October 2026 TCG restrictions. The included Herald historical example contains a forbidden card under those restrictions. Validation covers mapped effects and summon prompts; it does not certify every effect or replace official rulings. In the Ash example, press **V** to switch variants.
+
+To stage the native validator into an existing package, provide absolute or relative paths to the package, a built MDPro3 Unity project, and the Unity editor app used to build it:
+
+```sh
+engine/mdpro3/validator/build.sh /path/to/package /path/to/build-fork /path/to/Unity.app
+YGOTOOLS_MDPRO3_ROOT=/path/to/package uv run python engine/mdpro3/validator/test.py
+```
+
+The validator copies its managed dependencies into the package and records the Unity installation path; rerun staging if Unity moves. The package must already include the native MDPro3 app and its data.
+
+With the local server running at `http://127.0.0.1:8765` as described above, run the checked-lesson browser tests from `web/` after installing Chromium: `LESSON_NATIVE_URL=http://127.0.0.1:8765 PLAYWRIGHT_BROWSERS_PATH=../.cache/playwright npx playwright test e2e/checked-lessons.spec.ts`.
+
+Each lesson starts with a 24-hour countdown. Verified lessons match the local native
+manifest; partial drafts remain available for review and are not launchable.
+
+Native readiness also requires a matching `data/practice/validation/<id>/<revision>.json`
+record for the lesson SHA, runtime, Unity version, tested variants and outcomes.
+The listed artwork files must exist in the package before launch.

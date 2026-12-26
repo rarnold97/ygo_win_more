@@ -1,0 +1,105 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-chess-impulse-punisher",
+  "revision": 1,
+  "title": "Dominus Impulse decision",
+  "objective": "Account for Impulse\u2019s subsequent restriction before committing to the Punisher line.",
+  "provenance": "Post October lesson 56, lines 480\u2013486. Partial illustrative setup; not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 40366667
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "copy": null,
+        "unresolved": "Exact board, turn and legal activation window require reconstruction.",
+        "note": "In the post-banlist Chess matchup, consider activating Dominus Impulse before pursuing Psychic End Punisher."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact cards and legal sequence depend on the unreconstructed state.",
+        "note": "Account for Impulse\u2019s subsequent restriction before committing to the Punisher line.",
+        "copy": "interruption"
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome depends on opponent action and cards drawn.",
+        "note": "The source flags a conflict with activating Punisher afterward and leaves the tradeoff for further testing."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-chess-impulse-punisher"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-chess-impulse-punisher"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-chess-impulse-punisher",
+        "name": "Dominus Impulse",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-chess-impulse-punisher"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,110 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-l32-godos-regina-addback",
+  "revision": 1,
+  "title": "Godos contests Regina add-back",
+  "objective": "Use Godos on the Regina add-back if its activation and targeting conditions are met.",
+  "provenance": "Historical lesson 32, lines 4941\u20134949. Partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "godos",
+          "passcode": 68144894
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "godos"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "regina",
+          "passcode": 56651978
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "regina"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial inventory; exact hand, field, turn, chain and legal activation conditions remain unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "The opponent uses Regina to Synchro Summon Strelitzia and Regina is in the GY."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Use Godos on the Regina add-back if its activation and targeting conditions are met."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "If the opponent revives Regina with Strelitzia, the source describes an early Synchro lock; the precise chain and alternatives remain unresolved."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-l32-godos-regina-addback"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-l32-godos-regina-addback"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-l32-godos-regina-addback",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-l32-godos-regina-addback"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

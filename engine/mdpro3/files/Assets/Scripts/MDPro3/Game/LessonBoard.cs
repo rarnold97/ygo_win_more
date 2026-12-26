@@ -20,7 +20,9 @@ namespace MDPro3
         LessonDocument document;
         LessonDuel duel;
         string variant = "", error = "";
-        bool hint, resetting, shortcuts;
+        bool hint, resetting, shortcuts, timedOut;
+        double clockStarted, clockStopped = -1;
+        public static int RemainingSeconds(double elapsed) => Math.Max(0, 86400 - (int)Math.Min(86400, Math.Floor(Math.Max(0, elapsed))));
         Rect menuRect, closeRect, dialogRect;
         readonly Rect[] actionRects = new Rect[4];
         Texture2D[] icons;
@@ -46,6 +48,7 @@ namespace MDPro3
                 while (offset < bytes.Length && (read = file.Read(bytes, offset, bytes.Length - offset)) > 0) offset += read;
                 if (offset != bytes.Length) throw new EndOfStreamException("Lesson file was truncated.");
                 document = LessonDocument.Parse(bytes);
+                UIManager.HideFPS();
                 foreach (JToken item in (JArray)document.Data["graph"]["variants"])
                     if (variant == "" || (bool?)item["watch_default"] == true) variant = (string)item["id"];
                 Program.exitOnReturn = true;
@@ -80,12 +83,13 @@ namespace MDPro3
             TcpHelper.AddDateJumoLine(packet);
         }
 
-        void Respond(byte[] bytes) { if (!resetting) duel?.Respond(bytes); }
+        void Respond(byte[] bytes) { if (!resetting && !timedOut && RemainingSeconds(Time.realtimeSinceStartupAsDouble - clockStarted) > 0) duel?.Respond(bytes); }
 
         void StartVariant(string id)
         {
             duel?.Dispose(); duel = null;
-            variant = id; error = ""; hint = false;
+            variant = id; error = ""; hint = ((string)document.Data["id"] ?? "").StartsWith("tutorial-", StringComparison.Ordinal);
+            timedOut = false; clockStopped = -1; clockStarted = Time.realtimeSinceStartupAsDouble;
             try { duel = new LessonDuel(Boot.LessonDataRoot, document, id, Receive); }
             catch (Exception ex) { error = ex.Message; }
         }
@@ -135,6 +139,14 @@ namespace MDPro3
 #if ENABLE_INPUT_SYSTEM
             if (duel == null) return;
             LessonView view = duel.View;
+            if (view.Complete && clockStopped < 0) clockStopped = Time.realtimeSinceStartupAsDouble;
+            if (!view.Complete && !timedOut && RemainingSeconds(Time.realtimeSinceStartupAsDouble - clockStarted) == 0)
+            {
+                timedOut = true;
+                clockStopped = Time.realtimeSinceStartupAsDouble;
+                Program.instance.ocgcore.DisarmLessonResponse();
+                Program.instance.ocgcore.DuelBGManager.ClearResponse();
+            }
             bool available = !resetting && Program.instance.ocgcore.DuelBGManager.loaded;
             float width = Mathf.Min(660, Screen.width - 20);
             float left = (Screen.width - width) / 2;
@@ -160,7 +172,7 @@ namespace MDPro3
                 shortcuts = false;
             }
             if (!available) return;
-            if (view.Held && ((click && retryRect.Contains(pointer)) || (dialogClick && actionRects[1].Contains(pointer)) || (keyboard != null && keyboard.tKey.wasPressedThisFrame)))
+            if (!timedOut && view.Held && ((click && retryRect.Contains(pointer)) || (dialogClick && actionRects[1].Contains(pointer)) || (keyboard != null && keyboard.tKey.wasPressedThisFrame)))
             {
                 shortcuts = false;
                 StartCoroutine(Retry());
@@ -191,7 +203,7 @@ namespace MDPro3
             LessonView view = duel != null ? duel.View : null;
             string objective = !shortcuts && hint && view != null ? (string)document.Data["title"] + " — " + (string)document.Data["objective"] : "";
             string message = shortcuts ? "" : error != "" ? "Error: " + error : view == null ? "" :
-                view.Held ? view.Status + " Retry or restart?" : view.Error != "" ? "Error: " + view.Error :
+                timedOut ? "Time expired. Press R to restart." : view.Held ? view.Status + " Retry or restart?" : view.Error != "" ? "Error: " + view.Error :
                 !shortcuts && hint && !view.Complete ? view.Hint : "";
             float textWidth = width - 20;
             float objectiveHeight = objective != "" ? label.CalcHeight(new GUIContent(objective), textWidth) : 0;
@@ -212,6 +224,8 @@ namespace MDPro3
             }
             if (messageHeight > 0) GUI.Label(new Rect(left + 10, textY, textWidth, messageHeight), message, label);
             if (duel == null) return;
+            int remaining = RemainingSeconds((clockStopped < 0 ? Time.realtimeSinceStartupAsDouble : clockStopped) - clockStarted);
+            GUI.Label(new Rect(10, 10, 110, 25), string.Format("{0:00}:{1:00}:{2:00}", remaining / 3600, remaining / 60 % 60, remaining % 60), label);
             string name = variant;
             foreach (JToken item in (JArray)document.Data["graph"]["variants"])
                 if ((string)item["id"] == variant) name = (string)item["name"];
@@ -238,7 +252,7 @@ namespace MDPro3
             rowDetail.normal.textColor = new Color(.68f, .81f, .86f);
             for (int i = 0; i < buttons.Length; i++)
             {
-                bool enabled = i == 0 || i == 4 || (available && (i != 1 || view.Held));
+                bool enabled = i == 0 || i == 4 || (available && (i != 1 || (view.Held && !timedOut)));
                 bool hovered = buttons[i].Contains(mouse);
                 GUI.color = enabled ? Color.white : new Color(.4f, .4f, .4f, .7f);
                 Texture2D surface = hovered && enabled && buttonHover != null ? buttonHover : buttonTexture;
@@ -274,7 +288,7 @@ namespace MDPro3
                 string[] details = { "Show or hide the lesson hint", "Retry the current held position", "Restart the current lesson", "Switch to the next variant" };
                 for (int i = 0; i < 4; i++)
                 {
-                    bool enabled = i == 0 || (available && (i != 1 || view.Held));
+                    bool enabled = i == 0 || (available && (i != 1 || (view.Held && !timedOut)));
                     GUI.color = enabled ? (actionRects[i].Contains(mouse) ? new Color(.12f, .38f, .48f) : new Color(.07f, .15f, .22f)) : new Color(.10f, .12f, .14f);
                     GUI.DrawTexture(actionRects[i], Texture2D.whiteTexture);
                     GUI.color = enabled ? (i == 0 ? new Color(1f, .82f, .40f) : new Color(.45f, .90f, .96f)) : new Color(.55f, .60f, .62f);

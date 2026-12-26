@@ -1,0 +1,106 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-update-mirror-negation",
+  "revision": 1,
+  "title": "Mirror: early engine negation",
+  "objective": "Consider a legal early negation rather than relying exclusively on Fuwalos draws; reassess as the opponent reveals extenders.",
+  "provenance": "Post-October Lesson 57, 493\u2013507; partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-0",
+          "passcode": 97268402
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-1",
+          "passcode": 13597785
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial relevant card inventory; locations, hands and prior state are not reconstructed."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "note": "The mirror opponent starts with Lucina and may lack Pendulum Treasure or other pushes.",
+        "unresolved": "Exact board, chain and legal window are unknown."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "note": "Consider a legal early negation rather than relying exclusively on Fuwalos draws; reassess as the opponent reveals extenders.",
+        "unresolved": "Exact choices and legal activation require reconstruction."
+      },
+      {
+        "id": "outcome",
+        "actor": "player",
+        "action": "other",
+        "note": "The author presents a matchup opinion, not a guarantee that one interruption ends the turn.",
+        "unresolved": "Outcome is conditional and not engine verified."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "medius-update-mirror-negation"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "decision",
+        "target": "outcome",
+        "variants": [
+          "medius-update-mirror-negation"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-update-mirror-negation",
+        "name": "Mirror: early engine negation",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-update-mirror-negation"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

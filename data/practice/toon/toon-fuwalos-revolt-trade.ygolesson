@@ -1,0 +1,117 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-fuwalos-revolt-trade",
+  "revision": 1,
+  "title": "Trade a Fuwalos draw for Revolt",
+  "objective": "Compare the additional opposing draws with the value of Mouser, Bearbrumm and Tri-Brigade Revolt; take a limited extension if the payoff is needed.",
+  "provenance": "Trif Gaming, The Ultimate Toon Master Class, lesson and transcript lines 38:2591-2606.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "player-card-1",
+          "passcode": 32236916
+        },
+        {
+          "id": "player-card-4",
+          "passcode": 40975243
+        }
+      ],
+      "extra": [
+        {
+          "id": "player-card-2",
+          "passcode": 33781156
+        },
+        {
+          "id": "player-card-3",
+          "passcode": 47163170
+        }
+      ],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "opponent-card-1",
+          "passcode": 42141493
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 0,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Draft card inventory only: no complete deck, starting zones, turn count, chain, or legal prompt was recorded. Reconstruct the actual state before play."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact turn, chain, complete board, card zones, and legal prompt are not fully specified.",
+        "note": "Fuwalos has resolved post-side and the Tri-Brigade route can access Revolt using a small number of summons."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Resolve the precise legal action and card copies against the full position.",
+        "note": "Compare the additional opposing draws with the value of Mouser, Bearbrumm and Tri-Brigade Revolt; take a limited extension if the payoff is needed."
+      },
+      {
+        "id": "followup",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The remaining position and resulting sequence are not fully specified.",
+        "note": "Use a previously banished Beast from Rainbow Bridge Bifrost where applicable; material, banished cards and exact summon count remain unspecified."
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "decision",
+        "target": "followup",
+        "variants": [
+          "main"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "name": "Teaching window",
+        "root": "trigger"
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Decision",
+        "node": "decision",
+        "variant": "main"
+      }
+    ],
+    "goals": []
+  }
+}

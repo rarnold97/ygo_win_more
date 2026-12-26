@@ -1,0 +1,113 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-mirror-three-negations",
+  "revision": 1,
+  "title": "Three early negations against the mirror",
+  "objective": "Consider Imperm on Medius, Ash on a legal Elfnote effect and Ogre on Citrinitas if those actions occur.",
+  "provenance": "Historical master class lines 4911\u20134913; partial decision draft, not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-0",
+          "passcode": 10045474
+        },
+        {
+          "id": "card-1",
+          "passcode": 14558127
+        },
+        {
+          "id": "card-2",
+          "passcode": 59438930
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "card-0",
+        "card-1",
+        "card-2"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact preceding field, chain and legal timing are not reconstructed.",
+        "note": "The opponent begins a mirror line and the player holds Imperm, Ash and Ogre."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact effect choices and legal sequence depend on the missing state.",
+        "note": "Consider Imperm on Medius, Ash on a legal Elfnote effect and Ogre on Citrinitas if those actions occur."
+      },
+      {
+        "id": "outcome",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Outcome is conditional and not engine verified.",
+        "note": "Do not assume all three windows occur or that the opponent cannot extend."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "medius-mirror-three-negations"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "decision",
+        "target": "outcome",
+        "variants": [
+          "medius-mirror-three-negations"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-mirror-three-negations",
+        "name": "Three early negations against the mirror",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-mirror-three-negations"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

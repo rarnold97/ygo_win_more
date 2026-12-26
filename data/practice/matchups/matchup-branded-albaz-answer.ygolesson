@@ -1,0 +1,106 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "matchup-branded-albaz-answer",
+  "revision": 1,
+  "title": "Preserve an answer to Fallen of Albaz",
+  "objective": "Preserve a suitable answer for Albaz where available; the lesson recommends retaining cards that can stop it.",
+  "provenance": "Historical lesson 42, lines 5563\u20135574; partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-1",
+          "passcode": 10045474
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-0",
+          "passcode": 68468459
+        }
+      ],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial relevant card inventory; locations, hands and prior state are not reconstructed."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "note": "Against Branded, plan for Fallen of Albaz to interact on your turn.",
+        "unresolved": "Exact board, chain and legal window are unknown."
+      },
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "note": "Preserve a suitable answer for Albaz where available; the lesson recommends retaining cards that can stop it.",
+        "unresolved": "Exact choices and legal activation require reconstruction."
+      },
+      {
+        "id": "outcome",
+        "actor": "player",
+        "action": "other",
+        "note": "The text does not explicitly prescribe Imperm on Albaz, so its legality and usefulness are not assumed.",
+        "unresolved": "Outcome is conditional and not engine verified."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "decision",
+        "variants": [
+          "matchup-branded-albaz-answer"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "decision",
+        "target": "outcome",
+        "variants": [
+          "matchup-branded-albaz-answer"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "matchup-branded-albaz-answer",
+        "name": "Preserve an answer to Fallen of Albaz",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "matchup-branded-albaz-answer"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

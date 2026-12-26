@@ -1,0 +1,341 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "tutorial-guide-lucina-to-photon-lord",
+  "revision": 1,
+  "title": "Tutorial \u00b7 Lucina \u2192 S:P \u2192 Number 90 before June Pride",
+  "objective": "Number 90 can detach to negate an opposing monster effect. Neither material is Galaxy or Photon: do not also claim destruction or card-effect destruction protection.",
+  "provenance": "data/guides/trif-medius.json combo lucina-to-photon-lord; study draft, not an engine recording.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "card-13597785",
+          "passcode": 13597785
+        },
+        {
+          "id": "card-12375297",
+          "passcode": 12375297
+        },
+        {
+          "id": "card-85976588",
+          "passcode": 85976588
+        },
+        {
+          "id": "card-24092792",
+          "passcode": 24092792
+        },
+        {
+          "id": "card-90875418",
+          "passcode": 90875418
+        },
+        {
+          "id": "card-36709484",
+          "passcode": 36709484
+        },
+        {
+          "id": "card-97556336",
+          "passcode": 97556336
+        },
+        {
+          "id": "card-70488851",
+          "passcode": 70488851
+        },
+        {
+          "id": "card-36270527",
+          "passcode": 36270527
+        },
+        {
+          "id": "card-62368221",
+          "passcode": 62368221
+        },
+        {
+          "id": "card-37279096",
+          "passcode": 37279096
+        },
+        {
+          "id": "card-99753860",
+          "passcode": 99753860
+        }
+      ],
+      "extra": [
+        {
+          "id": "card-42302563",
+          "passcode": 42302563
+        },
+        {
+          "id": "card-31822037",
+          "passcode": 31822037
+        },
+        {
+          "id": "card-29301450",
+          "passcode": 29301450
+        },
+        {
+          "id": "card-4063756",
+          "passcode": 4063756
+        },
+        {
+          "id": "card-8165596",
+          "passcode": 8165596
+        }
+      ],
+      "opening": [
+        "card-13597785"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Going first, empty field and Graveyard, no effects or Normal Summon used. Other hand cards are not spent. All searched or summoned Deck targets remain available. Do not use Peacock\u2019s Level change or Strelitzia\u2019s revival during the opening. Leave the center clear for Fortuna and keep Rhapsodia face-up for Past Lull."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "step-1",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-13597785",
+        "note": "1. Special Summon Lucina to center; Lucina searches Peacock Lesson 54 lines 299\u2013308; card text supplies exact placement, material and restriction details.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      },
+      {
+        "id": "step-2",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-12375297",
+        "note": "2. Normal Summon Peacock; do not change Levels; Synchro Lucina + Peacock into Strelitzia; Peacock searches Fortuna Lesson 54 lines 299\u2013308; card text supplies exact placement, material and restriction details.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      },
+      {
+        "id": "step-3",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-85976588",
+        "note": "3. Special Summon Fortuna to center; Fortuna places Rhapsodia face-up Lesson 54 lines 299\u2013308; card text supplies exact placement, material and restriction details.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      },
+      {
+        "id": "step-4",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-42302563",
+        "note": "4. Link Strelitzia + Fortuna into Purification Lesson 54 lines 299\u2013308; card text supplies exact placement, material and restriction details.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      },
+      {
+        "id": "step-5",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-13597785",
+        "note": "5. Purification searches Theorealized Medius Lesson 54 lines 299\u2013308; card text supplies exact placement, material and restriction details.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      },
+      {
+        "id": "step-6",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-31822037",
+        "note": "6. Special Summon Theorealized Medius and add Theorealize Past Lull. Purification is a Power Patron on the field, so the hand effect is live.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      },
+      {
+        "id": "step-7",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-24092792",
+        "note": "7. Activate Past Lull; summon Medius the Pure from Deck. On summon, add Vidolium to hand. Face-up Rhapsodia meets Past Lull\u2019s Elfnote condition. Hold Vidolium rather than occupying a zone now.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      },
+      {
+        "id": "step-8",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-31822037",
+        "note": "8. Link Purification and Medius the Pure into S:P Little Knight. Target the spent Purification in your GY and banish it face-up. Count Purification as one material. Using a Link Monster enables S:P\u2019s on-summon effect. This target preserves Peacock in the GY and leaves Theorealized Medius on the field.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      },
+      {
+        "id": "step-9",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-90875418",
+        "note": "9. Trigger Theorealized Medius to add Ars Magna the Finite and the Infinite. Banish the searched monster from hand to add the Corruption and the Purification. Choose the search effect, not the Diactorus summon. The WIND monster is a legal non-Warrior search.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      },
+      {
+        "id": "step-10",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-62368221",
+        "note": "10. Banish Corruption from hand to add Citrinitas. Activate Citrinitas and search the Division and the Union. The Field Spell searches once while face-up. Keep Rhapsodia on the field.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      },
+      {
+        "id": "step-11",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-99753860",
+        "note": "11. Banish Division from hand to summon the banished Corruption. Link S:P and Theorealized Medius into Mediclius. Corruption is not a Spellcaster. S:P contributes Link Rating 2 and meets Mediclius\u2019s Extra Deck material condition.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      },
+      {
+        "id": "step-12",
+        "actor": "player",
+        "action": "other",
+        "copy": "card-36270527",
+        "note": "12. On the Link Summon, activate the banished Finite and Division effects to Special Summon both. Overlay Finite and Corruption for Number 90: Galaxy-Eyes Photon Lord. Both materials are Level 8. Leave Division on field; the endpoint does not depend on a random draw or on any later Elfnote revival.",
+        "unresolved": "Study sequence; exact timing and engine execution not verified."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "step-1",
+        "target": "step-2",
+        "variants": [
+          "tutorial-guide-lucina-to-photon-lord"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "step-2",
+        "target": "step-3",
+        "variants": [
+          "tutorial-guide-lucina-to-photon-lord"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-2",
+        "source": "step-3",
+        "target": "step-4",
+        "variants": [
+          "tutorial-guide-lucina-to-photon-lord"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-3",
+        "source": "step-4",
+        "target": "step-5",
+        "variants": [
+          "tutorial-guide-lucina-to-photon-lord"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-4",
+        "source": "step-5",
+        "target": "step-6",
+        "variants": [
+          "tutorial-guide-lucina-to-photon-lord"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-5",
+        "source": "step-6",
+        "target": "step-7",
+        "variants": [
+          "tutorial-guide-lucina-to-photon-lord"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-6",
+        "source": "step-7",
+        "target": "step-8",
+        "variants": [
+          "tutorial-guide-lucina-to-photon-lord"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-7",
+        "source": "step-8",
+        "target": "step-9",
+        "variants": [
+          "tutorial-guide-lucina-to-photon-lord"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-8",
+        "source": "step-9",
+        "target": "step-10",
+        "variants": [
+          "tutorial-guide-lucina-to-photon-lord"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-9",
+        "source": "step-10",
+        "target": "step-11",
+        "variants": [
+          "tutorial-guide-lucina-to-photon-lord"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-10",
+        "source": "step-11",
+        "target": "step-12",
+        "variants": [
+          "tutorial-guide-lucina-to-photon-lord"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "tutorial-guide-lucina-to-photon-lord",
+        "name": "Lucina \u2192 S:P \u2192 Number 90 before June Pride",
+        "root": "step-1",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "step-1",
+        "variant": "tutorial-guide-lucina-to-photon-lord"
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal",
+        "node": "step-12",
+        "caption": "Number 90 can detach to negate an opposing monster effect. Neither material is Galaxy or Photon: do not also claim destruction or card-effect destruction protection.",
+        "kind": "event",
+        "value": "other"
+      }
+    ]
+  },
+  "recording": null
+}

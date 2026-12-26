@@ -33,3 +33,43 @@ with tempfile.TemporaryDirectory() as temp:
   expect(() => validateIndex({...result, lessons: [{...result.lessons[0], reason: '😀'.repeat(2001)}]})).toThrow();
   expect(() => validateIndex({...result, lessons: [{...result.lessons[0], deck: 'x'.repeat(2001)}]})).toThrow();
 });
+
+test('local practice launches and shows busy and error feedback', async () => {
+  vi.stubGlobal('location', {hostname:'127.0.0.1', protocol:'http:'});
+  let resolveLaunch!: (value: unknown) => void;
+  const launch = new Promise((resolve) => { resolveLaunch = resolve; });
+  const practice = {id:'lucina-ash',revision:1,title:'Lucina Ash',objective:'Stop the line',provenance:'Source',ready:true,reason:'',steps:[]};
+  vi.stubGlobal('fetch', vi.fn((url: string) => url === '/api/practice' ? Promise.resolve({ok:true,json:async () => ({lessons:[practice]})}) : url === '/api/practice/launch' ? launch : Promise.resolve({ok:true,json:async () => ({format:'ygolesson-index',version:1,lessons:[]})})));
+  render(<LessonLibrary />);
+  const button = await screen.findByRole('button', {name:'Open in MDPro3'});
+  fireEvent.click(button);
+  expect(screen.getByRole('button', {name:'Opening…'}).hasAttribute('disabled')).toBe(true);
+  resolveLaunch({ok:false,json:async () => ({message:'MDPro3 unavailable'})});
+  expect((await screen.findByRole('status')).textContent).toBe('MDPro3 unavailable');
+});
+
+test('groups ready tutorials and selects their guidance by default', async () => {
+  vi.stubGlobal('location', {hostname:'127.0.0.1', protocol:'http:'});
+  const base = {revision:1,objective:'Practice',provenance:'Source',ready:true,reason:'',steps:['Summon Medius']};
+  vi.stubGlobal('fetch', vi.fn((url: string) => Promise.resolve({ok:true,json:async () => url === '/api/practice' ? {lessons:[{...base,id:'lucina-ash',title:'Lucina Ash'}, {...base,id:'tutorial-medius',title:'Medius tutorial'}, {...base,id:'tutorial-draft',title:'Draft',ready:false}]} : {format:'ygolesson-index',version:1,lessons:[]}})));
+  render(<LessonLibrary />);
+  const select = await screen.findByLabelText('Choose a practice lesson') as HTMLSelectElement;
+  expect(select.value).toBe('tutorial-medius');
+  expect(screen.getByRole('group', {name:'Tutorials'}).textContent).toContain('Medius tutorial');
+  expect(screen.getByRole('group', {name:'Interruptions'}).textContent).toContain('Lucina Ash');
+  expect(screen.getByText('Tutorial steps').nextElementSibling?.textContent).toContain('Summon Medius');
+  fireEvent.change(screen.getByLabelText('Search drafts'), {target:{value:'tutorial'}});
+  expect(screen.getByText('Draft')).toBeTruthy();
+});
+
+test('separates unavailable runtime from drafts and avoids duplicate step numbers', async () => {
+  vi.stubGlobal('location', {hostname:'127.0.0.1', protocol:'http:'});
+  const base = {revision:1,objective:'Practice',provenance:'Source',ready:false,steps:['1. Summon Medius']};
+  vi.stubGlobal('fetch', vi.fn((url: string) => Promise.resolve({ok:true,json:async () => url === '/api/practice' ? {lessons:[{...base,id:'verified',title:'Verified',reason:'Set YGOTOOLS_MDPRO3_ROOT to a compatible package'}, {...base,id:'tutorial-draft',title:'Draft',reason:'Draft'}]} : {format:'ygolesson-index',version:1,lessons:[]}})));
+  render(<LessonLibrary />);
+  expect(await screen.findByText(/Set YGOTOOLS_MDPRO3_ROOT/)).toBeTruthy();
+  expect(screen.getByText('App unavailable (1)')).toBeTruthy();
+  expect(screen.getByText('Browse unverified drafts (1)')).toBeTruthy();
+  expect(screen.getByText('Draft', {selector: 'p'})).toBeTruthy();
+  expect(screen.getByText('Summon Medius')).toBeTruthy();
+});

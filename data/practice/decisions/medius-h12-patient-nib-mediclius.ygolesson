@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h12-patient-nib-mediclius",
+  "revision": 1,
+  "title": "Delay Tinia against patient Nibiru",
+  "objective": "With Dharc, Theorealized Medius and Fire in the described line, use Dharc and Theorealized Medius for Mediclius before summoning Tinia. If Nibiru follows, use Medius in the GY to remove the token and continue with Tinia.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-12, lines 1923–1937. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact positions and legality of the token recovery require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact positions and legality of the token recovery require reconstruction.",
+        "note": "With Dharc, Theorealized Medius and Fire in the described line, use Dharc and Theorealized Medius for Mediclius before summoning Tinia. If Nibiru follows, use Medius in the GY to remove the token and continue with Tinia."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h12-patient-nib-mediclius",
+        "name": "Delay Tinia against patient Nibiru",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h12-patient-nib-mediclius"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

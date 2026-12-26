@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-regina-peacock-harmonia",
+  "revision": 1,
+  "title": "Avoid Peacock activation into Harmonia",
+  "objective": "After Regina summons Peacock in the stated grind game, consider making Strelitzia without activating Peacock’s level effect when concerned about Harmonia; choose Tinia on the search if Droll remains unchecked.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-11, lines 1565–1577. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Harmonia availability, activation timing and remaining hand are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Harmonia availability, activation timing and remaining hand are unspecified.",
+        "note": "After Regina summons Peacock in the stated grind game, consider making Strelitzia without activating Peacock’s level effect when concerned about Harmonia; choose Tinia on the search if Droll remains unchecked."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-regina-peacock-harmonia",
+        "name": "Avoid Peacock activation into Harmonia",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-regina-peacock-harmonia"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,108 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-multiply-imperm-fuwalos",
+  "revision": 1,
+  "title": "Multiply and Imperm together",
+  "objective": "On an opposing effect, use Multiply and chain Imperm when each is legal; the source contrasts this with holding Imperm alongside Nibiru.",
+  "provenance": "Historical master class lesson 20, lines 4009\u20134025. Partial study draft, not a verified replay.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "fuwalos",
+          "passcode": 42141493
+        },
+        {
+          "id": "imperm",
+          "passcode": 10045474
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "fuwalos",
+        "imperm"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Illustrative card inventory only; exact hands, board, turn, chain and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "With Fuwalos, Multiply and Imperm, consider Fuwalos in Standby and watch the opponent\u2019s first significant effect."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "On an opposing effect, use Multiply and chain Imperm when each is legal; the source contrasts this with holding Imperm alongside Nibiru."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Keep Multiply resources in rotation; wait to summon Peacock until the opponent threatens Multiply or the position calls for it."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-multiply-imperm-fuwalos"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-multiply-imperm-fuwalos"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-multiply-imperm-fuwalos",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-multiply-imperm-fuwalos"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

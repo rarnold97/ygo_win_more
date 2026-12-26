@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-multiply-mitsurugi-turn",
+  "revision": 1,
+  "title": "Save Multiply for Mitsurugi board",
+  "objective": "Against the described Mitsurugi interaction, consider saving Multiply for your own turn; respond to an eligible action and use its follow-up to draw out Murakumo while accessing Peacock.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-8, lines 1147–1149. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact board, chain and each legal activation require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact board, chain and each legal activation require reconstruction.",
+        "note": "Against the described Mitsurugi interaction, consider saving Multiply for your own turn; respond to an eligible action and use its follow-up to draw out Murakumo while accessing Peacock."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-multiply-mitsurugi-turn",
+        "name": "Save Multiply for Mitsurugi board",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-multiply-mitsurugi-turn"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

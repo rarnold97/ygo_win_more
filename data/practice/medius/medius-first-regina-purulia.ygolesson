@@ -1,0 +1,105 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-first-regina-purulia",
+  "revision": 1,
+  "title": "First Regina Purulia",
+  "objective": "Use Regina in response, sending the trap, if all activation and cost requirements are met.",
+  "provenance": "Historical master class lesson 14, lines 2805\u20132813. Partial decision draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "interruption",
+          "passcode": 84192580
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "interruption"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial decision setup; other hands, board and legal activation conditions are unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "copy": null,
+        "unresolved": "Exact prior state, timing and legal sequence require reconstruction.",
+        "note": "Opponent activates Purulia in Standby during the specific Regina and Rhapsodia opening."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact prior state, timing and legal sequence require reconstruction.",
+        "note": "Use Regina in response, sending the trap, if all activation and cost requirements are met.",
+        "copy": null
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact prior state, timing and legal sequence require reconstruction.",
+        "note": "The rest of the line depends on the unresolved hand and chain."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-first-regina-purulia"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-first-regina-purulia"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-first-regina-purulia",
+        "name": "First Regina Purulia",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-first-regina-purulia"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

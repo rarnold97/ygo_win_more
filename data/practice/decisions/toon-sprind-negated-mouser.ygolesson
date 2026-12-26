@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-sprind-negated-mouser",
+  "revision": 1,
+  "title": "Sprind after Mouser negation",
+  "objective": "If Mouser is negated by Veiler or Imperm and the necessary material is present, consider Spright Sprind to send Kitt and continue Tri-Brigade plays.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-21, lines 1600–1607. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Confirm Mouser restriction, materials and Sprind legality in the exact state."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Confirm Mouser restriction, materials and Sprind legality in the exact state.",
+        "note": "If Mouser is negated by Veiler or Imperm and the necessary material is present, consider Spright Sprind to send Kitt and continue Tri-Brigade plays."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-sprind-negated-mouser",
+        "name": "Sprind after Mouser negation",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-sprind-negated-mouser"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

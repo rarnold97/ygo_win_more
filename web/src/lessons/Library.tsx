@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import "./Library.css";
 
+type Practice = { id: string; title: string; revision: number; objective: string; provenance: string; ready: boolean; reason: string; steps: string[] };
+
 type Lesson = {
   id: string;
   revision: number;
@@ -88,6 +90,34 @@ export function LessonLibrary() {
   const [lessons, setLessons] = useState<Lesson[] | null>(null);
   const [error, setError] = useState(false);
   const [query, setQuery] = useState("");
+  const [practice, setPractice] = useState<Practice[] | null>(null);
+  const [selected, setSelected] = useState("");
+  const [draftQuery, setDraftQuery] = useState("");
+  const [feedback, setFeedback] = useState("");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (location.hostname !== "127.0.0.1" || location.protocol !== "http:") return;
+    const controller = new AbortController();
+    fetch("/api/practice", { signal: controller.signal }).then((r) => { if (!r.ok) throw Error(); return r.json(); }).then((value) => {
+      if (!Array.isArray(value.lessons)) throw Error();
+      const rows = value.lessons as Practice[];
+      setPractice(rows);
+      const ready = rows.filter((row) => row.ready);
+      setSelected((ready.find((row) => row.id.startsWith("tutorial-")) ?? ready.find((row) => /lucina.*ash|ash.*lucina/i.test(row.title)) ?? ready[0])?.id ?? "");
+    }).catch(() => { if (!controller.signal.aborted) setPractice(null); });
+    return () => controller.abort();
+  }, []);
+  const chosen = practice?.find((row) => row.ready && row.id === selected);
+  const launch = async () => {
+    if (!chosen || busy) return;
+    setBusy(true); setFeedback("");
+    try {
+      const response = await fetch("/api/practice/launch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lessonId: chosen.id, revision: chosen.revision }) });
+      if (!response.ok) { const body = await response.json(); throw Error(body.message || "Could not open practice."); }
+      setFeedback("Opening in MDPro3.");
+    } catch (error) { setFeedback(error instanceof Error ? error.message : "Could not open practice."); }
+    finally { setBusy(false); }
+  };
   useEffect(() => {
     const controller = new AbortController();
     fetch("/generated/lessons/index.json", { signal: controller.signal })
@@ -132,7 +162,7 @@ export function LessonLibrary() {
         <span>LESSON STUDIO / LIBRARY</span>
         <a href="#lesson-designer">DESIGN A LESSON ↗</a>
       </header>
-      <div className="lesson-library-hero">
+      {practice?.length ? <h1 className="lesson-library-compact-title">Lesson library</h1> : <div className="lesson-library-hero">
         <p className="lesson-library-kicker">THE STUDY DESK / 01</p>
         <h1>
           Practice the line.
@@ -146,8 +176,31 @@ export function LessonLibrary() {
         <a className="lesson-library-cta" href="#lesson-designer">
           Open lesson designer →
         </a>
-      </div>
-      <h2>Lesson library</h2>
+      </div>}
+      <section className="local-practice" aria-labelledby="practice-heading">
+        <h2 id="practice-heading">3D practice</h2>
+        <p>Open a lesson in the separate MDPro3 desktop app.</p>
+        {practice === null ? <p>Start the local practice server and open this site at http://127.0.0.1:8765/#lesson-library to use MDPro3 practice.</p> : <>
+          {practice.some((row) => row.ready) ? <>
+            <div className="local-practice-controls"><label>Choose a practice lesson<select value={selected} onChange={(e) => { setSelected(e.target.value); setFeedback(""); }}>
+              {["Tutorials", "Interruptions"].map((group) => <optgroup key={group} label={group}>{practice.filter((row) => row.ready && (row.id.startsWith("tutorial-") === (group === "Tutorials"))).map((row) => <option key={`${row.id}/${row.revision}`} value={row.id}>{row.title}</option>)}</optgroup>)}
+            </select></label>
+            <button type="button" disabled={busy || !chosen} onClick={launch}>{busy ? "Opening…" : "Open in MDPro3"}</button></div>
+            {chosen && <><p>{chosen.objective}</p>{chosen.id.startsWith("tutorial-") && chosen.steps.length > 0 && <details><summary>Tutorial steps</summary><ol>{chosen.steps.map((step, index) => <li key={index}>{step.replace(/^\s*\d+\.\s*/, "")}</li>)}</ol></details>}</>}
+            {feedback && <p role="status">{feedback}</p>}
+          </> : <p>{practice.find((row) => row.reason.startsWith("Set YGOTOOLS_MDPRO3_ROOT"))?.reason ?? "No verified local practice lessons are ready yet."}</p>}
+          {practice.some((row) => !row.ready && row.reason.startsWith("Set YGOTOOLS_MDPRO3_ROOT")) && <details><summary>App unavailable ({practice.filter((row) => !row.ready && row.reason.startsWith("Set YGOTOOLS_MDPRO3_ROOT")).length})</summary>
+            <p>These verified lessons need a compatible MDPro3 runtime before they can launch.</p>
+            <ul>{practice.filter((row) => !row.ready && row.reason.startsWith("Set YGOTOOLS_MDPRO3_ROOT")).map((row) => <li key={`${row.id}/${row.revision}`}>{row.title}</li>)}</ul>
+          </details>}
+          {practice.some((row) => !row.ready && !row.reason.startsWith("Set YGOTOOLS_MDPRO3_ROOT")) && <details><summary>Browse unverified drafts ({practice.filter((row) => !row.ready && !row.reason.startsWith("Set YGOTOOLS_MDPRO3_ROOT")).length})</summary>
+            <p>These lessons have not been verified for native execution.</p>
+            <label>Search drafts<input placeholder="Title, tutorial, source or step" value={draftQuery} onChange={(e) => setDraftQuery(e.target.value)} /></label>
+            {practice.filter((row) => !row.ready && !row.reason.startsWith("Set YGOTOOLS_MDPRO3_ROOT") && [row.id, row.title, row.objective, row.provenance, ...row.steps].join(" ").toLowerCase().includes(draftQuery.toLowerCase())).map((row) => <article key={`${row.id}/${row.revision}`}><h3>{row.title}</h3><p>{row.provenance}</p><p>{row.objective}</p><p>{row.reason}</p><details><summary>Decision steps</summary><ol>{row.steps.map((step, index) => <li key={index}>{step.replace(/^\s*\d+\.\s*/, "")}</li>)}</ol></details></article>)}
+          </details>}
+        </>}
+      </section>
+      {!(lessons?.length === 0 && practice?.length) && <><h2>Lesson library</h2>
       <p>
         Choose a lesson to open the separate desktop player. Your browser may
         ask for permission. You can also download the file and choose Open
@@ -161,13 +214,14 @@ export function LessonLibrary() {
           placeholder="Title, deck, card or interaction"
         />
       </label>
+      </>}
       {error ? (
         <p role="alert">
           Lesson index unavailable. Rebuild the site to generate it.
         </p>
       ) : !lessons ? (
         <p>Loading lessons…</p>
-      ) : !lessons.length ? (
+      ) : !lessons.length && practice?.length ? null : !lessons.length ? (
         <div className="lesson-library-empty">
           <span>YOUR FIRST LINE STARTS HERE</span>
           <h3>No lessons have been published yet.</h3>

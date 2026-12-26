@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-yaccine-double-fraktall-ash",
+  "revision": 1,
+  "title": "Second Fraktall after Ash",
+  "objective": "When the first Fraktall is Ashed and a second is in hand, Normal Summon the second Fraktall and banish one to continue.",
+  "provenance": "video_transcripts/toon/yaccine_toon_tri_brigade_combos_video_yt.md, yaccine, lines 124–127. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Available graveyard material and subsequent line are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Available graveyard material and subsequent line are unspecified.",
+        "note": "When the first Fraktall is Ashed and a second is in hand, Normal Summon the second Fraktall and banish one to continue."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-yaccine-double-fraktall-ash",
+        "name": "Second Fraktall after Ash",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-yaccine-double-fraktall-ash"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

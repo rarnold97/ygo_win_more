@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-multiply-dharc-half-board",
+  "revision": 1,
+  "title": "Multiply through a half board",
+  "objective": "With Multiply, Godos and Regina remaining, make Dharc and respond to opposing interaction by using Multiply, retaining a copy until the last can summon Peacock. The author then uses their Medius and Selene to continue through the half board.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-20, lines 4053–4077. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact opposing board, interaction and legal chain remain unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact opposing board, interaction and legal chain remain unspecified.",
+        "note": "With Multiply, Godos and Regina remaining, make Dharc and respond to opposing interaction by using Multiply, retaining a copy until the last can summon Peacock. The author then uses their Medius and Selene to continue through the half board."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-multiply-dharc-half-board",
+        "name": "Multiply through a half board",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-multiply-dharc-half-board"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,120 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-multiply-godos-june-pride",
+  "revision": 1,
+  "title": "Multiply and Godos into June Pride",
+  "objective": "Use Godos in the center to summon the opposing Tinia, then use Multiply to bring out Elfnote Power Patron.",
+  "provenance": "Historical lesson 37, lines 5225\u20135237. Partial study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "multiply",
+          "passcode": 14965712
+        },
+        {
+          "id": "peacock",
+          "passcode": 12375297
+        },
+        {
+          "id": "godos",
+          "passcode": 68144894
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "multiply",
+        "peacock",
+        "godos"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "tinia",
+          "passcode": 59581480
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "tinia"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial illustrative inventory; zones, opening hands, exact board, timing and legal activations require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Keep two Multiply in rotation where the situation permits; deploy Godos with an opposing Tinia available."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Use Godos in the center to summon the opposing Tinia, then use Multiply to bring out Elfnote Power Patron."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Use Peacock and Tinia to access June Pride when legal; the borrowed Tinia is banished when it leaves."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-multiply-godos-june-pride"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-multiply-godos-june-pride"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-multiply-godos-june-pride",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-multiply-godos-june-pride"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

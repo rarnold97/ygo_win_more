@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "id": "herald-nibiru-exercise",
+      "revision": 1,
+      "sha256": "0607cc39bfdb05530190676a299a62e702ec174ca08e8554d62d67dbafe54c1b"
+    },
+    {
+      "id": "lucina-ash",
+      "revision": 1,
+      "sha256": "57d7a84f6d7eb00a1d5b81e1bdeef4266073ea76263a9e7a7324a334bddb15f6"
+    },
+    {
+      "id": "lucina-droll",
+      "revision": 1,
+      "sha256": "c0b2551b7a633830e4695a4bc1a1a48a785bc5aaa01d6e32958bebc2330aef89"
+    },
+    {
+      "id": "tutorial-lucina-peacock",
+      "revision": 1,
+      "sha256": "4bbb8d61c1e43295299ff289b3133711bdeebe6802f9b9aea16131df915b5f2e"
+    }
+  ]
+}

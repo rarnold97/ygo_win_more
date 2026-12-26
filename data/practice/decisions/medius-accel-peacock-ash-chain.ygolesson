@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-accel-peacock-ash-chain",
+  "revision": 1,
+  "title": "Protect Peacock search with Accel",
+  "objective": "When the described simultaneous effects trigger, consider placing Accel’s draw to protect Peacock’s search from Ash, subject to the actual trigger ordering and rules.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-9, lines 1257–1259. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact summon, chain ordering and legality are not specified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact summon, chain ordering and legality are not specified.",
+        "note": "When the described simultaneous effects trigger, consider placing Accel’s draw to protect Peacock’s search from Ash, subject to the actual trigger ordering and rules."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-accel-peacock-ash-chain",
+        "name": "Protect Peacock search with Accel",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-accel-peacock-ash-chain"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

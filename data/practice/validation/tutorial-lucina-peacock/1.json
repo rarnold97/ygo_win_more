@@ -1,0 +1,16 @@
+{
+  "sha256": "4bbb8d61c1e43295299ff289b3133711bdeebe6802f9b9aea16131df915b5f2e",
+  "engine": "lesson-runtime-v2",
+  "unity": "6000.0.24f1",
+  "variants": {
+    "tutorial-lucina-peacock": {
+      "status": "passed",
+      "outcome": "3D: D held at deviation, T preserved elapsed, R reset 24:00:00, final 23:59:18. Final board: Lucina center and Peacock."
+    }
+  },
+  "art": [
+    12375297,
+    13597785,
+    97268402
+  ]
+}

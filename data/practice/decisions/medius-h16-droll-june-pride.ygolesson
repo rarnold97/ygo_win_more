@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h16-droll-june-pride",
+  "revision": 1,
+  "title": "Choose June Pride under Droll",
+  "objective": "After Peacock searches Tinia and Droll resolves, make June Pride before Crystal Wing to access Regina and continue the described Elfnote setup.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-16, lines 3359–3377. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The full state and legal Synchro sequence need verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The full state and legal Synchro sequence need verification.",
+        "note": "After Peacock searches Tinia and Droll resolves, make June Pride before Crystal Wing to access Regina and continue the described Elfnote setup."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h16-droll-june-pride",
+        "name": "Choose June Pride under Droll",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h16-droll-june-pride"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-world-battle-destruction",
+  "revision": 1,
+  "title": "World after damage calculation",
+  "objective": "If an effect activates after damage calculation while a Toon is being destroyed by battle, the notes say World can banish it before it is sent to the graveyard, leaving it safe on return.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-45, lines 2961–2965. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Unofficial OCG guidance and exact damage-step activation need verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Unofficial OCG guidance and exact damage-step activation need verification.",
+        "note": "If an effect activates after damage calculation while a Toon is being destroyed by battle, the notes say World can banish it before it is sent to the graveyard, leaving it safe on return."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-world-battle-destruction",
+        "name": "World after damage calculation",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-world-battle-destruction"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

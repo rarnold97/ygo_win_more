@@ -16,3 +16,27 @@
 .lesson-library-empty h3 { font:500 1.7rem Georgia,serif; margin:.7rem 0; }
 .lesson-library details { border-top:1px solid #4a5046; margin-top:1rem; padding-top:1rem; }
 @media(max-width:600px) { .lesson-library-nav span { display:none; } .lesson-library-nav { font-size:.65rem; } }
+.local-practice { margin: 2rem 0; padding: clamp(1.4rem, 3vw, 2.5rem); border: 1px solid #817556; background: linear-gradient(120deg, #292d25, #1c2421); }
+.local-practice h2 { margin: .5rem 0; }
+.local-practice label { margin: 1.2rem 0; }
+.local-practice select { display: block; margin-top: .5rem; padding: .8rem; width: min(100%, 32rem); background: #171e1b; color: #ece4d7; border: 1px solid #817556; }
+.local-practice button { border: 0; background: #d9c08c; color: #171916; padding: .85rem 1.1rem; font-weight: 700; cursor: pointer; }
+.local-practice button:disabled { opacity: .6; cursor: wait; }
+.lesson-library-hero { padding: 2rem 0; }
+.lesson-library-hero h1 { font-size: clamp(2rem, 4vw, 3.5rem); }
+.local-practice summary { cursor: pointer; }
+.local-practice ol, .local-practice ul { padding-left: 1.5rem; line-height: 1.6; overflow-wrap: anywhere; }
+.local-practice li + li { margin-top: .4rem; }
+.local-practice article { padding: 1rem; }
+.local-practice select { box-sizing: border-box; }
+@media (max-width: 600px) { .local-practice { padding: 1rem; } .local-practice button { width: 100%; } }
+.lesson-library .lesson-library-compact-title { margin: 1.25rem 0; font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.local-practice { margin: 1rem 0; padding: clamp(1rem, 2vw, 1.5rem); }
+.local-practice h2 { font-size: 1.6rem; }
+.local-practice > p { margin: .4rem 0; }
+.local-practice-controls { display: flex; align-items: end; gap: .75rem; margin: 1rem 0; }
+.local-practice-controls label { flex: 1; max-width: 32rem; margin: 0; }
+.local-practice-controls select { appearance: none; -webkit-appearance: none; width: 100%; padding: .8rem 2.5rem .8rem .8rem; font: inherit; background: #171e1b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23ece4d7' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .8rem center; }
+.local-practice-controls select:focus-visible, .local-practice button:focus-visible { outline: 2px solid #e9c97e; outline-offset: 3px; }
+.local-practice-controls button { min-height: 2.8rem; white-space: nowrap; }
+@media (max-width: 600px) { .local-practice-controls { align-items: stretch; flex-direction: column; } .local-practice-controls label { max-width: none; } }

@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-tinia-after-treasure-ash",
+  "revision": 1,
+  "title": "Tinia after Nervedo is Ashed",
+  "objective": "After Ash stops the Nervedo line, choose between Tinia placing Citrinitas for Medius and Welcome Home for Droll resilience; preserve the later Welcome Home push if available.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-11, lines 1637–1657. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The opponent’s remaining interruption, exact chain and complete continuation are uncertain."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The opponent’s remaining interruption, exact chain and complete continuation are uncertain.",
+        "note": "After Ash stops the Nervedo line, choose between Tinia placing Citrinitas for Medius and Welcome Home for Droll resilience; preserve the later Welcome Home push if available."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-tinia-after-treasure-ash",
+        "name": "Tinia after Nervedo is Ashed",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-tinia-after-treasure-ash"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

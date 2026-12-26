@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-regina-search-nib-second-trap",
+  "revision": 1,
+  "title": "Search Regina against Nib plus interaction",
+  "objective": "In the described hand, consider searching Regina instead of Junoldo to retain another Elfnote push if Nibiru is followed by a second hand trap against Tinia.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-10, lines 1371–1381. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Exact timing of Nibiru, second interruption and resulting recovery need reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact timing of Nibiru, second interruption and resulting recovery need reconstruction.",
+        "note": "In the described hand, consider searching Regina instead of Junoldo to retain another Elfnote push if Nibiru is followed by a second hand trap against Tinia."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-regina-search-nib-second-trap",
+        "name": "Search Regina against Nib plus interaction",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-regina-search-nib-second-trap"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

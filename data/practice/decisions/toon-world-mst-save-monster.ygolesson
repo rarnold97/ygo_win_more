@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-world-mst-save-monster",
+  "revision": 1,
+  "title": "Protect a Toon when World is destroyed",
+  "objective": "Before MST resolves against Perfect Toon World, banish an eligible Toon; the notes say it returns even after World is destroyed and avoids destruction tied to World leaving.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-45, lines 2948–2949. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Unofficial OCG guidance, applicable monster and TCG ruling require verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Unofficial OCG guidance, applicable monster and TCG ruling require verification.",
+        "note": "Before MST resolves against Perfect Toon World, banish an eligible Toon; the notes say it returns even after World is destroyed and avoids destruction tied to World leaving."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-world-mst-save-monster",
+        "name": "Protect a Toon when World is destroyed",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-world-mst-save-monster"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

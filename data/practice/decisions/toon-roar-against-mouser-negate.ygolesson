@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-roar-against-mouser-negate",
+  "revision": 1,
+  "title": "Use Roar into Mouser negation",
+  "objective": "When Mouser's effect faces a monster negate, consider chaining Tri-Brigade Roar sending an eligible Spell to negate the opposing monster, if legal.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-19, lines 1247–1249. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The opposing effect, chain, valid target and Roar timing are unspecified."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The opposing effect, chain, valid target and Roar timing are unspecified.",
+        "note": "When Mouser's effect faces a monster negate, consider chaining Tri-Brigade Roar sending an eligible Spell to negate the opposing monster, if legal."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-roar-against-mouser-negate",
+        "name": "Use Roar into Mouser negation",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-roar-against-mouser-negate"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

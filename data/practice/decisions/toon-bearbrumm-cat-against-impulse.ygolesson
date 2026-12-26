@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "toon-bearbrumm-cat-against-impulse",
+  "revision": 1,
+  "title": "Put Cat on field before Chimera is stopped",
+  "objective": "If Mind Scan reveals Impulse or a breaker threatening Chimera, consider banishing Cat earlier and using Bearbrumm to summon it before passing, so Mind Scan has a Toon.",
+  "provenance": "video_transcripts/toon/trif_gaming_toon_master_class.md, toon-23, lines 1915–1921. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "The opponent hand, Bearbrumm cost, Cat eligibility and timing require reconstruction."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "The opponent hand, Bearbrumm cost, Cat eligibility and timing require reconstruction.",
+        "note": "If Mind Scan reveals Impulse or a breaker threatening Chimera, consider banishing Cat earlier and using Bearbrumm to summon it before passing, so Mind Scan has a Toon."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "toon-bearbrumm-cat-against-impulse",
+        "name": "Put Cat on field before Chimera is stopped",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "toon-bearbrumm-cat-against-impulse"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,80 @@
+{
+  "medius-historical-1": {
+    "review": "Lines 159–249 introduce the course; 203–207 only previews future interruption lessons, without a decision window.",
+    "refs": [],
+    "new": []
+  },
+  "medius-historical-2": {
+    "review": "Lines 259, 309 describe general Droll and Treasure options; 323–325 outlines turn-zero access and Selene recovery without a complete hand or specific timing. Lines 275–305 give general link-climb theory.",
+    "refs": [
+      "medius-treasure-interruption-choice",
+      "medius-multiply-imperm-fuwalos"
+    ],
+    "new": []
+  },
+  "medius-historical-3": {
+    "review": "Lines 429–471 discuss first-search Droll and paired interaction; 399 covers Ash recovery. Lines 373–375 describe Fortuna targets, while 445–447 leaves Lucina removal destination and Selene legality unresolved. Peacock negation overlaps lesson 12.",
+    "refs": [
+      "medius-droll-regina",
+      "medius-historical-droll-tinia",
+      "medius-regina-ash-multiply",
+      "medius-peacock-negated-link"
+    ],
+    "new": [
+      [
+        "medius-welcome-crystal-wing",
+        "Welcome Home before Crystal Wing",
+        "391–391",
+        "Before summoning Medius into an opposing Crystal Wing, activate Welcome Home and summon Medius in the center to protect it from destruction; negation may still occur.",
+        "Exact board, chain and subsequent play require reconstruction."
+      ],
+      [
+        "medius-regina-godos-stopped",
+        "Regina before Godos",
+        "439–441",
+        "Use Regina first to check for interaction; if stopped, consider Godos to summon the opponent’s Medius and access Peacock.",
+        "Opponent graveyard, legal activation and continuation are unspecified."
+      ],
+      [
+        "medius-dharc-removed-search",
+        "Dharc removal search",
+        "459–459",
+        "If the opposing effect removes Dharc, check whether Dharc’s search trigger and its conditions apply; consider Junoldo, Vidolium or Nervedo as described.",
+        "Removal details, trigger legality and board are unspecified."
+      ]
+    ]
+  },
+  "medius-historical-4": {
+    "review": "Lines 491–493 set bodies before Droll; 537 covers Mediclius protection. Lines 507 and 545 mention generic stopped pushes; 549–561 describe resource and card-type requirements rather than an opponent interruption window.",
+    "refs": [
+      "medius-nervedo-before-droll",
+      "medius-mediclius-nibiru-protection",
+      "medius-non-finito-ash"
+    ],
+    "new": [
+      [
+        "medius-citrinitas-stopped-nervedo",
+        "Recover Ars Magna access after Citrinitas is stopped",
+        "519–523",
+        "If Citrinitas is stopped and Nervedo is available, consider summoning Theorealized Medius from Nervedo and using a qualifying banish to regain Ars Magna access.",
+        "The interruption, exact materials, legal banish and remaining board require reconstruction."
+      ]
+    ]
+  },
+  "medius-historical-5": {
+    "review": "Lines 647–649 sequence Earth and Wind after checking Droll; 705–707 discusses holding resources after playing around Droll. Lines 715–717 are a deckbuilding rationale for a second spell, without a concrete search window.",
+    "refs": [
+      "medius-earth-wind-after-droll-check",
+      "medius-second-banished-ars"
+    ],
+    "new": [
+      [
+        "medius-negated-ars-opponent-link",
+        "Use banished Ars Magna after negation",
+        "669–671",
+        "If an Ars Magna hand effect is negated, consider its banished card’s summon when the opponent later summons a Link Monster, subject to its legal conditions.",
+        "Exact negation, banished card, chain and resulting board are unspecified."
+      ]
+    ]
+  }
+}

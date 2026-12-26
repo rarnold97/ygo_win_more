@@ -1,0 +1,61 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-h14-fortuna-ash-tinia-imperm",
+  "revision": 1,
+  "title": "Treasure after Ash on Past Lull",
+  "objective": "After Ash stops Past Lull, send Nervedo with Treasure for Peacock and search Tinia via Strelitzia. If Tinia is Impermed on summon, link it with Strelitzia into Purification.",
+  "provenance": "video_transcripts/elfnote_ars_magna_patron/trif_gaming_medius_power_patron_master_class.md, medius-historical-14, lines 2895–2915. Private study draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [],
+      "extra": [],
+      "opening": []
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 0,
+    "rules": "Veiler and trap dodge timing requires verification."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "decision",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Veiler and trap dodge timing requires verification.",
+        "note": "After Ash stops Past Lull, send Nervedo with Treasure for Peacock and search Tinia via Strelitzia. If Tinia is Impermed on summon, link it with Strelitzia into Purification."
+      }
+    ],
+    "edges": [],
+    "variants": [
+      {
+        "id": "medius-h14-fortuna-ash-tinia-imperm",
+        "name": "Treasure after Ash on Past Lull",
+        "root": "decision",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "decision",
+        "variant": "medius-h14-fortuna-ash-tinia-imperm"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

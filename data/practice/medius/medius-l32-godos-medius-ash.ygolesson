@@ -1,0 +1,115 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-l32-godos-medius-ash",
+  "revision": 1,
+  "title": "Godos and Medius after Ash",
+  "objective": "Use Godos to revive the opposing Medius if legal, then use Medius to summon Elfnote Power Patron.",
+  "provenance": "Historical lesson 32, lines 4931\u20134937. Partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "godos",
+          "passcode": 68144894
+        },
+        {
+          "id": "regina",
+          "passcode": 56651978
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "godos",
+        "regina"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "ash",
+          "passcode": 14558127
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "ash"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial inventory; exact hand, field, turn, chain and legal activation conditions remain unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "The opponent responds to your Regina with Ash Blossom; assess whether Godos is available and their Medius is in the GY."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Use Godos to revive the opposing Medius if legal, then use Medius to summon Elfnote Power Patron."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Use the resulting bodies to pursue June Pride and follow-up; the opponent\u2019s response and exact chain remain unresolved."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-l32-godos-medius-ash"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-l32-godos-medius-ash"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-l32-godos-medius-ash",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-l32-godos-medius-ash"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

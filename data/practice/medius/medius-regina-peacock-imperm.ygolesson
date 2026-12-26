@@ -1,0 +1,110 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "medius-regina-peacock-imperm",
+  "revision": 1,
+  "title": "Preserve Peacock through Imperm",
+  "objective": "Use Regina by sending Peacock, placing Peacock in the GY before the opponent uses Infinite Impermanence on Regina.",
+  "provenance": "Historical lesson 21, lines 4115\u20134129. Partial teaching draft.",
+  "status": "draft",
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "regina",
+          "passcode": 56651978
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "regina"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "imperm",
+          "passcode": 10045474
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "imperm"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "Partial inventory; exact turn, field, chain and legal activation conditions remain unresolved."
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "trigger",
+        "actor": "opponent",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "With Pendulum Treasure and Regina, use Treasure to access Nervedo and summon Elfnote Power Patron."
+      },
+      {
+        "id": "response",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "Use Regina by sending Peacock, placing Peacock in the GY before the opponent uses Infinite Impermanence on Regina."
+      },
+      {
+        "id": "consequence",
+        "actor": "player",
+        "action": "other",
+        "unresolved": "Exact state and legal sequence require reconstruction.",
+        "note": "If Regina is stopped, examine remaining Power Patron and Link access; the exact second push depends on the board."
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-0",
+        "source": "trigger",
+        "target": "response",
+        "variants": [
+          "medius-regina-peacock-imperm"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "edge-1",
+        "source": "response",
+        "target": "consequence",
+        "variants": [
+          "medius-regina-peacock-imperm"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "medius-regina-peacock-imperm",
+        "name": "Fuwalos Droll Rolad",
+        "root": "trigger",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "trigger",
+        "variant": "medius-regina-peacock-imperm"
+      }
+    ],
+    "goals": []
+  },
+  "recording": null
+}

@@ -1,0 +1,137 @@
+{
+  "toon-19": {
+    "review": "Lines 1194–1195 consider Lancea and Purulia; 1214–1216 discuss Rabbit and Mind Scan, 1227–1230 Hammer and Shuraig. Remaining text is deckbuilding and uninterrupted lines.",
+    "refs": [
+      "toon-hammer-trigger-shuraig",
+      "toon-save-rabbit-banish"
+    ],
+    "new": [
+      [
+        "toon-radiant-purulia-route",
+        "Choose Radiant or Tri-Brigade under Purulia",
+        "1191–1195",
+        "Under Purulia, consider Chant for MST and Tenki for a Tri-Brigade route; with Rabbit, weigh the two described draws against setting Toon Terror.",
+        "Exact hand, activation timing and draw count require verification."
+      ],
+      [
+        "toon-roar-against-mouser-negate",
+        "Use Roar into Mouser negation",
+        "1247–1249",
+        "When Mouser's effect faces a monster negate, consider chaining Tri-Brigade Roar sending an eligible Spell to negate the opposing monster, if legal.",
+        "The opposing effect, chain, valid target and Roar timing are unspecified."
+      ]
+    ]
+  },
+  "toon-20": {
+    "review": "Lines 1336–1433 and 1444–1571 mostly describe siding; 1379–1381 bait interruptions before Mouser, 1435–1440 discuss Cat against Unchained, and 1483 identifies a Link-4 negation window.",
+    "refs": [],
+    "new": [
+      [
+        "toon-bait-before-mouser",
+        "Bait before committing Mouser",
+        "1374–1381",
+        "If expecting one or two hand traps, consider presenting another Tri-Brigade push before committing Rabbit and Cat to Mouser; if a Fraktall remains, reassess whether Mouser can absorb a response.",
+        "The available hand traps, graveyard materials and opponent response are unspecified."
+      ],
+      [
+        "toon-unchained-hold-cat",
+        "Hold Cat against Unchained interaction",
+        "1435–1440",
+        "With Rabbit, Cat and Illusionist against Unchained, consider linking Rabbit and Cat into Mouser without using Cat first, retaining Illusionist for a later recovery.",
+        "The opposing Link effect, chain, timing and legal recovery must be verified."
+      ],
+      [
+        "toon-unchained-end-phase-link4",
+        "Negate Unchained Link-4",
+        "1479–1483",
+        "Consider Veiler, Imperm or Mourner against the described Unchained Link-4 before its End Phase summons when legal.",
+        "The specific Link-4, activation window and opponent board are not identified."
+      ]
+    ]
+  },
+  "toon-21": {
+    "review": "Lines 1585–1614 cover Bearbrumm and Sprind after negation; 1623–1645 covers sending Cat and Evil Box against Fraktall. Lines 1650–1657 describe Normal Fuwalos and an unusual self-Ogre bridge.",
+    "refs": [
+      "toon-bearbrumm-through-negation",
+      "toon-evil-box-fraktall-kitt",
+      "toon-fraktall-negated-kitt-fuwalos"
+    ],
+    "new": [
+      [
+        "toon-sprind-negated-mouser",
+        "Sprind after Mouser negation",
+        "1600–1607",
+        "If Mouser is negated by Veiler or Imperm and the necessary material is present, consider Spright Sprind to send Kitt and continue Tri-Brigade plays.",
+        "Confirm Mouser restriction, materials and Sprind legality in the exact state."
+      ],
+      [
+        "toon-self-ogre-shuraig",
+        "Use Ogre on your own Shuraig",
+        "1654–1659",
+        "In the reported simplified position, consider the described self-Ogre line to send Shuraig to the grave after its effect, only if the activation is legal.",
+        "The source does not fully establish Ogre activation conditions, chain and materials; verify before practicing."
+      ]
+    ]
+  },
+  "toon-22": {
+    "review": "Lines 1747–1752 cover Mouser and Double Dragon Lords and Box against Fraktall; 1770–1786 discuss conserving Chimera and Box against breakers.",
+    "refs": [
+      "toon-dragon-lords-mouser",
+      "toon-evil-box-fraktall-kitt"
+    ],
+    "new": [
+      [
+        "toon-box-before-bandit",
+        "Use Box before Bandit",
+        "1782–1786",
+        "If Mind Scan reveals The Great Gallant Bandit, consider using available Evil Box effects before the opponent can remove Box and Cat, subject to priority and legal targets.",
+        "The exact priority window, targets and Bandit activation require reconstruction."
+      ],
+      [
+        "toon-cat-mouser-no-world",
+        "Use Cat with Mouser after World is removed",
+        "1769–1773",
+        "If Perfect Toon World has been removed, consider Cat tributing your own Mouser when legal, preserving a possible graveyard interaction.",
+        "Cat effect requirements, Mouser trigger and timing need verification."
+      ]
+    ]
+  },
+  "toon-23": {
+    "review": "Lines 1807–1815 cover Droll sequencing and reserving Rabbit banish; 1824 covers placing around removal. Lines 1915–1921 address Chimera interruption; 1937–1967 detail two-card sequencing and held Nibiru/Imperm.",
+    "refs": [
+      "toon-place-around-droll",
+      "toon-save-rabbit-banish",
+      "toon-bearbrumm-through-negation"
+    ],
+    "new": [
+      [
+        "toon-bearbrumm-cat-against-impulse",
+        "Put Cat on field before Chimera is stopped",
+        "1915–1921",
+        "If Mind Scan reveals Impulse or a breaker threatening Chimera, consider banishing Cat earlier and using Bearbrumm to summon it before passing, so Mind Scan has a Toon.",
+        "The opponent hand, Bearbrumm cost, Cat eligibility and timing require reconstruction."
+      ],
+      [
+        "toon-rabbit-world-ash-ogre",
+        "Rabbit and World through Ash and Ogre",
+        "1941–1960",
+        "In the described two-card hand, start Rabbit, then use World after Ash; if Ogre answers World, banish Rabbit and pursue Cat before later selecting Mind Scan.",
+        "Exact chain, Field Spell resolution and the later search require verification."
+      ],
+      [
+        "toon-pass-nib-imperm",
+        "Pass on Toon board against Nibiru and Imperm",
+        "1962–1967",
+        "If Mind Scan reveals held Nibiru and Imperm after the earlier exchanges, consider passing on the Toon position instead of committing to Mouser; respond to Imperm on Cat with World when legal.",
+        "Current turn, exact chain and Toon status at activation and resolution need verification."
+      ],
+      [
+        "toon-bifrost-before-rabbit",
+        "Bifrost before Rabbit against Ash and Imperm",
+        "1937–1939",
+        "With Rabbit and Bifrost, consider Bifrost first to draw Ash before committing Rabbit against a possible Imperm.",
+        "Actual opponent hand, Bifrost target and response remain unknown."
+      ]
+    ]
+  }
+}
