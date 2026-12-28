@@ -35,20 +35,21 @@ const delta = (current: OddsRow, previous: OddsRow) =>
   (current.accuracy === "Exact" && previous.accuracy === "Exact"
     ? ""
     : "Estimated ") + percent(current, previous);
-const accuracy = (r: OddsRow) =>
-  r.accuracy === "Exact"
-    ? "Exact for model"
-    : r.accuracy === "Bounded" && r.lower && r.upper
-      ? "Certified interval " +
-        percent(r.lower) +
-        "–" +
-        percent(r.upper) +
+export function accuracy(r: OddsRow, compact = false) {
+  if (r.accuracy === "Exact") return "Exact for model";
+  if (r.accuracy !== "Bounded" || !r.lower || !r.upper)
+    return compact ? "Uncertified estimate" : "Uncertified";
+  const interval = percent(r.lower) + "–" + percent(r.upper);
+  return compact
+    ? "Estimate · " + interval
+    : "Certified interval " +
+        interval +
         " (" +
         fraction(r.lower) +
         " to " +
         fraction(r.upper) +
-        ")"
-      : "Uncertified";
+        ")";
+}
 const summary = ({
   settings,
   deckSize,

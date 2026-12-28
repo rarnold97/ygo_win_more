@@ -70,6 +70,39 @@ test("the browser engine counts independent opening goals across edits", async (
   }
 });
 
+// ThreeCalculationModesTest.Counterexample("consumed") from the pinned reference.
+const target = { Name: "Target" };
+const boundedSession = {
+  SchemaVersion: 15,
+  HandSize: 1,
+  CalculationModel: "Fast",
+  FastExecutionStrategy: "Progressive",
+  Categories: [target],
+  Cards: [
+    {
+      Name: "Search",
+      Id: "s",
+      Categories: [],
+      Copies: 1,
+      Search: {
+        Selector: { Kind: "Category", Categories: ["user:Target"] },
+        ObjectiveMetadataOnly: false,
+      },
+    },
+    {
+      Name: "Draw",
+      Id: "d",
+      Categories: [target],
+      Copies: 1,
+      DrawCount: 1,
+    },
+    { Name: "Filler", Id: "f", Categories: [], Copies: 1 },
+  ],
+  Combos: [
+    { Categories: [{ BaseCategory: target, MinCount: 1, MaxCount: 6 }] },
+  ],
+};
+
 test("the worker migrates a reference session, prepares built-ins and counts overlapping goals", async ({
   page,
 }) => {
@@ -78,7 +111,8 @@ test("the worker migrates a reference session, prepares built-ins and counts ove
     "utf8",
   );
   await page.goto("/");
-  const replies = await page.evaluate(async (example) => {
+  const fixtures = { example, boundedSession };
+  const replies = await page.evaluate(async ({ example, boundedSession }) => {
     const worker = new Worker("/calculator-worker.js", { type: "module" });
     const send = (action: Request["action"], payload: unknown, revision = 1) =>
       new Promise<Reply>((resolve, reject) => {
@@ -107,7 +141,11 @@ test("the worker migrates a reference session, prepares built-ins and counts ove
         {
           id: "b",
           copies: 2,
-          info: { id: 46986414, name: "Dark Magician", type: "Normal Monster" },
+          info: {
+            id: 46986414,
+            name: "Dark Magician",
+            type: "Normal Monster",
+          },
         },
       ],
     });
@@ -140,38 +178,6 @@ test("the worker migrates a reference session, prepares built-ins and counts ove
         initial.status === "preliminary" ? await send("upgrade", {}) : initial,
       );
     }
-    // ThreeCalculationModesTest.Counterexample("consumed") from the pinned reference.
-    const target = { Name: "Target" };
-    const boundedSession = {
-      SchemaVersion: 15,
-      HandSize: 1,
-      CalculationModel: "Fast",
-      FastExecutionStrategy: "Progressive",
-      Categories: [target],
-      Cards: [
-        {
-          Name: "Search",
-          Id: "s",
-          Categories: [],
-          Copies: 1,
-          Search: {
-            Selector: { Kind: "Category", Categories: ["user:Target"] },
-            ObjectiveMetadataOnly: false,
-          },
-        },
-        {
-          Name: "Draw",
-          Id: "d",
-          Categories: [target],
-          Copies: 1,
-          DrawCount: 1,
-        },
-        { Name: "Filler", Id: "f", Categories: [], Copies: 1 },
-      ],
-      Combos: [
-        { Categories: [{ BaseCategory: target, MinCount: 1, MaxCount: 6 }] },
-      ],
-    };
     const first = await send(
       "advanced",
       { session: boundedSession, comboIds: ["target"] },
@@ -197,7 +203,7 @@ test("the worker migrates a reference session, prepares built-ins and counts ove
       invalid,
       stale,
     };
-  }, example);
+  }, fixtures);
   expect(replies.migrated).toMatchObject({
     status: "ready",
     payload: { session: { SchemaVersion: 15 } },
@@ -268,4 +274,27 @@ test("the worker migrates a reference session, prepares built-ins and counts ove
     status: "error",
     payload: { completion: "InvalidInput" },
   });
+});
+
+test("the combo strip distinguishes a completed Fast estimate from the exact answer", async ({
+  page,
+}) => {
+  test.setTimeout(60000);
+  await page.goto("/#calculator");
+  await page.getByRole("button", { name: "Sessions" }).click();
+  await page.getByLabel("Open session file").setInputFiles({
+    name: "bounded.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({ ...boundedSession, FastExecutionStrategy: "FastOnly" }),
+    ),
+  });
+  const strip = page.locator(".calc-strip");
+  await expect(strip).toContainText("Any combo 50.000%", { timeout: 25000 });
+  await expect(strip).toContainText(/estimate/i);
+  await expect(strip).toContainText(/\d+\.\d+%–\d+\.\d+%/);
+  await page.getByRole("button", { name: "Results", exact: true }).click();
+  await page.getByLabel("Calculation mode").selectOption("exact");
+  await expect(strip).toContainText("Any combo 33.333%", { timeout: 15000 });
+  await expect(strip).not.toContainText(/estimate/i);
 });

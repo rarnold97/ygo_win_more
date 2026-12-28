@@ -678,6 +678,13 @@ export function edit(state: Workspace, action: Edit): Workspace {
         throw Error(
           "Hand size must be a whole number from 0 to " + maxHandSize + ".",
         );
+      if (
+        settings.handSize === state.settings.handSize &&
+        settings.mode === state.settings.mode &&
+        settings.storageTier === state.settings.storageTier &&
+        settings.workUnits === state.settings.workUnits
+      )
+        return state;
       revised = { ...current, settings };
       break;
     }

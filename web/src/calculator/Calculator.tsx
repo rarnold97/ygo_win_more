@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import type { Deck, Guide } from "../generated/content";
 import { parseDeck, serializeDeck } from "../decks";
 import {
@@ -26,7 +26,7 @@ import { DeckGrid, Face } from "./DeckGrid";
 import { Rules } from "./Rules";
 import { Sessions } from "./SessionControls";
 import { Effects } from "./Effects";
-import { Results, percent } from "./Results";
+import { Results, accuracy, percent } from "./Results";
 import "./calculator.css";
 
 type Library = { decks: Deck[]; guides: Guide[] };
@@ -41,7 +41,18 @@ const blank = fromDeck(
 const filters = ["type", "attribute", "race", "level"] as const;
 type Panel = "Deck" | "Search" | "Odds" | "Rules" | "Effects" | "Results";
 
+function confirmDiscard(editor: string | null, message = "") {
+  if (editor)
+    message =
+      "Discard unsaved changes to " +
+      editor +
+      "?" +
+      (message ? " " + message : "");
+  return !message || window.confirm(message);
+}
+
 export default function Calculator(props: Library) {
+  const dirtyRef = useRef<string>(null);
   const [assets, setAssets] = useState<Assets>();
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
@@ -70,13 +81,19 @@ export default function Calculator(props: Library) {
   return (
     <main className="calculator" id="main-content">
       <div className="calc-brand">
-        <a href="#library" aria-label="Back to library">
+        <a
+          href="#library"
+          aria-label="Back to library"
+          onClick={(event) => {
+            if (!confirmDiscard(dirtyRef.current)) event.preventDefault();
+          }}
+        >
           ← Playbook library
         </a>
         <span className="eyebrow">Playbook library / Deck tools</span>
       </div>
       {assets ? (
-        <Workbench {...props} {...assets} />
+        <Workbench {...props} {...assets} dirtyRef={dirtyRef} />
       ) : error ? (
         <p role="alert">
           {error} <button onClick={() => setAttempt(attempt + 1)}>Retry</button>
@@ -88,8 +105,15 @@ export default function Calculator(props: Library) {
   );
 }
 
-function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
+function Workbench({
+  decks,
+  guides,
+  catalog,
+  reference,
+  dirtyRef,
+}: Library & Assets & { dirtyRef: RefObject<string | null> }) {
   const [draft, setDraft] = useState<Workspace | null>(null);
+  const [sessionBusy, setSessionBusy] = useState(true);
   const [browsing, setBrowsing] = useState(true);
   const [filter, setFilter] = useState("");
   const [pasted, setPasted] = useState("");
@@ -120,7 +144,7 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
   const { status, opening, message } = calculation;
   const extended =
     panel === "Rules" || panel === "Effects" || panel === "Results";
-  const editor = { workspace, dispatch, calculation };
+  const editor = { workspace, dispatch, calculation, dirtyRef };
   const total = calculation.advanced.find((row) => row.kind === "total");
   const { handSize } = workspace.settings;
   const rows = new Map(opening.map((row) => [row.id, row]));
@@ -163,6 +187,14 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
   function dispatch(action: Edit) {
     try {
       const next = edit(workspace, action);
+      if (next === workspace) return;
+      if (
+        action.type !== "saveModel" &&
+        action.type !== "replace" &&
+        action.type !== "recover" &&
+        !confirmDiscard(dirtyRef.current)
+      )
+        return;
       setError("");
       setDraft(next);
       if (action.type === "add") select(next.copies.at(-1)!.id);
@@ -206,8 +238,9 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
   function openWorkspace(next: Workspace) {
     if (
       draft &&
-      !window.confirm(
-        "Replace the current deck and its rules, effects and comparisons? You can recover this draft.",
+      !confirmDiscard(
+        dirtyRef.current,
+        "Replace the current deck and its rules, effects and comparisons? You can recover the last saved version.",
       )
     )
       return;
@@ -277,6 +310,8 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
           <Sessions
             workspace={draft ? workspace : null}
             catalog={catalog}
+            busy={sessionBusy}
+            setBusy={setSessionBusy}
             onOpen={openWorkspace}
           />
           {browsing ? (
@@ -294,6 +329,7 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
             <>
               <button
                 onClick={() => {
+                  if (!confirmDiscard(dirtyRef.current)) return;
                   setBrowsing(true);
                   setError("");
                 }}
@@ -338,7 +374,8 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
                 <button
                   onClick={() => {
                     if (
-                      window.confirm(
+                      confirmDiscard(
+                        dirtyRef.current,
                         "Recover your previous draft and keep this one for recovery?",
                       )
                     )
@@ -356,7 +393,11 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
         <div className="calc-browser">
           <aside className="calc-import calc-box">
             <h2>Your own deck</h2>
-            <button className="primary" onClick={() => openWorkspace(blank)}>
+            <button
+              className="primary"
+              disabled={sessionBusy}
+              onClick={() => openWorkspace(blank)}
+            >
               New deck
             </button>
             <label
@@ -393,7 +434,7 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
               </p>
             )}
             <button
-              disabled={!pasted.trim()}
+              disabled={sessionBusy || !pasted.trim()}
               onClick={() => importDeck(pasted)}
             >
               Import deck
@@ -427,6 +468,7 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
                       className="calc-list"
                       key={deck.id ?? i}
                       data-deck-id={deck.id}
+                      disabled={sessionBusy}
                       onClick={() => openWorkspace(fromDeck(deck, catalog))}
                     >
                       <Face name={card?.name ?? "?"} card={card} />
@@ -467,6 +509,8 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
                   data-tab={tab}
                   aria-pressed={panel === tab}
                   onClick={() => {
+                    if (tab !== panel && !confirmDiscard(dirtyRef.current))
+                      return;
                     setPanel(tab);
                     document.querySelector(".calc-strip")?.scrollIntoView({
                       block: "nearest",
@@ -500,6 +544,7 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
                       ? "Incomplete · "
                       : ""}
                   Any combo {percent(total)}
+                  {total.accuracy !== "Exact" && " · " + accuracy(total, true)}
                 </span>
               )}
               <button

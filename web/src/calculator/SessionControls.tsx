@@ -18,6 +18,8 @@ type Props = {
   workspace: Workspace | null;
   catalog: ReadonlyMap<number, CatalogCard>;
   onOpen: (next: Workspace) => void;
+  busy: boolean;
+  setBusy: (busy: boolean) => void;
 };
 
 function download(name: string, text: string) {
@@ -30,11 +32,10 @@ function download(name: string, text: string) {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
-export function Sessions({ workspace, catalog, onOpen }: Props) {
+export function Sessions({ workspace, catalog, onOpen, busy, setBusy }: Props) {
   const latest = useRef({ workspace, onOpen });
   const dialog = useRef<HTMLDialogElement>(null);
   const pending = useRef<AbortController | null>(null);
-  const [busy, setBusy] = useState(false);
   const [restoreWarning, setRestoreWarning] = useState("");
   const [warning, setWarning] = useState("");
   const [error, setError] = useState("");
@@ -114,7 +115,7 @@ export function Sessions({ workspace, catalog, onOpen }: Props) {
       window.removeEventListener("hashchange", load);
       pending.current?.abort();
     };
-  }, [catalog]);
+  }, [catalog, setBusy]);
 
   async function run(
     action: "file" | "share" | "reference" | "save",

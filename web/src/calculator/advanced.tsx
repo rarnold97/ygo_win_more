@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type Ref,
+} from "react";
 import {
   toReferenceSession,
   type Workspace,
@@ -12,6 +18,7 @@ import "./advanced.css";
 
 export type EditorProps = {
   workspace: Workspace;
+  dirtyRef?: Ref<string>;
   dispatch: (action: Edit) => void;
   calculation: ReturnType<typeof useCalculation>;
 };
@@ -32,10 +39,11 @@ export const range: CardSelector = {
   ObjectiveOnly: false,
 };
 export function useDraft(
-  { workspace, dispatch, calculation }: EditorProps,
+  { workspace, dispatch, calculation, dirtyRef }: EditorProps,
   name: "rules" | "effects",
 ) {
   const [draft, setDraft] = useState<Model>();
+  useImperativeHandle(dirtyRef, () => (draft ? name : ""), [draft, name]);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const validation = useRef<AbortController | null>(null);

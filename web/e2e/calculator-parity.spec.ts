@@ -292,3 +292,53 @@ test("custom search costs survive a validated save and restoring a built-in pres
   await expect(page.getByLabel("Draw count")).toHaveValue("2");
   await expect(enabled).not.toBeChecked();
 });
+
+test("dirty rules and effects survive cancelled panel, deck and hand changes", async ({
+  page,
+}) => {
+  await page.goto("/#calculator");
+  const click = (name: string) =>
+    page.getByRole("button", { name, exact: true }).click();
+  await page
+    .getByLabel("Paste YDK or YDKE")
+    .fill("#main\n55144522\n" + "46986414\n".repeat(6));
+  await click("Import deck");
+  await click("Rules");
+  await click("Add combo");
+  const name = page.getByLabel("Combo name");
+  await name.fill("Unsaved rule");
+  const warnings: string[] = [];
+  page.on("dialog", async (dialog) => {
+    warnings.push(dialog.message());
+    await dialog.dismiss();
+  });
+  await click("5 cards");
+  await click("Rules");
+  expect(warnings).toHaveLength(0);
+  await expect(name).toHaveValue("Unsaved rule");
+  await expect(page.getByRole("button", { name: "Undo" })).toBeDisabled();
+  await click("Effects");
+  await expect(name).toHaveValue("Unsaved rule");
+  await click("6 with draw");
+  await expect(page.getByLabel("Custom hand size")).toHaveValue("5");
+  await expect(name).toHaveValue("Unsaved rule");
+  await click("Open deck");
+  await expect(name).toHaveValue("Unsaved rule");
+  await click("Discard rules");
+  await click("Effects");
+  const simulate = page.getByLabel("Simulate effect");
+  await simulate.uncheck();
+  await page.getByLabel("Custom hand size").fill("3");
+  await expect(page.getByLabel("Custom hand size")).toHaveValue("5");
+  await click("Results");
+  await expect(simulate).not.toBeChecked();
+  await page.getByRole("link", { name: "Back to library" }).click();
+  await expect(simulate).toBeVisible();
+  await expect(simulate).not.toBeChecked();
+  expect(warnings).toHaveLength(6);
+  page.removeAllListeners("dialog");
+  page.once("dialog", (dialog) => dialog.accept());
+  await click("6 with draw");
+  await expect(page.getByLabel("Custom hand size")).toHaveValue("6");
+  await expect(simulate).toBeChecked();
+});

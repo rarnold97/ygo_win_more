@@ -171,3 +171,50 @@ test("rejects oversized hands and recovers one damaged autosave with a warning",
   await expect(input).toHaveValue("6", { timeout: 20000 });
   await expect(page.getByRole("alert")).toContainText(/current.*previous/i);
 });
+
+test("delayed autosave restoration blocks deck replacement and keeps recovery available", async ({
+  page,
+}) => {
+  test.setTimeout(60000);
+  await page.goto("/#calculator");
+  const click = (name: string) =>
+    page.getByRole("button", { name, exact: true }).click();
+  await click("New deck");
+  await click("6 with draw");
+  await click("Open deck");
+  page.once("dialog", (dialog) => dialog.accept());
+  await click("New deck");
+  const size = page.getByLabel("Custom hand size");
+  await size.fill("4");
+  let release!: () => void;
+  const blocked = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/calculator-worker.js", async (route) => {
+    await blocked;
+    await route.continue();
+  });
+  await page.reload();
+  await expect(page.getByText("Checking saved session…")).toBeVisible();
+  try {
+    await expect(page.getByRole("button", { name: "New deck" })).toBeDisabled({
+      timeout: 1000,
+    });
+    await expect(page.locator("[data-deck-id]").first()).toBeDisabled();
+    await page.getByLabel("Paste YDK or YDKE").fill("#main\n55144522");
+    await expect(
+      page.getByRole("button", { name: "Import deck" }),
+    ).toBeDisabled();
+  } finally {
+    release();
+  }
+  await expect(size).toHaveValue("4", { timeout: 25000 });
+  page.once("dialog", (dialog) => dialog.accept());
+  await click("Recover previous");
+  await expect(size).toHaveValue("6");
+  await click("Open deck");
+  page.once("dialog", (dialog) => dialog.dismiss());
+  await click("New deck");
+  await click("Return to deck");
+  await expect(size).toHaveValue("6");
+});
