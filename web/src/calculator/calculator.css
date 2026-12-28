@@ -315,6 +315,9 @@
   grid-template-columns: 1fr 1fr;
   gap: 5px;
 }
+.calc-monster-type {
+  grid-column: 1 / -1;
+}
 .calc-filters select {
   font-size: 12px;
   padding: 6px;

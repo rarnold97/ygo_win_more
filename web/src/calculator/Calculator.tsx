@@ -38,6 +38,7 @@ const blank = fromDeck(
   { title: "Untitled deck", main: [], extra: [], side: [] },
   new Map(),
 );
+const monsterTypes = ["Fusion", "Synchro", "Xyz", "Link", "Ritual", "Pendulum"];
 const filters = ["type", "attribute", "race", "level"] as const;
 type Panel = "Deck" | "Search" | "Odds" | "Rules" | "Effects" | "Results";
 
@@ -119,6 +120,7 @@ function Workbench({
   const [pasted, setPasted] = useState("");
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
+  const [monsterType, setMonsterType] = useState("");
   const [criteria, setCriteria] = useState({
     type: "",
     attribute: "",
@@ -179,11 +181,12 @@ function Workbench({
       (c) =>
         (c.name.toLowerCase().includes(needle) ||
           String(c.passcode).includes(needle)) &&
+        (!monsterType || c.type?.split(" ").includes(monsterType)) &&
         filters.every(
           (key) => !criteria[key] || criteria[key] === String(c[key]),
         ),
     );
-  }, [options, query, criteria]);
+  }, [options, query, criteria, monsterType]);
   function dispatch(action: Edit) {
     try {
       const next = edit(workspace, action);
@@ -603,6 +606,22 @@ function Workbench({
                 }}
               />
               <div className="calc-filters">
+                <select
+                  className="calc-monster-type"
+                  aria-label="Monster type"
+                  value={monsterType}
+                  onChange={(e) => {
+                    setMonsterType(e.target.value);
+                    setLimit(30);
+                  }}
+                >
+                  <option value="">Monster type</option>
+                  {monsterTypes.map((label) => (
+                    <option key={label} value={label === "Xyz" ? "XYZ" : label}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
                 {options.filters.map(({ key, values }) => (
                   <select
                     aria-label={key}

@@ -274,3 +274,26 @@ test("manual copies require confirmation before a lossy YDK or YDKE download", a
   await expect.poll(() => downloads).toEqual(["deck.ydke"]);
   await expect(page.getByRole("button", { name: "Deck 1/0/0" })).toBeVisible();
 });
+
+test("monster type combines with search and includes hybrid monsters", async ({
+  page,
+}) => {
+  await page.goto("/#calculator");
+  await page.getByRole("button", { name: "New deck" }).click();
+  const type = page.getByRole("combobox", { name: "Monster type" });
+  await expect(type).toBeVisible({ timeout: 2000 });
+  await page.getByLabel("Search cards").fill("Odd-Eyes Raging Dragon");
+  const card = page.getByLabel("Preview Odd-Eyes Raging Dragon", {
+    exact: true,
+  });
+  for (const label of ["Xyz", "Pendulum"]) {
+    await type.selectOption({ label });
+    await expect(card).toBeVisible();
+  }
+  for (const label of ["Synchro", "Fusion", "Link", "Ritual"]) {
+    await type.selectOption({ label });
+    await expect(card).toHaveCount(0);
+  }
+  await type.selectOption("");
+  await expect(card).toBeVisible();
+});
