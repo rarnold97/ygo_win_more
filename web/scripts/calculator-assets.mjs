@@ -393,7 +393,12 @@ function prepareCalculatorAssets() {
   const destination = resolve(root, "web/public/calculator-assets");
   const dataFile = resolve(root, "web/public/generated/content.json");
   const required = !process.argv.includes("--if-configured");
-  const input = process.env.CALCULATOR_ASSETS_DIR;
+  const cached = resolve(root, ".cache/calculator-assets/package-v1");
+  const input =
+    process.env.CALCULATOR_ASSETS_DIR ||
+    (process.argv.includes("--release") && existsSync(cached)
+      ? cached
+      : undefined);
   const template =
     process.env.CALCULATOR_TEMPLATE ??
     resolve(root, "card_templates/S10 Proxy Template DX (9558able).psd");

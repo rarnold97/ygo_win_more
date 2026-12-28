@@ -25,6 +25,7 @@ const legacy = new Set<string>([
 export function parseRoute(hash: string): Route {
   const path = hash.replace(/^#/, "");
   if (!path || path === "library") return { kind: "library" };
+  if (path.startsWith("calculator/share/")) return { kind: "calculator" };
   if (path === "calculator" || path === "glossary" || path === "duelingbook" || path === "lessons" || path === "lesson-designer" || path === "lesson-library") return { kind: path };
   if (legacy.has(path) || /^source-[^/]+$/.test(path))
     return { kind: "guide", id: "trif-medius", section: path };

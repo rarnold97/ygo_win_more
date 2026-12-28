@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import {
+  existsSync,
+  readdirSync,
   readFileSync,
   realpathSync,
   cpSync,
@@ -15,8 +17,38 @@ import { join, resolve } from "node:path";
 const revision = "be0088a303abca2df5b4478fb63b1957c10c9447";
 const repo = resolve("../extern/ygo-advanced-probability-calculator-web");
 const project = "YGOProbabilityCalculatorBlazor";
-const staging = mkdtempSync(join(realpathSync(tmpdir()), "playbook-engine-"));
 const assets = resolve("public/calculator-engine");
+const marker = resolve("../.cache/calculator-engine.sha256");
+
+// A cached worker must match both its build inputs and every published byte.
+function fingerprint() {
+  const digest = createHash("sha256").update(revision);
+  for (const file of [
+    new URL(import.meta.url),
+    "engine/Bridge.cs",
+    "engine/Calculator.targets",
+  ]) {
+    digest.update(readFileSync(file));
+  }
+  const files = readdirSync(assets, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name))
+    .sort();
+  for (const path of files) digest.update(path).update(readFileSync(path));
+  return digest.digest("hex");
+}
+
+if (
+  process.argv.includes("--if-needed") &&
+  existsSync(marker) &&
+  existsSync(assets) &&
+  readFileSync(marker, "utf8") === fingerprint()
+) {
+  console.log("Verified cached calculator engine.");
+  process.exit(0);
+}
+
+const staging = mkdtempSync(join(realpathSync(tmpdir()), "playbook-engine-"));
 try {
   const head = execFileSync("git", ["-C", repo, "rev-parse", "HEAD"], {
     encoding: "utf8",
@@ -82,6 +114,8 @@ try {
     join(assets, "runtime.js"),
     `export { dotnet } from "./${version}/_framework/dotnet.js";\n`,
   );
+  mkdirSync(resolve("../.cache"), { recursive: true });
+  writeFileSync(marker, fingerprint());
 } finally {
   rmSync(staging, { recursive: true, force: true });
 }

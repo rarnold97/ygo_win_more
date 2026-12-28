@@ -14,16 +14,18 @@
     "validate:glossary": "node --experimental-strip-types scripts/validate-glossary.mjs",
     "study:duels": "node --experimental-strip-types scripts/study-duels.mjs",
     "predev": "node scripts/site-card-art.mjs && node scripts/replay-frames.mjs && node scripts/calculator-assets.mjs --if-configured",
-    "prebuild": "node scripts/site-card-art.mjs && node scripts/replay-frames.mjs",
+    "prebuild": "node scripts/site-card-art.mjs && node scripts/replay-frames.mjs && npm run calculator:prepare",
     "lesson:duels": "node --experimental-strip-types scripts/duel-lessons.mjs",
     "calculator:engine": "node scripts/calculator-engine.mjs",
-    "calculator:assets": "node scripts/calculator-assets.mjs"
+    "calculator:assets": "node scripts/calculator-assets.mjs",
+    "calculator:prepare": "node scripts/calculator-engine.mjs --if-needed && node scripts/calculator-assets.mjs --release"
   },
   "dependencies": {
     "@xyflow/react": "^12.8.0",
     "elkjs": "^0.10.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "valibot": "^1.6.0"
   },
   "devDependencies": {
     "@inquirer/prompts": "^7.10.1",
