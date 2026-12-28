@@ -104,6 +104,15 @@ export type ReferenceSession = ReferenceRules &
     FastExecutionStrategy: "Progressive" | "FastOnly";
   }>;
 
+type ReferenceSessionInput = Omit<
+  ReferenceSession,
+  "ComboGroups" | "CategoryColorIndices"
+> &
+  Readonly<{
+    ComboGroups?: ReferenceRules["ComboGroups"] | null;
+    CategoryColorIndices?: ReferenceRules["CategoryColorIndices"] | null;
+  }>;
+
 export type WorkspaceCopy = Readonly<{
   id: string;
   passcode: number | null;
@@ -461,18 +470,23 @@ export function edit(state: Workspace, action: Edit): Workspace {
         card?.naturalSection ??
         known?.naturalSection ??
         (entryId === undefined ? null : state.entries[entryId].naturalSection);
-      const inferred =
-        original?.passcode === passcode
-          ? original.inferredSection
-          : action.type === "add"
-            ? knownCopy?.inferredSection
-            : null;
-      const preferredSection = naturalSection ?? inferred;
+      let preferredSection = naturalSection;
+      if (!preferredSection && original?.passcode === passcode) {
+        preferredSection = original.inferredSection;
+      } else if (!preferredSection && action.type === "add" && entryId) {
+        const inferredSections = new Set<NaturalSection>();
+        for (const copy of state.copies)
+          if (copy.entryId === entryId && copy.inferredSection)
+            inferredSections.add(copy.inferredSection);
+        if (inferredSections.size === 1)
+          preferredSection = inferredSections.values().next().value ?? null;
+      }
       const section =
         original?.section ??
         (action.type === "add" ? action.section : undefined) ??
-        preferredSection ??
-        "main";
+        preferredSection;
+      if (!section)
+        throw Error("Choose a deck section for this unresolved card.");
       if (
         preferredSection &&
         section !== "side" &&
@@ -719,12 +733,14 @@ export function toReferenceSession(state: WorkspaceDraft): ReferenceSession {
 }
 
 export function fromReferenceSession(
-  session: ReferenceSession,
+  session: ReferenceSessionInput,
   catalog: ReadonlyMap<number, CatalogCard>,
 ): Workspace {
   const {
     Cards,
     Combos,
+    ComboGroups,
+    CategoryColorIndices,
     HandSize,
     CalculationModel,
     FastExecutionStrategy,
@@ -792,7 +808,14 @@ export function fromReferenceSession(
               ? "fast"
               : "progressive",
     },
-    reference: { ...reference, Combos },
+    reference: {
+      ...reference,
+      Combos,
+      ComboGroups: ComboGroups ?? [],
+      ...(CategoryColorIndices !== undefined && {
+        CategoryColorIndices: CategoryColorIndices ?? {},
+      }),
+    },
     comboIds,
   };
 }

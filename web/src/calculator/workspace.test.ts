@@ -327,3 +327,43 @@ test("validated reference sessions preserve separate entry IDs and count manual 
   expect(toDeck(state).main).toEqual([10, 10, 11]);
   expect(toReferenceSession(state)).toEqual(session);
 });
+
+test("re-adding a removed unresolved Extra Deck card requires an explicit section", () => {
+  const original = fromDeck({ main: [10], extra: [912] }, catalog);
+  const [{ id, entryId }] = original.copies.filter(
+    ({ section }) => section === "extra",
+  );
+  const added = edit(original, { type: "add", passcode: 912 });
+  expect(toDeck(added)).toMatchObject({ main: [10], extra: [912, 912] });
+  const removed = edit(original, { type: "remove", copyId: id });
+
+  expect(() => edit(removed, { type: "add", passcode: 912 })).toThrow(
+    /choose a deck section/i,
+  );
+  const restored = edit(removed, {
+    type: "add",
+    entryId,
+    passcode: 912,
+    section: "extra",
+  });
+  expect(toDeck(restored)).toMatchObject({ main: [10], extra: [912] });
+  expect(openingCards(restored)).toEqual(openingCards(original));
+  expect(restored.copies[1].entryId).toBe(entryId);
+});
+
+test("legacy null group and color collections are normalized at the reference session boundary", () => {
+  const migrated = {
+    ...toReferenceSession(fromDeck({ main: [10] }, catalog)),
+    ComboGroups: null,
+    CategoryColorIndices: null,
+  };
+  const workspace = fromReferenceSession(migrated, catalog);
+
+  expect(workspace.reference.ComboGroups).toEqual([]);
+  expect(workspace.reference.CategoryColorIndices).toEqual({});
+  expect(toReferenceSession(workspace)).toMatchObject({
+    ComboGroups: [],
+    CategoryColorIndices: {},
+  });
+  expect(openingCards(workspace)).toEqual([{ id: "10", copies: 1 }]);
+});
