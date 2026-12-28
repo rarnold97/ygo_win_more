@@ -15,7 +15,8 @@
     "study:duels": "node --experimental-strip-types scripts/study-duels.mjs",
     "predev": "node scripts/site-card-art.mjs && node scripts/replay-frames.mjs",
     "prebuild": "node scripts/site-card-art.mjs && node scripts/replay-frames.mjs",
-    "lesson:duels": "node --experimental-strip-types scripts/duel-lessons.mjs"
+    "lesson:duels": "node --experimental-strip-types scripts/duel-lessons.mjs",
+    "calculator:engine": "node scripts/calculator-engine.mjs"
   },
   "dependencies": {
     "@xyflow/react": "^12.8.0",

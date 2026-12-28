@@ -219,3 +219,35 @@ manifest; partial drafts remain available for review and are not launchable.
 Native readiness also requires a matching `data/practice/validation/<id>/<revision>.json`
 record for the lesson SHA, runtime, Unity version, tested variants and outcomes.
 The listed artwork files must exist in the package before launch.
+
+### Hypergeometric Calculator engine
+
+Calculator development, Playwright tests and static releases use the .NET 10 SDK
+(tested with 10.0.405), Git, tar, Node and npm. The first publish restores NuGet
+packages, including CardProbability.Engine 1.1.0. The browser runs WebAssembly
+locally and needs no SDK. To prepare a clean checkout from the repository root,
+explicitly override the calculator submodule's `update = none` setting.
+
+```sh
+git submodule update --init --checkout -- extern/ygo-advanced-probability-calculator-web
+cd web
+npm ci
+npm run calculator:engine
+npm run test:e2e -- calculator-engine.spec.ts
+```
+
+Run the engine step before `npm run dev` or `npm run build` when using the
+calculator. It verifies commit `be0088a303abca2df5b4478fb63b1957c10c9447`,
+publishes a temporary Git archive with the site bridge and replaces the ignored
+`web/public/calculator-engine/` directory. The bridge keeps the reference SDK
+project and engine package, updates the WebAssembly host dependency to 10.0.16,
+and disables AOT and trimming so the session converters work without additional
+workloads. The versioned output includes the shared MIT notice for the reference
+and engine. No upstream working files are changed.
+
+Rebuild after changing the SDK, reference pin, targets or bridge. Update both the
+gitlink and revision check together. Deploy the whole directory with the site,
+serve `.wasm` as `application/wasm`, and revalidate `calculator-worker.js` and
+`calculator-engine/runtime.js` on each load. The revision and runtime hash in
+the remaining paths allow long-lived caching. Reload any open calculator tab
+after deploying a new build.
