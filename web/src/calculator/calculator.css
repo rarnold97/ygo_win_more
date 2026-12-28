@@ -265,9 +265,28 @@
   padding: 9px 0;
   margin-bottom: 16px;
 }
-.calc-tabs {
+
+.calc-any {
+  color: var(--gold);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  margin-right: 10px;
+}
+.calc-work[data-expanded="true"] :is(.calc-board, .calc-search) {
   display: none;
 }
+.calc-expanded h2 {
+  margin-bottom: 12px;
+}
+@media (min-width: 961px) {
+  .calc-tabs :is([data-tab="Search"], [data-tab="Odds"]) {
+    display: none;
+  }
+  .calc-work[data-expanded="true"] {
+    grid-template-columns: minmax(0, 1fr) minmax(286px, 23%);
+  }
+}
+
 .calc-strip > .calc-actions {
   margin-left: auto;
 }
@@ -512,7 +531,8 @@
     display: block;
   }
   .calc-tabs {
-    display: flex;
+    width: 100%;
+    justify-content: space-between;
   }
   .calc-strip {
     position: sticky;
@@ -618,6 +638,35 @@
   }
   .calc-tiles {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .calc-strip {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 1.2fr 0.7fr;
+    gap: 4px;
+  }
+  .calc-strip button {
+    padding: 8px 2px;
+  }
+  .calc-tabs,
+  .calc-strip > .calc-actions {
+    display: contents;
+  }
+  .calc-strip > .calc-actions button {
+    grid-column: 4;
+  }
+  .calc-strip > .calc-actions button:first-of-type {
+    grid-row: 1;
+  }
+  .calc-strip > .calc-actions button:last-of-type {
+    grid-row: 2;
+  }
+  .calc-any {
+    grid-column: 1/-1;
+    grid-row: 3;
+    text-align: right;
   }
 }
 @media (max-width: 480px) {

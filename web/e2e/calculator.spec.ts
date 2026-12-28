@@ -123,3 +123,104 @@ test.describe("phone", () => {
     ).toBe(375);
   });
 });
+
+test("resize between named editing panels, correct a passcode and reject invalid section drops", async ({
+  page,
+}) => {
+  await page.goto("/#calculator");
+  await page
+    .getByLabel("Paste YDK or YDKE")
+    .fill("#main\n4294967295\n46986414\n46986414\n#extra\n!side");
+  await page.getByRole("button", { name: "Import deck" }).click();
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (const name of ["Rules", "Effects", "Results"]) {
+    const tab = page.getByRole("button", { name, exact: true });
+    await expect(tab).toBeInViewport({ ratio: 1, timeout: 1000 });
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-pressed", "true");
+  }
+  await page.getByRole("button", { name: /^Deck / }).click();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.locator('[data-passcode="4294967295"]').click();
+  page.once("dialog", (dialog) => dialog.accept("55144522"));
+  await page.getByRole("button", { name: "Correct ID" }).click();
+  const pot = page.locator('[data-passcode="55144522"]');
+  await pot.dragTo(page.locator('[data-section="extra"]'));
+  await expect(page.getByRole("alert")).toContainText(
+    "belongs in the main section",
+  );
+  await page.getByLabel("Custom hand size").fill("1");
+  await expect(page.getByText("33.333%", { exact: true }).first()).toBeVisible({
+    timeout: 15000,
+  });
+  await pot.dragTo(page.locator('[data-section="side"]'));
+  await expect(
+    page.locator('[data-section="side"] [data-passcode="55144522"]'),
+  ).toBeVisible();
+  await expect(page.getByText("33.333%", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect(
+    page.getByText("33.333%", { exact: true }).first(),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Redo", exact: true }).click();
+  await expect(page.getByText("33.333%", { exact: true })).toHaveCount(0);
+});
+
+test("a file preview preserves alternate passcodes through YDK and pasted YDKE", async ({
+  page,
+}) => {
+  await page.goto("/#calculator");
+  const source =
+    "#main\n102380\n102381\n102382\n46986414\n46986414\n#extra\n54757758\n!side\n55144522\n";
+  await page
+    .locator(".calc-drop input")
+    .setInputFiles({
+      name: "alternate.ydk",
+      mimeType: "text/plain",
+      buffer: Buffer.from(source),
+    });
+  await expect(page.getByLabel("Paste YDK or YDKE")).toHaveValue(source);
+  await page.getByRole("button", { name: "Import deck" }).click();
+  await expect(
+    page
+      .getByLabel("Opening odds")
+      .getByRole("button", { name: /Lava Golem.*×3.*100.000%/ }),
+  ).toBeVisible({ timeout: 15000 });
+  for (const format of ["YDK", "YDKE"]) {
+    const download = page.waitForEvent("download");
+    await page
+      .getByRole("button", { name: "Export " + format, exact: true })
+      .click();
+    const chunks: Buffer[] = [];
+    for await (const chunk of await (await download).createReadStream())
+      chunks.push(chunk);
+    const exported = Buffer.concat(chunks).toString();
+    if (format === "YDK") {
+      expect(exported).toContain(source);
+      continue;
+    }
+    expect(exported).toMatch(/^ydke:\/\//);
+    await page.getByRole("button", { name: "Open deck", exact: true }).click();
+    await page.getByLabel("Paste YDK or YDKE").fill(exported);
+    page.once("dialog", (dialog) => dialog.accept());
+    await page.getByRole("button", { name: "Import deck" }).click();
+    await expect(
+      page.getByRole("button", { name: "Recover previous" }),
+    ).toBeVisible();
+    expect(
+      await page
+        .locator("[data-passcode]")
+        .evaluateAll((nodes) =>
+          nodes.map((node) => node.getAttribute("data-passcode")),
+        ),
+    ).toEqual([
+      "102380",
+      "102381",
+      "102382",
+      "46986414",
+      "46986414",
+      "54757758",
+      "55144522",
+    ]);
+  }
+});

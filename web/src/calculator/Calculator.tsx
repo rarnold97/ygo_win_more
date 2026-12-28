@@ -6,7 +6,7 @@ import {
   loadCalculatorReference,
   type CatalogCard,
 } from "./catalog";
-import type { CardInfo, OddsRow } from "./protocol";
+import type { CardInfo } from "./protocol";
 import {
   AmbiguousEntryError,
   deckSections,
@@ -22,6 +22,9 @@ import {
 } from "./workspace";
 import { useCalculation } from "./useCalculation";
 import { DeckGrid, Face } from "./DeckGrid";
+import { Rules } from "./Rules";
+import { Effects } from "./Effects";
+import { Results, percent } from "./Results";
 import "./calculator.css";
 
 type Library = { decks: Deck[]; guides: Guide[] };
@@ -34,19 +37,7 @@ const blank = fromDeck(
   new Map(),
 );
 const filters = ["type", "attribute", "race", "level"] as const;
-type Panel = "Deck" | "Search" | "Odds";
-
-function percent(row?: OddsRow) {
-  if (!row) return "—";
-  const denominator = BigInt(row.denominator);
-  return (
-    (
-      Number(
-        (BigInt(row.numerator) * 100000n + denominator / 2n) / denominator,
-      ) / 1000
-    ).toFixed(3) + "%"
-  );
-}
+type Panel = "Deck" | "Search" | "Odds" | "Rules" | "Effects" | "Results";
 
 export default function Calculator(props: Library) {
   const [assets, setAssets] = useState<Assets>();
@@ -121,6 +112,10 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
   const calculation = useCalculation(draft ?? blank, identity, reference);
   const workspace = calculation.workspace;
   const { status, opening, message } = calculation;
+  const extended =
+    panel === "Rules" || panel === "Effects" || panel === "Results";
+  const editor = { workspace, dispatch, calculation };
+  const total = calculation.advanced.find((row) => row.kind === "total");
   const { handSize } = workspace.settings;
   const rows = new Map(opening.map((row) => [row.id, row]));
   const active = openingCards(workspace);
@@ -431,11 +426,27 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
         <>
           <div className="calc-strip">
             <div className="calc-tabs">
-              {(["Deck", "Search", "Odds"] as const).map((tab) => (
+              {(
+                [
+                  "Deck",
+                  "Search",
+                  "Odds",
+                  "Rules",
+                  "Effects",
+                  "Results",
+                ] as const
+              ).map((tab) => (
                 <button
                   key={tab}
+                  data-tab={tab}
                   aria-pressed={panel === tab}
-                  onClick={() => setPanel(tab)}
+                  onClick={() => {
+                    setPanel(tab);
+                    document.querySelector(".calc-strip")?.scrollIntoView({
+                      block: "nearest",
+                      behavior: "instant",
+                    });
+                  }}
                 >
                   {tab}
                   {tab === "Deck"
@@ -454,7 +465,17 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
               ))}
             </div>
             <div className="calc-actions">
-              {/* Advanced tabs */}
+              {total && (
+                <span className="calc-any">
+                  {status === "preliminary"
+                    ? "Preliminary · "
+                    : calculation.completion &&
+                        calculation.completion !== "Success"
+                      ? "Incomplete · "
+                      : ""}
+                  Any combo {percent(total)}
+                </span>
+              )}
               <button
                 disabled={!workspace.undo.length}
                 onClick={() => dispatch({ type: "undo" })}
@@ -481,7 +502,23 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
               active in Main.
             </p>
           ))}
-          <div className="calc-work" data-panel={panel}>
+          <div
+            className="calc-work"
+            data-panel={panel}
+            data-expanded={extended}
+          >
+            {extended && (
+              <section className="calc-expanded calc-box">
+                <h2>{panel}</h2>
+                {panel === "Rules" && (
+                  <Rules key={workspace.revision} {...editor} />
+                )}
+                {panel === "Effects" && (
+                  <Effects key={workspace.revision} {...editor} />
+                )}
+                {panel === "Results" && <Results {...editor} />}
+              </section>
+            )}
             <aside className="calc-search calc-box">
               <h2>Card search</h2>
               <input
@@ -575,7 +612,6 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
               </div>
             </aside>
             <section className="calc-board">
-              {/* Rules and effects */}
               <DeckGrid
                 {...{ workspace, catalog, selected, select, dispatch }}
                 preview={setPreview}
@@ -653,7 +689,6 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
                   )
                 )}
               </div>
-              {/* Advanced results */}
               {selectedCard && rows.has("exact:0") && (
                 <div className="calc-dist">
                   <strong>
