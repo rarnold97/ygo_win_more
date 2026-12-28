@@ -1,6 +1,7 @@
 import argparse
 import fcntl
 import hashlib
+import inspect
 import io
 import json
 import multiprocessing
@@ -121,9 +122,10 @@ def snapshot_output(output: Path) -> dict[str, str] | None:
 # content-addressed render cache. The ordinary study export still uses its lock.
 calculator_layers: dict[str, Image.Image] = {}
 calculator_fonts: Path | None = None
+CalculatorFaceTask = tuple[dict[str, int | str], Path, bool, str, Path, Path]
 
 
-def render_calculator_item(task: tuple[dict[str, int | str], Path, bool, str, Path, Path]) -> tuple[int, str | None, str | None, bool]:
+def render_calculator_item(task: CalculatorFaceTask) -> tuple[int, str | None, str | None, bool]:
     from study_face_layout import render_face
 
     fields: dict[str, int | str]
@@ -181,6 +183,31 @@ def render_calculator_item(task: tuple[dict[str, int | str], Path, bool, str, Pa
         return card_id, None, str(error), cached
 
 
+def run_calculator_batch(
+    tasks: list[CalculatorFaceTask], guide_ids: set[int], faces: dict[int, str], failures: dict[int, str]
+) -> int:
+    if not tasks:
+        return 0
+    source: str = "scans" if tasks[0][2] else "faces"
+    print(f"Preparing {len(tasks)} calculator {source}.", flush=True)
+    cached_count: int = 0
+    cid: int
+    filename: str | None
+    error: str | None
+    cached: bool
+    with multiprocessing.get_context("fork").Pool(min(8, len(tasks), os.cpu_count() or 1)) as pool:
+        for cid, filename, error, cached in pool.imap_unordered(render_calculator_item, tasks, chunksize=4):
+            if filename:
+                faces[cid] = filename
+                failures.pop(cid, None)
+                cached_count += int(cached)
+            elif error:
+                failures[cid] = error
+                if cid in guide_ids:
+                    print(f"Guide {source[:-1]} {cid}: {error}", flush=True)
+    return cached_count
+
+
 def produce_calculator(job_path: Path) -> int:
     from study_face_layout import DX_LAYERS
 
@@ -213,7 +240,15 @@ def produce_calculator(job_path: Path) -> int:
     illustrations: dict[int, Path]
     scans, illustrations = sources
     rows: dict[int, dict[str, int | str]] = {row["id"]: row for row in job["cards"]}
-    needed: set[int] = {cid for cid, row in rows.items() if "type" in row and cid not in illustrations and cid not in scans}
+    guide_ids: set[int] = set(job.get("guideIds", []))
+    shared_hash: str = hashlib.sha256((inspect.getsource(render_calculator_item) + pillow_version).encode()).hexdigest()
+    tasks: list[CalculatorFaceTask] = [
+        (row, scans[cid], True, shared_hash, cache, output) for cid, row in rows.items() if cid in scans
+    ]
+    cached_count: int = run_calculator_batch(tasks, guide_ids, faces, failures)
+
+    # Only a usable scan prevents extraction, so a bad scan cannot hide local art.
+    needed: set[int] = {cid for cid, row in rows.items() if "type" in row and cid not in illustrations and cid not in faces}
     if needed and job.get("bundles") and Path(job["bundles"]).is_dir():
         bundle_root: Path = Path(job["bundles"])
         bundle_key: str = hashlib.sha256(repr([
@@ -225,57 +260,43 @@ def produce_calculator(job_path: Path) -> int:
         missing: set[int] = {int(finding.record_id) for finding in export_art(bundle_root, needed, art_cache)}
         illustrations.update({cid: art_cache / f"{cid}.jpg" for cid in needed - missing})
 
-    shared_hash: str = hashlib.sha256(Path(__file__).read_bytes() + pillow_version.encode()).hexdigest()
-    render_hash: str = ""
+    template: Path | None = Path(job["template"]) if job.get("template") else None
     global calculator_layers, calculator_fonts
-    if any(cid in illustrations and "type" in row for cid, row in rows.items()):
-        template: Path | None = Path(job["template"]) if job.get("template") else None
-        calculator_fonts = Path(job["fonts"]) if job.get("fonts") else None
-        if template and template.is_file() and calculator_fonts and calculator_fonts.is_dir():
-            inputs: list[Path] = [Path(__file__).with_name("study_face_layout.py"), template, *sorted(calculator_fonts.glob("*"))]
-            render_hash = hashlib.sha256("".join(
-                hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs if path.is_file()
-            ).encode()).hexdigest()
-
-    tasks: list[tuple[dict[str, int | str], Path, bool, str, Path, Path]] = []
-    for cid, row in rows.items():
-        if cid in scans:
-            tasks.append((row, scans[cid], True, shared_hash, cache, output))
-        if cid in illustrations and "type" in row and render_hash:
-            fields: dict[str, int | str] = {key: row[key] for key in ("id", "type", "atk", "def", "race", "attribute", "name", "level", "desc")}
-            desc: str = str(fields["desc"] or "")
-            fields["desc"] = re.sub(r"^Pendulum Scale = [0-9]+\s*", "", desc).replace("\t", " ").replace("[b]", "").replace("[/b]", "")
-            fingerprint: str = shared_hash + render_hash + json.dumps(fields, sort_keys=True)
-            tasks.append((fields, illustrations[cid], False, fingerprint, cache, output))
-        elif cid not in scans:
-            failures[cid] = "DX template or fonts unavailable" if cid in illustrations and "type" in row else "no local full face or renderable illustration"
-
-    # Run scans first so a bad scan can fall back to an illustration. Keep the
-    # original guide order at the front of the render batch for quick feedback.
-    cached_count: int = 0
-    guide_ids: set[int] = set(job.get("guideIds", []))
-    is_scan: bool
-    guides_first: bool
-    for is_scan, guides_first in ((True, True), (False, True), (True, False), (False, False)):
-        batch: list[tuple[dict[str, int | str], Path, bool, str, Path, Path]] = [
-            item for item in tasks if item[2] == is_scan and int(item[0]["id"]) not in faces
-            and (int(item[0]["id"]) in guide_ids) == guides_first
+    calculator_fonts = Path(job["fonts"]) if job.get("fonts") else None
+    render_hash: str = ""
+    if template and template.is_file() and calculator_fonts and calculator_fonts.is_dir():
+        inputs: list[Path] = [
+            Path(__file__).with_name("study_face_layout.py"), Path(__file__).with_name("prepare_study_frames.py"),
+            template, *sorted(calculator_fonts.glob("*")),
         ]
-        if not batch:
+        render_hash = hashlib.sha256("".join(
+            hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs if path.is_file()
+        ).encode()).hexdigest()
+
+    tasks = []
+    cid: int
+    row: dict[str, int | str]
+    for cid, row in rows.items():
+        if cid in faces:
             continue
-        if not is_scan and template and not calculator_layers:
-            calculator_layers = extract_dx_layers(template, DX_LAYERS)
-        print(f"Preparing {len(batch)} calculator {'scans' if is_scan else 'faces'}.", flush=True)
-        with multiprocessing.get_context("fork").Pool(min(8, os.cpu_count() or 1)) as pool:
-            for cid, filename, error, cached in pool.imap_unordered(render_calculator_item, batch, chunksize=4):
-                if filename:
-                    faces[cid] = filename
-                    failures.pop(cid, None)
-                    cached_count += int(cached)
-                elif error:
-                    failures[cid] = error
-                    if guides_first:
-                        print(f"Guide face {cid}: {error}", flush=True)
+        if cid not in illustrations or "type" not in row:
+            failures.setdefault(cid, "no local full face or renderable illustration")
+            continue
+        if not render_hash:
+            failures[cid] = "DX template or fonts unavailable"
+            continue
+        fields: dict[str, int | str] = {key: row[key] for key in ("id", "type", "atk", "def", "race", "attribute", "name", "level", "desc")}
+        desc: str = str(fields["desc"] or "")
+        desc = re.sub(r"^Pendulum Scale = [0-9]+\s*", "", desc).replace("\t", " ").replace("[b]", "").replace("[/b]", "")
+        if int(fields["type"]) & 0x1000000:
+            # MDPro3 leaves the Pendulum effect label out when that box is empty.
+            desc = re.sub(r"^-{3,}\s*(?=\[ (?:Monster Effect|Flavor Text) \])", "[ Pendulum Effect ]\n", desc)
+        fields["desc"] = desc
+        fingerprint: str = shared_hash + render_hash + json.dumps(fields, sort_keys=True)
+        tasks.append((fields, illustrations[cid], False, fingerprint, cache, output))
+    if tasks and template:
+        calculator_layers = extract_dx_layers(template, DX_LAYERS)
+        cached_count += run_calculator_batch(tasks, guide_ids, faces, failures)
 
     Path(job["manifest"]).write_text(json.dumps({"faces": faces, "failures": failures, "cached": cached_count}), encoding="utf-8")
     print(f"Prepared {len(faces)} full faces ({cached_count} cached); {len(failures)} unavailable.", flush=True)

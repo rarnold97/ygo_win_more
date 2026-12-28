@@ -18,6 +18,9 @@ import { bundles, database, readCardDatabase } from "./replay-catalog.mjs";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const packageVersion = 1;
+// SHA-256 of the catalogue blob in engine revision be0088a303abca2df5b4478fb63b1957c10c9447.
+const pinnedReferenceHash =
+  "2afac1c12bbc5ae931737f44eacd3431a8e9bb4547a091d7e4b20140b2da93e4";
 const facePrefix = "/calculator-assets/faces/";
 const faceName = /^\d+\.[0-9a-f]{16}\.webp$/;
 const attributes = {
@@ -253,7 +256,9 @@ export function guideCoverage(content, cards) {
 }
 
 export function writeCalculatorPackage(directory, reference, content, cards) {
-  writeJson(join(directory, "reference.json"), reference);
+  const referencePath = join(directory, "reference.json");
+  if (Buffer.isBuffer(reference)) writeFileSync(referencePath, reference);
+  else writeJson(referencePath, reference);
   const coverage = guideCoverage(content, cards);
   writeJson(join(directory, "coverage.json"), {
     ...coverage,
@@ -283,7 +288,12 @@ export function writeCalculatorPackage(directory, reference, content, cards) {
   );
 }
 
-export function importCalculatorPackage(source, destination, content) {
+export function importCalculatorPackage(
+  source,
+  destination,
+  content,
+  referenceHash = pinnedReferenceHash,
+) {
   if (
     existsSync(destination) &&
     realpathSync(destination) === realpathSync(source)
@@ -314,6 +324,11 @@ export function importCalculatorPackage(source, destination, content) {
       !checksums
     )
       throw new Error("Unsupported calculator asset package.");
+    if (checksums["reference.json"] !== referenceHash) {
+      throw new Error(
+        "Calculator package does not match the pinned reference catalogue.",
+      );
+    }
     const files = new Set(["reference.json", "coverage.json"]);
     for (const [key, card] of Object.entries(cards)) {
       const filename = card.faceUrl?.slice(facePrefix.length);
@@ -400,6 +415,9 @@ function prepareCalculatorAssets() {
   if (
     !required &&
     existsSync(join(destination, "index.sha256")) &&
+    existsSync(join(destination, "reference.json")) &&
+    hash(readFileSync(join(destination, "reference.json"))) ===
+      pinnedReferenceHash &&
     existsSync(join(resolve(input), "index.sha256")) &&
     readFileSync(join(destination, "index.sha256"), "utf8") ===
       readFileSync(join(resolve(input), "index.sha256"), "utf8")
@@ -414,7 +432,13 @@ function prepareCalculatorAssets() {
       root,
       "extern/ygo-advanced-probability-calculator-web/YGOProbabilityCalculatorBlazor/wwwroot/data/card-catalog.v1.json",
     );
-    const reference = readJson(referencePath);
+    const referenceData = readFileSync(referencePath);
+    if (hash(referenceData) !== pinnedReferenceHash) {
+      throw new Error(
+        "Local card metadata does not match the pinned reference catalogue. Restore the documented calculator submodule revision.",
+      );
+    }
+    const reference = JSON.parse(referenceData);
     const rows = new Map();
     for (const dbPath of new Set(dbPaths)) {
       for (const row of readCardDatabase(dbPath)) {
@@ -490,7 +514,7 @@ function prepareCalculatorAssets() {
       const packagePath = join(stage, "package");
       writeCalculatorPackage(
         packagePath,
-        reference,
+        referenceData,
         content,
         buildCardIndex(reference, content, [...rows.values()], faces),
       );

@@ -153,16 +153,35 @@ test("valid portable fixture imports but corrupted package checksums fail before
     { 103: filename },
   );
   writeCalculatorPackage(fixture, reference, complete, cards);
-  importCalculatorPackage(fixture, destination, complete);
+  const fixtureReferenceHash = createHash("sha256")
+    .update(readFileSync(join(fixture, "reference.json")))
+    .digest("hex");
+  assert.throws(
+    () => importCalculatorPackage(fixture, destination, complete),
+    /pinned reference catalogue/,
+  );
+  importCalculatorPackage(fixture, destination, complete, fixtureReferenceHash);
   const previous = readFileSync(join(destination, "index.json"));
   assert.equal(JSON.parse(previous).cards[103].faceStatus, "ready");
   assert.throws(
-    () => importCalculatorPackage(fixture, destination, content),
+    () =>
+      importCalculatorPackage(
+        fixture,
+        destination,
+        content,
+        fixtureReferenceHash,
+      ),
     /uncovered/,
   );
   writeFileSync(join(fixture, "faces", filename), "corrupted");
   assert.throws(
-    () => importCalculatorPackage(fixture, destination, complete),
+    () =>
+      importCalculatorPackage(
+        fixture,
+        destination,
+        complete,
+        fixtureReferenceHash,
+      ),
     /checksum.*103/i,
   );
   assert.deepEqual(readFileSync(join(destination, "index.json")), previous);

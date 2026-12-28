@@ -279,8 +279,9 @@ diagnostics are in `.cache/calculator-assets/render-report.json`.
 
 To verify and publish an existing package, run
 `CALCULATOR_ASSETS_DIR=/absolute/path/to/package-v1 npm run calculator:assets`
-from `web/`. The importer verifies version, checksums, and coverage against the
-current generated guide lists before publishing to
+from `web/`. The importer verifies package version, file checksums, and the pinned
+reference catalogue. It checks coverage against the current guide lists before
+publishing to
 `web/public/calculator-assets/`. Serve that directory with the site. Runtime
 catalogue and images are loaded on demand. Vite development can start without
 the package. When `CALCULATOR_ASSETS_DIR` is set, the dev hook imports it.
