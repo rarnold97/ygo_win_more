@@ -248,4 +248,8 @@ test('library art keeps its size while a portrait manifest loads', async ({ page
   await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
   const after = await art.boundingBox();
   expect(after!.height).toBeCloseTo(before!.height, 0);
+  await expect(image).toHaveCSS('object-fit', 'cover');
+  const filled = (await image.boundingBox())!;
+  expect(filled.height).toBeCloseTo(after!.height, 0);
+  expect(filled.width).toBeCloseTo(after!.width - 1, 0);
 });
