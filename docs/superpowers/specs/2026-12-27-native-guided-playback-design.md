@@ -19,3 +19,9 @@ The user chose the existing local site server because it already has access to S
 ## Verification and builder discretion
 
 Test every Medius route mapping and step sequence, cache refresh and retrieval, exact Toon game resolution, rejected requests, process arguments and failure states. Exercise navigation and launch controls in browser tests, check desktop and narrow layouts, and smoke-test actual native playback for both routes and an available replay. Identify unavailable fixtures explicitly. Builder chooses internal names, indexing implementation, styling details and final readable zoom. No new simulator, hosted launch protocol or rules certification is in scope.
+
+## Scope decisions after repository review
+
+* Use the installed fork's current representation for Xyz summons. Name Finite and Corruption as materials in the Photon Lord step and explain that attachment is text-only. Do not fake a move to the graveyard. No Unity rebuild is planned.
+* File inputs select prepared files or supply data for existing offline tools. Raw Toon JSON requires CLI preparation before launch. Offer a copyable command with the selected URL and an input filename placeholder. Preserve browser selection of known games without parsing moves in the browser.
+* Cover all Medius Combo Lab entries, including the Lucina opening and its Ash and Droll responses, as guided native playback. Keep the existing native catalog available. Unrelated browser-only scenarios may remain readable study entries until separately authored. A disabled action must explain what is missing.
