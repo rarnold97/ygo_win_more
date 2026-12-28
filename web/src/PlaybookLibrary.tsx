@@ -36,6 +36,7 @@ export function PlaybookLibrary({
         </p>
       </header>
       {metaEntry}
+      <a className="catalogue-tile" href="#lesson-library"><span className="tile-copy"><span className="section-kicker">Study desk</span><strong>Replays and lessons</strong><small>Search the complete playback catalogue</small><span className="tile-action">Open library ↗</span></span></a>
       <section aria-labelledby="collection-title">
         <div className="collection-heading">
           <h2 id="collection-title">Published playbooks</h2>

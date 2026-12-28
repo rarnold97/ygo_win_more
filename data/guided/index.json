@@ -1,0 +1,62 @@
+[
+  {
+    "guideId": "trif-medius",
+    "comboId": "lucina-to-theorealized-medius",
+    "lessonId": "guided-lucina-to-theorealized-medius"
+  },
+  {
+    "guideId": "trif-medius",
+    "comboId": "lucina-to-photon-lord",
+    "lessonId": "guided-lucina-to-photon-lord"
+  },
+  {
+    "guideId": "trif-medius",
+    "comboId": "lucina-to-theorealized-medius",
+    "lessonId": "guided-lucina-ash"
+  },
+  {
+    "guideId": "trif-medius",
+    "comboId": "lucina-to-theorealized-medius",
+    "lessonId": "guided-lucina-droll"
+  },
+  {
+    "guideId": "toon",
+    "comboId": "pure",
+    "lessonId": "guided-toon-pure"
+  },
+  {
+    "guideId": "toon",
+    "comboId": "world",
+    "lessonId": "guided-toon-world"
+  },
+  {
+    "guideId": "toon",
+    "comboId": "cat",
+    "lessonId": "guided-toon-cat"
+  },
+  {
+    "guideId": "toon",
+    "comboId": "second",
+    "lessonId": "guided-toon-second"
+  },
+  {
+    "guideId": "toon",
+    "comboId": "toon-to-tri",
+    "lessonId": "guided-toon-toon-to-tri"
+  },
+  {
+    "guideId": "toon",
+    "comboId": "tri-to-toon",
+    "lessonId": "guided-toon-tri-to-toon"
+  },
+  {
+    "guideId": "toon",
+    "comboId": "nervall",
+    "lessonId": "guided-toon-nervall"
+  },
+  {
+    "guideId": "toon",
+    "comboId": "kitt",
+    "lessonId": "guided-toon-kitt"
+  }
+]

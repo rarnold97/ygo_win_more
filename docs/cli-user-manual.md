@@ -70,7 +70,7 @@ Use `./winmore_cli tui` to open the main menu with options, for example `./winmo
 
 ## Local site
 
-Choose **Open site** or run `./winmore_cli site`. The launcher generates missing site content, prepares the replay card index, builds the frontend and opens the local practice server in your browser.
+Choose **Open site** or run `./winmore_cli site`. The launcher generates missing site content, prepares the replay card index, builds the frontend and opens the local practice server in your browser. For site playback, the server prefers a compatible `/Volumes/OSCOO-MD200/Applications/MDPro3 Full Deck Studio` package and falls back to `/Volumes/OSCOO-MD200/Applications/MDPro3 DuelingBook 3D`. Set `MDPRO3_REPLAY_PLAYER` to explicitly select a compatible player. The CLI replay launcher retains its own default. The home page's **Replays and lessons** tile searches prepared lessons and replays across guides. Select a Medius route or a specific replay game, then choose **Open in MDPro3**; opening the page alone does not start playback. Guided lines are presentation drafts, not engine-certified rulings. A missing replay game displays a conversion command: save its DuelingBook response as JSON, run the command with `--art`, and refresh the catalogue. Static hosting cannot launch the local player.
 
 - Keep the terminal open. If the browser does not appear, copy the printed URL.
 - The usual address is `http://127.0.0.1:8765/`. If another process owns that port, use the alternate address printed by the launcher.

@@ -214,8 +214,16 @@ export function ComboView({
               (e) => visibleIds.has(e.source) && visibleIds.has(e.target),
             )}
             nodeTypes={nodeTypes}
-            fitView
-            fitViewOptions={{ maxZoom: 0.85 }}
+            onInit={(instance) => {
+              const entry = visible[0];
+              if (entry) {
+                void instance.setCenter(
+                  entry.position.x + (entry.width ?? 290) / 2,
+                  entry.position.y + (entry.height ?? entry.data.nodeHeight) / 2,
+                  { zoom: 1.1 },
+                );
+              }
+            }}
             minZoom={0.05}
             maxZoom={1.5}
             nodesDraggable={false}

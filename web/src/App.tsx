@@ -11,9 +11,8 @@ import type {
   Source,
 } from "./generated/content";
 import { CardTile } from "./CardTile";
-import type { ReplayBundle } from "./generated/replay";
 import { StudyCard } from "./StudyCard";
-import { DuelLessons } from "./replay/DuelLessons";
+import { GuidedLaunch } from "./lessons/NativeLaunch";
 import { ComboView } from "./ComboView";
 import { Variants } from './Variants';
 import type { StudyBundle } from './generated/study';
@@ -32,7 +31,6 @@ export default function App() {
   const traversing = useRef(false);
   const forwardNavigation = useRef(false);
   const [hash, setHash] = useState(() => window.location.hash);
-  const [lessonTarget, setLessonTarget] = useState<{ guideId: string; comboId: string } | null>(null);
   const [data, setData] = useState<Dataset | null>(null);
   const [lessonCatalog, setLessonCatalog] = useState<LessonCatalog | null>(null);
   useEffect(() => {
@@ -46,7 +44,6 @@ export default function App() {
     }).catch(() => {});
     return () => controller.abort();
   }, []);
-  const [replayBundle, setReplayBundle] = useState<ReplayBundle>({ replays: [] });
   const [bundle, setBundle] = useState<StudyBundle>({});
   const [findings, setFindings] = useState<Finding[]>([]);
   const [loadError, setLoadError] = useState("");
@@ -130,10 +127,6 @@ export default function App() {
     traversing.current = false;
   }, [hash, data]);
   useEffect(() => {
-    fetch("/generated/replays.json")
-      .then((r) => r.ok ? r.json() : { replays: [] })
-      .then(setReplayBundle)
-      .catch(() => setReplayBundle({ replays: [] }));
     Promise.all([
       fetch("/generated/content.json").then((r) => {
         if (!r.ok) throw Error("Guide data missing; run the Python build.");
@@ -219,7 +212,6 @@ export default function App() {
       </main>
     );
   if (route.kind === "lesson-designer") return <main id="main-content"><Designer session={designerSession} dataset={data} catalog={lessonCatalog ?? {format: "ygolesson-catalog", version: 1, locale: "en", revision: "fallback", cards: (data.cards ?? []).map(card => ({passcode: card.id, name: card.name, text: card.text ?? "", availability: "unknown" as const}))}} /></main>;
-  if (route.kind === "lesson-library") return <LessonLibrary />;
   const cards = data.cards ?? [],
     guides = data.guides ?? [];
   const guide = owner.kind === 'guide' ? guides.find(g => g.id === owner.id) : undefined;
@@ -238,13 +230,7 @@ export default function App() {
   if (guide?.variants?.length) sections.add('variants');
   const validGuide = route.kind === 'guide' && guide && sections.has(route.section) &&
     (!route.variantId || guide.variants?.some(v => v.id === route.variantId));
-  const globalTool = route.kind === 'glossary' || route.kind === 'duelingbook' || route.kind === 'lessons';
-  const replayUrl = new URL(window.location.href);
-  replayUrl.hash = "duelingbook";
-  replayUrl.searchParams.delete("demo");
-  const replayHome = replayUrl.href;
-  replayUrl.searchParams.set("demo", "toon");
-  const replayDemo = replayUrl.href;
+  const globalTool = route.kind === 'glossary' || route.kind === 'duelingbook' || route.kind === 'lessons' || route.kind === 'lesson-library';
   return (
     <div className="app-shell" onClickCapture={event => {
       const link = (event.target as Element).closest('a');
@@ -278,7 +264,7 @@ export default function App() {
             </a>
           ))}
           {!!guide?.variants?.length && (validGuide || globalTool) && <a href={guideHref(guide.id,'variants',variant)}>Variants</a>}
-          <a href={replayHome}><span aria-hidden="true">↗</span>Toon replays</a>
+          <a href="#duelingbook"><span aria-hidden="true">↗</span>Toon replays</a>
           <a href="#lessons"><span aria-hidden="true">↗</span>Duel lessons</a>
           <a href="#lesson-library"><span aria-hidden="true">↗</span>Lesson library</a>
           <a href="#lesson-designer"><span aria-hidden="true">↗</span>Lesson designer</a>
@@ -297,9 +283,9 @@ export default function App() {
       <main id="main-content" tabIndex={-1}>
         {route.kind === 'library' && <PlaybookLibrary metaEntry={metaEntry} guides={guides} cards={cards}/>}
         {!globalTool && !validGuide && route.kind !== 'library' && <section><h1>Playbook page not found</h1><a href="#library">Back to library</a></section>}
-        {study && scope && (validGuide || globalTool) && <div hidden={globalTool}><GuidePage key={JSON.stringify([study.id,variant])} guide={study} {...scope} sources={sources} bundle={{...bundle, advice}} {...{data, cards, onCard, replayBundle, variant, saveDeparture}} visible={!globalTool} lessonTarget={lessonTarget && hash === guideHref(lessonTarget.guideId, "combos") ? lessonTarget : null} consumeLessonTarget={() => setLessonTarget(null)}/></div>}
-        {route.kind === "lessons" && <DuelLessons bundle={replayBundle} cards={cards} onGuide={(guideId, comboId) => setLessonTarget({ guideId, comboId })} />}
-        {hash === "#duelingbook" && <Library cards={cards} onCard={onCard} homeHref={replayHome} demoHref={replayDemo} />}
+        {study && scope && (validGuide || globalTool) && <div hidden={globalTool}><GuidePage key={JSON.stringify([study.id,variant])} guide={study} {...scope} sources={sources} bundle={{...bundle, advice}} {...{data, cards, onCard, variant, saveDeparture}} visible={!globalTool}/></div>}
+        {(route.kind === "lessons" || route.kind === "lesson-library") && <LessonLibrary />}
+        {hash === "#duelingbook" && <Library />}
         {hash === "#glossary" && <Glossary cards={cards} decks={data.decks ?? []} onCard={onCard} />}
       </main>
       {selectedCard && (
@@ -350,9 +336,9 @@ export default function App() {
   );
 }
 
-function GuidePage({guide, bundle, data, cards, decks, tournamentCount, sources, findings, onCard, replayBundle, variant, saveDeparture, visible, lessonTarget, consumeLessonTarget}: {
+function GuidePage({guide, bundle, data, cards, decks, tournamentCount, sources, findings, onCard, variant, saveDeparture, visible}: {
   bundle: StudyBundle; decks: Deck[]; tournamentCount: number; guide: Guide; data: Dataset; cards: Card[]; sources: Source[]; findings: Finding[];
-  onCard: (card: Card) => void; replayBundle: ReplayBundle; variant?: string; saveDeparture: () => void; visible: boolean; lessonTarget: { guideId: string; comboId: string } | null; consumeLessonTarget: () => void;
+  onCard: (card: Card) => void; variant?: string; saveDeparture: () => void; visible: boolean;
 }) {
   const href = (section: string) => guideHref(guide.id, section, variant);
   const [comboId, setComboId] = useState("");
@@ -363,17 +349,6 @@ function GuidePage({guide, bundle, data, cards, decks, tournamentCount, sources,
   const [selection, setSelection] = useState<Deck>();
   const deck = selection ?? decks[0] ?? null;
   const [direction, setDirection] = useState("all");
-  useEffect(() => {
-    if (!visible || lessonTarget?.guideId !== guide.id) return;
-    setComboId(lessonTarget.comboId);
-    setMode("historical");
-    setSearch("");
-    setCardSearch("");
-    setDirection("all");
-    setHand([]);
-    setSelection(undefined);
-    consumeLessonTarget();
-  }, [visible, guide.id, lessonTarget, consumeLessonTarget]);
   const postBanlist = Boolean(guide.sections?.some((s) => s.id === "post-banlist"));
   const currentOnly = postBanlist || !!guide.variants?.length;
   const activeMode = currentOnly ? "current" : mode;
@@ -728,7 +703,7 @@ function GuidePage({guide, bundle, data, cards, decks, tournamentCount, sources,
                         <p className="route-warning" key={i}>{finding.message}</p>
                       ))}
 
-                      {visible && <DuelLessons key={`${guide.id}:${combo.id}`} comboId={combo.id} guideId={guide.id} bundle={replayBundle} cards={cards} />}
+                      {visible && <GuidedLaunch key={`${guide.id}:${combo.id}`} comboId={combo.id} guideId={guide.id} />}
                       <ComboView guideId={guide.id} sectionHref={href}
                         key={`${guide.id}:${guide.version}:${combo.id}`}
                         combo={combo}

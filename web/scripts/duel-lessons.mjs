@@ -146,8 +146,12 @@ function developerAction(mode, cache, argument, player) {
   if (result.error) throw result.error;
   return result.status === 0;
 }
-async function site(player) {
-  const env = { ...process.env, YGOTOOLS_MDPRO3_ROOT: player };
+async function site(player, cache) {
+  const env = {
+    ...process.env,
+    LESSON_REPLAY_CACHE: cache,
+    YGOTOOLS_MDPRO3_ROOT: player,
+  };
   if (!existsSync("public/generated/content.json")) {
     const build = spawnSync(
       "uv",
@@ -416,7 +420,8 @@ try {
         "Use ./winmore_cli debug, ./winmore_cli debug db, ./winmore_cli debug banlist URL or ./winmore_cli debug sample.",
       );
     if (!developerAction(mode, values.cache, argument, values.player)) process.exitCode = 1;
-  } else if (command === "site") await site(values.player ?? lessonPlayer);
+  } else if (command === "site")
+    await site(values.player ?? lessonPlayer, values.cache);
   else if (command === "lesson") {
     if (positionals.length !== 1) throw Error("Supply one .ygolesson file.");
     openLesson(resolve(cwd, positionals[0]), values.player);
@@ -507,7 +512,7 @@ try {
             continue;
           }
           if (action === "site") {
-            await site(values.player ?? lessonPlayer);
+            await site(values.player ?? lessonPlayer, values.cache);
             continue;
           }
           const lesson = action === "lesson";

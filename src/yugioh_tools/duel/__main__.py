@@ -5,6 +5,9 @@ import json
 import mimetypes
 import os
 import pickle
+import re
+import sqlite3
+from contextlib import closing
 import select
 import signal
 import socket
@@ -23,9 +26,11 @@ from urllib.parse import unquote, urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
+from yugioh_tools.duel.replay_glossary import ReplayGlossary, ID
 from yugioh_tools.duel.core import Duel, GameplayCard, InvalidChoice, Setup, SourceChanged, SourceError, SourceStamp, source_stamp, load_setups, read_cards, resolve_database
 from yugioh_tools.duel.lessons import Lesson, lesson_catalog, load_lessons
 from yugioh_tools.duel.session import Command, Session, SessionConflict, View
+from yugioh_tools.duel.guided import inventory
 from yugioh_tools.duel.practice import CardCheckRequest, LaunchRequest, Practice, PracticeError
 
 
@@ -251,6 +256,8 @@ class DuelServer(ThreadingHTTPServer):
         self.dist: Path = dist.resolve()
         package: str | None = os.environ.get('YGOTOOLS_MDPRO3_ROOT')
         self.practice: Practice = Practice(Path(__file__).resolve().parents[3], Path(package) if package else None)
+        if lessons is None:
+            inventory(self.practice.root)
         self.lessons: dict[str, Lesson] | None = lessons  # type: ignore[assignment]
         self.registry_lock: threading.RLock = threading.RLock()
         self.startup_condition: threading.Condition = threading.Condition(self.registry_lock)
@@ -345,6 +352,26 @@ class DuelHandler(BaseHTTPRequestHandler):
         if not self.check_origin(False):
             return
         path: str = urlsplit(self.path).path
+        if path == '/api/replays' or (path.startswith('/api/replays/') and re.fullmatch(ID, path.removeprefix('/api/replays/'))):
+            try:
+                cache: Path = Path(os.environ.get('LESSON_REPLAY_CACHE', str(Path(__file__).resolve().parents[3] / 'data/cache/duelingbook')))
+                glossary: ReplayGlossary = ReplayGlossary(cache)
+                if path == '/api/replays':
+                    recordings: list[dict] = glossary.list()
+                    with closing(glossary.connect()) as db:
+                        selections: list[tuple[str, int, int]] = db.execute(
+                            'SELECT replay_id, match_no, game FROM replay_bookmarks UNION SELECT replay_id, match_no, game FROM replay_urls'
+                        ).fetchall()
+                    self.respond_json(200, {'replays': recordings, 'selections': selections})
+                else:
+                    moves: list[dict] | None = glossary.get(path.rsplit('/', 1)[1])
+                    if moves is None:
+                        self.reject(404, 'not_found', 'Replay not found.')
+                    else:
+                        self.respond_json(200, {'moves': moves})
+            except (OSError, ValueError, sqlite3.Error):
+                self.reject(503, 'unavailable', 'Replay index unavailable.')
+            return
         if path == '/api/practice':
             try:
                 self.respond_json(200, self.server.practice.catalog())
@@ -545,7 +572,7 @@ class DuelHandler(BaseHTTPRequestHandler):
             if path == '/api/practice/launch':
                 launch: LaunchRequest = LaunchRequest.model_validate(body)
                 try:
-                    self.server.practice.launch(launch.lessonId, launch.revision)
+                    self.server.practice.launch(launch.lessonId, launch.revision, launch.sha256) if launch.sha256 is not None else self.server.practice.launch(launch.lessonId, launch.revision)
                 except PracticeError as error:
                     self.reject(error.status, 'unavailable', str(error))
                     return

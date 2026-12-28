@@ -141,3 +141,46 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+.db-glossary {
+  margin: 1.5rem 0 3rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--panel);
+  border: 1px solid #ffffff30;
+  border-radius: 0.7rem;
+}
+.db-glossary h2 {
+  margin: 0.3rem 0;
+}
+.db-glossary-filters {
+  display: flex;
+  gap: 0.75rem;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.db-glossary-filters label {
+  flex: 1 1 9rem;
+}
+.db-glossary-filters input {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+.db-glossary-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0.75rem;
+}
+.db-glossary-list article {
+  padding: 0.8rem;
+  border: 1px solid #ffffff30;
+  border-radius: 0.5rem;
+  min-width: 0;
+}
+.db-glossary-list p {
+  overflow-wrap: anywhere;
+  margin: 0.5rem 0;
+}
+.db-glossary-list .db-controls {
+  margin-bottom: 0;
+}

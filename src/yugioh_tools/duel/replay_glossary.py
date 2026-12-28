@@ -156,6 +156,10 @@ class ReplayGlossary:
             db.executescript(
                 "CREATE TABLE IF NOT EXISTS replays (id TEXT PRIMARY KEY, moves TEXT NOT NULL, updated REAL NOT NULL, last_opened REAL, opens INTEGER NOT NULL DEFAULT 0); CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY); CREATE TABLE IF NOT EXISTS summaries (id TEXT PRIMARY KEY, data TEXT NOT NULL);"
             )
+            db.execute("""CREATE TABLE IF NOT EXISTS replay_bookmarks (
+                url TEXT NOT NULL UNIQUE, replay_id TEXT NOT NULL, match_no INTEGER NOT NULL CHECK(match_no > 0),
+                game INTEGER NOT NULL CHECK(game > 0), PRIMARY KEY(replay_id, match_no, game)
+            )""")
             db.execute("""CREATE TABLE IF NOT EXISTS replay_urls (
                 url TEXT PRIMARY KEY, replay_id TEXT NOT NULL REFERENCES replays(id),
                 match_no INTEGER NOT NULL, game INTEGER NOT NULL, converted_at REAL NOT NULL
