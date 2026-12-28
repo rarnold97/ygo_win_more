@@ -178,3 +178,22 @@ test("new entries receive built-ins, while edited cards keep their own settings"
   act(() => jobs.at(-1)!.finish("ready", prepared));
   expect(result.current.workspace.entries["entry-1"].card.DrawCount).toBe(1);
 });
+
+test("blank and manual-only decks can select engine properties before dealing a hand", () => {
+  vi.stubGlobal("Worker", Job);
+  const state = fromDeck({ title: "Untitled deck", main: [] }, new Map());
+  const reference = new Map();
+  const { result } = renderHook(() => useCalculation(state, null, reference));
+  expect(jobs[0]?.request).toMatchObject({
+    action: "prepare",
+    payload: { cards: [] },
+  });
+  const properties = [
+    { Name: "Monster", Source: "Metadata", MetadataKey: "kind:monster" },
+  ];
+  act(() =>
+    jobs[0].finish("ready", { session: { Cards: [] }, notes: [], properties }),
+  );
+  expect(result.current.properties).toEqual(properties);
+  expect(result.current.status).toBe("blocked");
+});

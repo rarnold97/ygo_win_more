@@ -172,13 +172,11 @@ test("a file preview preserves alternate passcodes through YDK and pasted YDKE",
   await page.goto("/#calculator");
   const source =
     "#main\n102380\n102381\n102382\n46986414\n46986414\n#extra\n54757758\n!side\n55144522\n";
-  await page
-    .locator(".calc-drop input")
-    .setInputFiles({
-      name: "alternate.ydk",
-      mimeType: "text/plain",
-      buffer: Buffer.from(source),
-    });
+  await page.locator(".calc-import .calc-drop input").setInputFiles({
+    name: "alternate.ydk",
+    mimeType: "text/plain",
+    buffer: Buffer.from(source),
+  });
   await expect(page.getByLabel("Paste YDK or YDKE")).toHaveValue(source);
   await page.getByRole("button", { name: "Import deck" }).click();
   await expect(
@@ -223,4 +221,24 @@ test("a file preview preserves alternate passcodes through YDK and pasted YDKE",
       "55144522",
     ]);
   }
+});
+
+test("a failed worker startup keeps the live deck available for retry", async ({
+  page,
+}) => {
+  await page.route("**/calculator-worker.js", (route) => route.abort(), {
+    times: 1,
+  });
+  await page.goto("/#calculator");
+  await page.locator('[data-deck-id="alexander"]').click();
+  const odds = page.getByLabel("Opening odds");
+  await expect(odds.getByRole("button", { name: "Retry" })).toBeVisible();
+  await expect(
+    page.locator('[data-section="main"] [data-passcode]'),
+  ).toHaveCount(40);
+  await odds.getByRole("button", { name: "Retry" }).click();
+  await expect(odds.getByText("33.755%").first()).toBeVisible({
+    timeout: 20000,
+  });
+  await expect(odds.getByRole("button", { name: "Retry" })).toHaveCount(0);
 });

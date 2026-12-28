@@ -23,6 +23,7 @@ import {
 import { useCalculation } from "./useCalculation";
 import { DeckGrid, Face } from "./DeckGrid";
 import { Rules } from "./Rules";
+import { Sessions } from "./SessionControls";
 import { Effects } from "./Effects";
 import { Results, percent } from "./Results";
 import "./calculator.css";
@@ -109,7 +110,11 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
     ? (draft!.entries[selected.entryId].canonicalId ??
       "manual:" + selected.entryId)
     : null;
-  const calculation = useCalculation(draft ?? blank, identity, reference);
+  const calculation = useCalculation(
+    draft ?? blank,
+    identity,
+    draft ? reference : undefined,
+  );
   const workspace = calculation.workspace;
   const { status, opening, message } = calculation;
   const extended =
@@ -268,7 +273,11 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
           )}
         </div>
         <div className="calc-actions">
-          {/* Session controls */}
+          <Sessions
+            workspace={draft ? workspace : null}
+            catalog={catalog}
+            onOpen={openWorkspace}
+          />
           {browsing ? (
             draft && (
               <button

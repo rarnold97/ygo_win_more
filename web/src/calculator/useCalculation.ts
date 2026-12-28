@@ -203,7 +203,7 @@ export function useCalculation(
           return info ? [{ id, copies, info }] : [];
         },
       );
-      if (known.length) send("prepare", { cards: known });
+      if (reference) send("prepare", { cards: known });
       else advance();
     };
     if (initial.status === "blocked") prepare();
