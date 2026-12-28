@@ -55,9 +55,28 @@ public static partial class Bridge {
         return CalculationResponseReader.Read(stage!.Response, CalculationModel.Fast);
     }
 
+    static CalculationCompletion Failure(Exception error) => error switch {
+        ProbabilityCalculationLimitException { Reason: ProbabilityCalculationLimitReason.Work } => CalculationCompletion.WorkLimit,
+        ProbabilityCalculationLimitException { Reason: ProbabilityCalculationLimitReason.Storage } => CalculationCompletion.StorageLimit,
+        UnsupportedExactCalculationException or NotSupportedException => CalculationCompletion.Unsupported,
+        OperationCanceledException => CalculationCompletion.Cancelled,
+        ArgumentException or JsonException or OverflowException => CalculationCompletion.InvalidInput,
+        _ => CalculationCompletion.Error
+    };
+
+    static AutomaticExactOutcome UpgradeOutcome(CalculationCompletion completion) => completion switch {
+        CalculationCompletion.Success => AutomaticExactOutcome.Completed,
+        CalculationCompletion.WorkLimit => AutomaticExactOutcome.WorkLimit,
+        CalculationCompletion.StorageLimit => AutomaticExactOutcome.StorageLimit,
+        CalculationCompletion.Unsupported => AutomaticExactOutcome.Unsupported,
+        _ => AutomaticExactOutcome.Error
+    };
+
     [JSExport]
     public static string Dispatch(string json) {
         long revision = 0;
+        bool upgrading = false;
+        CalculationCompletion? fastFailure = null;
         string Reply(string status, object payload) => JsonSerializer.Serialize(new { revision, status, payload }, Wire);
         try {
             var request = JsonSerializer.Deserialize<Envelope>(json, Wire) ?? throw new JsonException("Expected a request.");
@@ -91,7 +110,7 @@ public static partial class Bridge {
                     var result = CalculationResponseReader.Read(CalculationWorkerExports.Calculate(snapshot.Json), CalculationModel.OpeningHand);
                     rows.Add(Row(goal.Id, "opening", result.Contract!.Fractions!.Combos.Single(), result));
                 }
-                return Reply("complete", new { rows });
+                return Reply("complete", new { rows, completion = CalculationCompletion.Success });
             }
 
             if (request.Action is "prepare" or "import" or "export") {
@@ -127,6 +146,7 @@ public static partial class Bridge {
             ProbabilityCalculationResult answer;
             string[] ids;
             string? warning = null;
+            var completion = CalculationCompletion.Success;
             string status = "complete";
             if (request.Action == "advanced") {
                 var input = Decode<Advanced>(body);
@@ -153,6 +173,8 @@ public static partial class Bridge {
                         }
                     } catch (Exception ex) when (ex is ProbabilityCalculationLimitException or UnsupportedExactCalculationException) {
                         // Match upstream's retry after a recoverable Fast failure with no preliminary rows.
+                        fastFailure = Failure(ex);
+                        upgrading = true;
                         answer = Stage(CalculationWorkerExports.UpgradeProgressiveFast(snapshot.Json));
                     }
                 } else {
@@ -167,12 +189,14 @@ public static partial class Bridge {
                     throw new ArgumentException("No pending calculation for this revision.");
                 pending = null;
                 ids = job.Ids;
+                upgrading = true;
                 try {
                     answer = Stage(CalculationWorkerExports.UpgradeProgressiveFast(job.Snapshot));
                     if (answer.Contract!.Accuracy != CalculationAccuracy.Exact)
                         throw new InvalidOperationException("The upgrade did not finish exact counting.");
                 } catch (Exception ex) {
                     answer = job.First;
+                    completion = Failure(ex);
                     warning = $"Exact upgrade incomplete. {ex.Message}";
                 }
             } else {
@@ -188,9 +212,17 @@ public static partial class Bridge {
             for (int i = 0; i < fractions.Groups.Length; ++i)
                 output.Add(Row(answer.GroupProbabilities![i].GroupId, "group", fractions.Groups[i], answer,
                     bounds?.Total is null ? null : bounds.Groups[i]));
-            return Reply(status, new { rows = output, warning });
+            return Reply(status, new {
+                rows = output, warning, completion, fastFailure,
+                automaticExact = upgrading ? UpgradeOutcome(completion) : answer.Contract.AutomaticExact
+            });
         } catch (Exception ex) {
-            return Reply("error", new { message = ex.GetBaseException().Message });
+            var cause = ex.GetBaseException();
+            var failure = Failure(cause);
+            return Reply("error", new {
+                message = cause.Message, completion = failure, fastFailure,
+                automaticExact = upgrading ? UpgradeOutcome(failure) : (AutomaticExactOutcome?)null
+            });
         }
     }
 }

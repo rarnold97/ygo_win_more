@@ -71,5 +71,32 @@ export type OddsRow = Fraction & {
   lower?: Fraction;
   upper?: Fraction;
 };
-export type OddsReply = { rows: OddsRow[]; warning?: string };
-export type ErrorReply = { message: string };
+export type CalculationFailure =
+  | "WorkLimit"
+  | "StorageLimit"
+  | "Unsupported"
+  | "Cancelled"
+  | "InvalidInput"
+  | "Error";
+export type AutomaticExactOutcome =
+  | "Completed"
+  | "Deadline"
+  | "WorkLimit"
+  | "StorageLimit"
+  | "Unsupported"
+  | "Error"
+  | "NoTime";
+type Stages = {
+  automaticExact?: AutomaticExactOutcome;
+  fastFailure?: CalculationFailure;
+};
+// A terminal message can retain valid Fast rows after an unsuccessful upgrade.
+export type OddsReply = Stages & {
+  rows: OddsRow[];
+  completion: "Success" | CalculationFailure;
+  warning?: string;
+};
+export type ErrorReply = Stages & {
+  message: string;
+  completion: CalculationFailure;
+};

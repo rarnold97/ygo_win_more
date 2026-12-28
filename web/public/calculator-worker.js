@@ -19,6 +19,7 @@ self.addEventListener("message", async ({ data }) => {
       revision: data?.revision,
       status: "error",
       payload: {
+        completion: "Error",
         message:
           "Calculator startup failed. Retry or rebuild the engine. " +
           error.message,

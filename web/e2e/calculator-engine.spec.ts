@@ -178,6 +178,11 @@ test("the worker migrates a reference session, prepares built-ins and counts ove
       2,
     );
     const upgraded = await send("upgrade", {}, 2);
+    const limited = await send("advanced", {
+      session: { ...boundedSession, FastExecutionStrategy: "FastOnly" },
+      comboIds: ["target"],
+      workUnits: 1,
+    });
     const invalid = await send("import", { json: '{"SchemaVersion":999}' });
     const stale = await send("upgrade", {}, 3);
     worker.terminate();
@@ -188,6 +193,7 @@ test("the worker migrates a reference session, prepares built-ins and counts ove
       modes,
       first,
       upgraded,
+      limited,
       invalid,
       stale,
     };
@@ -240,6 +246,8 @@ test("the worker migrates a reference session, prepares built-ins and counts ove
   expect(replies.upgraded).toMatchObject({
     status: "complete",
     payload: {
+      completion: "Success",
+      automaticExact: "Completed",
       rows: expect.arrayContaining([
         expect.objectContaining({
           id: "target",
@@ -250,6 +258,14 @@ test("the worker migrates a reference session, prepares built-ins and counts ove
       ]),
     },
   });
+  expect(replies.limited).toMatchObject({
+    status: "error",
+    payload: { completion: "WorkLimit", message: expect.any(String) },
+  });
   expect(replies.invalid.status).toBe("error");
-  expect(replies.stale).toMatchObject({ revision: 3, status: "error" });
+  expect(replies.stale).toMatchObject({
+    revision: 3,
+    status: "error",
+    payload: { completion: "InvalidInput" },
+  });
 });
