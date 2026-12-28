@@ -29,12 +29,16 @@ export function DeckGrid({
   select,
   dispatch,
   preview,
+  zoom,
+  toggleZoom,
 }: {
   workspace: Workspace;
   catalog: ReadonlyMap<number, CatalogCard>;
   selected?: WorkspaceCopy;
   select: (id: string) => void;
   dispatch: (action: Edit) => void;
+  zoom: boolean;
+  toggleZoom: (card?: CatalogCard) => void;
   preview: (card: CatalogCard) => void;
 }) {
   const entry = selected && workspace.entries[selected.entryId];
@@ -56,6 +60,16 @@ export function DeckGrid({
   };
   return (
     <>
+      <div className="calc-zoom-controls">
+        <button
+          aria-label="Card zoom"
+          aria-pressed={zoom}
+          onClick={() => toggleZoom()}
+        >
+          Card zoom · {zoom ? "On" : "Off"}
+        </button>
+        <span>Middle-click a card to toggle zoom</span>
+      </div>
       {selected && entry ? (
         <div className="calc-selection">
           <strong>{entry.card.Name ?? entry.card.Id}</strong>
@@ -198,8 +212,16 @@ export function DeckGrid({
                         copy.id,
                       )
                     }
-                    onClick={() => select(copy.id)}
-                    onDoubleClick={() => info && preview(info)}
+                    onClick={(event) => {
+                      select(copy.id);
+                      if (zoom && info && event.detail > 0) preview(info);
+                    }}
+                    onMouseDown={(event) => {
+                      if (event.button !== 1) return;
+                      event.preventDefault();
+                      select(copy.id);
+                      toggleZoom(info);
+                    }}
                     onContextMenu={(event) => {
                       event.preventDefault();
                       dispatch({ type: "remove", copyId: copy.id });

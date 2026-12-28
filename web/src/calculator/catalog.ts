@@ -8,6 +8,8 @@ export interface CatalogCard {
   attribute: string | null;
   race: string | null;
   level: number | null;
+  atk?: number | null;
+  def?: number | null;
   naturalSection: "main" | "extra" | null;
   referenceKey: number | null;
   faceUrl: string | null;

@@ -223,6 +223,8 @@ export function buildCardIndex(reference, content, databaseRows, faces) {
         (monster ? local.level & 255 : null) ??
         generated?.level ??
         null,
+      atk: monster ? (local.atk ?? null) : null,
+      def: monster && !(flags & 0x4000000) ? (local.def ?? null) : null,
       naturalSection: type ? (extra ? "extra" : "main") : null,
       referenceKey: ref?.id ?? null,
       faceUrl: face ? facePrefix + face : null,

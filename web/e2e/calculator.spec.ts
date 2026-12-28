@@ -112,6 +112,7 @@ test.describe("phone", () => {
     const tile = page.locator('[data-section="side"] [data-passcode]');
     await expect(tile).toContainText("Pot of Greed");
     await tile.tap();
+    await page.getByRole("dialog").getByRole("button", { name: "Close" }).tap();
     await page.getByRole("button", { name: "Move to Main" }).tap();
     await expect(
       page.locator('[data-section="main"] [data-passcode]'),
@@ -296,4 +297,41 @@ test("monster type combines with search and includes hybrid monsters", async ({
   }
   await type.selectOption("");
   await expect(card).toBeVisible();
+});
+
+test("card zoom toggles by middle click without changing deck copies", async ({
+  page,
+}) => {
+  await page.goto("/#calculator");
+  await page.locator('[data-deck-id="lou"]').click();
+  const ash = page.locator('[data-passcode="14558127"]').first();
+  const modal = page.getByRole("dialog", {
+    name: "Ash Blossom & Joyous Spring",
+  });
+  await ash.click();
+  await expect(modal).toBeVisible({ timeout: 2500 });
+  await expect(modal).toContainText("negate that effect");
+  await expect(modal).toContainText("Zombie");
+  await expect(modal).toContainText("1800");
+  const image = modal.getByRole("img");
+  const bounds = await image.boundingBox();
+  expect(
+    (await modal
+      .getByRole("heading", { name: "Ash Blossom & Joyous Spring" })
+      .boundingBox())!.x,
+  ).toBeGreaterThan(bounds!.x + bounds!.width);
+  await image.click({ button: "middle" });
+  await expect(modal).toBeHidden();
+  await ash.click();
+  await expect(modal).toBeHidden();
+  await expect(ash).toHaveAttribute("aria-pressed", "true");
+  await ash.click({ button: "middle" });
+  await expect(modal).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(
+    page.locator('[data-section="main"] [data-passcode]'),
+  ).toHaveCount(43);
+  await page.getByRole("button", { name: "Card zoom" }).click();
+  await ash.click();
+  await expect(modal).toBeHidden();
 });

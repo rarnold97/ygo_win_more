@@ -132,6 +132,17 @@ function Workbench({
   const [selectedId, select] = useState("");
   const [preview, setPreview] = useState<CatalogCard>();
   const dialog = useRef<HTMLDialogElement>(null);
+  const [zoom, setZoom] = useState(true);
+  function toggleZoom(card?: CatalogCard) {
+    setZoom(!zoom);
+    if (preview) dialog.current?.close();
+    else if (!zoom && card) setPreview(card);
+  }
+  function middleZoom(event: React.MouseEvent, card: CatalogCard) {
+    if (event.button !== 1) return;
+    event.preventDefault();
+    toggleZoom(card);
+  }
   const selected = draft?.copies.find((c) => c.id === selectedId);
   const identity = selected
     ? (draft!.entries[selected.entryId].canonicalId ??
@@ -645,6 +656,7 @@ function Workbench({
                 <button
                   className="calc-preview"
                   onClick={() => setPreview(current)}
+                  onMouseDown={(e) => middleZoom(e, current)}
                 >
                   <Face card={current} name={current.name} />
                   <span>
@@ -659,6 +671,7 @@ function Workbench({
                   <div className="calc-match" key={card.passcode}>
                     <button
                       onClick={() => setPreview(card)}
+                      onMouseDown={(e) => middleZoom(e, card)}
                       aria-label={"Preview " + card.name}
                     >
                       <Face card={card} name={card.name} />
@@ -705,6 +718,8 @@ function Workbench({
               <DeckGrid
                 {...{ workspace, catalog, selected, select, dispatch }}
                 preview={setPreview}
+                zoom={zoom}
+                toggleZoom={toggleZoom}
               />
               <details
                 className={warnings.length > 1 ? "calc-warning" : "calc-hint"}
@@ -851,21 +866,64 @@ function Workbench({
               aria-label={preview.name}
               ref={dialog}
               onClose={() => setPreview(undefined)}
+              onMouseDown={(e) => middleZoom(e, preview)}
+              onClick={(e) => {
+                if (e.target === e.currentTarget) dialog.current?.close();
+              }}
             >
-              <button onClick={() => dialog.current?.close()}>Close</button>
-              <Face card={preview} name={preview.name} />
-              <h2>{preview.name}</h2>
-              <small>
-                {[
-                  preview.type,
-                  preview.attribute,
-                  preview.race,
-                  preview.passcode,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </small>
-              <p>{preview.text}</p>
+              <div className="calc-card-detail">
+                <button
+                  className="calc-close"
+                  onClick={() => dialog.current?.close()}
+                >
+                  Close
+                </button>
+                <Face card={preview} name={preview.name} />
+                <section>
+                  <small>#{String(preview.passcode).padStart(8, "0")}</small>
+                  <h2>{preview.name}</h2>
+                  <dl>
+                    {[
+                      ["Type", preview.type],
+                      ["Attribute", preview.attribute],
+                      [
+                        preview.type?.includes("Monster") ? "Race" : "Property",
+                        preview.race,
+                      ],
+                      [
+                        preview.type?.includes("Link")
+                          ? "Link"
+                          : preview.type?.includes("XYZ")
+                            ? "Rank"
+                            : "Level",
+                        preview.type?.includes("Monster")
+                          ? preview.level
+                          : null,
+                      ],
+                      ["ATK", preview.atk],
+                      ["DEF", preview.def],
+                    ].map(
+                      ([label, value]) =>
+                        value != null && (
+                          <div key={label}>
+                            <dt>{label}</dt>
+                            <dd>
+                              {typeof value === "number" && value < 0
+                                ? "?"
+                                : value}
+                            </dd>
+                          </div>
+                        ),
+                    )}
+                  </dl>
+                  <h3>Card text</h3>
+                  <p>{preview.text || "No card text available."}</p>
+                  <button aria-pressed={zoom} onClick={() => toggleZoom()}>
+                    Card zoom · {zoom ? "On" : "Off"}
+                  </button>
+                  <span className="calc-hint"> Middle-click to toggle</span>
+                </section>
+              </div>
             </dialog>
           )}
         </>

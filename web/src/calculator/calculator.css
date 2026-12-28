@@ -492,30 +492,97 @@
   color: var(--gold);
   font: 13px monospace;
 }
+
+.calc-zoom-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #b5b8c6;
+}
+.calc-zoom-controls button {
+  flex-shrink: 0;
+}
 .calc-modal {
   color: var(--ink);
   background: var(--panel);
-  border-radius: 8px;
+  border-radius: 12px;
   border: 1px solid #565b70;
-  width: min(95vw, 560px);
-  padding: 20px;
+  width: min(95vw, 1000px);
+  max-height: 94dvh;
+  padding: 0;
+  overscroll-behavior: contain;
 }
 .calc-modal::backdrop {
   background: #06070be0;
 }
-.calc-modal button {
+.calc-card-detail {
+  display: grid;
+  grid-template-columns: min(42%, 56dvh) minmax(0, 1fr);
+  align-items: start;
+  padding: clamp(16px, 3vw, 32px);
+  gap: clamp(16px, 3vw, 32px);
+}
+.calc-card-detail .calc-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.calc-card-detail :is(.calc-face, .calc-missing) {
   position: sticky;
-  top: 0;
-  float: right;
+  top: 20px;
+  object-fit: contain;
 }
-.calc-modal .calc-face,
-.calc-modal .calc-missing {
-  width: min(90%, 39vh);
-  margin: 12px auto;
+.calc-card-detail small,
+.calc-card-detail h3 {
+  font: 12px monospace;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
-.calc-modal p {
+.calc-card-detail h2 {
+  font-size: clamp(24px, 2.5vw, 36px);
+  line-height: 1.12;
+  margin: 18px 0;
+}
+.calc-card-detail dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  border-block: 1px solid var(--line);
+  margin: 0 0 22px;
+  padding: 14px 0;
+}
+.calc-card-detail dt {
+  color: #b5b8c6;
+  font-size: 12px;
+}
+.calc-card-detail dd {
+  margin: 0;
+  font-weight: 600;
+}
+.calc-card-detail p {
   white-space: pre-line;
-  margin-top: 12px;
+  margin: 10px 0 22px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+@media (max-width: 680px) {
+  .calc-card-detail {
+    grid-template-columns: 1fr;
+  }
+  .calc-card-detail :is(.calc-face, .calc-missing) {
+    position: static;
+    width: min(78%, 40dvh);
+    margin: auto;
+  }
+  .calc-card-detail .calc-close {
+    position: sticky;
+    top: 6px;
+    justify-self: end;
+    z-index: 1;
+  }
 }
 @media (max-width: 1150px) {
   .calc-work {

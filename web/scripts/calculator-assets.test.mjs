@@ -86,6 +86,8 @@ test("Extra Deck cards outside reference metadata remain searchable and missing 
     attribute: "DARK",
     race: "Dragon",
     level: 8,
+    atk: null,
+    def: null,
     referenceKey: null,
     faceUrl: null,
     faceStatus: "missing",
@@ -185,4 +187,19 @@ test("valid portable fixture imports but corrupted package checksums fail before
     /checksum.*103/i,
   );
   assert.deepEqual(readFileSync(join(destination, "index.json")), previous);
+});
+
+test("zoom data keeps zero stats and excludes Link marker bits from DEF", () => {
+  const cards = buildCardIndex(
+    reference,
+    content,
+    [
+      { id: 501, type: 33, atk: 0, def: 1800 },
+      { id: 502, type: 0x4000021, atk: 1500, def: 5 },
+    ],
+    {},
+  );
+  assert.equal(cards[501].atk, 0);
+  assert.equal(cards[501].def, 1800);
+  assert.equal(cards[502].def, null);
 });
