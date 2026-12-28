@@ -251,3 +251,40 @@ serve `.wasm` as `application/wasm`, and revalidate `calculator-worker.js` and
 `calculator-engine/runtime.js` on each load. The revision and runtime hash in
 the remaining paths allow long-lived caching. Reload any open calculator tab
 after deploying a new build.
+
+### Hypergeometric Calculator card assets
+
+Use Node 24, uv, ImageMagick 7, a local MDPro3 English SQLite card catalogue, and
+local YGO Omega illustration bundles to build the searchable card index and
+full-face images. Generate the site content first so the asset check can read
+`web/public/generated/content.json`. The default bundle directory is configured
+by `config.local.json` or `config.example.json`. Set `MDPRO_CARD_DB` to the
+absolute path of a current `cards.cdb` if your MDPro3 catalogue lives elsewhere.
+The card catalogue needs metadata for the editions in the current guide lists.
+
+Set `CALCULATOR_TEMPLATE` and `CALCULATOR_FONTS` to the absolute paths of the
+S10 Proxy Template DX PSD and its font pack if they live outside the default
+`card_templates/` directory. The generator prefers passcode-named full faces
+from `CALCULATOR_SCANS_DIR` and `web/public/local-study/{scans,faces}`.
+`CALCULATOR_ILLUSTRATIONS_DIR` can point to additional passcode-named artwork.
+Provisioning the template, fonts, scans, and illustrations is local to the
+build machine.
+
+From `web/`, run `npm run calculator:assets`. The generator caches renders by
+input content and writes the distributable package to
+`.cache/calculator-assets/package-v1` at the repository root. It checks that
+every distinct passcode in every Main, Extra and Side guide list has a face and
+lists uncovered passcodes with their decks and sections. Detailed render
+diagnostics are in `.cache/calculator-assets/render-report.json`.
+
+To verify and publish an existing package, run
+`CALCULATOR_ASSETS_DIR=/absolute/path/to/package-v1 npm run calculator:assets`
+from `web/`. The importer verifies version, checksums, and coverage against the
+current generated guide lists before publishing to
+`web/public/calculator-assets/`. Serve that directory with the site. Runtime
+catalogue and images are loaded on demand. Vite development can start without
+the package. When `CALCULATOR_ASSETS_DIR` is set, the dev hook imports it.
+
+Run `node --test scripts/calculator-assets.test.mjs` from `web/` to test with
+a portable fixture built from a tiny image and simulated cards. The fixture
+exercises package validation without local card assets.

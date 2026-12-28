@@ -13,10 +13,11 @@
     "test:e2e": "playwright test",
     "validate:glossary": "node --experimental-strip-types scripts/validate-glossary.mjs",
     "study:duels": "node --experimental-strip-types scripts/study-duels.mjs",
-    "predev": "node scripts/site-card-art.mjs && node scripts/replay-frames.mjs",
+    "predev": "node scripts/site-card-art.mjs && node scripts/replay-frames.mjs && node scripts/calculator-assets.mjs --if-configured",
     "prebuild": "node scripts/site-card-art.mjs && node scripts/replay-frames.mjs",
     "lesson:duels": "node --experimental-strip-types scripts/duel-lessons.mjs",
-    "calculator:engine": "node scripts/calculator-engine.mjs"
+    "calculator:engine": "node scripts/calculator-engine.mjs",
+    "calculator:assets": "node scripts/calculator-assets.mjs"
   },
   "dependencies": {
     "@xyflow/react": "^12.8.0",

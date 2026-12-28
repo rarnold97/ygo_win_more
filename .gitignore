@@ -17,3 +17,5 @@ config.local.json
 video_transcripts/
 handoffs/**/*.tar.gz
 web/public/calculator-engine/
+web/public/calculator-assets/
+web/public/.calculator-stage-*/
