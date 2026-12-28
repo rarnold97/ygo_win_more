@@ -2,11 +2,15 @@
 
 A local, source-linked **TCG Advanced-only** study site and reusable guide generator. Search the library for Toon or Medius / Power Patron, or open the standalone Meta Counter Guide without selecting a deck.
 
-## Convert DuelingBook replays
+## Start here
 
-After installing the web dependencies, run `./replay` for the terminal menu or `./replay --demo` for an offline example. The [replay tool guide](db_replays/README.md) covers batch conversion, saved responses, artwork and 3D playback.
+**[CLI user manual](docs/cli-user-manual.md)** · [First run](docs/cli-user-manual.md#first-run) · [Command reference](docs/cli-user-manual.md#command-reference) · [Troubleshooting](docs/cli-user-manual.md#troubleshooting)
 
-## Start the website
+Run `./winmore_cli` from the repository root with Node 24, npm and uv installed. The launcher installs missing web dependencies on first use. Choose **Open site**, **Open ygolesson**, **Open DB replay**, **Developer / Debug** or **Quit**. Type to narrow either library, or use Tab to complete a lesson path. The optional [read-only pgAdmin viewer](docs/cli-user-manual.md#database-inspector) requires Docker Compose.
+
+See the [DuelingBook replay guide](db_replays/README.md) for recording formats, playback limits and capture details.
+
+## Start the website manually for development
 
 Requirements: Python 3.12+ managed by [uv](https://docs.astral.sh/uv/), Node 22.12+ and npm. Commands below start in this repository’s root.
 
@@ -37,7 +41,7 @@ Normal content and frontend builds **do not fetch tournament sites, card APIs or
 - Starter-copy and spare-card-aware hand matching. Selected deck prerequisites and hard-drawn Deck targets are checked; without a deck, matches are provisional. This is not a universal combo solver or duel simulator.
 - Deck viewing, side-by-side copy comparison, YDK import/download and YDKE import/export. Unknown IDs survive imports, rather than being guessed.
 - XLSX/CSV generation and validated workbook reimport. Card/step/branch/source IDs are shared across the website and exports.
-- Dated official Markdown banlist snapshots in [`data/TCG_banlists/`](data/TCG_banlists/). No banlist database.
+- Dated official Markdown banlist snapshots in [`data/TCG_banlists/`](data/TCG_banlists/) and a local SQLite index. Choose [Developer / Debug → Update banlist](db_replays/README.md#update-the-tcg-banlist) to import a new Konami list.
 
 ### Important: historical teaching is not current legality
 

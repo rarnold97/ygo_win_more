@@ -1,0 +1,10 @@
+# The CLI adds this optional mount only when the separate TCG index exists.
+services:
+  replay-db:
+    volumes:
+      - type: bind
+        source: ./data/cache/banlists/index.sqlite3
+        target: /data/banlists.db
+        read_only: true
+        bind:
+          create_host_path: false

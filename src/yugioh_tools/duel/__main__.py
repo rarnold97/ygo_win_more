@@ -1,5 +1,6 @@
 """Local-only static server; duel API dispatch is not yet implemented."""
 
+import errno
 import json
 import mimetypes
 import os
@@ -13,6 +14,7 @@ import sys
 import tempfile
 import threading
 import time
+import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from multiprocessing.connection import Connection
 from pathlib import Path
@@ -716,9 +718,19 @@ def main() -> None:
     dist: Path = Path(__file__).resolve().parents[3] / 'web' / 'dist'
     if not (dist / 'index.html').is_file():
         raise SystemExit('Missing web/dist/index.html. Build content and run npm --prefix web run build first.')
-    server: DuelServer = DuelServer(('127.0.0.1', 8765), dist)
+    open_site: bool = '--open' in sys.argv[1:]
+    server: DuelServer
     try:
-        print('Serving http://127.0.0.1:8765')
+        server = DuelServer(('127.0.0.1', 8765), dist)
+    except OSError as error:
+        if not open_site or error.errno != errno.EADDRINUSE:
+            raise
+        server = DuelServer(('127.0.0.1', 0), dist)
+    try:
+        url: str = f'http://127.0.0.1:{server.server_port}/'
+        print(f'Serving {url} — press Ctrl+C to stop', flush=True)
+        if open_site:
+            webbrowser.open(url)
         server.serve_forever()
     except KeyboardInterrupt:
         pass

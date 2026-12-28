@@ -1,8 +1,17 @@
+import { DatabaseSync } from "node:sqlite";
+import {
+  storedLessons,
+  storedReplays,
+  filterChoices,
+  pathChoices,
+} from "./launcher-library.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import {
   mkdtempSync,
+  mkdirSync,
+  realpathSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -16,8 +25,9 @@ const root = fileURLToPath(new URL("../../", import.meta.url));
 const url = "https://www.duelingbook.com/replay?id=1106521-87129533";
 const fixture = join(root, "db_replays/simulated.json");
 function run(cwd, ...args) {
-  return spawnSync(join(root, "replay"), args, {
+  return spawnSync(join(root, "winmore_cli"), args, {
     cwd,
+    env: { ...process.env, LESSON_REPLAY_CACHE: join(cwd, "test-cache") },
     encoding: "utf8",
     timeout: 15000,
   });
@@ -52,6 +62,8 @@ test("demo and manual response use caller-relative paths", (t) => {
     readFileSync(join(dir, "my lessons/db-demo-m1-g1.ygolesson")),
   );
   assert.equal(doc.graph.nodes.length, 20);
+  assert.doesNotMatch(demo.stderr, /\x1b\[2K/);
+  assert.equal(readdirSync(dir).includes("test-cache"), false);
   const manual = run(
     dir,
     "convert",
@@ -84,6 +96,69 @@ test("offline batch writes overlapping games once and reports missing recordings
   assert.match(batch.stderr, /Missing recording/);
   assert.match(batch.stdout, /Wrote 2 lesson/);
   assert.equal(readdirSync(join(dir, "lessons")).length, 2);
+  const db = new DatabaseSync(join(dir, "index.sqlite3"), { readOnly: true });
+  try {
+    assert.deepEqual(
+      db
+        .prepare("SELECT url FROM replay_urls ORDER BY game")
+        .all()
+        .map((r) => r.url),
+      [url, url + "&game=2"],
+    );
+    assert.equal(db.prepare("SELECT count(*) AS n FROM replays").get().n, 1);
+  } finally {
+    db.close();
+  }
+});
+
+test("manual conversion saves canonical selectors, filtered moves and preserves open history on repeat", (t) => {
+  const dir = workspace(t);
+  const cache = join(dir, "test-cache");
+  const data = JSON.parse(readFileSync(fixture));
+  data.plays.push(
+    { play: "Back to RPS" },
+    ...data.plays,
+    { play: "Begin next duel" },
+    ...data.plays,
+    { play: "Chat", message: "private chat" },
+  );
+  writeFileSync(join(dir, "response.json"), JSON.stringify(data));
+  const selected = url + "&match=2&game=2";
+  const args = [
+    "convert",
+    selected + "&track=drop",
+    "--json",
+    "response.json",
+    "--out",
+    "exports",
+  ];
+  const first = run(dir, ...args);
+  assert.equal(first.status, 0, first.stderr);
+  const db = new DatabaseSync(join(cache, "index.sqlite3"));
+  try {
+    db.exec("UPDATE replays SET opens=3");
+    const again = run(dir, ...args);
+    assert.equal(again.status, 0, again.stderr);
+    assert.equal(
+      run(dir, "convert", url + "&match=8", "--json", "response.json").status,
+      1,
+    );
+    assert.deepEqual(
+      db
+        .prepare("SELECT url FROM replay_urls")
+        .all()
+        .map((row) => row.url),
+      [selected],
+    );
+    const row = db.prepare("SELECT moves,opens FROM replays").get();
+    assert.equal(row.opens, 3);
+    assert.doesNotMatch(row.moves, /private chat|Chat/);
+    assert.ok(JSON.parse(row.moves).some((m) => m.match === 2 && m.game === 2));
+    const results = storedReplays([], cache, join(dir, "unrelated"));
+    assert.ok(results.some((item) => item.value.url === selected));
+  } finally {
+    db.close();
+  }
 });
 test("rejects invalid input without a stack trace or browser", (t) => {
   const dir = workspace(t);
@@ -95,7 +170,121 @@ test("rejects invalid input without a stack trace or browser", (t) => {
   ]) {
     const result = run(dir, ...args);
     assert.equal(result.status, 1);
-    assert.match(result.stderr, /Replay:/);
+    assert.match(result.stderr, /winmore_cli:/);
     assert.doesNotMatch(result.stderr, /at file:/);
   }
+});
+
+test("lesson completion handles spaces, partial paths and unsupported extensions", (t) => {
+  const dir = workspace(t);
+  const folder = join(dir, "deck one");
+  mkdirSync(folder);
+  writeFileSync(join(folder, "study.ygolesson"), "{}");
+  writeFileSync(join(folder, "study.json"), "{}");
+  assert.deepEqual(
+    pathChoices("dec", dir).map((c) => c.name),
+    ["deck one/"],
+  );
+  const files = pathChoices("deck one/st", dir);
+  assert.deepEqual(
+    files.map((c) => c.name),
+    ["deck one/study.ygolesson"],
+  );
+  assert.equal(files[0].value.path, join(folder, "study.ygolesson"));
+  assert.equal(pathChoices(folder + "/study.json", dir).length, 0);
+  assert.match(
+    run(dir, "lesson", "deck one/study.json").stderr,
+    /Choose a .ygolesson file/,
+  );
+  assert.equal(run(dir, "lesson", "deck one/study.ygolesson").status, 1);
+});
+
+test("stored lesson search separates notes and passes the selected file to the player", (t) => {
+  const dir = workspace(t);
+  const choices = storedLessons(dir);
+  const ash = filterChoices(choices, "lucina-ash practice").find(
+    (c) => !c.draft,
+  );
+  assert.equal(ash.value, join(root, "data/practice/lucina-ash.ygolesson"));
+  const player = join(dir, "MDPro3.app/Contents/MacOS");
+  mkdirSync(player, { recursive: true });
+  writeFileSync(
+    join(player, "MDPro3"),
+    '#!/bin/sh\nprintf "PLAYER %s %s\\n" "$2" "$4"\n',
+    { mode: 0o755 },
+  );
+  const result = run(dir, "lesson", ash.value, "--player", ".");
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(
+    result.stdout.includes("PLAYER " + ash.value + " " + realpathSync(dir)),
+  );
+  const notes = run(
+    dir,
+    "lesson",
+    choices.find((c) => c.draft).value,
+    "--player",
+    ".",
+  );
+  assert.equal(notes.status, 0, notes.stderr);
+  assert.match(notes.stdout, /Study notes/);
+  assert.doesNotMatch(notes.stdout, /PLAYER/);
+});
+
+test("replay picker merges SQLite metadata, cached files, lessons and link selectors", (t) => {
+  const dir = workspace(t);
+  const db = new DatabaseSync(join(dir, "index.sqlite3"));
+  db.exec(
+    "CREATE TABLE replays(id TEXT,moves TEXT); CREATE TABLE summaries(id TEXT,data TEXT)",
+  );
+  db.prepare("INSERT INTO replays VALUES(?,?)").run("1-42", '[{"match":2}]');
+  db.prepare("INSERT INTO summaries VALUES(?,?)").run(
+    "1-42",
+    JSON.stringify({
+      player: "Pilot",
+      opponent: "Rival",
+      cards: ["Toon Kingdom"],
+    }),
+  );
+  db.close();
+  writeFileSync(join(dir, "1-42.json"), readFileSync(fixture));
+  writeFileSync(join(dir, "2-55.json"), readFileSync(fixture));
+  writeFileSync(join(dir, "db-1-42-m2-g1.ygolesson"), "{}");
+  const list = storedReplays(
+    [
+      {
+        id: "1-42",
+        match: 1,
+        game: 1,
+        opponent: "Unchained",
+        url: "https://www.duelingbook.com/replay?id=1-42",
+      },
+    ],
+    dir,
+    dir,
+  );
+  assert.equal(list.length, 3);
+  assert.match(
+    filterChoices(list, "pilot UNCHAINED kingdom")[0].name,
+    /Cached/,
+  );
+  assert.equal(
+    filterChoices(list, "Rival match=2")[0].value.file,
+    join(dir, "db-1-42-m2-g1.ygolesson"),
+  );
+  assert.equal(filterChoices(list, "2-55").length, 1);
+});
+
+test("DB shortcut reuses an exported game offline without launching capture", (t) => {
+  const dir = workspace(t);
+  const app = join(dir, "MDPro3.app/Contents/MacOS");
+  mkdirSync(app, { recursive: true });
+  writeFileSync(join(app, "MDPro3"), '#!/bin/sh\necho "PLAY $2"\n', {
+    mode: 0o755,
+  });
+  const manual = run(dir, "convert", url, "--json", fixture, "--out", ".");
+  assert.equal(manual.status, 0, manual.stderr);
+  const play = run(dir, "db", url, "--player", ".", "--offline", "--out", ".");
+  assert.equal(play.status, 0, play.stderr);
+  assert.match(play.stdout, /PLAY .*db-1106521-87129533-m1-g1.ygolesson/);
+  assert.equal(run(dir, "db", "https://example.org").status, 1);
 });

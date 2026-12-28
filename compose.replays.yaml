@@ -1,0 +1,47 @@
+services:
+  replay-db:
+    build: ./db_replays/debug
+    image: winmore-sqlite-viewer:17
+    environment:
+      POSTGRES_DB: replays
+      POSTGRES_PASSWORD_FILE: /proc/sys/kernel/random/uuid
+    command: ["postgres", "-c", "hba_file=/viewer/pg_hba.conf"]
+    networks: [viewer]
+    tmpfs:
+      - /var/lib/postgresql/data
+    volumes:
+      - type: bind
+        source: ${LESSON_REPLAY_CACHE:-./data/cache/duelingbook}/index.sqlite3
+        target: /data/replays.db
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./db_replays/debug/pg_hba.conf:/viewer/pg_hba.conf:ro
+      - ./db_replays/debug/viewer.sql:/docker-entrypoint-initdb.d/viewer.sql:ro
+    healthcheck:
+      test: ["CMD", "psql", "-h", "127.0.0.1", "-U", "viewer", "-d", "replays", "-c", "SELECT 1 FROM public.moves LIMIT 1"]
+      interval: 3s
+      timeout: 4s
+      retries: 15
+  pgadmin:
+    image: dpage/pgadmin4:9.20.0@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077
+    depends_on:
+      replay-db:
+        condition: service_healthy
+    networks: [viewer, default]
+    ports:
+      - "127.0.0.1:${REPLAY_DEBUG_PORT:-8766}:8080"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: viewer@example.com
+      PGADMIN_DEFAULT_PASSWORD_FILE: /proc/sys/kernel/random/uuid
+      PGADMIN_LISTEN_PORT: "8080"
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+      PGADMIN_CONFIG_UPGRADE_CHECK_ENABLED: "False"
+    volumes:
+      - ./db_replays/debug/servers.json:/pgadmin4/servers.json:ro
+    tmpfs:
+      - /var/lib/pgadmin:uid=5050,gid=5050,mode=0700
+networks:
+  viewer:
+    internal: true

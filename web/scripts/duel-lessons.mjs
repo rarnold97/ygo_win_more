@@ -1,3 +1,4 @@
+import { once } from "node:events";
 import { parseArgs } from "node:util";
 import {
   mkdirSync,
@@ -6,18 +7,36 @@ import {
   existsSync,
   readdirSync,
 } from "node:fs";
-import { resolve } from "node:path";
-import { spawnSync } from "node:child_process";
+import { dirname, resolve } from "node:path";
+import { spawn, spawnSync } from "node:child_process";
 import { replayCatalog, exportArtwork, output } from "./replay-catalog.mjs";
 import { replayLessons, replayLinks } from "../src/duelingbook/lesson.ts";
 import { capture } from "./capture-duels.mjs";
 
-const usage = `DuelingBook → .ygolesson
+import {
+  readLesson,
+  pathChoices,
+  storedLessons,
+  storedReplays,
+  filterChoices,
+} from "./launcher-library.mjs";
 
-  ./replay tui                     Open the interactive menu (default on a terminal)
-  ./replay list [SOURCE ...]       Show library or source links and cache status
-  ./replay [convert] SOURCE ...    Convert replay URLs, Markdown lists or saved HTML
-  ./replay --demo                  Convert the simulated duel offline
+const usage = `YGO Win More
+
+  ./winmore_cli                         Open the main menu
+  ./winmore_cli site                    Serve and open the local frontend
+  ./winmore_cli lesson FILE.ygolesson   Open a lesson in the player or read draft notes
+  ./winmore_cli db URL                  Convert and play a DuelingBook link
+  ./winmore_cli debug                   Open Developer / Debug
+  ./winmore_cli debug banlist URL       Update the official TCG banlist
+  ./winmore_cli debug db                Open the read-only app database in pgAdmin
+  ./winmore_cli debug sample            Inspect simulated moves in pgAdmin
+  ./winmore_cli export                  Open the batch conversion menu
+
+  ./winmore_cli tui                     Open the interactive menu (default on a terminal)
+  ./winmore_cli list [SOURCE ...]       Show library or source links and cache status
+  ./winmore_cli [convert] SOURCE ...    Convert replay URLs, Markdown lists or saved HTML
+  ./winmore_cli --demo                  Convert the simulated duel offline
 
 Quote URLs containing &. A link selects one match from its requested game onward.
 
@@ -56,8 +75,131 @@ const demo = [
     url: "Simulated Toon opening (db_replays/simulated.json)",
   },
 ];
+
+const lessonPlayer = resolve(
+  cwd,
+  process.env.YGOTOOLS_MDPRO3_ROOT ||
+    "/Volumes/OSCOO-MD200/Applications/MDPro3 Lesson Studio",
+);
+function launch(app, file, data) {
+  console.log("Launching", file);
+  const result = spawnSync(
+    app,
+    [
+      "--lesson",
+      file,
+      "--lesson-data",
+      data,
+      "-screen-fullscreen",
+      "0",
+      "-screen-width",
+      "1280",
+      "-screen-height",
+      "800",
+      "-logFile",
+      resolve(data, "lesson-player.log"),
+    ],
+    { stdio: "inherit" },
+  );
+  if (result.status !== 0)
+    throw Error(
+      "Could not run replay player. Check the package path and lesson-player.log.",
+    );
+}
+function openLesson(file, player) {
+  const { doc, draft, replay } = readLesson(file);
+  player ??= replay ? resolve(cwd, defaultPlayer) : lessonPlayer;
+  console.log(doc.title, "\n" + doc.objective);
+  if (draft) {
+    console.log("Study notes · this draft has unresolved steps.");
+    for (const [i, node] of doc.graph.nodes.entries())
+      console.log(i + 1, node.note || node.unresolved || node.action);
+    return;
+  }
+  const app = resolve(player, "MDPro3.app/Contents/MacOS/MDPro3");
+  if (!existsSync(app))
+    throw Error(
+      "Set YGOTOOLS_MDPRO3_ROOT or --player to your MDPro3 Lesson Studio directory.",
+    );
+  const data = existsSync(resolve(dirname(file), "Art"))
+    ? dirname(file)
+    : player;
+  launch(app, file, data);
+}
+function developerAction(mode, cache, url) {
+  const args =
+    mode === "banlist"
+      ? ["-m", "yugioh_tools.update_banlist", url]
+      : ["db_replays/debug/inspect_replays.py", mode];
+  const result = spawnSync("uv", ["run", "python", ...args], {
+    cwd: "..",
+    stdio: "inherit",
+    env: { ...process.env, LESSON_REPLAY_CACHE: cache },
+  });
+  if (result.error) throw result.error;
+  return result.status === 0;
+}
+async function site(player) {
+  const env = { ...process.env, YGOTOOLS_MDPRO3_ROOT: player };
+  if (!existsSync("public/generated/content.json")) {
+    const build = spawnSync(
+      "uv",
+      ["run", "python", "-m", "yugioh_tools", "build"],
+      { cwd: "..", stdio: "inherit", env },
+    );
+    if (build.status !== 0)
+      throw build.error ?? Error("Site content build failed.");
+  }
+  console.log("Preparing the local site…");
+  const frames = spawnSync(process.execPath, ["scripts/replay-frames.mjs"], {
+    stdio: "inherit",
+    env,
+  });
+  if (frames.status !== 0)
+    throw frames.error ?? Error("Replay index build failed.");
+  const { build } = await import("vite");
+  await build({ logLevel: "error" });
+  const server = spawn(
+    "uv",
+    ["run", "python", "-m", "yugioh_tools.duel", "--open"],
+    { cwd: "..", stdio: "inherit", env },
+  );
+  const stop = () => server.kill("SIGINT");
+  process.once("SIGINT", stop);
+  try {
+    const [code, signal] = await once(server, "exit");
+    if (code !== 0 && code !== 130 && signal !== "SIGINT")
+      throw Error("Local site server stopped unexpectedly.");
+  } finally {
+    process.off("SIGINT", stop);
+  }
+}
+async function openReplay(link, values) {
+  const file =
+    link.file ??
+    resolve(values.out, `db-${link.id}-m${link.match}-g${link.game}.ygolesson`);
+  const player = values.player ?? resolve(cwd, defaultPlayer);
+  if (!values.json && existsSync(file)) {
+    openLesson(file, player);
+    return true;
+  }
+  return convert([link], { ...values, player });
+}
 async function convert(links, values) {
   const { cache, out: dest } = values;
+  const terminal = process.stderr.isTTY;
+  const progress = (fraction, label, finish = false) => {
+    if (!terminal) return;
+    const width = process.stderr.columns || 80;
+    const filled = Math.floor(fraction * 16);
+    const bar = "█".repeat(filled) + "░".repeat(16 - filled);
+    const line = `[${bar}] ${String(Math.floor(100 * fraction)).padStart(3)}% ${label}`;
+    process.stderr.write(
+      "\r\x1b[2K" +
+        line.slice(0, Math.max(1, width - 1)) +
+        (finish ? "\n" : ""),
+    );
+  };
   let failed = false;
   const app =
     values.player && resolve(values.player, "MDPro3.app/Contents/MacOS/MDPro3");
@@ -71,7 +213,18 @@ async function convert(links, values) {
   if (!values.offline && !values.json && !values.demo) {
     mkdirSync(cache, { recursive: true });
     try {
-      await capture(links, cache);
+      await capture(
+        links,
+        cache,
+        terminal
+          ? (index, count, id) =>
+              progress(
+                index / count,
+                `Capture ${index + 1}/${count} · verify ${id} in browser`,
+                true,
+              )
+          : undefined,
+      );
     } catch (error) {
       console.error(error.message);
       console.error(
@@ -80,6 +233,7 @@ async function convert(links, values) {
       failed = true;
     }
   }
+  progress(0, "Loading card catalog", true);
   const rows = replayCatalog(
     values.database ??
       (values.player
@@ -101,17 +255,30 @@ async function convert(links, values) {
   for (const row of rows) catalog[row.name] = row;
   const ids = new Set();
   const written = new Set();
-  for (const link of links) {
+  const artwork = values.art || values.player;
+  const total = links.length * 4 + (artwork ? 1 : 0);
+  for (const [index, link] of links.entries()) {
+    const stage = (step, action) =>
+      progress(
+        (index * 4 + step) / total,
+        `${index + 1}/${links.length} · ${action} · ${link.id}`,
+      );
+    const reports = [];
     const file = values.demo
       ? "../db_replays/simulated.json"
       : (values.json ?? cache + "/" + link.id + ".json");
     try {
+      stage(0, "Reading");
       if (!existsSync(file))
         throw Error(
           "Missing recording " + file + ". Supply --json or capture online.",
         );
-      const data = JSON.parse(readFileSync(file, "utf8"));
-      for (const doc of replayLessons(data, link, catalog)) {
+      const raw = readFileSync(file, "utf8");
+      const data = JSON.parse(raw);
+      stage(1, "Converting");
+      const docs = replayLessons(data, link, catalog);
+      stage(2, "Writing lessons");
+      for (const doc of docs) {
         const target = dest + "/" + doc.id + ".ygolesson";
         if (written.has(target)) continue;
         writeFileSync(target, JSON.stringify(doc), { mode: 0o600 });
@@ -122,51 +289,56 @@ async function convert(links, values) {
         const inferred = doc.graph.nodes.filter(
           (n) => n.presentation.inferred,
         ).length;
-        console.log(
-          target,
-          doc.graph.nodes.length,
-          "steps,",
-          doc.graph.nodes.filter((n) => n.presentation.annotation).length,
-          "text only",
-          inferred,
-          "inferred card slots",
+        const annotations = doc.graph.nodes.filter(
+          (n) => n.presentation.annotation,
+        ).length;
+        reports.push(
+          `${target} ${doc.graph.nodes.length} steps, ${annotations} text only ${inferred} inferred card slots`,
         );
       }
+      if (!values.demo) {
+        stage(3, "Indexing URL");
+        const result = spawnSync(
+          "uv",
+          [
+            "run",
+            "python",
+            "-m",
+            "yugioh_tools.duel.replay_glossary",
+            cache,
+            link.id,
+            String(link.match),
+            String(link.game),
+          ],
+          {
+            cwd: "..",
+            input: raw,
+            encoding: "utf8",
+          },
+        );
+        if (result.error) throw result.error;
+        if (result.status !== 0)
+          throw Error(result.stderr.trim() || "Replay indexing failed.");
+      }
     } catch (e) {
+      if (terminal) process.stderr.write("\r\x1b[2K");
       console.error(link.url, e.message);
       failed = true;
+    } finally {
+      if (terminal) process.stderr.write("\r\x1b[2K");
+      for (const report of reports) console.log(report);
     }
   }
   console.log(`Wrote ${written.size} lesson(s) to ${dest}`);
-  if ((values.art || values.player) && ids.size) {
+  if (artwork && ids.size) {
+    progress((links.length * 4) / total, "Exporting artwork", true);
     if (!exportArtwork(ids, resolve(dest, "Art")))
       throw Error("Artwork extraction failed.");
   }
+  progress(1, failed ? "Finished with errors" : "Conversion complete", true);
   if (app && written.size && !failed) {
     const [first] = written;
-    console.log("Launching", first);
-    const result = spawnSync(
-      app,
-      [
-        "--lesson",
-        first,
-        "--lesson-data",
-        resolve(dest),
-        "-screen-fullscreen",
-        "0",
-        "-screen-width",
-        "1280",
-        "-screen-height",
-        "800",
-        "-logFile",
-        resolve(dest, "lesson-player.log"),
-      ],
-      { stdio: "inherit" },
-    );
-    if (result.status !== 0)
-      throw Error(
-        "Could not run replay player. Check the package path and lesson-player.log.",
-      );
+    launch(app, first, dest);
   }
   return !failed;
 }
@@ -188,7 +360,17 @@ try {
     },
   });
   const terminal = process.stdin.isTTY && process.stdout.isTTY;
-  const command = ["list", "convert", "tui", "help"].includes(positionals[0])
+  const command = [
+    "site",
+    "debug",
+    "lesson",
+    "db",
+    "export",
+    "list",
+    "convert",
+    "tui",
+    "help",
+  ].includes(positionals[0])
     ? positionals.shift()
     : !process.argv.slice(2).length
       ? terminal
@@ -201,13 +383,39 @@ try {
       values[key] = resolve(cwd, values[key]);
     }
   }
-  values.cache ??= resolve("../data/cache/duelingbook");
+  values.cache ??= process.env.LESSON_REPLAY_CACHE
+    ? resolve(cwd, process.env.LESSON_REPLAY_CACHE)
+    : resolve("../data/cache/duelingbook");
   values.out ??= resolve(values.cache, "lessons");
   if (values.play) values.player ??= resolve(cwd, defaultPlayer);
   const status = (link) =>
     existsSync(resolve(values.cache, link.id + ".json")) ? "cached" : "missing";
   if (values.help || command === "help") console.log(usage);
-  else if (command === "list") {
+  else if (command === "debug" && positionals.length) {
+    const [mode, url] = positionals;
+    if (
+      mode === "banlist"
+        ? positionals.length !== 2
+        : positionals.length !== 1 || !["db", "sample"].includes(mode)
+    )
+      throw Error(
+        "Use ./winmore_cli debug, ./winmore_cli debug db, ./winmore_cli debug banlist URL or ./winmore_cli debug sample.",
+      );
+    if (!developerAction(mode, values.cache, url)) process.exitCode = 1;
+  } else if (command === "site") await site(values.player ?? lessonPlayer);
+  else if (command === "lesson") {
+    if (positionals.length !== 1) throw Error("Supply one .ygolesson file.");
+    openLesson(resolve(cwd, positionals[0]), values.player);
+  } else if (command === "db") {
+    if (
+      positionals.length !== 1 ||
+      !/^https:\/\//i.test(positionals[0]) ||
+      replayLinks(positionals[0]).length !== 1
+    )
+      throw Error("Supply one DuelingBook replay URL.");
+    if (!(await openReplay(sources(positionals)[0], values)))
+      process.exitCode = 1;
+  } else if (command === "list") {
     for (const link of sources(positionals.length ? positionals : [library]))
       console.log([status(link), link.opponent, link.url].join("\t"));
   } else if (command === "convert") {
@@ -216,137 +424,252 @@ try {
     const links = values.demo ? demo : sources(positionals);
     if (!links.length || (values.json && links.length !== 1))
       throw Error(
-        "Supply a replay URL or file. --json requires one link. See ./replay --help.",
+        "Supply a replay URL or file. --json requires one link. See ./winmore_cli --help.",
       );
     if (!(await convert(links, values))) process.exitCode = 1;
   } else {
     if (!terminal)
       throw Error(
-        "The menu requires an interactive terminal. See ./replay --help.",
+        "The menu requires an interactive terminal. See ./winmore_cli --help.",
       );
     if (positionals.length || values.demo || values.json)
       throw Error("Choose the source inside the menu or use convert.");
-    const { input, select, checkbox, confirm } =
+
+    const { input, select, checkbox, confirm, search } =
       await import("@inquirer/prompts");
-    console.log(
-      "\nDuelingBook → .ygolesson   •   " +
-        (values.offline ? "Offline" : "Capture missing recordings in Chromium"),
-    );
-    while (true) {
-      try {
+    const askLink = () =>
+      input({
+        message: "DuelingBook URL",
+        validate: (v) =>
+          (/^https:\/\//i.test(v) && replayLinks(v).length === 1) ||
+          "Paste one HTTPS replay link",
+      });
+    const back = { name: "Back", value: "back" };
+    async function debugMenu() {
+      while (true) {
         const mode = await select({
-          message: "Replay source",
+          message: "Developer / Debug",
           choices: [
-            { name: "Paste a replay URL", value: "url" },
-            { name: "Browse the Toon library", value: "library" },
-            { name: "Browse cached recordings", value: "cache" },
-            { name: "Open a Markdown list or saved HTML", value: "file" },
-            { name: "Import a saved view-replay JSON and URL", value: "json" },
-            { name: "Simulated Toon duel · offline", value: "demo" },
-            { name: "Quit", value: "quit" },
+            { name: "Open pgAdmin · live database", value: "db" },
+            { name: "Update banlist", value: "banlist" },
+            { name: "Open pgAdmin · sample database", value: "sample" },
+            back,
           ],
         });
-        if (mode === "quit") break;
-        const job = { ...values, demo: mode === "demo" };
-        let links;
-        if (job.demo) links = demo;
-        else if (mode === "url" || mode === "json") {
-          const url = await input({
-            message: "DuelingBook URL",
-            validate: (v) =>
-              (/^https:\/\//i.test(v) && replayLinks(v).length === 1) ||
-              "Paste one HTTPS replay link",
-          });
-          links = sources([url]);
-          if (mode === "json")
-            job.json = resolve(
-              cwd,
-              await input({ message: "Response JSON path", required: true }),
-            );
-        } else {
-          if (mode === "cache") {
-            const names = existsSync(job.cache)
-              ? readdirSync(job.cache).filter((n) =>
-                  /^(?:\d+-)?\d+\.json$/.test(n),
-                )
-              : [];
-            if (!names.length)
-              throw Error("No cached recordings in " + job.cache);
-            const known = sources([library]);
-            links = names.flatMap((name) => {
-              const id = name.slice(0, -5);
-              const matches = known.filter((l) => l.id === id);
-              return matches.length
-                ? matches
-                : sources(["https://www.duelingbook.com/replay?id=" + id]);
-            });
-            job.offline = true;
-          } else
-            links = sources([
-              mode === "library"
-                ? library
-                : await input({ message: "Source file path", required: true }),
-            ]);
-          if (links.length > 1 || mode === "cache")
-            links = await checkbox({
-              message: "Choose replays",
-              required: true,
-              choices: links.map((l) => ({
-                name: `[${status(l)}] ${l.opponent} ${l.id} · match ${l.match} from game ${l.game}`,
-                value: l,
-              })),
-            });
-        }
-        if (!job.player && !job.art) {
+        if (mode === "back") return;
+        const url =
+          mode === "banlist"
+            ? await input({
+                message: "Official Konami TCG list URL (Enter to go back)",
+              })
+            : undefined;
+        if (mode === "banlist" && !url.trim()) continue;
+        developerAction(mode, values.cache, url);
+      }
+    }
+    if (command === "debug") await debugMenu();
+    if (command === "tui")
+      while (true) {
+        try {
           const action = await select({
-            message: "Output",
+            message: "YGO Win More",
             choices: [
-              { name: "Lessons only", value: "lesson" },
-              { name: "Lessons and artwork", value: "art" },
-              { name: "Export and play the first game", value: "play" },
-              { name: "Back", value: "back" },
+              { name: "Open site", value: "site" },
+              { name: "Open ygolesson", value: "lesson" },
+              { name: "Open DB replay", value: "db" },
+              { name: "Developer / Debug", value: "debug" },
+              { name: "Quit", value: "quit" },
             ],
           });
-          if (action === "back") continue;
-          job.art = action === "art";
-          if (action === "play")
-            job.player = resolve(
-              cwd,
-              await input({
-                message: "MDPro3 package directory",
-                default: defaultPlayer,
-              }),
-            );
+          if (action === "quit") break;
+          if (action === "debug") {
+            await debugMenu();
+            continue;
+          }
+          if (action === "site") {
+            await site(values.player ?? lessonPlayer);
+            continue;
+          }
+          const lesson = action === "lesson";
+          const mode = await select({
+            message: lesson ? "Open ygolesson" : "Open DB replay",
+            choices: [
+              {
+                name: lesson
+                  ? "Search stored lessons"
+                  : "Search stored replays",
+                value: "search",
+              },
+              {
+                name: lesson
+                  ? "Enter a .ygolesson path"
+                  : "Paste a DuelingBook link",
+                value: "manual",
+              },
+              ...(!lesson
+                ? [{ name: "Convert or export replays", value: "export" }]
+                : []),
+              back,
+            ],
+          });
+          if (mode === "back") continue;
+          if (mode === "export") {
+            await exportMenu();
+            continue;
+          }
+          let selected;
+          if (mode === "search") {
+            const choices = lesson
+              ? storedLessons(values.out)
+              : storedReplays(sources([library]), values.cache, values.out);
+            selected = await search({
+              message: lesson
+                ? "Find lesson · title, group or objective"
+                : "Find replay · opponent, ID or card",
+              source: (term) => [...filterChoices(choices, term), back],
+            });
+            if (selected === "back") continue;
+          } else if (lesson) {
+            const choice = await search({
+              message: "Lesson path · Tab completes folders",
+              source: (term) => [
+                ...pathChoices(term, cwd),
+                { name: "Back", value: null },
+              ],
+              validate: (v) => !v?.directory || "Tab to enter a directory",
+            });
+            if (!choice) continue;
+            selected = choice.path;
+          } else selected = sources([await askLink()])[0];
+          if (lesson) openLesson(selected, values.player);
+          else await openReplay(selected, values);
+        } catch (error) {
+          if (error.name === "ExitPromptError") break;
+          console.error(error.message);
         }
-        job.out = resolve(
-          cwd,
-          await input({ message: "Lesson directory", default: job.out }),
-        );
-        const missing = links.filter((l) => status(l) === "missing");
+      }
+    if (command === "export") await exportMenu();
+    async function exportMenu() {
+      while (true) {
+        try {
+          const mode = await select({
+            message: "Replay source",
+            choices: [
+              { name: "Paste a replay URL", value: "url" },
+              { name: "Browse the Toon library", value: "library" },
+              { name: "Browse cached recordings", value: "cache" },
+              { name: "Open a Markdown list or saved HTML", value: "file" },
+              {
+                name: "Import a saved view-replay JSON and URL",
+                value: "json",
+              },
+              { name: "Simulated Toon duel · offline", value: "demo" },
+              { name: command === "export" ? "Quit" : "Back", value: "quit" },
+            ],
+          });
+          if (mode === "quit") break;
+          const job = { ...values, demo: mode === "demo" };
+          let links;
+          if (job.demo) links = demo;
+          else if (mode === "url" || mode === "json") {
+            const url = await askLink();
+            links = sources([url]);
+            if (mode === "json")
+              job.json = resolve(
+                cwd,
+                await input({ message: "Response JSON path", required: true }),
+              );
+          } else {
+            if (mode === "cache") {
+              const names = existsSync(job.cache)
+                ? readdirSync(job.cache).filter((n) =>
+                    /^(?:\d+-)?\d+\.json$/.test(n),
+                  )
+                : [];
+              if (!names.length)
+                throw Error("No cached recordings in " + job.cache);
+              const known = sources([library]);
+              links = names.flatMap((name) => {
+                const id = name.slice(0, -5);
+                const matches = known.filter((l) => l.id === id);
+                return matches.length
+                  ? matches
+                  : sources(["https://www.duelingbook.com/replay?id=" + id]);
+              });
+              job.offline = true;
+            } else
+              links = sources([
+                mode === "library"
+                  ? library
+                  : await input({
+                      message: "Source file path",
+                      required: true,
+                    }),
+              ]);
+            if (links.length > 1 || mode === "cache")
+              links = await checkbox({
+                message: "Choose replays",
+                required: true,
+                choices: links.map((l) => ({
+                  name: `[${status(l)}] ${l.opponent} ${l.id} · match ${l.match} from game ${l.game}`,
+                  value: l,
+                })),
+              });
+          }
+          if (!job.player && !job.art) {
+            const action = await select({
+              message: "Output",
+              choices: [
+                { name: "Lessons only", value: "lesson" },
+                { name: "Lessons and artwork", value: "art" },
+                { name: "Export and play the first game", value: "play" },
+                { name: "Back", value: "back" },
+              ],
+            });
+            if (action === "back") continue;
+            job.art = action === "art";
+            if (action === "play")
+              job.player = resolve(
+                cwd,
+                await input({
+                  message: "MDPro3 package directory",
+                  default: defaultPlayer,
+                }),
+              );
+          }
+          job.out = resolve(
+            cwd,
+            await input({ message: "Lesson directory", default: job.out }),
+          );
+          const missing = links.filter((l) => status(l) === "missing");
+          if (
+            !job.offline &&
+            !job.json &&
+            !job.demo &&
+            missing.length &&
+            !(await confirm({
+              message: `Open Chromium to capture ${new Set(missing.map((l) => l.id)).size} recording(s)?`,
+            }))
+          )
+            continue;
+          await convert(links, job);
+        } catch (error) {
+          if (error.name === "ExitPromptError") break;
+          console.error(error.message);
+        }
         if (
-          !job.offline &&
-          !job.json &&
-          !job.demo &&
-          missing.length &&
           !(await confirm({
-            message: `Open Chromium to capture ${new Set(missing.map((l) => l.id)).size} recording(s)?`,
+            message: "Convert another replay?",
+            default: false,
           }))
         )
-          continue;
-        await convert(links, job);
-      } catch (error) {
-        if (error.name === "ExitPromptError") break;
-        console.error(error.message);
+          break;
       }
-      if (
-        !(await confirm({ message: "Convert another replay?", default: false }))
-      )
-        break;
     }
   }
 } catch (error) {
   if (error.name !== "ExitPromptError") {
-    console.error("Replay:", error.message);
+    console.error("winmore_cli:", error.message);
     process.exitCode = 1;
   }
 }

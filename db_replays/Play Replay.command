@@ -2,6 +2,6 @@
 set -eu
 cd "$(dirname "$0")/.."
 if [[ $# -eq 0 ]]; then
-  exec ./replay tui --play
+  exec ./winmore_cli export --play
 fi
-exec ./replay convert --play "$@"
+exec ./winmore_cli convert --play "$@"

@@ -3,7 +3,13 @@ name = "yugioh-tools"
 version = "0.1.0"
 description = "Source-linked competitive deck field guides"
 requires-python = ">=3.12"
-dependencies = ["pydantic>=2.10,<3", "openpyxl>=3.1,<4", "UnityPy>=1.20,<2", "Pillow>=11,<13"]
+dependencies = [
+    "pydantic>=2.10,<3",
+    "openpyxl>=3.1,<4",
+    "UnityPy>=1.20,<2",
+    "Pillow>=11,<13",
+    "beautifulsoup4>=4.13,<5",
+]
 
 [dependency-groups]
 dev = [

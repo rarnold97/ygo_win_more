@@ -1,35 +1,74 @@
-# Convert DuelingBook replays to .ygolesson
+# YGO Win More launcher
 
-Run these commands from the repository root with Node 24 and npm. Install Chromium once for live capture. Offline conversion works without a browser.
+See the [CLI user manual](../docs/cli-user-manual.md) for the complete menu, command reference, configuration and troubleshooting.
+
+Run `./winmore_cli` in the repository root. Use Node 24, npm and uv. The launcher installs missing web dependencies on first use and installs Playwright Chromium when a recording first needs capture. Native playback requires a compatible MDPro3 package.
+
+| Main menu | What happens |
+| --- | --- |
+| Open site | Builds the frontend, starts the local practice server and opens your browser. The server uses 127.0.0.1 on port 8765 or a free port if busy. Leave the terminal open. Ctrl+C stops this server and returns to the menu. |
+| Open ygolesson | Search the practice collection, Herald example and exported lessons, or enter a file path. Lessons marked **Notes** open as study text because their steps remain unresolved. Other lessons are sent to MDPro3. |
+| Open DB replay | Search saved replays, paste a DuelingBook URL, or open the batch converter. A matching exported lesson opens directly. Otherwise the launcher converts the cached response or opens Chromium for verification. |
+| Developer / Debug | Inspect live or sample replay data, or update the TCG banlist from Konami. |
+| Quit | Exit the launcher. |
+
+Use ↑ and ↓ to move and Enter to select. Type words in any order to narrow results. Try `practice lucina` or `unchained 86919643`. Replay search combines the link list, SQLite index, raw cache and converted games. Indexed player names and cards are searchable when present. Index summaries alone require an online capture for 3D playback.
+
+For a lesson path, start typing a relative path, absolute path or `~/` path without quotes. Tab completes the highlighted name. Only directories and .ygolesson files appear. Press Enter to open a file. The launcher validates its contents before opening. Set `YGOTOOLS_MDPRO3_ROOT` to the folder containing your lesson player. On this Mac the default is `/Volumes/OSCOO-MD200/Applications/MDPro3 Lesson Studio`. Use `MDPRO3_REPLAY_PLAYER` for DuelingBook playback.
 
 ```sh
-(cd web && npm ci && npx playwright install chromium)
-./replay
+./winmore_cli site
+./winmore_cli lesson data/practice/lucina-ash.ygolesson
+./winmore_cli db 'https://www.duelingbook.com/replay?id=1106521-87129184&match=2'
+./winmore_cli tui --offline
 ```
 
-## Interactive menu
+## Update the TCG banlist
 
-Run `./replay` or `./replay tui`. For a first run, choose **Simulated Toon duel**, select **Lessons only** and press Enter to accept the output folder. This creates a 20-step example at `data/cache/duelingbook/lessons/db-demo-m1-g1.ygolesson`.
+Choose **Developer / Debug → Update banlist** and paste the dated English TCG page from [Konami's list archive](https://www.yugioh-card.com/en/limited/). Press Enter on a blank line to go back. You can also run the importer directly.
+
+```sh
+./winmore_cli debug banlist 'https://www.yugioh-card.com/en/limited/list_2026-10-19/'
+```
+
+The importer checks the effective date, table headings, card names, both formats and delayed restrictions. A successful import writes `data/TCG_banlists/YYYY-MM-DD.md` for the deck and practice checks and updates the `banlists` and `restrictions` tables in `data/cache/banlists/index.sqlite3`. In `restrictions`, `list_date` identifies the release and `effective` is the date that card's restriction starts.
+
+Future lists apply from their effective date. Earlier releases remain available. An identical import preserves the existing Markdown. A correction for the same date saves the previous file under `data/cache/banlists/` before replacing it. If validation fails, check the URL and the page format. The banlist importer requires no Docker services.
+
+## Debugging the replay database
+
+Start Docker Desktop or a Docker Engine with Compose. Choose **Developer / Debug** or run `./winmore_cli debug`. Choose **Back** to return to the main menu.
+
+- **Open pgAdmin · live database** (`./winmore_cli debug db`) opens the [local viewer](http://127.0.0.1:8766/) for the existing app SQLite index. Use `--cache DIR` to select another cache folder.
+- **Open pgAdmin · sample database** (`./winmore_cli debug sample`) opens an [isolated example](http://127.0.0.1:8767/) with 20 moves, including five opponent moves.
+
+Expand **Servers → Win More (read only) → Databases → replays → Schemas → public → Views**. Right-click **moves** or **opponent_moves** and choose **View/Edit Data → All Rows**. The SQLite bind mounts are read-only, and pgAdmin connects through a private PostgreSQL adapter with SELECT-only access. See the [user manual](../docs/cli-user-manual.md#database-inspector) for example queries and stop commands.
+
+## Batch conversion
+
+The terminal progress bar tracks each selected replay through export and indexing. Successful URL conversions populate the live SQLite index, including `replay_urls` for the selected match and game. The built-in simulation skips live indexing. See the [CLI manual](../docs/cli-user-manual.md#batch-export) for retry and cache behavior.
+
+Select **Open DB replay → Convert or export replays**, or run `./winmore_cli export`. For a first run, choose **Simulated Toon duel**, select **Lessons only** and press Enter to accept the output folder. This creates a 20-step example at `data/cache/duelingbook/lessons/db-demo-m1-g1.ygolesson`.
 
 - Paste a replay URL, browse the Toon library or the recording cache, open a Markdown list or HTML file, or pair a saved response JSON with its URL.
 - Use the arrow keys to move, Space to toggle a replay, **a** to toggle all and Enter to submit. The library shows the matchup, match, starting game and whether a response file exists. Ctrl+C exits.
-- Choose lessons only, include artwork, or export and play. Enter paths without shell quotes. Confirm browser capture for missing recordings and complete any verification in Chromium. Use `./replay tui --offline` to prevent capture.
+- Choose lessons only, include artwork, or export and play. Enter paths without shell quotes. Confirm browser capture for missing recordings and complete any verification in Chromium. Use `./winmore_cli tui --offline` to prevent capture.
 - On this Mac, double-click **Play Replay.command** to start the menu with export and playback preselected.
 
 ## Command line
 
 ```sh
-./replay --help
-./replay list
-./replay list db_replays/sample_duelingbook_source_1.html
-./replay --demo --out ./my-lessons
+./winmore_cli --help
+./winmore_cli list
+./winmore_cli list db_replays/sample_duelingbook_source_1.html
+./winmore_cli --demo --out ./my-lessons
 
 URL='https://www.duelingbook.com/replay?id=1106521-87129184&match=2'
-./replay convert "$URL"
-./replay convert --play "$URL"
-./replay convert db_replays/toon_vs_meta.md
-./replay convert --offline --cache ./recordings --out ./my-lessons "$URL"
-./replay convert --json ./view-replay.json "$URL"
+./winmore_cli convert "$URL"
+./winmore_cli convert --play "$URL"
+./winmore_cli convert db_replays/toon_vs_meta.md
+./winmore_cli convert --offline --cache ./recordings --out ./my-lessons "$URL"
+./winmore_cli convert --json ./view-replay.json "$URL"
 ```
 
 Quote URLs containing `&`. Pass several URLs or files in the same command to batch them. The `convert` word is optional. Paths are relative to the invoking directory. The existing `npm run lesson:duels -- ...` entry point from `web/` accepts the same arguments relative to `web/`.
@@ -49,8 +88,8 @@ Use uv and the local YGO Omega bundles for `--art`, which writes images into the
 ```sh
 export MDPRO3_REPLAY_PLAYER="/Volumes/OSCOO-MD200/Applications/MDPro3 DuelingBook 3D"
 DB="$MDPRO3_REPLAY_PLAYER/Data/locales/en-US/cards.cdb"
-./replay --demo --play
-./replay --demo --database "$DB" --art
+./winmore_cli --demo --play
+./winmore_cli --demo --database "$DB" --art
 "$MDPRO3_REPLAY_PLAYER/Lesson.command" /absolute/path/to/file.ygolesson
 ```
 

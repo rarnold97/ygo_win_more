@@ -1,0 +1,14 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Win More (read only)",
+      "Group": "Servers",
+      "Host": "replay-db",
+      "Port": 5432,
+      "MaintenanceDB": "replays",
+      "Username": "viewer",
+      "DBRestriction": "replays",
+      "ConnectionParameters": { "sslmode": "disable", "passfile": "/dev/null" }
+    }
+  }
+}
