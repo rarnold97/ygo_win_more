@@ -127,6 +127,7 @@ export type WorkspaceEntry = Readonly<{
   naturalSection: NaturalSection | null;
   referenceKey: number | null;
   catalogued: boolean;
+  needsPreparation?: boolean;
   card: ReferenceCardDefinition;
 }>;
 
@@ -243,6 +244,7 @@ function newEntry(
     naturalSection: card?.naturalSection ?? null,
     referenceKey: card?.referenceKey ?? null,
     catalogued: Boolean(card),
+    needsPreparation: card?.referenceKey != null,
     card: {
       Id: id,
       Name: card?.name ?? `Unknown card ${passcode}`,
@@ -633,7 +635,14 @@ export function edit(state: Workspace, action: Edit): Workspace {
           : structuredClone(action.card);
       revised = {
         ...current,
-        entries: { ...state.entries, [entryId]: { ...entry, card } },
+        entries: {
+          ...state.entries,
+          [entryId]: {
+            ...entry,
+            card,
+            ...(action.type === "setEntry" && { needsPreparation: false }),
+          },
+        },
       };
       break;
     }
