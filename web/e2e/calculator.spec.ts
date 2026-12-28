@@ -242,3 +242,35 @@ test("a failed worker startup keeps the live deck available for retry", async ({
   });
   await expect(odds.getByRole("button", { name: "Retry" })).toHaveCount(0);
 });
+
+test("manual copies require confirmation before a lossy YDK or YDKE download", async ({
+  page,
+}) => {
+  await page.goto("/#calculator");
+  const click = (name: string) =>
+    page.getByRole("button", { name, exact: true }).click();
+  await click("New deck");
+  await click("Rules");
+  await click("Add manual entry");
+  await click("Save rules");
+  await expect(page.getByText("Rules saved")).toBeVisible({ timeout: 20000 });
+  const warnings: string[] = [];
+  const downloads: string[] = [];
+  page.on("download", (download) =>
+    downloads.push(download.suggestedFilename()),
+  );
+  page.on("dialog", async (dialog) => {
+    warnings.push(dialog.message());
+    if (warnings.length < 3) await dialog.dismiss();
+    else await dialog.accept();
+  });
+  for (const format of ["YDK", "YDKE"]) {
+    await click("Export " + format);
+    expect(warnings.at(-1)).toContain(format);
+    expect(warnings.at(-1)).toMatch(/1 manual copy.*passcode/i);
+  }
+  expect(downloads).toEqual([]);
+  await click("Export YDKE");
+  await expect.poll(() => downloads).toEqual(["deck.ydke"]);
+  await expect(page.getByRole("button", { name: "Deck 1/0/0" })).toBeVisible();
+});

@@ -303,6 +303,22 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
                 <button
                   key={format}
                   onClick={() => {
+                    const omitted = workspace.copies.filter(
+                      (copy) => copy.passcode === null,
+                    ).length;
+                    if (
+                      omitted &&
+                      !window.confirm(
+                        format.toUpperCase() +
+                          " will omit " +
+                          omitted +
+                          (omitted === 1
+                            ? " manual copy without a passcode."
+                            : " manual copies without passcodes.") +
+                          " Download a workspace from Sessions to keep all copies. Continue with this export?",
+                      )
+                    )
+                      return;
                     const link = document.createElement("a");
                     link.href = URL.createObjectURL(
                       new Blob([serializeDeck(toDeck(workspace), format)], {

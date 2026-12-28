@@ -80,9 +80,9 @@ test("startup failures allow retry, cancellation rejects late odds, and invalid 
   expect(jobs[0].request.payload).toMatchObject({
     handSize: 5,
     goals: expect.arrayContaining([
-      { id: "exact:0", cardId: "1", min: 0, max: 0 },
-      { id: "atLeast:3", cardId: "1", min: 3, max: 5 },
-      { id: "atMost:2", cardId: "1", min: 0, max: 2 },
+      { id: "distribution:3:exact:0", cardId: "1", min: 0, max: 0 },
+      { id: "distribution:3:atLeast:3", cardId: "1", min: 3, max: 5 },
+      { id: "distribution:3:atMost:2", cardId: "1", min: 0, max: 2 },
     ]),
   });
   act(() => result.current.cancel());
@@ -196,4 +196,63 @@ test("blank and manual-only decks can select engine properties before dealing a 
   );
   expect(result.current.properties).toEqual(properties);
   expect(result.current.status).toBe("blocked");
+});
+
+test("inspecting a different card preserves preparation, opening rows and a pending exact upgrade", () => {
+  vi.useFakeTimers();
+  vi.stubGlobal("Worker", Job);
+  const state = edit(deck, {
+    type: "setReference",
+    reference: {
+      ...deck.reference,
+      Combos: [
+        {
+          Categories: [],
+          Cards: [{ CardId: "entry-1", MinCount: 1, MaxCount: 5 }],
+        },
+      ],
+    },
+    comboIds: ["combo"],
+  });
+  const reference = new Map();
+  const { result, rerender } = renderHook(
+    (id) => useCalculation(state, id, reference),
+    { initialProps: 1 },
+  );
+  const distribution = [
+    { ...row, id: "distribution:3:exact:3", numerator: "1", denominator: "2" },
+    { ...row, id: "distribution:2:exact:2", numerator: "2", denominator: "3" },
+  ];
+  act(() => jobs[0].finish("complete", { rows: [row, ...distribution] }));
+  const properties = [
+    { Name: "Monster", Source: "Metadata", MetadataKey: "kind:monster" },
+  ];
+  act(() =>
+    jobs[1].finish("ready", { session: { Cards: [] }, notes: [], properties }),
+  );
+  act(() => vi.advanceTimersByTime(200));
+  const total = { ...row, kind: "total", id: "any", accuracy: "Bounded" };
+  act(() => jobs[2].finish("preliminary", { rows: [total] }));
+  const prepared = result.current.workspace;
+  rerender(2);
+  expect(result.current.status).toBe("preliminary");
+  expect(result.current.workspace).toBe(prepared);
+  expect(result.current.properties).toEqual(properties);
+  expect(result.current.advanced).toEqual([total]);
+  expect(result.current.opening).toEqual([
+    row,
+    { ...distribution[1], id: "exact:2" },
+  ]);
+  expect(jobs).toHaveLength(4);
+  expect(jobs[3].terminated).toBe(false);
+  act(() =>
+    jobs[3].finish("complete", { rows: [{ ...total, accuracy: "Exact" }] }),
+  );
+  rerender(1);
+  expect(result.current.status).toBe("complete");
+  expect(result.current.advanced[0].accuracy).toBe("Exact");
+  expect(result.current.opening).toEqual([
+    row,
+    { ...distribution[0], id: "exact:3" },
+  ]);
 });

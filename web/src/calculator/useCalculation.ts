@@ -64,8 +64,8 @@ export function useCalculation(
       notes: [],
       builtIns: [],
     };
-    return { cards, handSize, selectedId, reference, attempt, initial };
-  }, [workspace, selectedId, reference, attempt]);
+    return { cards, handSize, reference, attempt, initial };
+  }, [workspace, reference, attempt]);
   const [current, setCurrent] = useState({ job, value: job.initial });
   useEffect(
     () => () => {
@@ -214,24 +214,38 @@ export function useCalculation(
         min: 1,
         max: handSize,
       }));
-      const selected = cards.find((c) => c.id === String(selectedId));
-      if (selected) {
-        const cardId = selected.id;
-        for (let i = 0; i <= Math.min(handSize, selected.copies); i++) {
+      // Effect-free distributions depend only on copy count for a fixed deck and hand.
+      // Batch one representative per count so inspecting cards never interrupts an upgrade.
+      const counts = new Set<number>();
+      for (const { id: cardId, copies } of cards) {
+        if (counts.has(copies)) continue;
+        counts.add(copies);
+        const prefix = "distribution:" + copies + ":";
+        for (let i = 0; i <= Math.min(handSize, copies); i++) {
           goals.push(
-            { id: "exact:" + i, cardId, min: i, max: i },
-            { id: "atLeast:" + i, cardId, min: i, max: handSize },
-            { id: "atMost:" + i, cardId, min: 0, max: i },
+            { id: prefix + "exact:" + i, cardId, min: i, max: i },
+            { id: prefix + "atLeast:" + i, cardId, min: i, max: handSize },
+            { id: prefix + "atMost:" + i, cardId, min: 0, max: i },
           );
         }
       }
       send("opening", { cards, handSize, goals });
     }
     return dispose;
-  }, [job, workspace, selectedId, reference]);
+  }, [job, workspace, reference]);
   // Effects run after paint. Never let even the first frame of a new draft expose old odds.
+  const value = current.job === job ? current.value : job.initial;
+  const selected = job.cards.find((c) => c.id === String(selectedId));
+  const prefix = "distribution:" + selected?.copies + ":";
+  const opening = value.opening.flatMap((row) => {
+    if (!row.id.startsWith("distribution:")) return [row];
+    return row.id.startsWith(prefix)
+      ? [{ ...row, id: row.id.slice(prefix.length) }]
+      : [];
+  });
   return {
-    ...(current.job === job ? current.value : job.initial),
+    ...value,
+    opening,
     cancel: () => stop.current(),
     retry: () => setAttempt((n) => n + 1),
   };
