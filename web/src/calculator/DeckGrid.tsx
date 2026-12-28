@@ -23,6 +23,9 @@ export function Face({ card, name }: { card?: CatalogCard; name: string }) {
 }
 
 export function DeckGrid({
+  labels,
+  onTag,
+  brush,
   workspace,
   catalog,
   selected,
@@ -32,6 +35,9 @@ export function DeckGrid({
   zoom,
   toggleZoom,
 }: {
+  brush?: string;
+  labels: ReturnType<typeof import("./workspace").labelsFor>;
+  onTag?: (id: string) => void;
   workspace: Workspace;
   catalog: ReadonlyMap<number, CatalogCard>;
   selected?: WorkspaceCopy;
@@ -60,7 +66,10 @@ export function DeckGrid({
   };
   return (
     <>
-      <div className="calc-zoom-controls">
+      <div
+        className="calc-zoom-controls"
+        style={onTag ? { display: "none" } : undefined}
+      >
         <button
           aria-label="Card zoom"
           aria-pressed={zoom}
@@ -70,7 +79,7 @@ export function DeckGrid({
         </button>
         <span>Middle-click a card to toggle zoom</span>
       </div>
-      {selected && entry ? (
+      {onTag ? null : selected && entry ? (
         <div className="calc-selection">
           <strong>{entry.card.Name ?? entry.card.Id}</strong>
           <div className="calc-actions">
@@ -195,17 +204,30 @@ export function DeckGrid({
                   copy.passcode === null
                     ? undefined
                     : catalog.get(copy.passcode);
+                const colors = labels
+                  .filter((l) => l.ids.has(copy.entryId))
+                  .map((l) => l.color);
                 return (
                   <button
                     key={copy.id}
                     className="calc-tile"
+                    style={{
+                      position: "relative",
+                      cursor: onTag ? "pointer" : undefined,
+                    }}
                     title={name}
                     aria-label={name + " · " + title + " " + (index + 1)}
-                    aria-pressed={selected?.id === copy.id}
+                    aria-pressed={
+                      onTag
+                        ? labels.some(
+                            (l) => l.name === brush && l.ids.has(copy.entryId),
+                          )
+                        : selected?.id === copy.id
+                    }
                     data-passcode={copy.passcode ?? ""}
                     data-position={index}
                     data-active={card.Active}
-                    draggable
+                    draggable={!onTag}
                     onDragStart={(event) =>
                       event.dataTransfer.setData(
                         "application/x-calculator-copy",
@@ -213,20 +235,24 @@ export function DeckGrid({
                       )
                     }
                     onClick={(event) => {
+                      if (onTag) return onTag(copy.entryId);
                       select(copy.id);
                       if (zoom && info && event.detail > 0) preview(info);
                     }}
                     onMouseDown={(event) => {
                       if (event.button !== 1) return;
                       event.preventDefault();
+                      if (onTag) return;
                       select(copy.id);
                       toggleZoom(info);
                     }}
                     onContextMenu={(event) => {
                       event.preventDefault();
+                      if (onTag) return;
                       dispatch({ type: "remove", copyId: copy.id });
                     }}
                     onKeyDown={(event) => {
+                      if (onTag) return;
                       if (
                         ["Delete", "Backspace", "-", "+"].includes(event.key)
                       ) {
@@ -253,6 +279,27 @@ export function DeckGrid({
                     }}
                   >
                     <Face card={info} name={name} />
+                    {!!colors.length && (
+                      <span
+                        className="tagframe"
+                        style={{
+                          background:
+                            "conic-gradient(" +
+                            colors
+                              .map(
+                                (color, i) =>
+                                  color +
+                                  " " +
+                                  (100 * i) / colors.length +
+                                  "% " +
+                                  (100 * (i + 1)) / colors.length +
+                                  "%",
+                              )
+                              .join(",") +
+                            ")",
+                        }}
+                      />
+                    )}
                   </button>
                 );
               })}

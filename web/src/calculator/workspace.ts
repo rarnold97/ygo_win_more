@@ -930,3 +930,46 @@ export function workspaceWarnings(
     ]),
   ];
 }
+
+export const defaultLabels = [
+  "Engine",
+  "Non-Engine",
+  "Hand-Traps",
+  "Tech",
+  "Other",
+];
+const labelColors = [
+  "#5de29b",
+  "#69afff",
+  "#ff737b",
+  "#bf94ff",
+  "#ffcb54",
+  "#50e6ec",
+  "#ff9c60",
+  "#f48ec9",
+];
+export function labelsFor(w: Workspace) {
+  const counts = activeMainCounts(w);
+  return [
+    ...new Set([
+      ...defaultLabels,
+      ...w.reference.Categories.filter(
+        (c) => c.Source !== "Metadata" && !c.Rule,
+      ).map((c) => c.Name),
+    ]),
+  ].map((name, i) => {
+    const ids = new Set(
+      w.entryOrder.filter((id) =>
+        w.entries[id].card.Categories.some(
+          (c) => c.Source !== "Metadata" && c.Name === name,
+        ),
+      ),
+    );
+    return {
+      name,
+      color: labelColors[i % labelColors.length],
+      ids,
+      count: [...ids].reduce((n, id) => n + (counts.get(id) ?? 0), 0),
+    };
+  });
+}

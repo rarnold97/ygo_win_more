@@ -12,6 +12,7 @@ import type {
 } from "./protocol";
 import {
   openingCards,
+  labelsFor,
   toReferenceSession,
   type Workspace,
   type ReferenceCategory,
@@ -78,6 +79,14 @@ export function useCalculation(
     const { cards, handSize, initial } = job;
     const { revision } = workspace;
     let value = initial;
+    const pendingCounts = [
+      ...new Set(
+        labelsFor(workspace)
+          .map((l) => l.count)
+          .filter(Boolean),
+      ),
+    ];
+    const dealt: OddsRow[] = [];
     let closed = false;
     let pending: Request["action"] | undefined;
     let timer: number | undefined;
@@ -132,8 +141,41 @@ export function useCalculation(
             return;
           }
           if (action === "opening") {
+            dealt.push(...(data.payload as OddsReply).rows);
+            const n = pendingCounts.shift();
+            if (n) {
+              const prefix = "tag:" + n + ":";
+              const goals: OpeningGoal[] = [];
+              for (let k = 0; k <= Math.min(n, handSize); k++) {
+                goals.push({
+                  id: prefix + "eq:" + k,
+                  cardId: "in",
+                  min: k,
+                  max: k,
+                });
+                if (k > 0 && k <= 3)
+                  goals.push({
+                    id: prefix + "min:" + k,
+                    cardId: "in",
+                    min: k,
+                    max: handSize,
+                  });
+              }
+              send("opening", {
+                handSize,
+                cards: [
+                  { id: "in", copies: n },
+                  {
+                    id: "out",
+                    copies: cards.reduce((sum, c) => sum + c.copies, 0) - n,
+                  },
+                ],
+                goals,
+              });
+              return;
+            }
             update({
-              opening: (data.payload as OddsReply).rows,
+              opening: dealt,
               status: "preparing",
             });
             prepare();
@@ -149,7 +191,16 @@ export function useCalculation(
                 entries[card.Id] = {
                   ...entry,
                   needsPreparation: false,
-                  card: { ...card, Active: entry.card.Active },
+                  card: {
+                    ...card,
+                    Active: entry.card.Active,
+                    Categories: [
+                      ...card.Categories,
+                      ...entry.card.Categories.filter(
+                        (c) => c.Source === "User",
+                      ),
+                    ],
+                  },
                 };
               }
             }

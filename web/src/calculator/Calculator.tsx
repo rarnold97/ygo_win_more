@@ -16,6 +16,8 @@ import {
   maxHandSize,
   missingRequirements,
   openingCards,
+  labelsFor,
+  defaultLabels,
   toDeck,
   workspaceWarnings,
   type Edit,
@@ -116,6 +118,24 @@ function Workbench({
   const [draft, setDraft] = useState<Workspace | null>(null);
   const [sessionBusy, setSessionBusy] = useState(true);
   const [browsing, setBrowsing] = useState(true);
+  const [painting, paint] = useState(defaultLabels[0]);
+  const [labeling, setLabeling] = useState(false);
+  const [removing, setRemoving] = useState(false);
+  useEffect(() => {
+    if (!labeling) return;
+    const finish = (event: KeyboardEvent) => {
+      if (
+        event.key === "Escape" &&
+        !event.defaultPrevented &&
+        !document.querySelector("dialog[open]")
+      ) {
+        event.preventDefault();
+        setLabeling(false);
+      }
+    };
+    window.addEventListener("keydown", finish);
+    return () => window.removeEventListener("keydown", finish);
+  }, [labeling]);
   const [filter, setFilter] = useState("");
   const [pasted, setPasted] = useState("");
   const [error, setError] = useState("");
@@ -154,6 +174,44 @@ function Workbench({
     draft ? reference : undefined,
   );
   const workspace = calculation.workspace;
+  const labels = labelsFor(workspace);
+  const brush = labels.find((l) => l.name === painting) ?? labels[0];
+  function tag(name: string, entryId?: string) {
+    const category = { Name: name, Source: "User" as const };
+    const entries = { ...workspace.entries };
+    if (entryId) {
+      const entry = entries[entryId];
+      const before = entry.card.Categories;
+      const keep = before.filter(
+        (c) => c.Source === "Metadata" || c.Name !== name,
+      );
+      const assigned = before.length !== keep.length;
+      if (removing ? !assigned : assigned) return;
+      entries[entryId] = {
+        ...entry,
+        card: {
+          ...entry.card,
+          Categories: removing ? keep : [...before, category],
+        },
+      };
+    }
+    const ref = workspace.reference;
+    const Categories = ref.Categories.some((c) => c.Name === name)
+      ? ref.Categories
+      : [...ref.Categories, category];
+    const { copies, entryOrder, comboIds } = workspace;
+    dispatch({
+      type: "saveModel",
+      revision: workspace.revision,
+      model: {
+        entries,
+        copies,
+        entryOrder,
+        comboIds,
+        reference: { ...ref, Categories },
+      },
+    });
+  }
   const { status, opening, message } = calculation;
   const extended =
     panel === "Rules" || panel === "Effects" || panel === "Results";
@@ -261,6 +319,8 @@ function Workbench({
     if (draft) dispatch({ type: "replace", workspace: next });
     else setDraft(next);
     setError("");
+    setLabeling(false);
+    paint(defaultLabels[0]);
     setPasted("");
     setFilter("");
     setQuery("");
@@ -344,6 +404,7 @@ function Workbench({
               <button
                 onClick={() => {
                   if (!confirmDiscard(dirtyRef.current)) return;
+                  setLabeling(false);
                   setBrowsing(true);
                   setError("");
                 }}
@@ -525,6 +586,7 @@ function Workbench({
                   onClick={() => {
                     if (tab !== panel && !confirmDiscard(dirtyRef.current))
                       return;
+                    if (tab !== "Deck") setLabeling(false);
                     setPanel(tab);
                     document.querySelector(".calc-strip")?.scrollIntoView({
                       block: "nearest",
@@ -715,7 +777,95 @@ function Workbench({
               </div>
             </aside>
             <section className="calc-board">
+              <div className="tags" data-labeling={labeling}>
+                <div className="tagline">
+                  <h3>Card labels</h3>
+                  {labeling ? (
+                    <button
+                      className="label-action"
+                      aria-label="Done labeling"
+                      aria-keyshortcuts="Escape"
+                      onClick={() => setLabeling(false)}
+                    >
+                      Done labeling <kbd aria-hidden="true">Esc</kbd>
+                    </button>
+                  ) : (
+                    <button
+                      className="label-action"
+                      onClick={() => {
+                        setRemoving(false);
+                        setLabeling(true);
+                      }}
+                    >
+                      Modify labels
+                    </button>
+                  )}
+                </div>
+                <div className="tagrow">
+                  {labels.map((l) => (
+                    <button
+                      key={l.name}
+                      style={{ "--tag": l.color } as React.CSSProperties}
+                      aria-pressed={brush.name === l.name}
+                      onClick={() => paint(l.name)}
+                    >
+                      <i />
+                      {l.name} <b>{l.count}</b>
+                    </button>
+                  ))}
+                  {labeling && (
+                    <button
+                      onClick={() => {
+                        const name = prompt("New label name")?.trim();
+                        if (!name) return;
+                        if (
+                          labels.some(
+                            (l) => l.name.toLowerCase() === name.toLowerCase(),
+                          ) ||
+                          workspace.reference.Categories.some(
+                            (c) => c.Name === name,
+                          )
+                        )
+                          return alert("This label already exists.");
+                        tag(name);
+                        paint(name);
+                        setRemoving(false);
+                      }}
+                    >
+                      + New label
+                    </button>
+                  )}
+                </div>
+                {labeling && (
+                  <div className="tagline">
+                    <div className="label-switch">
+                      <button
+                        aria-pressed={!removing}
+                        onClick={() => setRemoving(false)}
+                      >
+                        Apply
+                      </button>
+                      <button
+                        aria-pressed={removing}
+                        onClick={() => setRemoving(true)}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                    <span role="status">
+                      Click a card to {removing ? "remove" : "apply"}{" "}
+                      <strong style={{ color: brush.color }}>
+                        {brush.name}
+                      </strong>{" "}
+                      {removing ? "from" : "to"} all its copies.
+                    </span>
+                  </div>
+                )}
+              </div>
               <DeckGrid
+                labels={labels}
+                brush={labeling ? brush.name : undefined}
+                onTag={labeling ? (id) => tag(brush.name, id) : undefined}
                 {...{ workspace, catalog, selected, select, dispatch }}
                 preview={setPreview}
                 zoom={zoom}
@@ -795,6 +945,81 @@ function Workbench({
                   )
                 )}
               </div>
+              {labels.some((label) => label.count > 0) && (
+                <div className="tagstats">
+                  <h3>Label odds</h3>
+                  <small>Active Main · labels can overlap</small>
+                  {labels
+                    .filter((l) => l.count > 0)
+                    .map((l) => (
+                      <details
+                        key={l.name}
+                        style={{ "--tag": l.color } as React.CSSProperties}
+                      >
+                        <summary>
+                          <div className="tagline">
+                            <i />
+                            <strong>{l.name}</strong>
+                            <span>
+                              {l.count} / {size} ·{" "}
+                              {size ? ((100 * l.count) / size).toFixed(1) : 0}%
+                            </span>
+                          </div>
+                          <div className="tagthresholds">
+                            {[1, 2, 3].map((k) => (
+                              <div key={k}>
+                                <small>{k}+</small>
+                                <b>
+                                  {handSize < 1 || handSize > size
+                                    ? "—"
+                                    : k > Math.min(l.count, handSize)
+                                      ? "0%"
+                                      : percent(
+                                          rows.get(
+                                            "tag:" + l.count + ":min:" + k,
+                                          ),
+                                        )}
+                                </b>
+                              </div>
+                            ))}
+                          </div>
+                        </summary>
+                        <table>
+                          <thead>
+                            <tr>
+                              <th>Copies</th>
+                              <th>Exactly</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {Array.from(
+                              {
+                                length:
+                                  Math.max(0, Math.min(handSize, l.count)) + 1,
+                              },
+                              (_, k) => (
+                                <tr key={k}>
+                                  <td>{k}</td>
+                                  <td>
+                                    {!l.count &&
+                                    size >= handSize &&
+                                    handSize > 0
+                                      ? "100%"
+                                      : percent(
+                                          rows.get(
+                                            "tag:" + l.count + ":eq:" + k,
+                                          ),
+                                        )}
+                                  </td>
+                                </tr>
+                              ),
+                            )}
+                          </tbody>
+                        </table>
+                      </details>
+                    ))}
+                </div>
+              )}
               {selectedCard && rows.has("exact:0") && (
                 <div className="calc-dist">
                   <strong>

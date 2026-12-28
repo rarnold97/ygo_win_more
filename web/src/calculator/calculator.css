@@ -751,3 +751,150 @@
     z-index: 2;
   }
 }
+.tags {
+  background: #171923;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.tagline,
+.tagrow,
+.tagrow button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.tagline {
+  justify-content: space-between;
+  color: #bfc3d0;
+  font-size: 12px;
+}
+.tagline h3 {
+  color: var(--ink);
+}
+.tagrow {
+  margin: 10px 0;
+}
+.tags button {
+  font-size: 12px;
+  padding: 6px 8px;
+}
+.tagrow button b {
+  color: var(--tag);
+}
+.tagrow button[aria-pressed="true"] {
+  color: white;
+  border-color: var(--tag);
+  background: color-mix(in srgb, var(--tag) 18%, #151720);
+}
+.tagrow i,
+.tagline i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: var(--tag);
+  border-radius: 50%;
+}
+.calc-tile .tagframe {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: 3px;
+  mask:
+    linear-gradient(black, black) content-box,
+    linear-gradient(black, black);
+  mask-composite: exclude;
+  border-radius: 3px;
+}
+.calc-tiles {
+  gap: 5px;
+}
+.tagstats {
+  margin: 8px 0 18px;
+}
+.tagstats summary {
+  cursor: pointer;
+  display: block;
+}
+.tagstats details {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tagstats strong {
+  color: var(--tag);
+  margin-right: auto;
+  font-size: 14px;
+}
+.tagstats strong:after {
+  content: " ▸";
+  font-size: 10px;
+}
+.tagstats details[open] strong:after {
+  content: " ▾";
+}
+.tagthresholds {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.tagthresholds div {
+  flex: 1;
+  background: #101118;
+  border-radius: 4px;
+  text-align: center;
+  padding: 4px 1px;
+}
+.tagthresholds b {
+  display: block;
+  font-size: 12px;
+}
+.tagstats table {
+  width: 100%;
+  font-size: 13px;
+  text-align: right;
+  padding: 8px;
+}
+.tagstats table :first-child {
+  text-align: left;
+}
+.tags .label-action {
+  color: #17140d;
+  background: var(--gold);
+  font-weight: 700;
+  border-color: var(--gold);
+  font-size: 13px;
+  padding: 7px 11px;
+}
+.label-action kbd {
+  border: 1px solid #76611f;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-size: 11px;
+  margin-left: 6px;
+}
+.tags[data-labeling="true"] {
+  border-color: #85703e;
+  background: #1e1e27;
+}
+.tags[data-labeling="true"]
+  ~ .calc-section
+  .calc-tile[aria-pressed="true"]:not(:hover):not(:focus-visible) {
+  outline: none;
+}
+.label-switch {
+  display: flex;
+  gap: 4px;
+}
+.tags .tagrow {
+  margin-bottom: 0;
+}
+.tags[data-labeling="true"] .tagrow {
+  margin-bottom: 10px;
+}
+.tags[data-labeling="true"] .tagline:last-child {
+  justify-content: flex-start;
+  gap: 12px;
+}

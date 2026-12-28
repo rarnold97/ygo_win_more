@@ -335,3 +335,47 @@ test("card zoom toggles by middle click without changing deck copies", async ({
   await ash.click();
   await expect(modal).toBeHidden();
 });
+
+test("Modify labels applies overlapping roles, preserves deck counts and ends on Done or Escape", async ({
+  page,
+}) => {
+  await page.goto("/#calculator");
+  await page.locator('[data-deck-id="lou"]').click();
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  const card = page.locator('[data-passcode="14558127"]').first();
+  const label = (name: string) =>
+    page.locator(".tagrow button").filter({ hasText: name });
+  await expect(button("Modify labels")).toBeVisible({ timeout: 3000 });
+  await button("Modify labels").click();
+  await label("Hand-Traps").click();
+  await card.click();
+  await card.click();
+  await expect(label("Hand-Traps")).toContainText("3");
+  await expect(
+    page.locator(".tagstats details").filter({ hasText: "Hand-Traps" }),
+  ).toContainText("31.642%");
+  await label("Non-Engine").click();
+  await card.click();
+  await expect(label("Non-Engine")).toContainText("3");
+  await expect(label("Hand-Traps")).toContainText("3");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await button("Done labeling").click();
+  await card.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await button("Modify labels").click();
+  await button("Remove").click();
+  await card.click();
+  await expect(label("Non-Engine")).toContainText("0");
+  await expect(label("Hand-Traps")).toContainText("3");
+  await page.keyboard.press("Escape");
+  await expect(button("Modify labels")).toBeVisible();
+  await expect(page.locator('[data-section="main"] .calc-tile')).toHaveCount(
+    43,
+  );
+  await page.reload();
+  await expect(label("Hand-Traps")).toContainText("3");
+  await card.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
