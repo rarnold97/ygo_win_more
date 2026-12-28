@@ -116,7 +116,7 @@ public static partial class Bridge {
             if (request.Action is "prepare" or "import" or "export") {
                 var registry = CardEffectRegistry.Default;
                 SessionState state;
-                if (request.Action == "prepare") {
+                if (request.Action == "prepare" && !body.TryGetProperty("session", out _)) {
                     var input = Decode<Prepare>(body);
                     if (input.Cards.Any(c => string.IsNullOrWhiteSpace(c.Id) || c.Copies < 0 || c.Info.Id <= 0 ||
                         string.IsNullOrWhiteSpace(c.Info.Name)) || input.Cards.DistinctBy(c => c.Id).Count() != input.Cards.Length)
@@ -140,7 +140,11 @@ public static partial class Bridge {
                 }).ToArray();
                 string saved = Sessions.SerializeSession(state);
                 using var session = JsonDocument.Parse(saved);
-                return Reply("ready", new { session = session.RootElement, notes, json = saved });
+                var properties = request.Action == "prepare"
+                    ? CardPropertyProvider.CommonCategories.Select(c => new Dictionary<string, string> {
+                        ["Name"] = c.Name, ["Source"] = "Metadata", ["MetadataKey"] = c.MetadataKey!
+                    }).ToArray() : null;
+                return Reply("ready", new { session = session.RootElement, notes, json = saved, properties });
             }
 
             ProbabilityCalculationResult answer;

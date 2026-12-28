@@ -60,6 +60,7 @@ export type EffectNote = {
 export type SessionReply<T = object> = {
   session: T;
   notes: EffectNote[];
+  properties?: import("./workspace").ReferenceCategory[];
   json: string;
 };
 export type Fraction = { numerator: string; denominator: string };

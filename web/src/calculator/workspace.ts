@@ -143,6 +143,7 @@ export type WorkspacePin = Readonly<{
   title: string;
   settings: WorkspaceSettings;
   deckSize: number;
+  labels?: Readonly<Record<string, string>>;
   rows: readonly Readonly<OddsRow>[];
 }>;
 
@@ -353,6 +354,14 @@ export type Edit =
       type: "setReference";
       reference: ReferenceRules;
       comboIds: readonly string[];
+    }>
+  | Readonly<{
+      type: "saveModel";
+      revision: number;
+      model: Pick<
+        WorkspaceDraft,
+        "copies" | "entries" | "entryOrder" | "reference" | "comboIds"
+      >;
     }>
   | Readonly<{ type: "setPins"; pins: readonly WorkspacePin[] }>
   | Readonly<{ type: "replace"; workspace: Workspace }>
@@ -679,6 +688,10 @@ export function edit(state: Workspace, action: Edit): Workspace {
       };
       break;
     }
+    case "saveModel":
+      if (state.revision !== action.revision) return state;
+      revised = { ...current, ...structuredClone(action.model) };
+      break;
     case "setPins":
       revised = { ...current, pins: structuredClone(action.pins) };
       break;
