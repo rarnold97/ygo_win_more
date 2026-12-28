@@ -1,7 +1,7 @@
 import { LessonLibrary } from "./lessons/Library";
 import { Designer, type DesignerSession, type LessonCatalog } from "./lessons/Designer";
 import { Library } from "./duelingbook/Library";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import type {
   Card,
   Dataset,
@@ -26,6 +26,7 @@ import { PlaybookLibrary } from './PlaybookLibrary';
 import { MetaGuide, focusMeta, publicLink } from "./MetaGuide";
 import type {MetaIndex} from './generated/metaIndex';
 import {editionPattern,metaHref} from './navigation';
+const Calculator = lazy(() => import("./calculator/Calculator"));
 const builtInSections = ['overview','engines','combos','decklists','sources'];
 export default function App() {
   const designerSession = useRef<DesignerSession | null>(null);
@@ -124,7 +125,7 @@ export default function App() {
       window.scrollTo({ top: history.state.guideScrollY, behavior: "instant" });
     } else if (target.kind === "guide") {
       document.getElementById(target.section)?.scrollIntoView({ behavior: "instant", block: "start" });
-    } else if (target.kind === "library" || target.kind === "missing") {
+    } else if (target.kind === "library" || target.kind === "calculator" || target.kind === "missing") {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
     traversing.current = false;
@@ -218,6 +219,11 @@ export default function App() {
         <p>Opening your field guide…</p>{metaEntry}
       </main>
     );
+  if (route.kind === "calculator") return (
+    <Suspense fallback={<p role="status">Opening calculator…</p>}>
+      <Calculator decks={data.decks ?? []} guides={data.guides ?? []} />
+    </Suspense>
+  );
   if (route.kind === "lesson-designer") return <main id="main-content"><Designer session={designerSession} dataset={data} catalog={lessonCatalog ?? {format: "ygolesson-catalog", version: 1, locale: "en", revision: "fallback", cards: (data.cards ?? []).map(card => ({passcode: card.id, name: card.name, text: card.text ?? "", availability: "unknown" as const}))}} /></main>;
   if (route.kind === "lesson-library") return <LessonLibrary />;
   const cards = data.cards ?? [],
