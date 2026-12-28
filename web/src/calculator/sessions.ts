@@ -4,6 +4,7 @@ import { workerRequest } from "./workerRequest";
 import {
   deckSections,
   fromReferenceSession,
+  maxHandSize,
   toReferenceSession,
   workspaceDraft,
   type Workspace,
@@ -23,7 +24,7 @@ const count = v.pipe(
   v.number(),
   v.safeInteger(),
   v.minValue(0),
-  v.maxValue(2147483647),
+  v.maxValue(maxHandSize),
 );
 const passcode = v.nullable(
   v.pipe(v.number(), v.safeInteger(), v.minValue(0), v.maxValue(0xffffffff)),
@@ -114,26 +115,10 @@ function checkSize(text: string) {
   return text;
 }
 
-export function encodeWorkspace(state: Workspace): string {
-  return checkSize(
-    JSON.stringify({
-      version: 1,
-      nextId: state.nextId,
-      draft: workspaceDraft(state),
-    }),
-  );
-}
-
-export async function decodeWorkspace(
-  text: string,
+function validateEnvelope(
+  data: unknown,
   catalog?: ReadonlyMap<number, CatalogCard>,
-  signal?: AbortSignal,
-): Promise<Workspace> {
-  const data = JSON.parse(checkSize(text));
-  if (data && Array.isArray(data.Cards) && !Object.hasOwn(data, "version")) {
-    const { session } = await workerRequest("import", { json: text }, signal);
-    return fromReferenceSession(session, catalog ?? new Map());
-  }
+) {
   const parsed = v.safeParse(envelope, data, { abortEarly: true });
   if (!parsed.success)
     throw Error("Invalid or unsupported calculator session.");
@@ -184,6 +169,30 @@ export async function decodeWorkspace(
     )
       throw Error("A passcode does not match its saved card identity.");
   }
+  return parsed.output;
+}
+
+export function encodeWorkspace(state: Workspace): string {
+  const data = validateEnvelope({
+    version: 1,
+    nextId: state.nextId,
+    draft: workspaceDraft(state),
+  });
+  return checkSize(JSON.stringify(data));
+}
+
+export async function decodeWorkspace(
+  text: string,
+  catalog?: ReadonlyMap<number, CatalogCard>,
+  signal?: AbortSignal,
+): Promise<Workspace> {
+  const data = JSON.parse(checkSize(text));
+  if (data && Array.isArray(data.Cards) && !Object.hasOwn(data, "version")) {
+    const { session } = await workerRequest("import", { json: text }, signal);
+    return fromReferenceSession(session, catalog ?? new Map());
+  }
+  const { draft, nextId } = validateEnvelope(data, catalog);
+  const { entryOrder, entries, comboIds } = draft;
   // Reconstruct the editable model only from the validated reference graph.
   // A temporarily empty hand-size input still needs to survive autosave.
   const projected = toReferenceSession(draft as WorkspaceDraft);
@@ -231,16 +240,36 @@ export function autosave(state: Workspace) {
 export async function restore(
   catalog?: ReadonlyMap<number, CatalogCard>,
   signal?: AbortSignal,
+  warn?: (message: string) => void,
 ) {
   const raw = localStorage.getItem(storageKey);
   if (!raw) return null;
   const { current, previous } = JSON.parse(raw);
-  const state = await decodeWorkspace(current, catalog, signal);
-  if (!previous) return state;
-  const recovery = workspaceDraft(
-    await decodeWorkspace(previous, catalog, signal),
-  );
-  return { ...state, recovery };
+  let state: Workspace;
+  try {
+    state = await decodeWorkspace(current, catalog, signal);
+  } catch (error) {
+    signal?.throwIfAborted();
+    if (previous === undefined) throw error;
+    const recovered = await decodeWorkspace(previous, catalog, signal);
+    warn?.("Could not read the current autosave. Restored the previous draft.");
+    return recovered;
+  }
+  if (previous === undefined) return state;
+  try {
+    const prior = await decodeWorkspace(previous, catalog, signal);
+    return {
+      ...state,
+      recovery: workspaceDraft(prior),
+      nextId: Math.max(state.nextId, prior.nextId),
+    };
+  } catch {
+    signal?.throwIfAborted();
+    warn?.(
+      "Restored your current draft. The previous autosave could not be read.",
+    );
+    return state;
+  }
 }
 
 export async function shareFragment(state: Workspace): Promise<string> {

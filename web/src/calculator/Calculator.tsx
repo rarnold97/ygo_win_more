@@ -13,6 +13,7 @@ import {
   edit,
   fromDeck,
   groupGuideDecks,
+  maxHandSize,
   missingRequirements,
   openingCards,
   toDeck,
@@ -679,6 +680,7 @@ function Workbench({ decks, guides, catalog, reference }: Library & Assets) {
                   aria-label="Custom hand size"
                   type="number"
                   min={1}
+                  max={maxHandSize}
                   value={handSize || ""}
                   onChange={(e) =>
                     dispatch({

@@ -126,10 +126,11 @@ it("rejects bad versions, dangling copies, collisions, malformed pinned fraction
     },
     { settings: { ...configured.settings, mode: "invented" } },
   ];
+  const file = JSON.parse(encodeWorkspace(configured));
   for (const fields of corruptions) {
     await expect(
       decodeWorkspace(
-        encodeWorkspace({ ...configured, ...fields } as Workspace),
+        JSON.stringify({ ...file, draft: { ...file.draft, ...fields } }),
       ),
     ).rejects.toThrow();
   }
@@ -228,3 +229,40 @@ it("rejects a site file that forges the natural section or reference key of a kn
     await expect(decodeWorkspace(text, catalog)).rejects.toThrow();
   }
 });
+
+it("rejects hand sizes outside the engine's Int32 range before changing or serializing the draft", async () => {
+  const lastValid = edit(configured, {
+    type: "setSettings",
+    settings: { handSize: 2147483647 },
+  });
+  autosave(lastValid);
+  const invalid = {
+    ...lastValid,
+    settings: { ...lastValid.settings, handSize: 2147483648 },
+  };
+  expect(() =>
+    edit(lastValid, { type: "setSettings", settings: invalid.settings }),
+  ).toThrow(/hand size/i);
+  expect(() => encodeWorkspace(invalid)).toThrow();
+  expect(() => autosave(invalid)).toThrow();
+  expect((await restore())?.settings.handSize).toBe(2147483647);
+});
+
+it.each(["current", "previous"] as const)(
+  "restores the intact draft and warns when the %s autosave is unreadable",
+  async (bad) => {
+    autosave(edit(configured, { type: "replace", workspace: deck }));
+    const key = localStorage.key(0)!;
+    const pair = JSON.parse(localStorage.getItem(key)!);
+    pair[bad] = "{bad json";
+    localStorage.setItem(key, JSON.stringify(pair));
+    const warnings: string[] = [];
+    const restored = await restore(undefined, undefined, (message: string) =>
+      warnings.push(message),
+    );
+    expect(restored?.settings.handSize).toBe(bad === "previous" ? 5 : 2);
+    expect(restored?.recovery).toBeUndefined();
+    expect(warnings.join(" ")).toMatch(new RegExp(bad, "i"));
+    expect(JSON.parse(localStorage.getItem(key)!)[bad]).toBe("{bad json");
+  },
+);

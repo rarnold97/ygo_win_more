@@ -4,6 +4,7 @@ import type { CatalogCard } from "./catalog";
 import type { OddsRow, OpeningCard, StorageTier } from "./protocol";
 
 export const deckSections = ["main", "extra", "side"] as const;
+export const maxHandSize = 0x7fffffff; // The reference engine stores hand sizes as Int32.
 const maxPasscode = 0xffffffff;
 const historyLimit = 50;
 export type DeckSection = (typeof deckSections)[number];
@@ -669,8 +670,14 @@ export function edit(state: Workspace, action: Edit): Workspace {
     }
     case "setSettings": {
       const settings = { ...state.settings, ...action.settings };
-      if (!Number.isSafeInteger(settings.handSize) || settings.handSize < 0)
-        throw Error("Hand size must be a nonnegative whole number.");
+      if (
+        !Number.isSafeInteger(settings.handSize) ||
+        settings.handSize < 0 ||
+        settings.handSize > maxHandSize
+      )
+        throw Error(
+          "Hand size must be a whole number from 0 to " + maxHandSize + ".",
+        );
       revised = { ...current, settings };
       break;
     }

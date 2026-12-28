@@ -35,6 +35,7 @@ export function Sessions({ workspace, catalog, onOpen }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const pending = useRef<AbortController | null>(null);
   const [busy, setBusy] = useState(false);
+  const [restoreWarning, setRestoreWarning] = useState("");
   const [warning, setWarning] = useState("");
   const [error, setError] = useState("");
   const [link, setLink] = useState("");
@@ -44,7 +45,9 @@ export function Sessions({ workspace, catalog, onOpen }: Props) {
     latest.current = { workspace, onOpen };
   }, [workspace, onOpen]);
   useEffect(() => {
-    if (!workspace) return;
+    // Keep both stored slots untouched after a partial restore until the first edit.
+    if (!workspace || (restoreWarning && workspace.revision === 0)) return;
+    setRestoreWarning("");
     try {
       autosave(workspace);
       setWarning("");
@@ -53,7 +56,7 @@ export function Sessions({ workspace, catalog, onOpen }: Props) {
         "Autosave failed. Download your workspace before closing this tab.",
       );
     }
-  }, [workspace]);
+  }, [workspace, restoreWarning]);
 
   useEffect(() => {
     async function load() {
@@ -67,7 +70,8 @@ export function Sessions({ workspace, catalog, onOpen }: Props) {
       setBusy(true);
       let local: Workspace | null = null;
       try {
-        if (!latest.current.workspace) local = await restore(catalog, signal);
+        if (!latest.current.workspace)
+          local = await restore(catalog, signal, setRestoreWarning);
         if (signal.aborted) return;
         if (shared) {
           const incoming = await decodeWorkspace(
@@ -169,6 +173,11 @@ export function Sessions({ workspace, catalog, onOpen }: Props) {
       >
         Sessions
       </button>
+      {restoreWarning && (
+        <small role="alert" className="calc-warning">
+          {restoreWarning}
+        </small>
+      )}
       {warning && (
         <small className="calc-warning" role="alert">
           {warning}

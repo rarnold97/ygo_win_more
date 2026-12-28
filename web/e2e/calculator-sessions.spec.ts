@@ -148,3 +148,26 @@ test("cancels worker startup without losing the saved deck, then retries", async
     timeout: 20000,
   });
 });
+
+test("rejects oversized hands and recovers one damaged autosave with a warning", async ({
+  page,
+}) => {
+  await page.goto("/#calculator");
+  await page.getByRole("button", { name: "New deck", exact: true }).click();
+  const input = page.getByLabel("Custom hand size");
+  await input.fill("6");
+  await input.fill("2147483648");
+  await expect(input).toHaveValue("6");
+  await expect(page.getByRole("alert")).toContainText(/hand size/i);
+  await page.evaluate(() => {
+    const key = "playbook.calculator.v1";
+    const saved = JSON.parse(localStorage.getItem(key)!);
+    localStorage.setItem(
+      key,
+      JSON.stringify({ current: "{", previous: saved.current }),
+    );
+  });
+  await page.reload();
+  await expect(input).toHaveValue("6", { timeout: 20000 });
+  await expect(page.getByRole("alert")).toContainText(/current.*previous/i);
+});
