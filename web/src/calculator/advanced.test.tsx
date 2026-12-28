@@ -98,7 +98,7 @@ it("retains immutable fractions, compares like IDs in points and discloses inter
       }}
     />,
   );
-  expect(screen.getByText(/\+16\.667 pp/)).toBeTruthy();
+  expect(screen.getByText(/Estimated.*\+16\.667 pp/)).toBeTruthy();
   expect(screen.getByText(/Certified interval/)).toBeTruthy();
   expect(screen.getByText(/Incomplete.*WorkLimit/)).toBeTruthy();
   expect(pinned.pins[0].rows[0].denominator).toBe("3");
@@ -267,3 +267,48 @@ it.each(["Search", "Restore built-in"])(
     ).toBe(false);
   },
 );
+it.each(["Bounded", "Uncertified"] as const)(
+  "labels a change against a %s pin as estimated",
+  (accuracy) => {
+    const saved = edit(workspace, {
+      type: "setPins",
+      pins: [
+        {
+          settings: workspace.settings,
+          deckSize: 2,
+          rows: [{ ...row, denominator: "2", accuracy }],
+          id: "old",
+          title: "Before",
+        },
+      ],
+    });
+    render(
+      <Results
+        {...props}
+        workspace={saved}
+        calculation={{ ...calculation, workspace: saved }}
+      />,
+    );
+    expect(screen.getByText(/Estimated.*−16\.667 pp/)).toBeTruthy();
+  },
+);
+it("does not pin provisional rows from a failed upgrade as a completed calculation", () => {
+  dispatch.mockClear();
+  render(
+    <Results
+      {...props}
+      calculation={{
+        ...calculation,
+        completion: "WorkLimit",
+        automaticExact: "WorkLimit",
+        advanced: [{ ...row, accuracy: "Uncertified" }],
+      }}
+    />,
+  );
+  fireEvent.click(screen.getByText("Pin snapshot"));
+  expect(dispatch).not.toHaveBeenCalled();
+  expect(screen.getByText(/incomplete results cannot be pinned/i)).toBeTruthy();
+  vi.mocked(calculation.retry).mockClear();
+  fireEvent.click(screen.getByText("Retry calculation"));
+  expect(calculation.retry).toHaveBeenCalledOnce();
+});

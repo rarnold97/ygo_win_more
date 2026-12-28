@@ -31,6 +31,10 @@ export function percent(current?: Fraction, previous?: Fraction) {
     (previous ? " pp" : "%")
   );
 }
+const delta = (current: OddsRow, previous: OddsRow) =>
+  (current.accuracy === "Exact" && previous.accuracy === "Exact"
+    ? ""
+    : "Estimated ") + percent(current, previous);
 const accuracy = (r: OddsRow) =>
   r.accuracy === "Exact"
     ? "Exact for model"
@@ -93,13 +97,19 @@ export function Results({ workspace, dispatch, calculation }: EditorProps) {
   ]
     .filter(Boolean)
     .join(" / ");
+  const incomplete =
+    completion && completion !== "Success"
+      ? completion
+      : automaticExact && automaticExact !== "Completed"
+        ? automaticExact
+        : status === "error" || status === "cancelled"
+          ? status
+          : undefined;
   const stage =
     status === "preliminary"
       ? "Preliminary · refining"
-      : status === "error" ||
-          status === "cancelled" ||
-          (completion && completion !== "Success")
-        ? "Incomplete · " + (completion ?? status)
+      : incomplete
+        ? "Incomplete · " + incomplete
         : status === "complete"
           ? "Final"
           : "";
@@ -119,7 +129,7 @@ export function Results({ workspace, dispatch, calculation }: EditorProps) {
         percent(r),
         fraction(r),
         accuracy(r),
-        baseline && percent(r, baseline),
+        baseline && delta(r, baseline),
         r.evidence,
       ]
         .filter(Boolean)
@@ -209,7 +219,7 @@ export function Results({ workspace, dispatch, calculation }: EditorProps) {
             <summary>
               <span>{labels[key(r)] || r.id}</span>{" "}
               <strong>{percent(r)}</strong>
-              {baseline && <em>{percent(r, baseline)}</em>}
+              {baseline && <em>{delta(r, baseline)}</em>}
               <small>{accuracy(r)}</small>
             </summary>
             <small>
@@ -262,7 +272,7 @@ export function Results({ workspace, dispatch, calculation }: EditorProps) {
                   <small>{accuracy(r)}</small>
                   {current && r.kind === "opening" && (
                     <em>
-                      Now {percent(current)} · {percent(current, r)}
+                      Now {percent(current)} · {delta(current, r)}
                     </em>
                   )}
                 </div>
@@ -281,9 +291,15 @@ export function Results({ workspace, dispatch, calculation }: EditorProps) {
           </details>
         </>
       )}
+      {ready && incomplete && (
+        <small>
+          Incomplete results cannot be pinned. Choose Fast only to pin a Fast
+          result. <button onClick={calculation.retry}>Retry calculation</button>
+        </small>
+      )}
       <div className="adv-actions">
         <button
-          disabled={!ready}
+          disabled={!ready || !!incomplete}
           onClick={() => {
             const id = crypto.randomUUID();
             const title =
