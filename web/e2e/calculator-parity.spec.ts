@@ -266,6 +266,8 @@ test("custom search costs survive a validated save and restoring a built-in pres
     .fill("#main\n55144522\n" + "46986414\n".repeat(6) + "!side");
   await click("Import deck");
   await click("Effects");
+  const enabled = page.getByLabel("Simulate effect");
+  await enabled.uncheck();
   await page
     .getByLabel("Operation", { exact: false })
     .first()
@@ -277,6 +279,7 @@ test("custom search costs survive a validated save and restoring a built-in pres
   await page.getByLabel("Activation priority").selectOption("CustomPriority");
   await click("Save effects");
   await expect(page.getByText("Effects saved")).toBeVisible({ timeout: 15000 });
+  await expect(enabled).not.toBeChecked();
   await expect(page.getByLabel("Mode limit").first()).toHaveValue("3");
   await expect(page.getByLabel("Hand cost")).toHaveValue("1");
   await expect(page.getByLabel("Activation priority")).toHaveValue(
@@ -287,4 +290,5 @@ test("custom search costs survive a validated save and restoring a built-in pres
   await click("Save effects");
   await expect(page.getByText("Effects saved")).toBeVisible();
   await expect(page.getByLabel("Draw count")).toHaveValue("2");
+  await expect(enabled).not.toBeChecked();
 });

@@ -93,7 +93,7 @@ export function Effects(props: EditorProps) {
       ManualMetadataCategoryKeys,
       ExternalCardId,
       Active,
-      SimulationEnabled: true,
+      SimulationEnabled: card.SimulationEnabled,
     } as typeof card;
     update();
   };

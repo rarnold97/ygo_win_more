@@ -229,3 +229,41 @@ it("clearing a plan stays on the edited card when other effects exist", () => {
     (screen.getByLabelText("Effect entry") as HTMLSelectElement).value,
   ).toBe(workspace.entryOrder[0]);
 });
+it.each(["Search", "Restore built-in"])(
+  "keeps simulation off when choosing %s",
+  (next) => {
+    const Id = workspace.entryOrder[0];
+    const builtIn = {
+      ...workspace.entries[Id].card,
+      Copies: 1,
+      DrawCount: 2,
+      SimulationEnabled: true,
+      EffectProfile: { Source: "BuiltIn", Revision: 1 },
+    };
+    const prepared = edit(workspace, {
+      type: "setEntry",
+      entryId: Id,
+      card: builtIn,
+    });
+    render(
+      <Effects
+        {...props}
+        workspace={prepared}
+        calculation={{
+          ...calculation,
+          workspace: prepared,
+          builtIns: [builtIn],
+        }}
+      />,
+    );
+    fireEvent.click(screen.getByLabelText("Simulate effect"));
+    if (next === "Search")
+      fireEvent.change(screen.getByLabelText("Operation"), {
+        target: { value: next },
+      });
+    else fireEvent.click(screen.getByText(next));
+    expect(
+      (screen.getByLabelText("Simulate effect") as HTMLInputElement).checked,
+    ).toBe(false);
+  },
+);
