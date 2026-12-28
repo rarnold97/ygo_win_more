@@ -6,6 +6,7 @@ export type StudyCardProps = { card: Card; variant: 'tile' | 'preview'; details?
 type Entry = { scan?: string; illustration?: string };
 let manifest: Promise<Record<string, Entry>> | undefined;
 let faceManifest: Promise<Record<string, unknown>> | undefined;
+let generatedManifest: Promise<Record<string, unknown>> | undefined;
 
 function loadIndex<T>(url: string): Promise<Record<string, T>> {
   return new Promise(resolve => {
@@ -22,6 +23,7 @@ function loadIndex<T>(url: string): Promise<Record<string, T>> {
 export function StudyCard({ card, variant, details = true, headingLevel }: StudyCardProps) {
   const [entries, setEntries] = useState<Record<string, Entry> | null>(null);
   const [faces, setFaces] = useState<Record<string, unknown> | null>(null);
+  const [generated, setGenerated] = useState<Record<string, unknown> | null>(null);
   const [failure, setFailure] = useState<{ id: number; urls: string[] }>({ id: card.id, urls: [] });
   if (failure.id !== card.id) setFailure({ id: card.id, urls: [] });
   const failed = failure.id === card.id ? failure.urls : [];
@@ -29,6 +31,12 @@ export function StudyCard({ card, variant, details = true, headingLevel }: Study
     manifest ??= loadIndex<Entry>('/local-study/index.json');
     let active = true;
     manifest.then(value => { if (active) setEntries(value); });
+    return () => { active = false; };
+  }, []);
+  useEffect(() => {
+    generatedManifest ??= loadIndex<unknown>('/generated/art/index.json');
+    let active = true;
+    generatedManifest.then(value => { if (active) setGenerated(value); });
     return () => { active = false; };
   }, []);
   useEffect(() => {
@@ -46,11 +54,16 @@ export function StudyCard({ card, variant, details = true, headingLevel }: Study
   const match = typeof faceValue === 'string' ? /^\/local-study\/faces\/([1-9][0-9]*)\.[0-9a-f]{16}\.webp$/.exec(faceValue) : null;
   const face = match && match[1] === id && match[0] === faceValue ? faceValue as string : undefined;
   const catalogArt = typeof card.art === 'string' && new RegExp(`^/generated/art/${card.id}\\.(jpg|jpeg|png|webp)$`).test(card.art) ? card.art : undefined;
-  const src = entries === null ? undefined : scan && !failed.includes(scan) ? scan : faces === null ? undefined : [face, illustration, catalogArt].find(url => url && !failed.includes(url));
+  const sourceId = generated && Object.hasOwn(generated, id) ? generated[id] : undefined;
+  const generatedArt = typeof sourceId === 'number' && Number.isSafeInteger(sourceId) && sourceId > 0
+    ? `/generated/art/${sourceId}.jpg`
+    : undefined;
+  const src = entries === null ? undefined : scan && !failed.includes(scan) ? scan : faces === null ? undefined : [face, illustration, generatedArt, catalogArt].find(url => url && !failed.includes(url));
   const current = useRef<{ id: number; src: string | undefined }>({ id: card.id, src });
   current.current = { id: card.id, src };
   const isScan = !!src && src === scan;
-  return <span className={`study-card study-card--${variant} ${isScan ? 'study-card--scan' : ''}`}>
+  const isFullCard = isScan || (!!src && src === face);
+  return <span className={`study-card study-card--${variant}${isFullCard ? ' study-card--full-card' : ''}${isScan ? ' study-card--scan' : ''}`}>
     <span className="study-card__face">
       {src ? <img key={`${card.id}:${src}`} className="study-card__art" src={src} alt="" loading="lazy" onError={() => {
         if (current.current.id !== card.id || current.current.src !== src) return;

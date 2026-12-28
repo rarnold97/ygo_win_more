@@ -43,6 +43,22 @@ test('waits for delayed manifest before requesting artwork and tracks failures b
   rerender(<FreshStudyCard card={{ ...other, art: '/generated/art/456.png' }} variant="preview" />);
   expect(container.querySelector('.study-card__art')!).toHaveAttribute('src', '/generated/art/456.png');
 });
+
+test('uses the generated local artwork index for cards without an art URL', async () => {
+  vi.resetModules();
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => ({
+    ok: true,
+    headers: new Headers({ 'content-type': 'application/json' }),
+    json: async () => url === '/generated/art/index.json' ? { '123': 123, '456': 789 } : {},
+  })));
+  const { StudyCard: FreshStudyCard } = await import('./StudyCard');
+  const { container, rerender } = render(
+    <FreshStudyCard card={{ ...card, art: null }} variant="tile" />,
+  );
+  await waitFor(() => expect(container.querySelector('img')).toHaveAttribute('src', '/generated/art/123.jpg'));
+  rerender(<FreshStudyCard card={{ ...card, id: 456, art: null }} variant="tile" />);
+  expect(container.querySelector('img')).toHaveAttribute('src', '/generated/art/789.jpg');
+});
 test.each([false, true])('card button invokes parent once, small=%s', (small) => {
   const onCard = vi.fn();
   render(<CardTile card={card} small={small} onCard={onCard} />);

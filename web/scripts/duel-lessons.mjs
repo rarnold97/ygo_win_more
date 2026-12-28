@@ -151,6 +151,11 @@ async function site(player) {
       throw build.error ?? Error("Site content build failed.");
   }
   console.log("Preparing the local site…");
+  const art = spawnSync(process.execPath, ["scripts/site-card-art.mjs"], {
+    stdio: "inherit",
+    env,
+  });
+  if (art.status !== 0) console.warn("Could not prepare the local artwork index.");
   const frames = spawnSync(process.execPath, ["scripts/replay-frames.mjs"], {
     stdio: "inherit",
     env,

@@ -447,9 +447,9 @@
   overflow: hidden;
   border-radius: 6px;
 }
-.studio-thumb .study-card__art,
-.studio-node-art .study-card__art,
-.studio-hero-art .study-card__art {
+.studio-thumb .study-card .study-card__art,
+.studio-node-art .study-card .study-card__art,
+.studio-hero-art .study-card .study-card__art {
   width: 100%;
   height: 100%;
   object-fit: cover;

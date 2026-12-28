@@ -39,7 +39,7 @@ for (const width of [1440, 375]) {
       }
       const slots = await buttons.locator('.study-card__name').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().height));
       expect(Math.max(...slots) - Math.min(...slots)).toBeLessThanOrEqual(1);
-      for (const button of await buttons.all()) {
+      for (const [index, button] of (await buttons.all()).entries()) {
         const face = button.locator('.study-card__face');
         await expect(face.locator('img')).toHaveCount(1);
         await expect(face).toHaveText('');
@@ -50,7 +50,7 @@ for (const width of [1440, 375]) {
             before: getComputedStyle(node, '::before').content, after: getComputedStyle(node, '::after').content };
         });
         expect(Math.abs(geometry.ratio - 813 / 1185)).toBeLessThan(0.01);
-        expect(geometry.fit).toBe('contain');
+        expect(geometry.fit).toBe(faces || index === 2 ? 'contain' : 'cover');
         expect(['none', 'normal']).toContain(geometry.before);
         expect(['none', 'normal']).toContain(geometry.after);
       }
