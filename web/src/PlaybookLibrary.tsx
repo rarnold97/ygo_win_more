@@ -36,6 +36,10 @@ export function PlaybookLibrary({
         </p>
       </header>
       {metaEntry}
+      <section aria-label="Deck tools">
+        <a href="#calculator">Hypergeometric Calculator</a>
+        <p>Test opening hands and combo odds with a guide list or your own deck.</p>
+      </section>
       <section aria-labelledby="collection-title">
         <div className="collection-heading">
           <h2 id="collection-title">Published playbooks</h2>

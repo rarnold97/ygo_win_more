@@ -6,18 +6,17 @@ import {
   readSync,
   closeSync,
 } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { fileURLToPath } from "node:url";
 
-const config = existsSync("../config.local.json")
-  ? "../config.local.json"
-  : "../config.example.json";
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const config = ["config.local.json", "config.example.json"]
+  .map((name) => resolve(root, name)).find(existsSync);
 export const { database, bundles } = JSON.parse(readFileSync(config, "utf8"));
 export const output = "public/replay-frames.json";
-export function replayCatalog(
-  path = process.env.MDPRO_CARD_DB ?? resolve("..", database),
-) {
-  if (!existsSync(path)) return [];
+function openCardDatabase(path) {
+  if (!existsSync(path)) return null;
   const fd = openSync(path, "r");
   const header = Buffer.alloc(16);
   try {
@@ -25,13 +24,34 @@ export function replayCatalog(
   } finally {
     closeSync(fd);
   }
-  if (header.toString() !== "SQLite format 3\0") {
-    console.warn(
+  if (header.toString() !== "SQLite format 3\0") return null;
+  return new DatabaseSync(path, { readOnly: true });
+}
+
+export function readCardDatabase(path) {
+  const db = openCardDatabase(path);
+  if (!db) return [];
+  try {
+    return db.prepare(`
+      SELECT datas.id, alias, type, attribute, race, level, atk, def, name, texts.desc
+      FROM datas JOIN texts USING(id)
+      WHERE ot & 3 != 0 ORDER BY datas.id
+    `).all();
+  } finally {
+    db.close();
+  }
+}
+
+export function replayCatalog(
+  path = process.env.MDPRO_CARD_DB ?? resolve("..", database),
+) {
+  const db = openCardDatabase(path);
+  if (!db) {
+    if (existsSync(path)) console.warn(
       "Card database is not a SQLite file. Checking the existing replay index.",
     );
     return [];
   }
-  const db = new DatabaseSync(path, { readOnly: true });
   try {
     return db
       .prepare(

@@ -28,7 +28,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL Vite prints. To produce a static site, run `npm run build` in `web/`; `web/dist/` is the output. `npm run preview` previews it. The static site must be served over HTTP at the host root, not opened as `file://`.
+Open the local URL Vite prints. To produce a static site, provision the [calculator engine](#hypergeometric-calculator-engine) and [card assets](#hypergeometric-calculator-card-assets) below and run `npm run build` in `web/`; `web/dist/` is the output. `npm run preview` previews it. The static site must be served over HTTP at the host root, not opened as `file://`.
 
 Normal content and frontend builds **do not fetch tournament sites, card APIs or images**. Initial dependency installation and the optional Playwright browser installation need network access. Artwork extraction reads local Omega bundles. Existing artwork is reused; missing images become named placeholders. There is no service worker or claim of offline browser caching.
 
@@ -132,7 +132,7 @@ ELK’s automatically laid-out graph engine is lazy-loaded and currently produce
 
 ## Sources, privacy and publishing
 
-Full transcripts and raw tournament HTML are not bundled with the site. The static build clears local source paths in its public copy for `content.json`, CSV and `combos.xlsx`, preserving source IDs, titles, URLs, dates and hashes. Citations without a URL display a source ID. The downloadable workbook reimports to the public dataset. Canonical source files and direct authoring workbook exports retain local paths; keep those private. Imported browser decks stay in memory and are not uploaded. Only practice checkmarks are persisted locally, versioned by guide content; clearing browser storage removes them.
+Full transcripts and raw tournament HTML are not bundled with the site. The static build clears local source paths in its public copy for `content.json`, CSV and `combos.xlsx`, preserving source IDs, titles, URLs, dates and hashes. Citations without a URL display a source ID. The downloadable workbook reimports to the public dataset. Canonical source files and direct authoring workbook exports retain local paths; keep those private. Guide deck imports stay in memory. Browser storage holds practice checkmarks by guide version and the calculator’s current and previous drafts. Clearing site data removes them. Deck imports and calculations stay local.
 
 Extracted card artwork remains third-party material. **Do not publish generated artwork without a rights review.** The site is an unofficial preparation tool, not affiliated with Konami and not an endorsement of electronic assistance during sanctioned matches. See [`docs/source-policy.md`](docs/source-policy.md).
 
@@ -219,3 +219,119 @@ manifest; partial drafts remain available for review and are not launchable.
 Native readiness also requires a matching `data/practice/validation/<id>/<revision>.json`
 record for the lesson SHA, runtime, Unity version, tested variants and outcomes.
 The listed artwork files must exist in the package before launch.
+
+### Hypergeometric Calculator sessions
+
+Choose **Hypergeometric Calculator** on the Playbook library page or visit
+`#calculator`. The editor autosaves the current and previous drafts together in
+local storage. **Recover previous** swaps them. If storage runs out, download
+your current workspace before closing the tab. Undo and redo history lasts
+until a refresh or replacement.
+
+**Sessions** accepts workspace or reference calculator JSON up to 2 MiB.
+A workspace file keeps physical copies, passcodes, sections, authored rules,
+effects, priorities, settings and comparison pins. Reference import runs the
+upstream migration and validation code locally. Reference export uses its
+Main Deck format. It omits Extra and Side copies, physical order, artwork
+passcodes, pins and site-specific work and storage settings.
+
+**Create share link** puts a compressed copy of the current workspace in
+`#calculator/share/<payload>`. Choose **Copy link** to copy it. Its contents
+are readable by anyone who receives it. The browser does not send the fragment
+in HTTP requests. A link can contain up to 16,384 encoded characters and must
+decompress to at most 2 MiB. Use **Download workspace** for longer links.
+Neither sharing nor downloading includes your previous draft.
+
+### Hypergeometric Calculator engine
+
+Calculator development, Playwright tests and static releases use the .NET 10 SDK
+(tested with 10.0.405), Git, tar, Node and npm. The first publish restores NuGet
+packages, including CardProbability.Engine 1.1.0. The browser runs WebAssembly
+locally and needs no SDK. To prepare a clean checkout from the repository root,
+explicitly override the calculator submodule's `update = none` setting.
+
+```sh
+git submodule update --init --checkout -- extern/ygo-advanced-probability-calculator-web
+cd web
+npm ci
+npm run calculator:engine
+npm run test:e2e -- calculator-engine.spec.ts
+```
+
+Run the engine step for calculator development. It verifies commit `be0088a303abca2df5b4478fb63b1957c10c9447`,
+publishes a temporary Git archive with the site bridge and replaces the ignored
+`web/public/calculator-engine/` directory. The bridge keeps the reference SDK
+project and engine package, updates the WebAssembly host dependency to 10.0.16,
+and disables AOT and trimming so the session converters work without additional
+workloads. The versioned output includes the shared MIT notice for the reference
+and engine. No upstream working files are changed.
+
+Run `npm run calculator:engine` to force a rebuild after changing the SDK. Update both the
+gitlink and revision check together. Deploy the whole directory with the site,
+serve `.wasm` as `application/wasm`, and revalidate `calculator-worker.js` and
+`calculator-engine/runtime.js` on each load. The revision and runtime hash in
+the remaining paths allow long-lived caching. Reload any open calculator tab
+after deploying a new build.
+
+### Hypergeometric Calculator card assets
+
+Use Node 24, uv, ImageMagick 7, a local MDPro3 English SQLite card catalogue, and
+local YGO Omega illustration bundles to build the searchable card index and
+full-face images. Generate the site content first so the asset check can read
+`web/public/generated/content.json`. The default bundle directory is configured
+by `config.local.json` or `config.example.json`. Set `MDPRO_CARD_DB` to the
+absolute path of a current `cards.cdb` if your MDPro3 catalogue lives elsewhere.
+The card catalogue needs metadata for the editions in the current guide lists.
+
+Set `CALCULATOR_TEMPLATE` and `CALCULATOR_FONTS` to the absolute paths of the
+S10 Proxy Template DX PSD and its font pack if they live outside the default
+`card_templates/` directory. The generator prefers passcode-named full faces
+from `CALCULATOR_SCANS_DIR` and `web/public/local-study/{scans,faces}`.
+`CALCULATOR_ILLUSTRATIONS_DIR` can point to additional passcode-named artwork.
+Provisioning the template, fonts, scans, and illustrations is local to the
+build machine.
+
+From `web/`, run `npm run calculator:assets`. The generator caches renders by
+input content and writes the distributable package to
+`.cache/calculator-assets/package-v1` at the repository root. It checks that
+every distinct passcode in every Main, Extra and Side guide list has a face and
+lists uncovered passcodes with their decks and sections. Detailed render
+diagnostics are in `.cache/calculator-assets/render-report.json`.
+
+To verify and publish an existing package, run
+`CALCULATOR_ASSETS_DIR=/absolute/path/to/package-v1 npm run calculator:assets`
+from `web/`. The importer verifies package version, file checksums, and the pinned
+reference catalogue. It checks coverage against the current guide lists before
+publishing to
+`web/public/calculator-assets/`. Serve that directory with the site. Runtime
+catalogue and images are loaded on demand. Vite development can start without
+the package. When `CALCULATOR_ASSETS_DIR` is set, the dev hook imports it.
+
+Run `node --test scripts/calculator-assets.test.mjs` from `web/` to test with
+a portable fixture built from a tiny image and simulated cards. The fixture
+exercises package validation without local card assets.
+
+### Calculator release checks
+
+From `web/`, `npm run build` runs `npm run calculator:prepare` automatically.
+This reuses the published worker when its build inputs and output hashes match.
+For card assets it prefers `CALCULATOR_ASSETS_DIR`, then
+`.cache/calculator-assets/package-v1` in the repository, and otherwise generates
+the package from local inputs. Every build checks the package against the
+current guides. Run `npm run calculator:assets` without the environment variable
+to regenerate a stale local package after changing card data or artwork.
+Ordinary development of unrelated pages requires neither package.
+
+With site content, the submodule, SDK, portable card package and Chromium
+prepared, run these checks from `web/`.
+
+```sh
+npm test -- --run
+node --test scripts/calculator-assets.test.mjs
+npm run build
+npm run test:e2e
+CALCULATOR_PREVIEW=1 npm run test:e2e -- calculator
+```
+
+The preview check serves the built files in `dist/`. Set `REPLAY_TEST_PORT`
+to choose a different port.
