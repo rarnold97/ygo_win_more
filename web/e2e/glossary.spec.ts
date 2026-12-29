@@ -173,6 +173,7 @@ for (const mode of ['absent', 'failed'] as const) {
     await page.route('**/local-study/index.json', route => route.fulfill({ json: {} }));
     await page.route('**/local-study/faces/index.json', route => route.fulfill({ json: {} }));
     if (mode === 'absent') {
+      await page.route('**/generated/art/index.json', route => route.fulfill({ json: {} }));
       await page.route('**/generated/content.json', async route => {
         const response = await route.fetch();
         const content = await response.json();
