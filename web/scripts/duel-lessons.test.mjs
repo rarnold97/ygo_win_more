@@ -288,3 +288,18 @@ test("DB shortcut reuses an exported game offline without launching capture", (t
   assert.match(play.stdout, /PLAY .*db-1106521-87129533-m1-g1.ygolesson/);
   assert.equal(run(dir, "db", "https://example.org").status, 1);
 });
+
+test("debug cards forwards the source and replay player to uv", (t) => {
+  const dir = workspace(t);
+  const player = join(dir, "default player");
+  writeFileSync(join(dir, "uv"), '#!/usr/bin/env node\nconsole.log(JSON.stringify(process.argv.slice(2)))\n', { mode: 0o755 });
+  for (const source of ["mdpro3", "omega"]) {
+    const override = source === "omega" ? ["--player", "other player"] : [];
+    const result = spawnSync(process.execPath, ["scripts/duel-lessons.mjs", "debug", "cards", source, ...override], {
+      cwd: join(root, "web"), encoding: "utf8", timeout: 15000,
+      env: { ...process.env, PATH: [dir, process.env.PATH].join(":"), REPLAY_CWD: dir, MDPRO3_REPLAY_PLAYER: player },
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), ["run", "python", "-m", "yugioh_tools.update_cards", source, override.length ? join(dir, "other player") : player]);
+  }
+});

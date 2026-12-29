@@ -1,0 +1,81 @@
+--- a/Assets/Scripts/MDPro3/Duel/CoreWrapper.cs
++++ b/Assets/Scripts/MDPro3/Duel/CoreWrapper.cs
+@@ -417,6 +417,37 @@
+             duel = Dll.create_duel((uint)ran.Next(100, 99999));
+         }
+
++        internal Ygopro(IntPtr borrowedDuel, Action<byte[]> receive)
++        {
++            duel = borrowedDuel;
++            sendToPlayer = receive;
++            isFirst = true;
++        }
++
++        internal void ReleaseBorrowed() { Marshal.FreeHGlobal(_buffer); }
++
++        private Action handTestPrompt;
++        private bool handTest;
++        internal void ProcessHandTest(Action beforePrompt)
++        {
++            handTest = true; handTestPrompt = beforePrompt;
++            int empty = 0;
++            for (int work = 0; work < 2000; work++)
++            {
++                uint result = unchecked((uint)Dll.process(duel));
++                int length = Dll.get_message(duel, _buffer);
++                if (length == 0 && ++empty <= 9) continue;
++                if (length <= 0 || length > 262144) throw new InvalidDataException("Invalid native message length");
++                empty = 0;
++                byte[] bytes = new byte[length]; Marshal.Copy(_buffer, bytes, 0, length);
++                using (var stream = new MemoryStream(bytes))
++                using (var reader = new BinaryReader(stream))
++                    while (stream.Position < length)
++                        if (Analyse(reader) || end) return;
++            }
++            throw new InvalidDataException("Native processing limit exceeded");
++        }
++
+         public void Dispose()
+         {
+             Dll.end_duel(duel);
+@@ -481,6 +512,11 @@
+                 RefreshDeck(1);
+                 RefreshRemoved(0);
+                 RefreshRemoved(1);
++            }
++            else if (handTest)
++            {
++                RefreshMonsters(0); RefreshMonsters(1); RefreshSpells(0); RefreshSpells(1);
++                RefreshGrave(0); RefreshGrave(1); RefreshHand(0); RefreshHand(1);
+             }
+             else
+             {
+@@ -834,8 +870,8 @@
+                     if (!OcgCore.nextMoveNeedCode)
+                     {
+                         if (!Convert.ToBoolean(cl & ((int)CardLocation.Grave + (int)CardLocation.Overlay)) &&
+-                            Convert.ToBoolean(cl & ((int)CardLocation.Deck + (int)CardLocation.Hand))
+-                            || Convert.ToBoolean(cp & (int)CardPosition.FaceDown))
++                            Convert.ToBoolean(cl & ((int)CardLocation.Deck + (handTest ? 0 : (int)CardLocation.Hand)))
++                            || (!(handTest && cl == (int)CardLocation.Hand) && Convert.ToBoolean(cp & (int)CardPosition.FaceDown)))
+                         {
+                             raw[0] = 0;
+                             raw[1] = 0;
+@@ -908,7 +944,8 @@
+                     for (var i = 0; i < count; i++)
+                     {
+                         var code = currentReader.ReadInt32() & 0x7fffffff;
+-                        if (isFirst)
++                        if (handTest) currentWriter.Write(code);
++                        else if (isFirst)
+                         {
+                             if (player == 0)
+                                 currentWriter.Write(code);
+@@ -1057,6 +1094,7 @@
+                     break;
+             }
+
++            if (handTest && returnValue && !end) handTestPrompt?.Invoke();
+             Flush();
+             switch (mes)
+             {

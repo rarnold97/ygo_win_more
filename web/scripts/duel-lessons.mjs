@@ -29,6 +29,7 @@ const usage = `YGO Win More
   ./winmore_cli db URL                  Convert and play a DuelingBook link
   ./winmore_cli debug                   Open Developer / Debug
   ./winmore_cli debug banlist URL       Update the official TCG banlist
+  ./winmore_cli debug cards {mdpro3,omega}  Update the replay player card database
   ./winmore_cli debug db                Open the read-only app database in pgAdmin
   ./winmore_cli debug sample            Inspect simulated moves in pgAdmin
   ./winmore_cli export                  Open the batch conversion menu
@@ -126,11 +127,17 @@ function openLesson(file, player) {
     : player;
   launch(app, file, data);
 }
-function developerAction(mode, cache, url) {
+const cardSources = [
+  { name: "Native MDPro3", value: "mdpro3" },
+  { name: "YGO Omega", value: "omega" },
+];
+function developerAction(mode, cache, argument, player) {
   const args =
     mode === "banlist"
-      ? ["-m", "yugioh_tools.update_banlist", url]
-      : ["db_replays/debug/inspect_replays.py", mode];
+      ? ["-m", "yugioh_tools.update_banlist", argument]
+      : mode === "cards"
+        ? ["-m", "yugioh_tools.update_cards", argument, player ?? resolve(cwd, defaultPlayer)]
+        : ["db_replays/debug/inspect_replays.py", mode];
   const result = spawnSync("uv", ["run", "python", ...args], {
     cwd: "..",
     stdio: "inherit",
@@ -397,16 +404,18 @@ try {
     existsSync(resolve(values.cache, link.id + ".json")) ? "cached" : "missing";
   if (values.help || command === "help") console.log(usage);
   else if (command === "debug" && positionals.length) {
-    const [mode, url] = positionals;
+    const [mode, argument] = positionals;
+    if (mode === "cards" && (positionals.length !== 2 || !cardSources.some(({ value }) => value === argument)))
+      throw Error("Use ./winmore_cli debug cards {mdpro3,omega} [--player DIR].");
     if (
-      mode === "banlist"
+      mode === "banlist" || mode === "cards"
         ? positionals.length !== 2
         : positionals.length !== 1 || !["db", "sample"].includes(mode)
     )
       throw Error(
         "Use ./winmore_cli debug, ./winmore_cli debug db, ./winmore_cli debug banlist URL or ./winmore_cli debug sample.",
       );
-    if (!developerAction(mode, values.cache, url)) process.exitCode = 1;
+    if (!developerAction(mode, values.cache, argument, values.player)) process.exitCode = 1;
   } else if (command === "site") await site(values.player ?? lessonPlayer);
   else if (command === "lesson") {
     if (positionals.length !== 1) throw Error("Supply one .ygolesson file.");
@@ -457,11 +466,17 @@ try {
           choices: [
             { name: "Open pgAdmin · live database", value: "db" },
             { name: "Update banlist", value: "banlist" },
+            { name: "Update card database", value: "cards" },
             { name: "Open pgAdmin · sample database", value: "sample" },
             back,
           ],
         });
         if (mode === "back") return;
+        if (mode === "cards") {
+          const source = await select({ message: "Update card database", choices: [...cardSources, back] });
+          if (source !== "back") developerAction(mode, values.cache, source, values.player);
+          continue;
+        }
         const url =
           mode === "banlist"
             ? await input({

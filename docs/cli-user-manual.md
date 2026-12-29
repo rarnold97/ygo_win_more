@@ -2,7 +2,7 @@
 
 Run **`./winmore_cli`** from the repository root to open the terminal menu. The same launcher accepts direct commands for repeat tasks. Use **`./winmore_cli --help`** for a short reference.
 
-[First run](#first-run) · [Menu and keyboard](#menu-and-keyboard) · [Local site](#local-site) · [Lessons](#lessons) · [DuelingBook](#duelingbook) · [Batch export](#batch-export) · [Banlist updates](#banlist-updates) · [Database inspector](#database-inspector) · [Command reference](#command-reference) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
+[First run](#first-run) · [Menu and keyboard](#menu-and-keyboard) · [Local site](#local-site) · [Lessons](#lessons) · [DuelingBook](#duelingbook) · [Batch export](#batch-export) · [Banlist updates](#banlist-updates) · [Card database updates](#card-database-updates) · [Database inspector](#database-inspector) · [Command reference](#command-reference) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
 
 ## First run
 
@@ -48,6 +48,10 @@ Open DB replay
 Developer / Debug
   Open pgAdmin · live database
   Update banlist
+  Update card database
+    Native MDPro3
+    YGO Omega
+    Back
   Open pgAdmin · sample database
 Quit
 ```
@@ -178,6 +182,19 @@ Choose **Open DB replay → Convert or export replays** or run `./winmore_cli ex
 
 A batch accepts several URLs and files in one command. Duplicate selections write each game once. Repeating a conversion replaces matching output files. Copy hand-edited lessons elsewhere first. A capture failure stops further captures in the batch, but the converter still tries cached responses. Successful exports remain available. Automatic playback waits for a successful batch.
 
+## Card database updates
+
+**Shut down the replay player before updating.** Choose **Developer / Debug → Update card database**, then **Native MDPro3** or **YGO Omega**. **Back** returns without changing anything. From the command line:
+
+```sh
+./winmore_cli debug cards mdpro3
+OMEGA_CARD_DB='/path/to/readable/cards.cdb' ./winmore_cli debug cards omega --player '/path/to/MDPro3 package'
+```
+
+Both sources update the selected MDPro3 replay player. Omit `--player` to use the usual replay player (`MDPRO3_REPLAY_PLAYER` or the launcher default). For Omega, set `OMEGA_CARD_DB` to override the source with a readable card database file; it does not change the destination. The updater replaces the destination database atomically rather than writing a partial database in place. Restart the player after the update finishes.
+
+Native mode downloads the English catalog from the MDPro3 repository. If the download fails, it reports the failure and uses the local `extern/MDPro3` checkout (override with `MDPRO3_CHECKOUT`). The checkout is not refreshed and may be older. Omega mode requires readable SQLite: if the installed `Bundles/db` is not SQLite, supply an English Omega SQLite export with `OMEGA_CARD_DB`. An incompatible source leaves the player catalog unchanged. Neither option updates scripts or artwork.
+
 ## Banlist updates
 
 When Konami publishes a new list, choose **Developer / Debug → Update banlist**. Paste the dated English TCG link from [Konami's list page](https://www.yugioh-card.com/en/limited/). Press Enter on an empty prompt to go back. This operation uses uv and HTTPS and works without Docker.
@@ -240,6 +257,7 @@ docker compose -p ygo-replay-demo -f compose.replays.yaml down
 | `./winmore_cli export` | Interactive batch converter |
 | `./winmore_cli --demo` | Export the simulation without a source argument |
 | `./winmore_cli debug` | Developer / Debug submenu |
+| `./winmore_cli debug cards {mdpro3,omega}` | Update the selected replay player’s card database |
 | `./winmore_cli debug banlist URL` | Update TCG snapshots and SQLite |
 | `./winmore_cli debug db` / `./winmore_cli debug sample` | Inspect live or sample replay moves |
 | `./winmore_cli -h` or `./winmore_cli --help` | Show usage |
