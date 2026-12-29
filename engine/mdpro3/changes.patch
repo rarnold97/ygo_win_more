@@ -1,5 +1,5 @@
 diff --git a/Assets/Scripts/MDPro3/Duel/GameCard.cs b/Assets/Scripts/MDPro3/Duel/GameCard.cs
-index ff7dc281..73439359 100644
+index ff7dc281..01313995 100644
 --- a/Assets/Scripts/MDPro3/Duel/GameCard.cs
 +++ b/Assets/Scripts/MDPro3/Duel/GameCard.cs
 @@ -231,6 +231,7 @@ namespace MDPro3
@@ -10,8 +10,17 @@ index ff7dc281..73439359 100644
              if (model == null)
                  return;
              if ((p.location & (uint)CardLocation.Hand) == 0)
+@@ -1049,7 +1050,7 @@ namespace MDPro3
+             p = gps;
+ 
+             if (p.InLocation(CardLocation.Hand)
+-                && p.InMyControl())
++                && (p.InMyControl() || Boot.HandTestMode))
+                 p.position = (int)CardPosition.FaceUpAttack;
+ 
+             if (!SemiNomiSummoned
 diff --git a/Assets/Scripts/MDPro3/Duel/Message/DuelMessage.cs b/Assets/Scripts/MDPro3/Duel/Message/DuelMessage.cs
-index 2192d7dd..b1495d09 100644
+index 2192d7dd..a72bee83 100644
 --- a/Assets/Scripts/MDPro3/Duel/Message/DuelMessage.cs
 +++ b/Assets/Scripts/MDPro3/Duel/Message/DuelMessage.cs
 @@ -214,6 +214,18 @@ namespace MDPro3.Duel
@@ -20,8 +29,8 @@ index 2192d7dd..b1495d09 100644
              ResetState();
 +            if (Boot.LessonMode)
 +            {
-+                name_0 = name_0_c = "You";
-+                name_1 = name_1_c = "Opponent";
++                name_0 = name_0_c = Boot.HandTestMode ? "Seat 0" : "You";
++                name_1 = name_1_c = Boot.HandTestMode ? "Seat 1" : "Opponent";
 +                isTag = false;
 +                var ui = Core.GetUI<OcgCoreUI>();
 +                ui.TextPlayer0Name.text = name_0_c;
@@ -38,21 +47,38 @@ index 2192d7dd..b1495d09 100644
              Core.GetUI<OcgCoreUI>().RefreshBgDetail();
              turns++;
 -            myTurn = isFirst ? (turns % 2 != 0) : (turns % 2 == 0);
-+            myTurn = LessonBoard.PlayingReplay ? reader.ReadByte() == 0 : isFirst ? (turns % 2 != 0) : (turns % 2 == 0);
++            myTurn = (LessonBoard.PlayingReplay || Boot.HandTestMode) ? reader.ReadByte() == 0 : isFirst ? (turns % 2 != 0) : (turns % 2 == 0);
              duelBGManager.OnNewTurn(myTurn, turns);
  
              PhaseButtonHandler.TurnChange(myTurn, turns);
-@@ -2887,6 +2899,8 @@ namespace MDPro3.Duel
+@@ -2887,6 +2899,10 @@ namespace MDPro3.Duel
              // 3    一张卡需要处理（强制发动）
              // 4    多张卡需要处理（强制发动）
  
-+            if (Boot.LessonMode && chainCards.Count == 1 && forceCount == 0)
++            if (Boot.HandTestMode && chainCards.Count > 0 && forceCount == 0)
++                handleFlag = chainCards.Count == 1 && chainCards[0].effects.Count == 1 ? 1 : 2;
++            else if (Boot.LessonMode && chainCards.Count == 1 && forceCount == 0)
 +                handleFlag = 1;
              switch (handleFlag)
              {
                  case 1:
+@@ -3205,12 +3221,13 @@ namespace MDPro3.Duel
+                 return;
+             duelBGManager.SetPlayableGuide(true);
+ 
+-            /*var player = LocalPlayer(*/reader.ReadByte()/*)*/;
++            var player = reader.ReadByte();
+             var min = reader.ReadByte();
+             if (min == 0)
+                 min = 1;
+             ES_min = min;
+             var filter = ~reader.ReadUInt32();
++            if (Boot.HandTestMode && player == 1) filter = (filter << 16) | (filter >> 16);
+             bool haveMySpellZone = false;
+             bool haveOpSpellZone = false;
+             foreach (var place in duelBGManager.places)
 diff --git a/Assets/Scripts/MDPro3/Duel/Message/LogMessage.cs b/Assets/Scripts/MDPro3/Duel/Message/LogMessage.cs
-index 4128e6f9..5cc1f038 100644
+index 4128e6f9..002b6e81 100644
 --- a/Assets/Scripts/MDPro3/Duel/Message/LogMessage.cs
 +++ b/Assets/Scripts/MDPro3/Duel/Message/LogMessage.cs
 @@ -151,7 +151,7 @@ namespace MDPro3.Duel
@@ -60,12 +86,31 @@ index 4128e6f9..5cc1f038 100644
          {
              turns++;
 -            myTurn = isFirst ? (turns % 2 != 0) : (turns % 2 == 0);
-+            myTurn = LessonBoard.PlayingReplay ? reader.ReadByte() == 0 : isFirst ? (turns % 2 != 0) : (turns % 2 == 0);
++            myTurn = (LessonBoard.PlayingReplay || Boot.HandTestMode) ? reader.ReadByte() == 0 : isFirst ? (turns % 2 != 0) : (turns % 2 == 0);
  
              var item = ABLoader.LoadMasterDuelGameObject("DuelLogNewTurn");
              item.transform.GetChild(1).GetComponent<Image>().color = myTurn ? DuelLog.myColor : DuelLog.opColor;
+diff --git a/Assets/Scripts/MDPro3/Duel/Message/MessageDispatcher.cs b/Assets/Scripts/MDPro3/Duel/Message/MessageDispatcher.cs
+index 3e9ed60d..d75e537c 100644
+--- a/Assets/Scripts/MDPro3/Duel/Message/MessageDispatcher.cs
++++ b/Assets/Scripts/MDPro3/Duel/Message/MessageDispatcher.cs
+@@ -1,5 +1,6 @@
+ using Cysharp.Threading.Tasks;
+ using MDPro3.Duel.YGOSharp;
++using MDPro3.Servant;
+ using System;
+ using System.Diagnostics;
+ 
+@@ -50,6 +51,7 @@ namespace MDPro3.Duel
+         {
+             if (lastPackage == null)
+                 return;
++            if (Boot.HandTestMode) OcgCore.currentMessage = (GameMessage)lastPackage.Function;
+             await Process(lastPackage);
+         }
+ 
 diff --git a/Assets/Scripts/MDPro3/Duel/Message/VoiceMessage.cs b/Assets/Scripts/MDPro3/Duel/Message/VoiceMessage.cs
-index 33b95fd2..333b024e 100644
+index 33b95fd2..f70c98ba 100644
 --- a/Assets/Scripts/MDPro3/Duel/Message/VoiceMessage.cs
 +++ b/Assets/Scripts/MDPro3/Duel/Message/VoiceMessage.cs
 @@ -263,7 +263,7 @@ namespace MDPro3.Duel
@@ -73,20 +118,21 @@ index 33b95fd2..333b024e 100644
          {
              turns++;
 -            myTurn = isFirst ? (turns % 2 != 0) : (turns % 2 == 0);
-+            myTurn = LessonBoard.PlayingReplay ? reader.ReadByte() == 0 : isFirst ? (turns % 2 != 0) : (turns % 2 == 0);
++            myTurn = (LessonBoard.PlayingReplay || Boot.HandTestMode) ? reader.ReadByte() == 0 : isFirst ? (turns % 2 != 0) : (turns % 2 == 0);
  
              if (turns == 1)
                  return UniTask.CompletedTask;
 diff --git a/Assets/Scripts/MDPro3/Game/Boot.cs b/Assets/Scripts/MDPro3/Game/Boot.cs
-index c974fd5b..74aca457 100644
 --- a/Assets/Scripts/MDPro3/Game/Boot.cs
 +++ b/Assets/Scripts/MDPro3/Game/Boot.cs
-@@ -26,9 +26,57 @@ namespace MDPro3
+@@ -26,9 +26,60 @@
  
          private readonly List<string> zips = new();
  
-+        public static bool LessonMode;
++        public static bool LessonMode, HandTestMode, OrderedHands;
++        public static string HandTestFirst, HandTestSecond;
 +        public static string LessonPath, LessonDataRoot;
++        public static Lessons.ILessonCardAssets CardAssets;
 +
          private void Start()
          {
@@ -94,10 +140,15 @@ index c974fd5b..74aca457 100644
 +            string[] args = Environment.GetCommandLineArgs();
 +            int lessonArg = Array.IndexOf(args, "--lesson");
 +            int dataArg = Array.IndexOf(args, "--lesson-data");
++            int handArg = Array.IndexOf(args, "--hand-test");
++            HandTestMode = handArg >= 0;
++            OrderedHands = Array.IndexOf(args, "--ordered-hands") >= 0;
++            HandTestFirst = handArg >= 0 && handArg + 1 < args.Length ? args[handArg + 1] : "";
++            HandTestSecond = handArg >= 0 && handArg + 2 < args.Length ? args[handArg + 2] : "";
 +            string lessonPath = lessonArg >= 0 && lessonArg + 1 < args.Length ? args[lessonArg + 1] : "";
 +            string dataRoot = dataArg >= 0 && dataArg + 1 < args.Length ? args[dataArg + 1] : "";
 +#if !UNITY_EDITOR && UNITY_STANDALONE_OSX && MDPRO3_LESSON_PREVIEW
-+            if (lessonArg < 0 && dataArg < 0 && Array.IndexOf(args, "--stock") < 0)
++            if (lessonArg < 0 && handArg < 0 && dataArg < 0 && Array.IndexOf(args, "--stock") < 0)
 +            {
 +                string packageRoot = Path.Combine(Application.dataPath, "Resources", "Practice");
 +                string bundledLesson = Path.Combine(packageRoot, "herald-nibiru.ygolesson");
@@ -106,7 +157,7 @@ index c974fd5b..74aca457 100644
 +                lessonArg = 0;
 +            }
 +#endif
-+            LessonMode = lessonArg >= 0 || dataArg >= 0;
++            LessonMode = handArg >= 0 || lessonArg >= 0 || dataArg >= 0;
 +            if (LessonMode)
 +            {
 +                LessonPath = lessonPath;
@@ -125,12 +176,8 @@ index c974fd5b..74aca457 100644
 +                        if (!File.Exists(destination)) File.Copy(file, destination);
 +                    }
 +                }
-+                string art = Path.Combine(LessonDataRoot, "Art");
-+                string pictures = Path.Combine(privateRoot, "Picture", "Art");
-+                Directory.CreateDirectory(pictures);
-+                if (Directory.Exists(art))
-+                    foreach (string file in Directory.GetFiles(art, "*.jpg"))
-+                        File.Copy(file, Path.Combine(pictures, Path.GetFileName(file)), true);
++                if (Path.IsPathRooted(dataRoot))
++                    CardAssets = new Lessons.LessonCardAssets(dataRoot);
 +                Directory.SetCurrentDirectory(privateRoot);
 +                InitializeLanguage();
 +                StartCoroutine(LoadMainSceneAsync());
@@ -139,7 +186,7 @@ index c974fd5b..74aca457 100644
  
  #if !UNITY_EDITOR && (UNITY_ANDROID || UNITY_IOS)
              Environment.CurrentDirectory = Application.persistentDataPath;
-@@ -166,6 +214,11 @@ namespace MDPro3
+@@ -166,6 +217,11 @@
              Config.Set("Version", Application.version[..5]);
              Config.Save();
  
@@ -209,7 +256,7 @@ index 116fa5b9..a7253984 100644
              EnsureButtonsWidth();
              Program.instance.ReadParams();
 diff --git a/Assets/Scripts/MDPro3/Servant/OcgCore.cs b/Assets/Scripts/MDPro3/Servant/OcgCore.cs
-index 1b3addfb..c18eb0c6 100644
+index 1b3addfb..c390ee31 100644
 --- a/Assets/Scripts/MDPro3/Servant/OcgCore.cs
 +++ b/Assets/Scripts/MDPro3/Servant/OcgCore.cs
 @@ -714,13 +714,27 @@ namespace MDPro3.Servant
@@ -245,7 +292,7 @@ index 1b3addfb..c18eb0c6 100644
  
                      var currentPackage = packages[0];
                      currentMessage = (GameMessage)currentPackage.Function;
-+                    if (Boot.LessonMode && (int)currentMessage >= 10 && (int)currentMessage <= 26)
++                    if (Boot.LessonMode && ((int)currentMessage >= 10 && (int)currentMessage <= 26 || Boot.HandTestMode && ((int)currentMessage >= 140 && (int)currentMessage <= 143 || currentMessage == GameMessage.Retry)))
 +                    {
 +                        lessonPromptGeneration++;
 +                        lessonResponseArmed = true;
@@ -416,10 +463,17 @@ index 390cf1ca..985a63a7 100644
                  var popupSelection = result.Result.GetComponent<PopupDuelSelection>();
                  popupSelection.exitable = false;
 diff --git a/Assets/Scripts/MDPro3/Utility/CardImageLoader.cs b/Assets/Scripts/MDPro3/Utility/CardImageLoader.cs
-index 78ab9096..2d0e540d 100644
 --- a/Assets/Scripts/MDPro3/Utility/CardImageLoader.cs
 +++ b/Assets/Scripts/MDPro3/Utility/CardImageLoader.cs
-@@ -772,7 +772,13 @@ namespace MDPro3.Utility
+@@ -766,13 +766,21 @@
+         private static string GetArtFilePath(int code)
+         {
+             string path = string.Empty;
++            string lessonArt = Boot.CardAssets?.FindArt(code);
++            if (lessonArt != null) return lessonArt;
+             if (artAltFileList.ContainsKey(code))
+                 path = Program.PATH_ALT_ART + code + artAltFileList[code];
+             else if (artFileList.Contains(code))
                  path = Program.PATH_ART + code + Program.EXPANSION_JPG;
  
              if (!string.IsNullOrEmpty(path))
@@ -433,3 +487,42 @@ index 78ab9096..2d0e540d 100644
  
              return path;
          }
+diff --git a/Assets/Scripts/MDPro3/Duel/YGOSharp/CardsManager.cs b/Assets/Scripts/MDPro3/Duel/YGOSharp/CardsManager.cs
+--- a/Assets/Scripts/MDPro3/Duel/YGOSharp/CardsManager.cs
++++ b/Assets/Scripts/MDPro3/Duel/YGOSharp/CardsManager.cs
+@@ -185,6 +185,23 @@
+             if (!TryLoadCDB(databaseFullPath, targetCards, isPreCards: false))
+                 return false;
+ 
++            // The private locale cache can predate the active duel by several sets.
++            if (Boot.CardAssets != null)
++            {
++                var lessonCards = new Dictionary<int, Card>();
++                if (!TryLoadCDB(Boot.CardAssets.Catalog, lessonCards, isPreCards: false))
++                    UnityEngine.Debug.LogError("Failed to load lesson card catalog: " + Boot.CardAssets.Catalog);
++                else
++                {
++                    foreach (var pair in lessonCards)
++                        if (language == Language.English || !targetCards.TryGetValue(pair.Key, out var local)
++                            || string.IsNullOrWhiteSpace(local.Desc))
++                            targetCards[pair.Key] = pair.Value;
++                    UnityEngine.Debug.Log($"Lesson catalog loaded {lessonCards.Count} cards for {language}");
++                }
++                return true;
++            }
++
+             if (!Config.GetBool("Expansions", true))
+                 return true;
+ 
+@@ -252,7 +269,10 @@
+         {
+             try
+             {
+-                using SqliteConnection connection = new("Data Source=" + databaseFullPath);
++                using SqliteConnection connection = new(new SqliteConnectionStringBuilder
++                {
++                    DataSource = databaseFullPath, ReadOnly = true, FailIfMissing = true
++                }.ConnectionString);
+                 connection.Open();
+ 
+                 using IDbCommand command =
