@@ -90,7 +90,18 @@ def export_art(bundle_root: Path, ids: set[int], destination: Path) -> list[Find
         cid for cid in ids if not (destination / f"{cid}.jpg").exists()
     }
     bundle: Path
-    for bundle in sorted(bundle_root.glob("arts*/**/__data")):
+    # Later Omega bundle numbers contain replacement textures for earlier IDs.
+    bundles: list[Path] = list(bundle_root.glob("arts*/**/__data"))
+    bundles.sort(key=lambda path: path.stat().st_mtime_ns, reverse=True)
+    bundles.sort(
+        key=lambda path: (
+            int(path.relative_to(bundle_root).parts[0][4:])
+            if path.relative_to(bundle_root).parts[0][4:].isdecimal()
+            else -1
+        ),
+        reverse=True,
+    )
+    for bundle in bundles:
         if not remaining:
             break
         env: Any = UnityPy.load(str(bundle))
