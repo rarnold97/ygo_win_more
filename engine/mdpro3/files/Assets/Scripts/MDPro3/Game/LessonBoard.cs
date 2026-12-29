@@ -19,6 +19,8 @@ namespace MDPro3
         Texture2D buttonTexture, buttonHover, titleLine;
         LessonDocument document;
         LessonDuel duel;
+        HandTestDuel handDuel;
+        int handTurn = -1, handResponder = -1;
         ReplayLine replay;
         int step;
         bool autoplay, wrongCard;
@@ -48,6 +50,20 @@ namespace MDPro3
             for (int i = 0; i < icons.Length; i++) icons[i] = Whiten(icons[i]);
             try
             {
+                if (Boot.HandTestMode)
+                {
+                    UIManager.HideFPS();
+                    Program.exitOnReturn = true;
+                    OcgCore.condition = OcgCore.Condition.Duel;
+                    OcgCore.isFirst = true;
+                    Program.instance.ocgcore.returnServant = Program.instance.menu;
+                    OcgCore.timeLimit = 0;
+                    OcgCore.inPuzzle = true;
+                    Program.instance.ShiftToServant(Program.instance.ocgcore);
+                    OcgCore.handler = Respond;
+                    StartHandTest();
+                    return;
+                }
                 if (string.IsNullOrEmpty(Boot.LessonPath) || string.IsNullOrEmpty(Boot.LessonDataRoot) || !Path.IsPathRooted(Boot.LessonPath) || !Path.IsPathRooted(Boot.LessonDataRoot))
                     throw new InvalidDataException("Lesson and data paths must be absolute.");
                 using var file = new FileStream(Boot.LessonPath, FileMode.Open, FileAccess.Read, FileShare.Read);
@@ -89,13 +105,46 @@ namespace MDPro3
 
         void Receive(byte[] bytes)
         {
+            if (Boot.HandTestMode && bytes.Length > 1)
+            {
+                if (bytes[0] == 40) handTurn = bytes[1];
+                if ((bytes[0] >= 10 && bytes[0] <= 26) || (bytes[0] >= 140 && bytes[0] <= 143))
+                    handResponder = bytes[0] == 23 && bytes.Length > 2 ? bytes[2] : bytes[1];
+            }
             byte[] packet = new byte[bytes.Length + 1];
             packet[0] = 1;
             bytes.CopyTo(packet, 1);
             TcpHelper.AddDateJumoLine(packet);
         }
 
-        void Respond(byte[] bytes) { if (!resetting && !timedOut && RemainingSeconds(Time.realtimeSinceStartupAsDouble - clockStarted) > 0) duel?.Respond(bytes); }
+        void Respond(byte[] bytes)
+        {
+            if (resetting) return;
+            if (Boot.HandTestMode)
+            {
+                try { handDuel?.Respond(bytes); }
+                catch (Exception ex)
+                {
+                    error = ex.Message;
+                    Program.instance.ocgcore.DisarmLessonResponse();
+                }
+                return;
+            }
+            if (!timedOut && RemainingSeconds(Time.realtimeSinceStartupAsDouble - clockStarted) > 0)
+                duel?.Respond(bytes);
+        }
+
+        void StartHandTest()
+        {
+            handDuel?.Dispose(); handDuel = null;
+            handTurn = handResponder = -1; error = "";
+            try
+            {
+                handDuel = new HandTestDuel(Boot.LessonDataRoot, Boot.HandTestFirst, Boot.HandTestSecond, Boot.OrderedHands, Receive);
+                handDuel.Start();
+            }
+            catch (Exception ex) { handDuel?.Dispose(); handDuel = null; error = ex.Message; }
+        }
 
         void StartReplay()
         {
@@ -152,7 +201,7 @@ namespace MDPro3
                 yield return null;
             } while (OcgCore.packages.Count != 0);
             Program.instance.ocgcore.DisarmLessonResponse();
-            StartVariant(id);
+            if (Boot.HandTestMode) StartHandTest(); else StartVariant(id);
             resetting = false;
         }
 
@@ -171,11 +220,17 @@ namespace MDPro3
             return instance.capturedPointerFrame == Time.frameCount || instance.panelRect.Contains(guiPosition) || (instance.shortcuts && instance.dialogRect.Contains(guiPosition));
         }
 
-        void OnDestroy() { if (instance == this) instance = null; if (titleLine != null) Destroy(titleLine); if (icons != null) foreach (Texture2D icon in icons) if (icon != null) Destroy(icon); duel?.Dispose(); if (Boot.LessonMode) OcgCore.handler = null; }
+        void OnDestroy() { if (instance == this) instance = null; if (titleLine != null) Destroy(titleLine); if (icons != null) foreach (Texture2D icon in icons) if (icon != null) Destroy(icon); duel?.Dispose(); handDuel?.Dispose(); if (Boot.LessonMode) OcgCore.handler = null; }
 
         void Update()
         {
 #if ENABLE_INPUT_SYSTEM
+            if (Boot.HandTestMode)
+            {
+                var handKeyboard = UserInput.InputFieldActivating() ? null : Keyboard.current;
+                if (!resetting && handKeyboard?.rKey.wasPressedThisFrame == true) StartCoroutine(Reset(""));
+                return;
+            }
             if (replay != null)
             {
                 var keys = UserInput.InputFieldActivating() ? null : Keyboard.current;
@@ -265,6 +320,20 @@ namespace MDPro3
             GUIStyle label = new GUIStyle(GUI.skin.label) { fontSize = 16, wordWrap = true };
             label.normal.textColor = Color.white;
             Color previous = GUI.color;
+            if (Boot.HandTestMode)
+            {
+                panelRect = new Rect(left, 6, width, 52);
+                GUI.color = new Color(.025f, .065f, .11f, .98f);
+                GUI.DrawTexture(panelRect, Texture2D.whiteTexture);
+                GUI.color = previous;
+                label.wordWrap = false;
+                label.clipping = TextClipping.Clip;
+                GUI.Label(new Rect(left + 10, 9, width - 20, 22),
+                    $"Seat 0: {Path.GetFileNameWithoutExtension(Boot.HandTestFirst)} (near)  •  Seat 1: {Path.GetFileNameWithoutExtension(Boot.HandTestSecond)} (far)", label);
+                GUI.Label(new Rect(left + 10, 32, width - 20, 22), error != "" ? "R: Restart   •   " + error :
+                    $"Turn: {(handTurn < 0 ? "—" : "Seat " + handTurn)}     Responding: {(handResponder < 0 ? "—" : "Seat " + handResponder)}     R: Restart", label);
+                return;
+            }
             if (replay != null)
             {
                 panelRect = new Rect(left,6,width,86);

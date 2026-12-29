@@ -26,8 +26,9 @@ namespace MDPro3.Lessons
         bool disposed;
         public LessonResources(string dataRoot)
         {
-            string dbPath = Path.Combine(dataRoot, "Data/locales/en-US/cards.cdb");
-            string zipPath = Path.Combine(dataRoot, "Data/script.zip");
+            ILessonCardAssets assets = new LessonCardAssets(dataRoot);
+            string dbPath = assets.Catalog;
+            string zipPath = assets.Scripts;
             if (!File.Exists(dbPath) || !File.Exists(zipPath)) throw new FileNotFoundException("Lesson card database or script archive missing.");
             var builder = new SqliteConnectionStringBuilder { DataSource = dbPath, ReadOnly = true, FailIfMissing = true, Pooling = false };
             database = new SqliteConnection(builder.ConnectionString);
