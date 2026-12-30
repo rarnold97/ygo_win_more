@@ -1,4 +1,5 @@
 import re
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +32,22 @@ RACES: dict[int, str] = dict(zip((1 << n for n in range(26)), (
     'Psychic', 'Divine-Beast', 'Creator God', 'Wyrm', 'Cyberse', 'Illusion',
 )))
 ATTRIBUTES: dict[int, str] = {1: 'earth', 2: 'water', 4: 'fire', 8: 'wind', 16: 'light', 32: 'dark', 64: 'divine'}
+
+
+@lru_cache(maxsize=64)
+def cached_font(path: Path, size: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(path), size)
+
+
+@lru_cache(maxsize=8192)
+def glyph_signature(font: ImageFont.FreeTypeFont, char: str) -> tuple[tuple[int, int], bytes]:
+    mask: Any = font.getmask(char)
+    return mask.size, bytes(mask)
+
+
+@lru_cache(maxsize=8192)
+def glyph_advance(font: ImageFont.FreeTypeFont, char: str) -> float:
+    return font.getlength(' ' if char == '\u00a0' else char)
 
 
 def render_face(fields: dict[str, int | str], art: Image.Image, layers: dict[str, Image.Image], fonts: Path) -> Image.Image:
@@ -114,14 +131,17 @@ def render_face(fields: dict[str, int | str], art: Image.Image, layers: dict[str
         if selected:
             face.alpha_composite(layers[selected[0]])
     draw: ImageDraw.ImageDraw = ImageDraw.Draw(face)
-    name_font: ImageFont.FreeTypeFont = ImageFont.truetype(str(fonts / 'Yu-Gi-Oh! Matrix Regular Small Caps 1.ttf'), 76)
+    name_font: ImageFont.FreeTypeFont = cached_font(fonts / 'Yu-Gi-Oh! Matrix Regular Small Caps 1.ttf', 76)
     name: str = str(fields['name'])
-    title_missing: tuple[tuple[int, int], bytes] = (name_font.getmask('\U0010ffff').size, bytes(name_font.getmask('\U0010ffff')))
+    title_characters: set[str] = set(name) - {' '}
+    fallback_path: Path = fonts / 'FOT-RodinPro-M.ttf'
     title_char: str
-    for title_char in set(name) - {' '}:
-        title_mask: Any = name_font.getmask(title_char)
-        if (title_mask.size, bytes(title_mask)) == title_missing:
-            raise ValueError(f'missing title glyph U+{ord(title_char):04X}')
+    if any(glyph_signature(name_font, title_char) == glyph_signature(name_font, '\U0010ffff') for title_char in title_characters):
+        if fallback_path.is_file():
+            name_font = cached_font(fallback_path, 76)
+        for title_char in title_characters:
+            if glyph_signature(name_font, title_char) == glyph_signature(name_font, '\U0010ffff'):
+                raise ValueError(f'missing title glyph U+{ord(title_char):04X}')
     name_box: tuple[int, int, int, int] = name_font.getbbox(name)
     name_img: Image.Image = Image.new('RGBA', (max(1, name_box[2] - name_box[0]), max(1, name_box[3] - name_box[1])))
     name_draw: ImageDraw.ImageDraw = ImageDraw.Draw(name_img)
@@ -174,26 +194,29 @@ def render_face(fields: dict[str, int | str], art: Image.Image, layers: dict[str
         font_path: Path = fonts / ('Stone Serif Italic.ttf' if is_monster and bits & 0x10 and (not is_pendulum or box[1] != 754) else 'Matrix Book.ttf')
         fitted: bool = False
         for size in range(27, 8, -1):
-            font: ImageFont.FreeTypeFont = ImageFont.truetype(str(font_path), size)
-            fallback: ImageFont.FreeTypeFont = ImageFont.truetype(str(fonts / 'arial.ttf'), size)
-            missing: tuple[tuple[int, int], bytes] = (font.getmask('\U0010ffff').size, bytes(font.getmask('\U0010ffff')))
-            fallback_missing: tuple[tuple[int, int], bytes] = (fallback.getmask('\U0010ffff').size, bytes(fallback.getmask('\U0010ffff')))
+            font: ImageFont.FreeTypeFont = cached_font(font_path, size)
+            fallback: ImageFont.FreeTypeFont = cached_font(fonts / 'arial.ttf', size)
+            missing: tuple[tuple[int, int], bytes] = glyph_signature(font, '\U0010ffff')
+            fallback_missing: tuple[tuple[int, int], bytes] = glyph_signature(fallback, '\U0010ffff')
             char_fonts: dict[str, ImageFont.FreeTypeFont] = {}
             char: str
             for char in set(content) - {'\n', ' ', '\u00a0'}:
-                mask: Any = font.getmask(char)
-                if (mask.size, bytes(mask)) != missing:
+                if glyph_signature(font, char) != missing:
                     char_fonts[char] = font
-                else:
-                    alternate: Any = fallback.getmask(char)
-                    if (alternate.size, bytes(alternate)) == fallback_missing:
-                        raise ValueError(f'missing glyph U+{ord(char):04X}')
+                elif glyph_signature(fallback, char) != fallback_missing:
                     char_fonts[char] = fallback
+                elif fallback_path.is_file():
+                    other_font: ImageFont.FreeTypeFont = cached_font(fallback_path, size)
+                    if glyph_signature(other_font, char) == glyph_signature(other_font, '\U0010ffff'):
+                        raise ValueError(f'missing glyph U+{ord(char):04X}')
+                    char_fonts[char] = other_font
+                else:
+                    raise ValueError(f'missing glyph U+{ord(char):04X}')
             char_fonts[' '] = font
             char_fonts['\u00a0'] = font
             width: int = box[2] - box[0]
             left_pad: float = max([0.0] + [-char_font.getbbox(char, anchor='ls')[0] for char, char_font in char_fonts.items()])
-            right_pad: float = max([0.0] + [char_font.getbbox(char, anchor='ls')[2] - char_font.getlength(char) for char, char_font in char_fonts.items()])
+            right_pad: float = max([0.0] + [char_font.getbbox(char, anchor='ls')[2] - glyph_advance(char_font, char) for char, char_font in char_fonts.items()])
             lines: list[tuple[str, bool]] = []
             compression: float
             for compression in (1.0, 0.95, 0.9, 0.85):
@@ -202,7 +225,7 @@ def render_face(fields: dict[str, int | str], art: Image.Image, layers: dict[str
                     line: str = ''
                     line_width: float = 0
                     for token in re.findall(r'[^ ]+|[ ]+', paragraph):
-                        token_width: float = sum(char_fonts[c].getlength(' ' if c == '\u00a0' else c) for c in token)
+                        token_width: float = sum(glyph_advance(char_fonts[c], c) for c in token)
                         if line and line_width + token_width > width / compression - left_pad - right_pad and not token.isspace():
                             lines.append((line, True))
                             line = ''
@@ -217,7 +240,7 @@ def render_face(fields: dict[str, int | str], art: Image.Image, layers: dict[str
                     ink_top = min(ink_top, bounds[1])
                     ink_bottom = max(ink_bottom, bounds[3])
                 spacing: int = max(size + 2, ink_bottom - ink_top + 1)
-                if len(lines) * spacing <= box[3] - box[1] and all((sum(char_fonts[c].getlength(' ' if c == '\u00a0' else c) for c in line) + left_pad + right_pad) * compression <= width for line, _ in lines):
+                if len(lines) * spacing <= box[3] - box[1] and all((sum(glyph_advance(char_fonts[c], c) for c in line) + left_pad + right_pad) * compression <= width for line, _ in lines):
                     break
             else:
                 continue
@@ -226,7 +249,7 @@ def render_face(fields: dict[str, int | str], art: Image.Image, layers: dict[str
             for index, (line, justify) in enumerate(lines):
                 line_image: Image.Image = Image.new('RGBA', (max(1, int(width / compression) + 4), spacing))
                 line_draw: ImageDraw.ImageDraw = ImageDraw.Draw(line_image)
-                natural: float = sum(char_fonts[c].getlength(' ' if c == '\u00a0' else c) for c in line)
+                natural: float = sum(glyph_advance(char_fonts[c], c) for c in line)
                 spaces: int = line.count(' ')
                 extra: float = max(0, width / compression - left_pad - right_pad - natural) / spaces if justify and spaces else 0
                 cursor: float = left_pad
@@ -236,7 +259,7 @@ def render_face(fields: dict[str, int | str], art: Image.Image, layers: dict[str
                     if not shown.isspace() and (cursor + glyph_box[0] < 0 or (cursor + glyph_box[2]) * compression > width or -ink_top + glyph_box[1] < 0 or -ink_top + glyph_box[3] > spacing):
                         raise ValueError('rules ink overflow')
                     line_draw.text((cursor, -ink_top), shown, font=char_fonts[char], fill='black', anchor='ls')
-                    cursor += char_fonts[char].getlength(shown) + (extra if char == ' ' else 0)
+                    cursor += glyph_advance(char_fonts[char], shown) + (extra if char == ' ' else 0)
                 ink: tuple[int, int, int, int] | None = line_image.getchannel('A').getbbox()
                 if ink and (ink[0] < 0 or ink[2] * compression > width or ink[3] > spacing):
                     raise ValueError('rules ink overflow')

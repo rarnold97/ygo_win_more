@@ -1,0 +1,7 @@
+<Project>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)../Bridge.cs" />
+    <PackageReference Remove="BlazorWasmPreRendering.Build;Microsoft.AspNetCore.Components.WebAssembly.DevServer" />
+    <PackageReference Update="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.16" />
+  </ItemGroup>
+</Project>

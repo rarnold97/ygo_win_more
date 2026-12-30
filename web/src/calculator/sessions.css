@@ -1,0 +1,33 @@
+.calc-sessions {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(16px, 4vw, 28px);
+  width: min(490px, 92vw);
+  max-height: 90dvh;
+  margin: auto;
+}
+.calc-sessions::backdrop {
+  background: rgb(0 0 0 / 70%);
+}
+.calc-sessions header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.calculator .calc-sessions h3 {
+  color: var(--gold);
+  margin-top: 20px;
+}
+.calc-sessions p:not(.calc-warning) {
+  color: #c2c7d0;
+  margin: 8px 0 14px;
+}
+.calc-sessions .calc-drop {
+  display: block;
+}
+.calc-sessions > input {
+  width: 100%;
+  margin-top: 12px;
+}

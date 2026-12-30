@@ -1,8 +1,10 @@
 import argparse
 import fcntl
 import hashlib
+import inspect
 import io
 import json
+import multiprocessing
 import os
 import re
 import sqlite3
@@ -10,9 +12,11 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import Any
 from urllib.parse import quote
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageOps
+from PIL import __version__ as pillow_version
 
 DX_SCENE_DIGEST: str = "a43fb07d08da01e55e167e099b3761375d07454d435f1122b084a551959f06b5"
 
@@ -48,25 +52,33 @@ def extract_dx_layers(template: Path, requested: dict[str, int]) -> dict[str, Im
     x: int
     y: int
     label: str
-    for name, index in requested.items():
+    expected_labels: dict[int, str] = {113: "TRAP", 114: "SPELL", 288: "Continuous", 289: "Quick-Play", 290: "Equip", 291: "Field", 292: "Ritual", 293: "Counter", 294: "Trap Card w/ Icon", 295: "Trap Card", 296: "Spell Card w/ Icon copy", 297: "Spell Card"}
+    indices: list[int] = sorted(set(requested.values()))
+    for index in indices:
         if index == 0 or index not in metadata:
-            raise ValueError(f"missing DX layer {index} ({name})")
-        width, height, x, y, label = metadata[index]
-        expected_labels: dict[int, str] = {113: "TRAP", 114: "SPELL", 288: "Continuous", 289: "Quick-Play", 290: "Equip", 291: "Field", 292: "Ritual", 293: "Counter", 294: "Trap Card w/ Icon", 295: "Trap Card", 296: "Spell Card w/ Icon copy", 297: "Spell Card"}
+            raise ValueError(f"missing DX layer {index}")
+        label = metadata[index][4]
         if index in expected_labels and label != expected_labels[index]:
             raise ValueError(f"unexpected DX layer {index}: {label!r}")
-        data: subprocess.CompletedProcess[bytes] = subprocess.run(
-            ["magick", f"{template}[{index}]", "+repage", "png:-"],
+    temporary: str
+    with tempfile.TemporaryDirectory(prefix="dx-scenes-") as temporary:
+        directory: Path = Path(temporary)
+        selection: str = ",".join(map(str, indices))
+        subprocess.run(
+            ["magick", f"{template}[{selection}]", "+repage", "-scene", "0", str(directory / "scene-%03d.png")],
             check=True, capture_output=True,
         )
-        source: Image.Image
-        with Image.open(io.BytesIO(data.stdout)) as source:
-            layer: Image.Image = source.convert("RGBA")
-        if layer.size != (width, height):
-            raise ValueError(f"unexpected size for DX layer {index}")
-        canvas: Image.Image = Image.new("RGBA", (813, 1185))
-        canvas.alpha_composite(layer, (x, y))
-        layers[name] = canvas
+        files: dict[int, Path] = {index: directory / f"scene-{offset:03d}.png" for offset, index in enumerate(indices)}
+        for name, index in requested.items():
+            width, height, x, y, label = metadata[index]
+            source: Image.Image
+            with Image.open(files[index]) as source:
+                layer: Image.Image = source.convert("RGBA")
+            if layer.size != (width, height):
+                raise ValueError(f"unexpected size for DX layer {index}")
+            canvas: Image.Image = Image.new("RGBA", (813, 1185))
+            canvas.alpha_composite(layer, (x, y))
+            layers[name] = canvas
     return layers
 
 
@@ -106,7 +118,196 @@ def snapshot_output(output: Path) -> dict[str, str] | None:
     return result
 
 
+# The calculator uses an isolated package staging directory and a shared
+# content-addressed render cache. The ordinary study export still uses its lock.
+calculator_layers: dict[str, Image.Image] = {}
+calculator_fonts: Path | None = None
+CalculatorFaceTask = tuple[dict[str, int | str], Path, bool, str, Path, Path]
+
+
+def render_calculator_item(task: CalculatorFaceTask) -> tuple[int, str | None, str | None, bool]:
+    from study_face_layout import render_face
+
+    fields: dict[str, int | str]
+    path: Path
+    scan: bool
+    fingerprint: str
+    cache: Path
+    output: Path
+    fields, path, scan, fingerprint, cache, output = task
+    card_id: int = int(fields["id"])
+    cached: bool = False
+    temporary: str
+    try:
+        original: bytes = path.read_bytes()
+        key: str = hashlib.sha256(fingerprint.encode() + original).hexdigest()
+        saved: Path = cache / f"{key}.webp"
+        if saved.is_file():
+            data: bytes = saved.read_bytes()
+            cached = True
+        else:
+            source: Image.Image
+            with Image.open(io.BytesIO(original)) as source:
+                image: Image.Image = ImageOps.exif_transpose(source).convert("RGBA")
+            if scan:
+                white: Image.Image = Image.new("RGBA", image.size, "white")
+                white.alpha_composite(image)
+                image = white.convert("RGB")
+                empty: Image.Image = ImageChops.difference(image, Image.new("RGB", image.size, "white")).convert("L")
+                box: tuple[int, int, int, int] | None = empty.point(lambda value: 255 if value > 15 else 0).getbbox()
+                if box and all(value <= limit * 0.15 for value, limit in zip(
+                    (box[0], box[1], image.width - box[2], image.height - box[3]),
+                    (image.width, image.height, image.width, image.height),
+                )):
+                    image = image.crop(box)
+                if not box or not 0.65 <= image.width / image.height <= 0.72:
+                    raise ValueError("full face must use card portrait proportions")
+            else:
+                if calculator_fonts is None:
+                    raise ValueError("card renderer needs the DX font pack")
+                image = render_face(fields, image.convert("RGB"), calculator_layers, calculator_fonts)
+            image.thumbnail((406, 592), Image.Resampling.LANCZOS)
+            buffer: io.BytesIO = io.BytesIO()
+            image.save(buffer, format="WEBP", quality=86, method=2)
+            data = buffer.getvalue()
+            file: Any
+            with tempfile.NamedTemporaryFile(dir=cache, delete=False) as file:
+                file.write(data)
+                temporary = file.name
+            os.replace(temporary, saved)
+        digest: str = hashlib.sha256(data).hexdigest()
+        filename: str = f"{card_id}.{digest[:16]}.webp"
+        (output / filename).write_bytes(data)
+        return card_id, filename, None, cached
+    except (OSError, ValueError, KeyError) as error:
+        return card_id, None, str(error), cached
+
+
+def run_calculator_batch(
+    tasks: list[CalculatorFaceTask], guide_ids: set[int], faces: dict[int, str], failures: dict[int, str]
+) -> int:
+    if not tasks:
+        return 0
+    source: str = "scans" if tasks[0][2] else "faces"
+    print(f"Preparing {len(tasks)} calculator {source}.", flush=True)
+    cached_count: int = 0
+    cid: int
+    filename: str | None
+    error: str | None
+    cached: bool
+    with multiprocessing.get_context("fork").Pool(min(8, len(tasks), os.cpu_count() or 1)) as pool:
+        for cid, filename, error, cached in pool.imap_unordered(render_calculator_item, tasks, chunksize=4):
+            if filename:
+                faces[cid] = filename
+                failures.pop(cid, None)
+                cached_count += int(cached)
+            elif error:
+                failures[cid] = error
+                if cid in guide_ids:
+                    print(f"Guide {source[:-1]} {cid}: {error}", flush=True)
+    return cached_count
+
+
+def produce_calculator(job_path: Path) -> int:
+    from study_face_layout import DX_LAYERS
+
+    from yugioh_tools.omega import export_art
+
+    job: dict[str, Any] = json.loads(job_path.read_text(encoding="utf-8"))
+    cache: Path = Path(job["cache"])
+    output: Path = Path(job["output"])
+    cache.mkdir(parents=True, exist_ok=True)
+    output.mkdir(parents=True, exist_ok=True)
+    faces: dict[int, str] = {}
+    failures: dict[int, str] = {}
+    sources: list[dict[int, Path]] = []
+    root_key: str
+    pattern: re.Pattern[str]
+    for root_key, pattern in (
+        ("faceRoots", re.compile(r"([1-9][0-9]*)(?:\.[0-9a-f]{16})?\.(?:webp|png|jpg|jpeg)", re.IGNORECASE)),
+        ("artRoots", re.compile(r"([1-9][0-9]*)\.(?:webp|png|jpg|jpeg)", re.IGNORECASE)),
+    ):
+        paths: dict[int, Path] = {}
+        directory: str
+        for directory in job[root_key]:
+            path: Path
+            for path in sorted(Path(directory).glob("*")):
+                match: re.Match[str] | None = pattern.fullmatch(path.name)
+                if match and path.is_file():
+                    paths.setdefault(int(match[1]), path)
+        sources.append(paths)
+    scans: dict[int, Path]
+    illustrations: dict[int, Path]
+    scans, illustrations = sources
+    rows: dict[int, dict[str, int | str]] = {row["id"]: row for row in job["cards"]}
+    guide_ids: set[int] = set(job.get("guideIds", []))
+    shared_hash: str = hashlib.sha256((inspect.getsource(render_calculator_item) + pillow_version).encode()).hexdigest()
+    tasks: list[CalculatorFaceTask] = [
+        (row, scans[cid], True, shared_hash, cache, output) for cid, row in rows.items() if cid in scans
+    ]
+    cached_count: int = run_calculator_batch(tasks, guide_ids, faces, failures)
+
+    # Only a usable scan prevents extraction, so a bad scan cannot hide local art.
+    needed: set[int] = {cid for cid, row in rows.items() if "type" in row and cid not in illustrations and cid not in faces}
+    if needed and job.get("bundles") and Path(job["bundles"]).is_dir():
+        bundle_root: Path = Path(job["bundles"])
+        bundle_key: str = hashlib.sha256(repr([
+            (str(bundle), bundle.stat().st_size, bundle.stat().st_mtime_ns)
+            for bundle in sorted(bundle_root.glob("arts*/**/__data"))
+        ]).encode()).hexdigest()[:16]
+        art_cache: Path = cache / "illustrations" / bundle_key
+        print(f"Checking Omega illustrations for {len(needed)} cards.", flush=True)
+        missing: set[int] = {int(finding.record_id) for finding in export_art(bundle_root, needed, art_cache)}
+        illustrations.update({cid: art_cache / f"{cid}.jpg" for cid in needed - missing})
+
+    template: Path | None = Path(job["template"]) if job.get("template") else None
+    global calculator_layers, calculator_fonts
+    calculator_fonts = Path(job["fonts"]) if job.get("fonts") else None
+    render_hash: str = ""
+    if template and template.is_file() and calculator_fonts and calculator_fonts.is_dir():
+        inputs: list[Path] = [
+            Path(__file__).with_name("study_face_layout.py"), Path(__file__).with_name("prepare_study_frames.py"),
+            template, *sorted(calculator_fonts.glob("*")),
+        ]
+        render_hash = hashlib.sha256("".join(
+            hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs if path.is_file()
+        ).encode()).hexdigest()
+
+    tasks = []
+    cid: int
+    row: dict[str, int | str]
+    for cid, row in rows.items():
+        if cid in faces:
+            continue
+        if cid not in illustrations or "type" not in row:
+            failures.setdefault(cid, "no local full face or renderable illustration")
+            continue
+        if not render_hash:
+            failures[cid] = "DX template or fonts unavailable"
+            continue
+        fields: dict[str, int | str] = {key: row[key] for key in ("id", "type", "atk", "def", "race", "attribute", "name", "level", "desc")}
+        desc: str = str(fields["desc"] or "")
+        desc = re.sub(r"^Pendulum Scale = [0-9]+\s*", "", desc).replace("\t", " ").replace("[b]", "").replace("[/b]", "")
+        if int(fields["type"]) & 0x1000000:
+            # MDPro3 leaves the Pendulum effect label out when that box is empty.
+            desc = re.sub(r"^-{3,}\s*(?=\[ (?:Monster Effect|Flavor Text) \])", "[ Pendulum Effect ]\n", desc)
+        fields["desc"] = desc
+        fingerprint: str = shared_hash + render_hash + json.dumps(fields, sort_keys=True)
+        tasks.append((fields, illustrations[cid], False, fingerprint, cache, output))
+    if tasks and template:
+        calculator_layers = extract_dx_layers(template, DX_LAYERS)
+        cached_count += run_calculator_batch(tasks, guide_ids, faces, failures)
+
+    Path(job["manifest"]).write_text(json.dumps({"faces": faces, "failures": failures, "cached": cached_count}), encoding="utf-8")
+    print(f"Prepared {len(faces)} full faces ({cached_count} cached); {len(failures)} unavailable.", flush=True)
+    return 0
+
+
 def main() -> int:
+    if sys.argv[1:2] == ["--calculator-job"]:
+        if len(sys.argv) != 3:
+            raise ValueError("--calculator-job requires a job manifest path")
+        return produce_calculator(Path(sys.argv[2]))
     parser: argparse.ArgumentParser = argparse.ArgumentParser(
         description="Publish only to an exclusively owned destination. All writers must cooperate by locking the output parent directory with flock."
     )
@@ -256,7 +457,7 @@ def produce(args: argparse.Namespace, directory_fd: int) -> int:
                 verify.load()
                 if verify.format != "WEBP" or verify.size != (813, 1185) or verify.convert("RGBA").getchannel("A").getextrema() != (255, 255):
                     raise ValueError(f"invalid staged image: {name}")
-        if any(p.is_symlink() for p in args.fonts.rglob("*")) or set(p for p in args.fonts.rglob("*") if p.is_file()) != font_paths:
+        if any(p.is_symlink() for p in args.fonts.rglob("*")) or {p for p in args.fonts.rglob("*") if p.is_file()} != font_paths:
             raise ValueError("font pack changed during export")
         if any(any(part.is_symlink() for part in (path, *path.parents)) or not path.is_file() or path.stat().st_nlink != 1 or hashlib.sha256(path.read_bytes()).hexdigest() != digest for path, digest in hashes.items()):
             raise ValueError("inputs changed during export")
