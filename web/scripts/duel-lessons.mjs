@@ -1,7 +1,11 @@
+import { DatabaseSync } from "node:sqlite";
+import { parseLesson } from "../src/lessons/document.ts";
 import { once } from "node:events";
 import { parseArgs } from "node:util";
 import {
   mkdirSync,
+  openSync,
+  closeSync,
   readFileSync,
   writeFileSync,
   existsSync,
@@ -26,7 +30,7 @@ const usage = `YGO Win More
   ./winmore_cli                         Open the main menu
   ./winmore_cli site                    Serve and open the local frontend
   ./winmore_cli lesson FILE.ygolesson   Open a lesson in the player or read draft notes
-  ./winmore_cli db URL                  Convert and play a DuelingBook link
+  ./winmore_cli db URL                  Import a DuelingBook link and offer playback
   ./winmore_cli debug                   Open Developer / Debug
   ./winmore_cli debug banlist URL       Update the official TCG banlist
   ./winmore_cli debug cards {mdpro3,omega}  Update the replay player card database
@@ -53,9 +57,15 @@ Quote URLs containing &. A link selects one match from its requested game onward
 
 const cwd = process.env.REPLAY_CWD ?? process.cwd();
 const library = resolve("../db_replays/toon_vs_meta.md");
+const fullStudio = "/Volumes/OSCOO-MD200/Applications/MDPro3 Full Deck Studio";
+const installedStudio = existsSync(
+  resolve(fullStudio, "MDPro3.app/Contents/MacOS/MDPro3"),
+);
 const defaultPlayer =
   process.env.MDPRO3_REPLAY_PLAYER ||
-  "/Volumes/OSCOO-MD200/Applications/MDPro3 DuelingBook 3D";
+  (installedStudio
+    ? fullStudio
+    : "/Volumes/OSCOO-MD200/Applications/MDPro3 DuelingBook 3D");
 function sources(args) {
   const links = new Map();
   for (const arg of args) {
@@ -80,7 +90,9 @@ const demo = [
 const lessonPlayer = resolve(
   cwd,
   process.env.YGOTOOLS_MDPRO3_ROOT ||
-    "/Volumes/OSCOO-MD200/Applications/MDPro3 Lesson Studio",
+    (installedStudio
+      ? fullStudio
+      : "/Volumes/OSCOO-MD200/Applications/MDPro3 Lesson Studio"),
 );
 function launch(app, file, data) {
   console.log("Launching", file);
@@ -120,7 +132,7 @@ function openLesson(file, player) {
   const app = resolve(player, "MDPro3.app/Contents/MacOS/MDPro3");
   if (!existsSync(app))
     throw Error(
-      "Set YGOTOOLS_MDPRO3_ROOT or --player to your MDPro3 Lesson Studio directory.",
+      "Set YGOTOOLS_MDPRO3_ROOT or --player to your MDPro3 Full Deck Studio directory.",
     );
   const data = existsSync(resolve(dirname(file), "Art"))
     ? dirname(file)
@@ -136,7 +148,12 @@ function developerAction(mode, cache, argument, player) {
     mode === "banlist"
       ? ["-m", "yugioh_tools.update_banlist", argument]
       : mode === "cards"
-        ? ["-m", "yugioh_tools.update_cards", argument, player ?? resolve(cwd, defaultPlayer)]
+        ? [
+            "-m",
+            "yugioh_tools.update_cards",
+            argument,
+            player ?? resolve(cwd, defaultPlayer),
+          ]
         : ["db_replays/debug/inspect_replays.py", mode];
   const result = spawnSync("uv", ["run", "python", ...args], {
     cwd: "..",
@@ -166,7 +183,8 @@ async function site(player, cache) {
     stdio: "inherit",
     env,
   });
-  if (art.status !== 0) console.warn("Could not prepare the local artwork index.");
+  if (art.status !== 0)
+    console.warn("Could not prepare the local artwork index.");
   const frames = spawnSync(process.execPath, ["scripts/replay-frames.mjs"], {
     stdio: "inherit",
     env,
@@ -190,19 +208,73 @@ async function site(player, cache) {
     process.off("SIGINT", stop);
   }
 }
+function saveReplayLinks(links, cache) {
+  const recordings = links.filter((link) => link.id !== "demo");
+  if (!recordings.length) return;
+  const result = spawnSync(
+    "uv",
+    [
+      "run",
+      "python",
+      "-m",
+      "yugioh_tools.duel.replay_glossary",
+      cache,
+      "--bookmark",
+    ],
+    {
+      cwd: "..",
+      input: JSON.stringify(
+        recordings.map(({ id, url, match, game }) => ({
+          id,
+          url,
+          match,
+          game,
+        })),
+      ),
+      encoding: "utf8",
+    },
+  );
+  if (result.error || result.status !== 0)
+    throw (
+      result.error ??
+      Error(result.stderr.trim() || "Could not save replay URLs.")
+    );
+  if (process.env.WINMORE_AUTO_VIEWER === "0") return;
+  const log = openSync(resolve(cache, "viewer.log"), "a", 0o600);
+  try {
+    const worker = spawn(
+      "uv",
+      ["run", "python", "db_replays/debug/inspect_replays.py", "ensure"],
+      {
+        cwd: "..",
+        detached: true,
+        stdio: ["ignore", log, log],
+        env: { ...process.env, LESSON_REPLAY_CACHE: cache },
+      },
+    );
+    worker.on("error", (error) =>
+      console.warn("Database viewer:", error.message),
+    );
+    worker.unref();
+  } finally {
+    closeSync(log);
+  }
+}
 async function openReplay(link, values) {
   const file =
     link.file ??
     resolve(values.out, `db-${link.id}-m${link.match}-g${link.game}.ygolesson`);
   const player = values.player ?? resolve(cwd, defaultPlayer);
   if (!values.json && existsSync(file)) {
+    saveReplayLinks([link], values.cache);
     openLesson(file, player);
     return true;
   }
-  return convert([link], { ...values, player });
+  return convert([link], { ...values, player, askPlayback: !values.play });
 }
 async function convert(links, values) {
   const { cache, out: dest } = values;
+  if (!values.demo) saveReplayLinks(links, cache);
   const terminal = process.stderr.isTTY;
   const progress = (fraction, label, finish = false) => {
     if (!terminal) return;
@@ -226,11 +298,46 @@ async function convert(links, values) {
         ". Set MDPRO3_REPLAY_PLAYER or use --player DIR.",
     );
   mkdirSync(dest, { recursive: true });
+  const stored = new Map();
+  if (!values.json && !values.demo) {
+    const db = new DatabaseSync(resolve(cache, "index.sqlite3"), {
+      readOnly: true,
+    });
+    try {
+      const query = db.prepare(
+        "SELECT game, payload FROM replay_lessons WHERE replay_id=? AND match_no=? AND game>=? ORDER BY game",
+      );
+      for (const link of links) {
+        if (
+          !values.askPlayback &&
+          !process.env.WINMORE_NATIVE_IMPORT &&
+          existsSync(resolve(cache, link.id + ".json"))
+        )
+          continue;
+        const rows = query.all(link.id, link.match, link.game);
+        if (rows[0]?.game !== link.game) continue;
+        stored.set(
+          link.url,
+          rows.map((row) => {
+            const doc = parseLesson(Buffer.from(row.payload));
+            if (
+              doc.id !== `db-${link.id}-m${link.match}-g${row.game}` ||
+              doc.setup.rules !== "duelingbook-replay-v1"
+            )
+              throw Error("Stored lesson identity mismatch.");
+            return doc;
+          }),
+        );
+      }
+    } finally {
+      db.close();
+    }
+  }
   if (!values.offline && !values.json && !values.demo) {
     mkdirSync(cache, { recursive: true });
     try {
       await capture(
-        links,
+        links.filter((link) => !stored.has(link.url)),
         cache,
         terminal
           ? (index, count, id) =>
@@ -242,10 +349,14 @@ async function convert(links, values) {
           : undefined,
       );
     } catch (error) {
+      if (error.name === "ExitPromptError") throw error;
       console.error(error.message);
-      console.error(
-        "Capture stopped. Converting cached responses. For a manual capture, save the view-replay response and use --json with one link.",
-      );
+      if (
+        !stored.size &&
+        !links.some(({ id }) => existsSync(resolve(cache, id + ".json")))
+      )
+        return false;
+      console.error("Capture stopped. Converting available cached responses.");
       failed = true;
     }
   }
@@ -285,15 +396,45 @@ async function convert(links, values) {
       : (values.json ?? cache + "/" + link.id + ".json");
     try {
       stage(0, "Reading");
-      if (!existsSync(file))
+      const saved = stored.get(link.url);
+      if (!saved && !existsSync(file))
         throw Error(
           "Missing recording " + file + ". Supply --json or capture online.",
         );
-      const raw = readFileSync(file, "utf8");
-      const data = JSON.parse(raw);
+      const data = saved ? null : JSON.parse(readFileSync(file, "utf8"));
       stage(1, "Converting");
-      const docs = replayLessons(data, link, catalog);
-      stage(2, "Writing lessons");
+      if (data?.id != null && String(data.id) !== link.id.split("-").at(-1))
+        throw Error("Duel ID differs from link.");
+      const docs = saved ?? replayLessons(data, link, catalog);
+      if (!saved)
+        for (const doc of docs) parseLesson(Buffer.from(JSON.stringify(doc)));
+      if (saved) reports.push("Loaded from SQL · " + link.url);
+      else if (!values.demo) {
+        stage(2, "Saving lessons to SQL");
+        const result = spawnSync(
+          "uv",
+          [
+            "run",
+            "python",
+            "-m",
+            "yugioh_tools.duel.replay_glossary",
+            cache,
+            link.id,
+            String(link.match),
+            String(link.game),
+          ],
+          {
+            cwd: "..",
+            input: JSON.stringify({ recording: data, lessons: docs }),
+            encoding: "utf8",
+          },
+        );
+        if (result.error) throw result.error;
+        if (result.status !== 0)
+          throw Error(result.stderr.trim() || "Replay indexing failed.");
+        reports.push(`Saved to SQL · ${docs.length} lesson(s) · ${link.url}`);
+      }
+      stage(3, "Writing lessons");
       for (const doc of docs) {
         const target = dest + "/" + doc.id + ".ygolesson";
         if (written.has(target)) continue;
@@ -312,30 +453,6 @@ async function convert(links, values) {
           `${target} ${doc.graph.nodes.length} steps, ${annotations} text only ${inferred} inferred card slots`,
         );
       }
-      if (!values.demo) {
-        stage(3, "Indexing URL");
-        const result = spawnSync(
-          "uv",
-          [
-            "run",
-            "python",
-            "-m",
-            "yugioh_tools.duel.replay_glossary",
-            cache,
-            link.id,
-            String(link.match),
-            String(link.game),
-          ],
-          {
-            cwd: "..",
-            input: raw,
-            encoding: "utf8",
-          },
-        );
-        if (result.error) throw result.error;
-        if (result.status !== 0)
-          throw Error(result.stderr.trim() || "Replay indexing failed.");
-      }
     } catch (e) {
       if (terminal) process.stderr.write("\r\x1b[2K");
       console.error(link.url, e.message);
@@ -346,15 +463,29 @@ async function convert(links, values) {
     }
   }
   console.log(`Wrote ${written.size} lesson(s) to ${dest}`);
-  if (artwork && ids.size) {
+  let play = Boolean(app);
+  if (
+    !failed &&
+    written.size &&
+    !process.env.WINMORE_NATIVE_IMPORT &&
+    process.stdin.isTTY &&
+    process.stdout.isTTY &&
+    (values.askPlayback ||
+      (!app && !values.demo && links.length === 1 && !values.exportOnly))
+  ) {
+    const { confirm } = await import("@inquirer/prompts");
+    play = await confirm({ message: "Open in MDPro3 now?", default: true });
+  }
+  if ((values.art || play) && ids.size) {
     progress((links.length * 4) / total, "Exporting artwork", true);
     if (!exportArtwork(ids, resolve(dest, "Art")))
       throw Error("Artwork extraction failed.");
   }
   progress(1, failed ? "Finished with errors" : "Conversion complete", true);
-  if (app && written.size && !failed) {
+  if (play && written.size && !failed) {
     const [first] = written;
-    launch(app, first, dest);
+    if (app) launch(app, first, dest);
+    else openLesson(first);
   }
   return !failed;
 }
@@ -409,8 +540,14 @@ try {
   if (values.help || command === "help") console.log(usage);
   else if (command === "debug" && positionals.length) {
     const [mode, argument] = positionals;
-    if (mode === "cards" && (positionals.length !== 2 || !cardSources.some(({ value }) => value === argument)))
-      throw Error("Use ./winmore_cli debug cards {mdpro3,omega} [--player DIR].");
+    if (
+      mode === "cards" &&
+      (positionals.length !== 2 ||
+        !cardSources.some(({ value }) => value === argument))
+    )
+      throw Error(
+        "Use ./winmore_cli debug cards {mdpro3,omega} [--player DIR].",
+      );
     if (
       mode === "banlist" || mode === "cards"
         ? positionals.length !== 2
@@ -419,7 +556,8 @@ try {
       throw Error(
         "Use ./winmore_cli debug, ./winmore_cli debug db, ./winmore_cli debug banlist URL or ./winmore_cli debug sample.",
       );
-    if (!developerAction(mode, values.cache, argument, values.player)) process.exitCode = 1;
+    if (!developerAction(mode, values.cache, argument, values.player))
+      process.exitCode = 1;
   } else if (command === "site")
     await site(values.player ?? lessonPlayer, values.cache);
   else if (command === "lesson") {
@@ -478,8 +616,12 @@ try {
         });
         if (mode === "back") return;
         if (mode === "cards") {
-          const source = await select({ message: "Update card database", choices: [...cardSources, back] });
-          if (source !== "back") developerAction(mode, values.cache, source, values.player);
+          const source = await select({
+            message: "Update card database",
+            choices: [...cardSources, back],
+          });
+          if (source !== "back")
+            developerAction(mode, values.cache, source, values.player);
           continue;
         }
         const url =
@@ -673,11 +815,11 @@ try {
             !job.demo &&
             missing.length &&
             !(await confirm({
-              message: `Open Chromium to capture ${new Set(missing.map((l) => l.id)).size} recording(s)?`,
+              message: `Open your browser to import ${new Set(missing.map((l) => l.id)).size} recording(s)?`,
             }))
           )
             continue;
-          await convert(links, job);
+          await convert(links, { ...job, exportOnly: true });
         } catch (error) {
           if (error.name === "ExitPromptError") break;
           console.error(error.message);

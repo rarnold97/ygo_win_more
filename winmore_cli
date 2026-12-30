@@ -3,7 +3,7 @@ set -eu
 export PATH="$HOME/.local/bin:$PATH"
 export REPLAY_CWD="$PWD"
 cd "$(dirname "$0")/web"
-if [[ ! -d node_modules/@inquirer/prompts || ! -x node_modules/.bin/vite || ! -d node_modules/@playwright/test ]]; then
+if [[ ! -d node_modules/@inquirer/prompts || ! -x node_modules/.bin/vite ]]; then
   npm ci --no-audit --no-fund
 fi
 exec node --experimental-strip-types scripts/duel-lessons.mjs "$@"

@@ -12,7 +12,7 @@ Use a terminal in the folder containing `winmore_cli`, `web/` and `pyproject.tom
 | --- | --- |
 | Open the menu, search or run the demo | Node.js 24 and npm. The launcher installs missing web dependencies on first use. |
 | Convert replay URLs, host the site, update banlists or run Python tools | [uv](https://docs.astral.sh/uv/) to manage Python 3.12+ and project dependencies |
-| Capture a new DuelingBook recording | Internet access and a graphical desktop. Playwright installs Chromium on demand. |
+| Capture a new DuelingBook recording | Internet access, macOS and Xcode Command Line Tools (for the WebKit window). |
 | Play a lesson in 3D | A compatible [MDPro3 package](../engine/mdpro3/README.md). Conversion with artwork also needs uv and local [Omega assets](omega-assets.md). |
 | Inspect replay data in a browser | uv and a running Docker Engine with Compose, such as Docker Desktop |
 
@@ -109,9 +109,10 @@ Select **Open DB replay → Search stored replays**. Try `unchained 86919643`. S
 | Result label | What happens when you open it |
 | --- | --- |
 | Lesson | Opens an existing export directly |
-| Cached | Converts the local response and launches the first selected game |
+| Cached | Converts the local response and offers playback |
+| SQL lesson | Restores the selected game from SQLite and offers playback |
 | Indexed · online | The index contains metadata. Capture is still needed to reconstruct the field. |
-| Online | Opens Chromium to get the recording |
+| Online | Opens the DuelingBook verification window |
 
 Alternatively, choose **Paste a DuelingBook link** and paste one complete HTTPS URL. In the shell, quote the URL so `&` stays in the argument.
 
@@ -126,14 +127,17 @@ The `id` identifies the recording. `match=2` selects the second match. Adding `&
 
 ### Capture and verification
 
-On a cache miss, complete any DuelingBook verification in the Chromium window that the launcher opens. Leave it open while the recording loads. The capture waits up to three minutes for the replay response. A successful capture stores one JSON file per recording, shared across match and game selections.
+Playback prefers Full Deck Studio and falls back to DuelingBook 3D. Use `MDPRO3_REPLAY_PLAYER` or `--player` to override the package.
 
-If verification times out or the recording is already open in another browser, use a saved response.
+1. Paste the replay URL into **Open DB replay**, or run `./winmore_cli db "$URL"`.
+2. Complete any CAPTCHA in the Win More replay window. The window closes automatically when DuelingBook returns the matching replay. Closing it yourself cancels capture. No clipboard or Developer Tools step is required.
+3. Wait for **Saved to SQL**. Choose **Yes** at **Open in MDPro3 now?** to play the first game or **No** to keep the lessons for later. Explicit `--play` and unattended exports skip the question.
 
-1. Open the replay in your browser with Developer Tools → **Network** open. Reload and complete any verification.
-2. Filter the requests for `view-replay`. Choose the successful POST for the correct recording.
-3. Save the JSON **response body** containing `plays` to a file. Keep it private. The page HTML identifies the replay but lacks its moves.
-4. Choose **Convert or export replays → Import a saved view-replay JSON and URL** and supply the link and path, or use the following command.
+**Inside MDPro3 Studio**, open a DuelingBook URL from File and complete the same verification. Studio loads the first selected game in the current client. A game already stored in SQL can load offline.
+
+Each converted game is stored as a full `.ygolesson` JSON document under **replay_lessons → payload**, keyed by recording, match and game. The launcher can recreate exported files from these rows even if the raw recording is missing. Keep the local cache private because raw recordings can include chat and hidden cards.
+
+For an already saved response, use **Convert or export replays → Import a saved view-replay JSON and URL** or run the following command.
 
 ```sh
 ./winmore_cli convert --json ./view-replay.json "$URL" --out ./my-lessons
@@ -156,7 +160,9 @@ Playback follows the recorded line. It cannot adjudicate a different choice. The
 
 The terminal progress bar shows the recording number and conversion stage. Reading, conversion, writing, indexing and optional artwork advance the bar as each stage starts. The percentage measures stages, not elapsed time. Redirected logs keep the per-game summaries without terminal animation.
 
-Each successful URL conversion adds the normalized URL, including its starting match and game, to `replay_urls` in the selected cache's `index.sqlite3`. The recording's filtered moves and card summary are shared across selections. Repeating a URL updates the timestamp and preserves open counts. This also works with `--json` and offline cache hits. The built-in demo skips the live index. If indexing fails, the CLI reports the error and keeps the exported files. Run `convert` again to retry.
+The CLI saves each requested DuelingBook URL to `replay_bookmarks` before opening the browser or reusing a lesson. The bookmark survives a cancelled verification, missing recording or failed conversion. Find it in **Open DB replay → Search stored replays** or **Open site → Toon replays → Replay catalogue**. A link marked **Awaiting capture** still needs a successful replay response for playback. Retry the same URL to continue. The catalogue refreshes on window focus and every 30 seconds.
+
+Each successful URL conversion adds the normalized URL, including its starting match and game, to `replay_urls` in the selected cache's `index.sqlite3`. The recording's filtered moves and card summary are shared across selections. Repeating a URL updates the timestamp and preserves open counts. This also works with `--json` and offline cache hits. The built-in demo skips the live index. If indexing fails, the CLI reports the error before launching playback. Run `convert` again to retry.
 
 Choose **Open DB replay → Convert or export replays** or run `./winmore_cli export`.
 
@@ -170,7 +176,7 @@ Choose **Open DB replay → Convert or export replays** or run `./winmore_cli ex
 ./winmore_cli list
 ./winmore_cli list db_replays/sample_duelingbook_source_1.html
 
-# Convert a list. This can open Chromium for each missing recording.
+# Convert a list. Each uncached recording needs a browser response.
 ./winmore_cli convert db_replays/toon_vs_meta.md --out ./my-lessons
 
 # Use local responses only. Missing recordings are reported.
@@ -233,7 +239,9 @@ WHERE replay = '1-42'
 ORDER BY step;
 ```
 
-The live viewer requires an existing `data/cache/duelingbook/index.sqlite3`. Convert a replay to create it, then open **public → Views → replay_urls** to see converted links. Use `./winmore_cli debug db --cache DIR` to select another folder containing that file. The viewer does not create or update the live index. The sample initializes a separate fixture on first use.
+SQLite saves links locally even when Docker is unavailable. The CLI starts the read-only PostgreSQL adapter in the background when needed. Opening pgAdmin remains a separate menu action. Check `viewer.log` in the selected cache if startup fails, or set `WINMORE_AUTO_VIEWER=0` to disable background startup. Use **public → Views → replay_bookmarks** for requested links, including pending captures.
+
+The live viewer requires an existing `data/cache/duelingbook/index.sqlite3`. Open a replay link to create it, then open **public → Views → replay_urls** to see converted links. Use `./winmore_cli debug db --cache DIR` to select another folder containing that file. The viewer does not create or update the live index. The sample initializes a separate fixture on first use.
 
 Docker mounts the SQLite files read-only into a private PostgreSQL adapter. Its foreign tables read the original files directly. pgAdmin connects as the restricted `viewer` role, and PostgreSQL has no published host port. Refresh a view to see new rows. On Docker Desktop, allow a few seconds for a completed write to reach the mount. If you replace an entire SQLite file or add tables, stop and relaunch the viewer to reconnect. When the CLI banlist index exists, the live viewer includes **tcg_banlists** and **tcg_restrictions**. Viewer settings and query history are temporary.
 
@@ -284,7 +292,7 @@ The launcher resolves user-supplied relative paths from the directory where you 
 ```sh
 # Defaults on the development Mac. Replace with your package locations.
 export YGOTOOLS_MDPRO3_ROOT="/Volumes/OSCOO-MD200/Applications/MDPro3 Lesson Studio"
-export MDPRO3_REPLAY_PLAYER="/Volumes/OSCOO-MD200/Applications/MDPro3 DuelingBook 3D"
+export MDPRO3_REPLAY_PLAYER="/Volumes/OSCOO-MD200/Applications/MDPro3 Full Deck Studio"
 export MDPRO_CARD_DB="$MDPRO3_REPLAY_PLAYER/Data/locales/en-US/cards.cdb"
 ```
 
@@ -303,7 +311,7 @@ For a single conversion, `--database` overrides the package database. With no ex
 | Default path | Contents |
 | --- | --- |
 | `data/cache/duelingbook/<id>.json` | Raw response shared across games |
-| `data/cache/duelingbook/index.sqlite3` | Searchable replay metadata and move history |
+| `data/cache/duelingbook/index.sqlite3` | Playable lessons, replay metadata and move history |
 | `data/cache/duelingbook/lessons/db-<id>-m<match>-g<game>.ygolesson` | Exported game |
 | `data/cache/duelingbook/lessons/Art/` | Images exported alongside lessons |
 | `lesson-player.log` | Native log in the lesson data directory, usually the player package or export folder |

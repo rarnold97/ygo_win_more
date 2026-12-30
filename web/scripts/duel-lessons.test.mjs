@@ -27,7 +27,11 @@ const fixture = join(root, "db_replays/simulated.json");
 function run(cwd, ...args) {
   return spawnSync(join(root, "winmore_cli"), args, {
     cwd,
-    env: { ...process.env, LESSON_REPLAY_CACHE: join(cwd, "test-cache") },
+    env: {
+      ...process.env,
+      WINMORE_AUTO_VIEWER: "0",
+      LESSON_REPLAY_CACHE: join(cwd, "test-cache"),
+    },
     encoding: "utf8",
     timeout: 15000,
   });
@@ -136,6 +140,32 @@ test("manual conversion saves canonical selectors, filtered moves and preserves 
   assert.equal(first.status, 0, first.stderr);
   const db = new DatabaseSync(join(cache, "index.sqlite3"));
   try {
+    assert.match(first.stdout, /Saved to SQL/);
+    const payload = db
+      .prepare(
+        "SELECT payload FROM replay_lessons WHERE replay_id=? AND match_no=2 AND game=2",
+      )
+      .get("1106521-87129533").payload;
+    const name = "db-1106521-87129533-m2-g2.ygolesson";
+    assert.deepEqual(
+      JSON.parse(payload),
+      JSON.parse(readFileSync(join(dir, "exports", name))),
+    );
+    assert.doesNotMatch(payload, /private chat/);
+    const restored = run(
+      dir,
+      "convert",
+      "--offline",
+      selected,
+      "--out",
+      "restored",
+    );
+    assert.equal(restored.status, 0, restored.stderr);
+    assert.match(restored.stdout, /Loaded from SQL/);
+    assert.deepEqual(
+      JSON.parse(readFileSync(join(dir, "restored", name))),
+      JSON.parse(payload),
+    );
     db.exec("UPDATE replays SET opens=3");
     const again = run(dir, ...args);
     assert.equal(again.status, 0, again.stderr);
@@ -289,17 +319,128 @@ test("DB shortcut reuses an exported game offline without launching capture", (t
   assert.equal(run(dir, "db", "https://example.org").status, 1);
 });
 
+test("missing captures keep one searchable bookmark without claiming a conversion", (t) => {
+  const dir = workspace(t);
+  const cache = join(dir, "test-cache");
+  const target =
+    "https://www.duelingbook.com/replay?id=1106521-85763322&match=3";
+  for (let i = 0; i < 2; i++) {
+    const result = run(dir, "convert", "--offline", target);
+    assert.match(result.stderr, /Missing recording/);
+  }
+  const db = new DatabaseSync(join(cache, "index.sqlite3"), { readOnly: true });
+  try {
+    assert.deepEqual(
+      db
+        .prepare("SELECT url FROM replay_bookmarks")
+        .all()
+        .map((r) => r.url),
+      [target],
+    );
+    assert.equal(db.prepare("SELECT COUNT(*) n FROM replay_urls").get().n, 0);
+    assert.equal(db.prepare("SELECT COUNT(*) n FROM replays").get().n, 0);
+  } finally {
+    db.close();
+  }
+  assert.equal(
+    storedReplays([], cache, join(cache, "lessons"))[0].value.url,
+    target,
+  );
+});
+
 test("debug cards forwards the source and replay player to uv", (t) => {
   const dir = workspace(t);
   const player = join(dir, "default player");
-  writeFileSync(join(dir, "uv"), '#!/usr/bin/env node\nconsole.log(JSON.stringify(process.argv.slice(2)))\n', { mode: 0o755 });
+  writeFileSync(
+    join(dir, "uv"),
+    "#!/usr/bin/env node\nconsole.log(JSON.stringify(process.argv.slice(2)))\n",
+    { mode: 0o755 },
+  );
   for (const source of ["mdpro3", "omega"]) {
     const override = source === "omega" ? ["--player", "other player"] : [];
-    const result = spawnSync(process.execPath, ["scripts/duel-lessons.mjs", "debug", "cards", source, ...override], {
-      cwd: join(root, "web"), encoding: "utf8", timeout: 15000,
-      env: { ...process.env, PATH: [dir, process.env.PATH].join(":"), REPLAY_CWD: dir, MDPRO3_REPLAY_PLAYER: player },
-    });
+    const result = spawnSync(
+      process.execPath,
+      ["scripts/duel-lessons.mjs", "debug", "cards", source, ...override],
+      {
+        cwd: join(root, "web"),
+        encoding: "utf8",
+        timeout: 15000,
+        env: {
+          ...process.env,
+          PATH: [dir, process.env.PATH].join(":"),
+          REPLAY_CWD: dir,
+          MDPRO3_REPLAY_PLAYER: player,
+        },
+      },
+    );
     assert.equal(result.status, 0, result.stderr);
-    assert.deepEqual(JSON.parse(result.stdout), ["run", "python", "-m", "yugioh_tools.update_cards", source, override.length ? join(dir, "other player") : player]);
+    assert.deepEqual(JSON.parse(result.stdout), [
+      "run",
+      "python",
+      "-m",
+      "yugioh_tools.update_cards",
+      source,
+      override.length ? join(dir, "other player") : player,
+    ]);
+  }
+});
+
+test("lesson player falls back when Full Deck Studio is absent and honors overrides", (t) => {
+  const dir = workspace(t);
+  const preload = join(dir, "mock-player.mjs");
+  writeFileSync(
+    preload,
+    `
+    import fs from 'node:fs';
+    import child from 'node:child_process';
+    import { syncBuiltinESMExports } from 'node:module';
+    const original = fs.existsSync;
+    fs.existsSync = (path) => String(path).includes('MDPro3.app/Contents/MacOS/MDPro3')
+      ? !String(path).includes('MDPro3 Full Deck Studio') || process.env.FULL_STUDIO === '1'
+      : original(path);
+    child.spawnSync = (app) => { console.log('PLAYER=' + app); return { status: 0 }; };
+    syncBuiltinESMExports();
+  `,
+  );
+  const script = join(root, "web/scripts/duel-lessons.mjs");
+  const lesson = join(root, "data/practice/tutorial-lucina-peacock.ygolesson");
+  for (const [full, override, expected, replay] of [
+    ["1", "", "MDPro3 Full Deck Studio", true],
+    ["0", "", "MDPro3 DuelingBook 3D", true],
+    ["1", join(dir, "custom replay"), "custom replay", true],
+    ["0", "", "MDPro3 Lesson Studio"],
+    ["1", "", "MDPro3 Full Deck Studio"],
+    ["0", join(dir, "chosen"), "chosen"],
+  ]) {
+    const result = spawnSync(
+      process.execPath,
+      [
+        "--import",
+        preload,
+        "--experimental-strip-types",
+        script,
+        "lesson",
+        replay
+          ? join(root, "tests/fixtures/lessons/duelingbook.ygolesson")
+          : lesson,
+      ],
+      {
+        cwd: join(root, "web"),
+        env: {
+          ...process.env,
+          FULL_STUDIO: full,
+          YGOTOOLS_MDPRO3_ROOT: override,
+          MDPRO3_REPLAY_PLAYER: override,
+        },
+        encoding: "utf8",
+      },
+    );
+    assert.equal(result.status, 0, result.stderr);
+    assert.ok(
+      result.stdout.includes(
+        `PLAYER=${override || `/Volumes/OSCOO-MD200/Applications/${expected}`}/MDPro3.app/Contents/MacOS/MDPro3`,
+      ),
+      result.stdout,
+    );
   }
 });
