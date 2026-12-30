@@ -13,6 +13,7 @@ from urllib.request import urlopen
 from yugioh_tools.duel.replay_glossary import ReplayGlossary
 
 root: Path = Path(__file__).resolve().parents[2]
+background: bool = sys.argv[1] == "ensure"
 sample: bool = sys.argv[1] == "sample"
 default_port: int = 8767 if sample else 8766
 port: str = os.environ.get("REPLAY_DEBUG_PORT", str(default_port))
@@ -63,6 +64,11 @@ try:
             raise SystemExit(
                 "Another cache is open. Choose a different REPLAY_DEBUG_PORT."
             )
+        if background and old["State"].get("Health", {}).get("Status") == "healthy":
+            raise SystemExit(0)
+    if background:
+        subprocess.run([*compose, "up", "-d", "replay-db"], env=env, check=True)
+        raise SystemExit(0)
     print(
         "Starting pgAdmin. The first launch builds the read-only SQLite adapter…",
         flush=True,

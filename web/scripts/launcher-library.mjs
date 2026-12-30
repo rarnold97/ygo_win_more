@@ -104,6 +104,36 @@ export function storedReplays(links, cache, out) {
     const db = new DatabaseSync(index, { readOnly: true });
     try {
       // Indexes created before URL tracking have only moves and summaries.
+      if (
+        db
+          .prepare(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='replay_bookmarks'",
+          )
+          .get()
+      ) {
+        for (const { url } of db
+          .prepare("SELECT url FROM replay_bookmarks")
+          .iterate()) {
+          const [link] = replayLinks(url);
+          if (link) add(link);
+        }
+      }
+      if (
+        db
+          .prepare(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='replay_lessons'",
+          )
+          .get()
+      ) {
+        for (const row of db
+          .prepare("SELECT replay_id,match_no,game FROM replay_lessons")
+          .iterate()) {
+          const [link] = replayLinks(
+            `https://www.duelingbook.com/replay?id=${row.replay_id}&match=${row.match_no}&game=${row.game}`,
+          );
+          if (link) add(link, { inSQL: true });
+        }
+      }
       const selections = new Map();
       if (
         db
@@ -186,11 +216,13 @@ export function storedReplays(links, cache, out) {
   return [...entries.values()].map((link) => {
     const state = link.file
       ? "Lesson"
-      : existsSync(resolve(cache, link.id + ".json"))
-        ? "Cached"
-        : link.indexed
-          ? "Indexed · online"
-          : "Online";
+      : link.inSQL
+        ? "SQL lesson"
+        : existsSync(resolve(cache, link.id + ".json"))
+          ? "Cached"
+          : link.indexed
+            ? "Indexed · online"
+            : "Online";
     return {
       name: `[${state}] ${link.players || link.opponent || "DuelingBook"} · ${link.id} · match ${link.match} game ${link.game}`,
       keywords: [link.opponent, link.cards, link.url].join(" "),

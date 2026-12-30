@@ -2,13 +2,13 @@
 
 See the [CLI user manual](../docs/cli-user-manual.md) for the complete menu, command reference, configuration and troubleshooting.
 
-Run `./winmore_cli` in the repository root. Use Node 24, npm and uv. The launcher installs missing web dependencies on first use and installs Playwright Chromium when a recording first needs capture. Native playback requires a compatible MDPro3 package.
+Run `./winmore_cli` in the repository root. Use Node 24, npm and uv. The launcher installs missing web dependencies on first use. Native playback requires a compatible MDPro3 package.
 
 | Main menu | What happens |
 | --- | --- |
 | Open site | Builds the frontend, starts the local practice server and opens your browser. The server uses 127.0.0.1 on port 8765 or a free port if busy. Leave the terminal open. Ctrl+C stops this server and returns to the menu. |
 | Open ygolesson | Search the practice collection, Herald example and exported lessons, or enter a file path. Lessons marked **Notes** open as study text because their steps remain unresolved. Other lessons are sent to MDPro3. |
-| Open DB replay | Search saved replays, paste a DuelingBook URL, or open the batch converter. A matching exported lesson opens directly. Otherwise the launcher converts the cached response or opens Chromium for verification. |
+| Open DB replay | Search saved replays, paste a DuelingBook URL, or open the batch converter. A matching exported lesson opens directly. Otherwise the launcher restores a SQL lesson, converts cached data or opens a WebKit window. Complete verification and wait for the SQL confirmation and playback prompt. |
 | Developer / Debug | Inspect live or sample replay data, or update the TCG banlist from Konami. |
 | Quit | Exit the launcher. |
 
@@ -52,7 +52,7 @@ Select **Open DB replay → Convert or export replays**, or run `./winmore_cli e
 
 - Paste a replay URL, browse the Toon library or the recording cache, open a Markdown list or HTML file, or pair a saved response JSON with its URL.
 - Use the arrow keys to move, Space to toggle a replay, **a** to toggle all and Enter to submit. The library shows the matchup, match, starting game and whether a response file exists. Ctrl+C exits.
-- Choose lessons only, include artwork, or export and play. Enter paths without shell quotes. Confirm browser capture for missing recordings and complete any verification in Chromium. Use `./winmore_cli tui --offline` to prevent capture.
+- Choose lessons only, include artwork, or export and play. Enter paths without shell quotes. Complete verification in the replay window for missing recordings. The converter reads the response automatically. See the [step-by-step instructions](../docs/cli-user-manual.md#capture-and-verification). Use `./winmore_cli tui --offline` to prevent capture.
 - On this Mac, double-click **Play Replay.command** to start the menu with export and playback preselected.
 
 ## Command line
@@ -77,6 +77,12 @@ The default cache holds one private `data/cache/duelingbook/<user>-<duel>.json` 
 
 The CLI reports steps, text-only events and inferred slots per file. If a recording fails, the CLI returns a nonzero status and keeps successful exports. A failed browser capture stops further captures in that batch. Cached responses are still processed. Playback starts only after a successful batch.
 
+## Automatic import
+
+On macOS, install Xcode Command Line Tools once. Playback prefers Full Deck Studio when installed and falls back to DuelingBook 3D. Complete verification in the replay window and wait for **Saved to SQL**. Each game is stored in `replay_lessons.payload` as a complete MDPro3 lesson. The terminal asks whether to play. Studio opens the first game in the same client.
+
+For a Studio package with the native File menu, run `bash engine/mdpro3/window/stage-replay.sh "$PWD" "/path/to/Studio package"` from the repository root to point the package at this converter and cache.
+
 ## When a replay is missing
 
 Saved HTML identifies a replay but contains no move log. If verification times out, open the URL in your browser with the Network panel open. Save the successful `view-replay` POST response body as JSON and use `--json FILE` with its URL. This reads the file directly. To reuse it offline, place it in the cache under the exact recording ID, for example `1106521-87129184.json`. The **cached** label indicates file presence. Conversion checks the contents.
@@ -86,7 +92,7 @@ Saved HTML identifies a replay but contains no move log. If verification times o
 Use uv and the local YGO Omega bundles for `--art`, which writes images into the output directory's `Art/` folder. Playback includes this step and requires the [replay-enabled MDPro3 build](../engine/mdpro3/README.md). Set `MDPRO3_REPLAY_PLAYER` to the directory containing `MDPro3.app` or pass `--player DIR` to select a package and play the first export.
 
 ```sh
-export MDPRO3_REPLAY_PLAYER="/Volumes/OSCOO-MD200/Applications/MDPro3 DuelingBook 3D"
+export MDPRO3_REPLAY_PLAYER="/Volumes/OSCOO-MD200/Applications/MDPro3 Full Deck Studio"
 DB="$MDPRO3_REPLAY_PLAYER/Data/locales/en-US/cards.cdb"
 ./winmore_cli --demo --play
 ./winmore_cli --demo --database "$DB" --art
@@ -113,7 +119,7 @@ Open **Toon replays** in the guide sidebar or visit `/#duelingbook`. The library
 
 ## Capture and compare
 
-From `web/`, optionally run `npm run study:duels -- --capture` with Playwright Chromium installed. Complete any verification in the browser. The collector visits each recording once and skips existing files on the next run. If verification times out, the report still covers saved responses. Alternatively, save each successful Network → `view-replay` response body in `data/cache/duelingbook/<user>-<duel>.json`. Keep these raw responses local because they may include chat or hidden information.
+From `web/`, optionally run `npm run study:duels -- --capture`. Complete verification in the macOS replay window. It imports the response automatically. The collector visits each recording once and skips existing files on the next run. If you cancel, the report still covers saved responses. Alternatively, save each successful Network → `view-replay` response body in `data/cache/duelingbook/<user>-<duel>.json`. Keep these raw responses local because they may include chat or hidden information.
 
 Run `npm run study:duels` to rebuild `data/cache/duelingbook/study.json` from saved files. In the guide select the recording JSON files together, excluding the report. The report contains move numbers, player sequences and links for recurring action pairs. Comparing pairs includes both players, so check the pilot and the opponent's responses before treating a line as a Toon combo.
 

@@ -164,6 +164,11 @@ class ReplayGlossary:
                 url TEXT PRIMARY KEY, replay_id TEXT NOT NULL REFERENCES replays(id),
                 match_no INTEGER NOT NULL, game INTEGER NOT NULL, converted_at REAL NOT NULL
             )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS replay_lessons (
+                replay_id TEXT NOT NULL REFERENCES replays(id), match_no INTEGER NOT NULL,
+                game INTEGER NOT NULL, payload TEXT NOT NULL, converted_at REAL NOT NULL,
+                PRIMARY KEY (replay_id, match_no, game)
+            )""")
 
     def connect(self) -> sqlite3.Connection:
         return sqlite3.connect(self.db, timeout=10)
@@ -176,6 +181,7 @@ class ReplayGlossary:
         recording: dict[str, Any] | None = None,
         *,
         selection: tuple[int, int] | None = None,
+        lessons: list[dict[str, Any]] | None = None,
     ) -> None:
         with closing(self.connect()) as db, db:
             db.execute(
@@ -232,6 +238,18 @@ class ReplayGlossary:
                               DO UPDATE SET converted_at=excluded.converted_at""",
                     (url, replay_id, match_no, game, updated),
                 )
+                for lesson in lessons or []:
+                    identity: re.Match[str] | None = re.fullmatch(
+                        rf"db-{re.escape(replay_id)}-m{match_no}-g([1-9][0-9]*)", lesson["id"]
+                    )
+                    if not identity or int(identity[1]) < game or lesson["format"] != "ygolesson":
+                        raise ValueError("Lesson does not match the selected replay.")
+                    db.execute(
+                        """INSERT INTO replay_lessons VALUES(?,?,?,?,?)
+                           ON CONFLICT(replay_id,match_no,game) DO UPDATE SET
+                           payload=excluded.payload, converted_at=excluded.converted_at""",
+                        (replay_id, match_no, int(identity[1]), json.dumps(lesson, ensure_ascii=False, separators=(",", ":")), updated),
+                    )
 
     def import_recording(
         self,
@@ -239,6 +257,7 @@ class ReplayGlossary:
         recording: dict[str, Any],
         *,
         selection: tuple[int, int] | None = None,
+        lessons: list[dict[str, Any]] | None = None,
     ) -> None:
         OpenRequest(id=replay_id)
         self.put(
@@ -247,6 +266,7 @@ class ReplayGlossary:
             datetime.now(UTC).timestamp(),
             recording,
             selection=selection,
+            lessons=lessons,
         )
 
     def sync(self) -> None:
@@ -362,9 +382,19 @@ class ReplayGlossary:
 if __name__ == "__main__":
     # The launcher sends the exact response it validated and exported, including manual imports.
     try:
+        if sys.argv[2] == "--bookmark":
+            store: ReplayGlossary = ReplayGlossary(Path(sys.argv[1]))
+            bookmarks: list[dict[str, Any]] = json.load(sys.stdin)
+            with closing(store.connect()) as connection, connection:
+                connection.executemany(
+                    "INSERT INTO replay_bookmarks(url, replay_id, match_no, game) VALUES(:url, :id, :match, :game) ON CONFLICT DO NOTHING",
+                    bookmarks,
+                )
+            raise SystemExit(0)
         payload: dict[str, Any] = json.load(sys.stdin)
         ReplayGlossary(Path(sys.argv[1])).import_recording(
-            sys.argv[2], payload, selection=(int(sys.argv[3]), int(sys.argv[4]))
+            sys.argv[2], payload["recording"], selection=(int(sys.argv[3]), int(sys.argv[4])),
+            lessons=payload["lessons"],
         )
     except (OSError, ValueError, sqlite3.Error) as error:
         raise SystemExit(f"Replay index update failed: {error}") from error
