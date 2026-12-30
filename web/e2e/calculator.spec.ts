@@ -11,8 +11,9 @@ test("the library is lazy and all 13 lists open with ordered full faces", async 
       downloads.push(request.url());
   });
   await page.goto("/");
-  const link = page.getByRole("link", { name: "Hypergeometric Calculator" });
+  const link = page.getByRole("link", { name: "Hypergeometric Calculator App", exact: true });
   await expect(link).toBeVisible();
+  await expect(link.locator('svg[data-icon="calculator"]')).toBeVisible();
   expect(downloads).toEqual([]);
   await link.click();
   await expect(page.locator("[data-deck-id]")).toHaveCount(13);
@@ -58,6 +59,7 @@ test("the library is lazy and all 13 lists open with ordered full faces", async 
   ).toBeVisible({ timeout: 20000 });
   await page.getByRole("link", { name: "Back to library" }).click();
   await expect(link).toBeVisible();
+  await expect(link.locator('svg[data-icon="calculator"]')).toBeVisible();
 });
 
 test("paste non-guide cards, inspect odds, edit by keyboard, and keep unknown tiles", async ({

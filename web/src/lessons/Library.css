@@ -67,6 +67,10 @@
   border-radius: 5px;
   background: var(--panel);
 }
+.catalogue-tile .tile-copy { grid-template-rows: auto auto 1fr auto; }
+.catalogue-tile strong { text-wrap: balance; }
+.catalogue-tile .section-kicker { display: flex; align-items: center; gap: .65rem; }
+.catalogue-tile .section-kicker svg { font-size: 1.75rem; }
 .catalogue-tile:hover {
   border-color: var(--accent);
 }

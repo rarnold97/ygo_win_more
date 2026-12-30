@@ -1,3 +1,6 @@
+import { faCalculator } from "@fortawesome/free-solid-svg-icons/faCalculator";
+import { faFilm } from "@fortawesome/free-solid-svg-icons/faFilm";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState } from "react";
 import type { Card, Guide } from "./generated/content";
 import { guideHref } from "./navigation";
@@ -36,11 +39,28 @@ export function PlaybookLibrary({
         </p>
       </header>
       {metaEntry}
-      <a className="catalogue-tile" href="#lesson-library"><span className="tile-copy"><span className="section-kicker">Study desk</span><strong>Replays and lessons</strong><small>Search the complete playback catalogue</small><span className="tile-action">Open library ↗</span></span></a>
-      <section aria-label="Deck tools">
-        <a href="#calculator">Hypergeometric Calculator</a>
-        <p>Test opening hands and combo odds with a guide list or your own deck.</p>
-      </section>
+      <div className="playbook-grid">
+        <a className="catalogue-tile" href="#lesson-library">
+          <span className="tile-copy">
+            <span className="section-kicker">
+              <FontAwesomeIcon icon={faFilm} aria-hidden="true" /> Study desk
+            </span>
+            <strong>Replays and lessons</strong>
+            <small>Search the complete playback catalogue</small>
+            <span className="tile-action">Open library ↗</span>
+          </span>
+        </a>
+        <a className="catalogue-tile" href="#calculator" aria-labelledby="calculator-title">
+          <span className="tile-copy">
+            <span className="section-kicker">
+              <FontAwesomeIcon icon={faCalculator} aria-hidden="true" /> Deck tools
+            </span>
+            <strong id="calculator-title">Hypergeometric Calculator App</strong>
+            <small>Test opening hands and combo odds with a guide list or your own deck.</small>
+            <span className="tile-action">Open calculator ↗</span>
+          </span>
+        </a>
+      </div>
       <section aria-labelledby="collection-title">
         <div className="collection-heading">
           <h2 id="collection-title">Published playbooks</h2>
