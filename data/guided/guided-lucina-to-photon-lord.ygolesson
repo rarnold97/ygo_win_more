@@ -1,0 +1,1200 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "guided-lucina-to-photon-lord",
+  "revision": 1,
+  "title": "Lucina \u2192 S:P \u2192 Number 90 before June Pride",
+  "objective": "Follow the guided presentation; notes describe the line.",
+  "provenance": "data/guides/trif-medius.json; trif-yt-lucina, trif-yt-ars-magna, trif-yt-resource-management, post-october-lesson-54, omega, banlist; reconstructed presentation, not engine certified.",
+  "status": "draft",
+  "recording": null,
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "pc0",
+          "passcode": 13597785
+        },
+        {
+          "id": "pc1",
+          "passcode": 12375297
+        },
+        {
+          "id": "pc2",
+          "passcode": 85976588
+        },
+        {
+          "id": "pc3",
+          "passcode": 24092792
+        },
+        {
+          "id": "pc4",
+          "passcode": 90875418
+        },
+        {
+          "id": "pc5",
+          "passcode": 36709484
+        },
+        {
+          "id": "pc6",
+          "passcode": 97556336
+        },
+        {
+          "id": "pc7",
+          "passcode": 70488851
+        },
+        {
+          "id": "pc8",
+          "passcode": 36270527
+        },
+        {
+          "id": "pc9",
+          "passcode": 62368221
+        },
+        {
+          "id": "pc10",
+          "passcode": 37279096
+        },
+        {
+          "id": "pc11",
+          "passcode": 99753860
+        }
+      ],
+      "extra": [
+        {
+          "id": "px0",
+          "passcode": 42302563
+        },
+        {
+          "id": "px1",
+          "passcode": 31822037
+        },
+        {
+          "id": "px2",
+          "passcode": 29301450
+        },
+        {
+          "id": "px3",
+          "passcode": 4063756
+        },
+        {
+          "id": "px4",
+          "passcode": 8165596
+        }
+      ],
+      "opening": [
+        "pc0"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "oc0",
+          "passcode": 94145021
+        },
+        {
+          "id": "oc1",
+          "passcode": 97268402
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "oc0"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "duelingbook-replay-v1"
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "n0",
+        "actor": "player",
+        "action": "other",
+        "note": "Start: Lucina in hand. Presentation only; not engine validated.",
+        "presentation": {
+          "play": "Start: Lucina in hand. Presentation only; not engine validated.",
+          "hand": 1,
+          "deck0": 11,
+          "deck1": 1,
+          "extra0": 5,
+          "extra1": 0,
+          "card0": 13597785,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n1",
+        "actor": "player",
+        "action": "other",
+        "note": "Special Summon Lucina to center.",
+        "presentation": {
+          "play": "Special Summon Lucina to center.",
+          "piece": 0,
+          "to": "monster",
+          "side": 0,
+          "slot": 2,
+          "position": 1,
+          "code": 13597785,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n2",
+        "actor": "player",
+        "action": "other",
+        "note": "Lucina searches Peacock.",
+        "presentation": {
+          "play": "Lucina searches Peacock.",
+          "piece": 1,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 12375297,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n3",
+        "actor": "player",
+        "action": "other",
+        "note": "Normal Summon Peacock; do not change Levels.",
+        "presentation": {
+          "play": "Normal Summon Peacock; do not change Levels.",
+          "piece": 1,
+          "to": "monster",
+          "side": 0,
+          "slot": 1,
+          "position": 1,
+          "code": 12375297,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n4",
+        "actor": "player",
+        "action": "other",
+        "note": "Use Lucina as Synchro material.",
+        "presentation": {
+          "play": "Use Lucina as Synchro material.",
+          "piece": 0,
+          "to": "grave",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 13597785,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n5",
+        "actor": "player",
+        "action": "other",
+        "note": "Use Peacock as Synchro material.",
+        "presentation": {
+          "play": "Use Peacock as Synchro material.",
+          "piece": 1,
+          "to": "grave",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 12375297,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n6",
+        "actor": "player",
+        "action": "other",
+        "note": "Synchro Summon Strelitzia.",
+        "presentation": {
+          "play": "Synchro Summon Strelitzia.",
+          "piece": 60,
+          "to": "monster",
+          "side": 0,
+          "slot": 1,
+          "position": 1,
+          "code": 42302563,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n7",
+        "actor": "player",
+        "action": "other",
+        "note": "Peacock searches Fortuna.",
+        "presentation": {
+          "play": "Peacock searches Fortuna.",
+          "piece": 2,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 85976588,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n8",
+        "actor": "player",
+        "action": "other",
+        "note": "Special Summon Fortuna to center.",
+        "presentation": {
+          "play": "Special Summon Fortuna to center.",
+          "piece": 2,
+          "to": "monster",
+          "side": 0,
+          "slot": 2,
+          "position": 1,
+          "code": 85976588,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n9",
+        "actor": "player",
+        "action": "other",
+        "note": "Fortuna places Rhapsodia face-up.",
+        "presentation": {
+          "play": "Fortuna places Rhapsodia face-up.",
+          "piece": 3,
+          "to": "spell",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 24092792,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n10",
+        "actor": "player",
+        "action": "other",
+        "note": "Use Strelitzia as Link material; do not revive it.",
+        "presentation": {
+          "play": "Use Strelitzia as Link material; do not revive it.",
+          "piece": 60,
+          "to": "grave",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 42302563,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n11",
+        "actor": "player",
+        "action": "other",
+        "note": "Use Fortuna as Link material.",
+        "presentation": {
+          "play": "Use Fortuna as Link material.",
+          "piece": 2,
+          "to": "grave",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 85976588,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n12",
+        "actor": "player",
+        "action": "other",
+        "note": "Link Summon Purification.",
+        "presentation": {
+          "play": "Link Summon Purification.",
+          "piece": 61,
+          "to": "monster",
+          "side": 0,
+          "slot": 5,
+          "position": 1,
+          "code": 31822037,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n13",
+        "actor": "player",
+        "action": "other",
+        "note": "Purification searches Theorealized Medius.",
+        "presentation": {
+          "play": "Purification searches Theorealized Medius.",
+          "piece": 4,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 90875418,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n14",
+        "actor": "player",
+        "action": "other",
+        "note": "Special Summon Theorealized Medius.",
+        "presentation": {
+          "play": "Special Summon Theorealized Medius.",
+          "piece": 4,
+          "to": "monster",
+          "side": 0,
+          "slot": 2,
+          "position": 1,
+          "code": 90875418,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n15",
+        "actor": "player",
+        "action": "other",
+        "note": "Add Past Lull.",
+        "presentation": {
+          "play": "Add Past Lull.",
+          "piece": 5,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 36709484,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n16",
+        "actor": "player",
+        "action": "other",
+        "note": "Activate Past Lull.",
+        "presentation": {
+          "play": "Activate Past Lull.",
+          "piece": 5,
+          "to": "spell",
+          "side": 0,
+          "slot": 1,
+          "position": 1,
+          "code": 36709484,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n17",
+        "actor": "player",
+        "action": "other",
+        "note": "Past Lull summons Medius the Pure.",
+        "presentation": {
+          "play": "Past Lull summons Medius the Pure.",
+          "piece": 6,
+          "to": "monster",
+          "side": 0,
+          "slot": 1,
+          "position": 1,
+          "code": 97556336,
+          "turn": 1
+        }
+      },
+      {
+        "id": "past-lull-grave",
+        "actor": "player",
+        "action": "other",
+        "note": "Past Lull resolves and is sent to the Graveyard.",
+        "presentation": {
+          "play": "Past Lull resolves and is sent to the Graveyard.",
+          "piece": 5,
+          "to": "grave",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 36709484,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n18",
+        "actor": "player",
+        "action": "other",
+        "note": "Add Vidolium; hold it.",
+        "presentation": {
+          "play": "Add Vidolium; hold it.",
+          "piece": 7,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 70488851,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n19",
+        "actor": "player",
+        "action": "other",
+        "note": "Use Purification as Link material.",
+        "presentation": {
+          "play": "Use Purification as Link material.",
+          "piece": 61,
+          "to": "grave",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 31822037,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n20",
+        "actor": "player",
+        "action": "other",
+        "note": "Use Medius the Pure as Link material.",
+        "presentation": {
+          "play": "Use Medius the Pure as Link material.",
+          "piece": 6,
+          "to": "grave",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 97556336,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n21",
+        "actor": "player",
+        "action": "other",
+        "note": "Link Summon S:P Little Knight.",
+        "presentation": {
+          "play": "Link Summon S:P Little Knight.",
+          "piece": 62,
+          "to": "monster",
+          "side": 0,
+          "slot": 5,
+          "position": 1,
+          "code": 29301450,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n22",
+        "actor": "player",
+        "action": "other",
+        "note": "S:P banishes Purification.",
+        "presentation": {
+          "play": "S:P banishes Purification.",
+          "piece": 61,
+          "to": "banished",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 31822037,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n23",
+        "actor": "player",
+        "action": "other",
+        "note": "Add Finite and the Infinite.",
+        "presentation": {
+          "play": "Add Finite and the Infinite.",
+          "piece": 8,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 36270527,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n24",
+        "actor": "player",
+        "action": "other",
+        "note": "Banish Finite to search Corruption.",
+        "presentation": {
+          "play": "Banish Finite to search Corruption.",
+          "piece": 8,
+          "to": "banished",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 36270527,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n25",
+        "actor": "player",
+        "action": "other",
+        "note": "Add Corruption and the Purification.",
+        "presentation": {
+          "play": "Add Corruption and the Purification.",
+          "piece": 9,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 62368221,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n26",
+        "actor": "player",
+        "action": "other",
+        "note": "Banish Corruption to search Citrinitas.",
+        "presentation": {
+          "play": "Banish Corruption to search Citrinitas.",
+          "piece": 9,
+          "to": "banished",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 62368221,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n27",
+        "actor": "player",
+        "action": "other",
+        "note": "Activate Citrinitas.",
+        "presentation": {
+          "play": "Activate Citrinitas.",
+          "piece": 10,
+          "to": "spell",
+          "side": 0,
+          "slot": 5,
+          "position": 1,
+          "code": 37279096,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n28",
+        "actor": "player",
+        "action": "other",
+        "note": "Add Division and the Union.",
+        "presentation": {
+          "play": "Add Division and the Union.",
+          "piece": 11,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 99753860,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n29",
+        "actor": "player",
+        "action": "other",
+        "note": "Banish Division to summon Corruption.",
+        "presentation": {
+          "play": "Banish Division to summon Corruption.",
+          "piece": 11,
+          "to": "banished",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 99753860,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n30",
+        "actor": "player",
+        "action": "other",
+        "note": "Summon Corruption.",
+        "presentation": {
+          "play": "Summon Corruption.",
+          "piece": 9,
+          "to": "monster",
+          "side": 0,
+          "slot": 1,
+          "position": 1,
+          "code": 62368221,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n31",
+        "actor": "player",
+        "action": "other",
+        "note": "Use S:P as Link material.",
+        "presentation": {
+          "play": "Use S:P as Link material.",
+          "piece": 62,
+          "to": "grave",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 29301450,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n32",
+        "actor": "player",
+        "action": "other",
+        "note": "Use Theorealized Medius as Link material.",
+        "presentation": {
+          "play": "Use Theorealized Medius as Link material.",
+          "piece": 4,
+          "to": "grave",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 90875418,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n33",
+        "actor": "player",
+        "action": "other",
+        "note": "Link Summon Mediclius.",
+        "presentation": {
+          "play": "Link Summon Mediclius.",
+          "piece": 63,
+          "to": "monster",
+          "side": 0,
+          "slot": 5,
+          "position": 1,
+          "code": 4063756,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n34",
+        "actor": "player",
+        "action": "other",
+        "note": "Summon banished Finite.",
+        "presentation": {
+          "play": "Summon banished Finite.",
+          "piece": 8,
+          "to": "monster",
+          "side": 0,
+          "slot": 2,
+          "position": 1,
+          "code": 36270527,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n35",
+        "actor": "player",
+        "action": "other",
+        "note": "Summon banished Division.",
+        "presentation": {
+          "play": "Summon banished Division.",
+          "piece": 11,
+          "to": "monster",
+          "side": 0,
+          "slot": 3,
+          "position": 1,
+          "code": 99753860,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n36",
+        "actor": "player",
+        "action": "other",
+        "note": "Overlay Finite and Corruption for Number 90.",
+        "presentation": {
+          "play": "Overlay Finite and Corruption for Number 90.",
+          "piece": 64,
+          "to": "monster",
+          "side": 0,
+          "slot": 4,
+          "position": 1,
+          "code": 8165596,
+          "turn": 1
+        }
+      },
+      {
+        "id": "endpoint-note-0",
+        "actor": "player",
+        "action": "other",
+        "note": "Material attachment is text-only.",
+        "presentation": {
+          "play": "Material attachment is text-only.",
+          "annotation": true,
+          "turn": 1
+        }
+      },
+      {
+        "id": "endpoint-note-1",
+        "actor": "player",
+        "action": "other",
+        "note": "Finite and Corruption remain displayed on the field.",
+        "presentation": {
+          "play": "Finite and Corruption remain displayed on the field.",
+          "annotation": true,
+          "turn": 1
+        }
+      },
+      {
+        "id": "endpoint-note-2",
+        "actor": "player",
+        "action": "other",
+        "note": "Neither material is Galaxy or Photon.",
+        "presentation": {
+          "play": "Neither material is Galaxy or Photon.",
+          "annotation": true,
+          "turn": 1
+        }
+      },
+      {
+        "id": "endpoint-note-3",
+        "actor": "player",
+        "action": "other",
+        "note": "Past Lull is in the Graveyard.",
+        "presentation": {
+          "play": "Past Lull is in the Graveyard.",
+          "annotation": true,
+          "turn": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "source": "n0",
+        "target": "n1",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e1",
+        "source": "n1",
+        "target": "n2",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "n2",
+        "target": "n3",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e3",
+        "source": "n3",
+        "target": "n4",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e4",
+        "source": "n4",
+        "target": "n5",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e5",
+        "source": "n5",
+        "target": "n6",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e6",
+        "source": "n6",
+        "target": "n7",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e7",
+        "source": "n7",
+        "target": "n8",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e8",
+        "source": "n8",
+        "target": "n9",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e9",
+        "source": "n9",
+        "target": "n10",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e10",
+        "source": "n10",
+        "target": "n11",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e11",
+        "source": "n11",
+        "target": "n12",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e12",
+        "source": "n12",
+        "target": "n13",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e13",
+        "source": "n13",
+        "target": "n14",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e14",
+        "source": "n14",
+        "target": "n15",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e15",
+        "source": "n15",
+        "target": "n16",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e16",
+        "source": "n16",
+        "target": "n17",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e17",
+        "source": "n17",
+        "target": "past-lull-grave",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e18",
+        "source": "past-lull-grave",
+        "target": "n18",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e19",
+        "source": "n18",
+        "target": "n19",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e20",
+        "source": "n19",
+        "target": "n20",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e21",
+        "source": "n20",
+        "target": "n21",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e22",
+        "source": "n21",
+        "target": "n22",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e23",
+        "source": "n22",
+        "target": "n23",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e24",
+        "source": "n23",
+        "target": "n24",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e25",
+        "source": "n24",
+        "target": "n25",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e26",
+        "source": "n25",
+        "target": "n26",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e27",
+        "source": "n26",
+        "target": "n27",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e28",
+        "source": "n27",
+        "target": "n28",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e29",
+        "source": "n28",
+        "target": "n29",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e30",
+        "source": "n29",
+        "target": "n30",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e31",
+        "source": "n30",
+        "target": "n31",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e32",
+        "source": "n31",
+        "target": "n32",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e33",
+        "source": "n32",
+        "target": "n33",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e34",
+        "source": "n33",
+        "target": "n34",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e35",
+        "source": "n34",
+        "target": "n35",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e36",
+        "source": "n35",
+        "target": "n36",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e37",
+        "source": "n36",
+        "target": "endpoint-note-0",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e38",
+        "source": "endpoint-note-0",
+        "target": "endpoint-note-1",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e39",
+        "source": "endpoint-note-1",
+        "target": "endpoint-note-2",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e40",
+        "source": "endpoint-note-2",
+        "target": "endpoint-note-3",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "line",
+        "name": "Guided line",
+        "root": "n0",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "n0",
+        "variant": "line"
+      }
+    ],
+    "goals": []
+  }
+}

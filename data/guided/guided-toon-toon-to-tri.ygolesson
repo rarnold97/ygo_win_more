@@ -1,0 +1,2799 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "guided-toon-toon-to-tri",
+  "revision": 1,
+  "title": "Rabbit \u2192 Mouser \u2192 Shuraig with Double Dragon Lords",
+  "objective": "Follow the guided presentation and source notes.",
+  "provenance": "data/guides/toon.json; TCG text, copy budget and zones checked December 19. Explicit material choices are editorial; not a replay. Reconstructed presentation, not engine certified.",
+  "status": "draft",
+  "recording": null,
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "pc0",
+          "passcode": 45536531
+        },
+        {
+          "id": "pc1",
+          "passcode": 7293697
+        },
+        {
+          "id": "pc2",
+          "passcode": 7293697
+        },
+        {
+          "id": "pc3",
+          "passcode": 7293697
+        },
+        {
+          "id": "pc4",
+          "passcode": 34314989
+        },
+        {
+          "id": "pc5",
+          "passcode": 34298391
+        },
+        {
+          "id": "pc6",
+          "passcode": 72921536
+        },
+        {
+          "id": "pc7",
+          "passcode": 45536531
+        },
+        {
+          "id": "pc8",
+          "passcode": 8915275
+        },
+        {
+          "id": "pc9",
+          "passcode": 53094821
+        },
+        {
+          "id": "pc10",
+          "passcode": 56196385
+        },
+        {
+          "id": "pc11",
+          "passcode": 14816857
+        },
+        {
+          "id": "pc12",
+          "passcode": 19304410
+        },
+        {
+          "id": "pc13",
+          "passcode": 87209160
+        }
+      ],
+      "extra": [
+        {
+          "id": "px0",
+          "passcode": 33781156
+        },
+        {
+          "id": "px1",
+          "passcode": 10019086
+        },
+        {
+          "id": "px2",
+          "passcode": 1769875
+        },
+        {
+          "id": "px3",
+          "passcode": 30581601
+        },
+        {
+          "id": "px4",
+          "passcode": 99726621
+        },
+        {
+          "id": "px5",
+          "passcode": 99726621
+        },
+        {
+          "id": "px6",
+          "passcode": 26847978
+        },
+        {
+          "id": "px7",
+          "passcode": 65711558
+        }
+      ],
+      "opening": [
+        "pc0"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "oc0",
+          "passcode": 14558127
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "oc0"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "duelingbook-replay-v1"
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "n0",
+        "actor": "player",
+        "action": "other",
+        "note": "Guided presentation, not engine certified. Main Phase 1; empty own",
+        "presentation": {
+          "play": "Guided presentation, not engine certified. Main Phase 1; empty own field, GY and banishment, Normal Summon available. No prior effects or locks. Resolve unopposed; decline optional effects unless specified. Use the left Extra Monster Zone (EMZ); number Main Monster Zones 1\u20135 from your left. Reserve indicated arrows. For the declaration example assume Effect Veiler is visible and has not activated in this Chain; otherwise name the live threat before it activates. ",
+          "hand": 1,
+          "deck0": 13,
+          "deck1": 0,
+          "extra0": 8,
+          "extra1": 0,
+          "card0": 45536531,
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "field, GY and banishment, Normal Summon available. No prior effects or",
+        "presentation": {
+          "play": "field, GY and banishment, Normal Summon available. No prior effects or",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n1"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "locks. Resolve unopposed; decline optional effects unless specified.",
+        "presentation": {
+          "play": "locks. Resolve unopposed; decline optional effects unless specified.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n2"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Use the left Extra Monster Zone (EMZ); number Main Monster Zones 1\u20135",
+        "presentation": {
+          "play": "Use the left Extra Monster Zone (EMZ); number Main Monster Zones 1\u20135",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n3"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "from your left. Reserve indicated arrows. For the declaration example",
+        "presentation": {
+          "play": "from your left. Reserve indicated arrows. For the declaration example",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n4"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "assume Effect Veiler is visible and has not activated in this Chain;",
+        "presentation": {
+          "play": "assume Effect Veiler is visible and has not activated in this Chain;",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n5"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "otherwise name the live threat before it activates.",
+        "presentation": {
+          "play": "otherwise name the live threat before it activates.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n6"
+      },
+      {
+        "id": "n7",
+        "actor": "player",
+        "action": "other",
+        "note": "Normal Summon Funny Dark Rabbit. Reserve its additional Normal for a",
+        "presentation": {
+          "play": "Normal Summon Funny Dark Rabbit. Reserve its additional Normal for a monster mentioning Toon World; gain this only once. Zone: 4 Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-45536531",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "monster mentioning Toon World; gain this only once. Zone: 4",
+        "presentation": {
+          "play": "monster mentioning Toon World; gain this only once. Zone: 4",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n8"
+      },
+      {
+        "id": "n9",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Funny Dark Rabbit to monster.",
+        "presentation": {
+          "play": "Presentation: move Funny Dark Rabbit from hand to monster.",
+          "piece": 0,
+          "to": "monster",
+          "side": 0,
+          "slot": 3,
+          "position": 1,
+          "code": 45536531,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n10",
+        "actor": "player",
+        "action": "other",
+        "note": "Rabbit places Perfect Toon World face-up from Deck, replacing any",
+        "presentation": {
+          "play": "Rabbit places Perfect Toon World face-up from Deck, replacing any existing Field. It is Toon World here; use its Main Phase effect to add Dark-Eyes Illusionist Faceless Mage. Zone: Field Zone Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-45536531, toon-db-7293697, toon-db-34314989",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "existing Field. It is Toon World here; use its Main Phase effect to",
+        "presentation": {
+          "play": "existing Field. It is Toon World here; use its Main Phase effect to",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n11"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "add Dark-Eyes Illusionist Faceless Mage. Zone: Field Zone",
+        "presentation": {
+          "play": "add Dark-Eyes Illusionist Faceless Mage. Zone: Field Zone",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n12"
+      },
+      {
+        "id": "n13",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Perfect Toon World to spell.",
+        "presentation": {
+          "play": "Presentation: move Perfect Toon World from deck to spell.",
+          "piece": 1,
+          "to": "spell",
+          "side": 0,
+          "slot": 5,
+          "position": 1,
+          "code": 7293697,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n14",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Dark-Eyes Illusionist Faceless Mage to hand.",
+        "presentation": {
+          "play": "Presentation: move Dark-Eyes Illusionist Faceless Mage from deck to hand.",
+          "piece": 4,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 34314989,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n15",
+        "actor": "player",
+        "action": "other",
+        "note": "Discard Mage to place Mind Scan face-up. Keep Rabbit here. World",
+        "presentation": {
+          "play": "Discard Mage to place Mind Scan face-up. Keep Rabbit here. World supplies the Toon card: inspect their hand and Set cards before choosing a name. Costs: Discard Mage Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-34314989, toon-db-34298391, toon-db-7293697, toon-db-45536531",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "supplies the Toon card: inspect their hand and Set cards before",
+        "presentation": {
+          "play": "supplies the Toon card: inspect their hand and Set cards before",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n16"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "choosing a name. Costs: Discard Mage",
+        "presentation": {
+          "play": "choosing a name. Costs: Discard Mage",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n17"
+      },
+      {
+        "id": "n18",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Dark-Eyes Illusionist Faceless Mage to grave.",
+        "presentation": {
+          "play": "Presentation: move Dark-Eyes Illusionist Faceless Mage from hand to grave.",
+          "piece": 4,
+          "to": "grave",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 34314989,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n19",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Mind Scan to spell.",
+        "presentation": {
+          "play": "Presentation: move Mind Scan from deck to spell.",
+          "piece": 5,
+          "to": "spell",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 34298391,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n20",
+        "actor": "player",
+        "action": "other",
+        "note": "With Rabbit a Toon and World a Toon Spell, declare Effect Veiler with",
+        "presentation": {
+          "play": "With Rabbit a Toon and World a Toon Spell, declare Effect Veiler with Mind Scan. At the start of resolution, apply World to banish Rabbit until just after this effect resolves. Scan must stay face-up; Rabbit returns, not a new Summon. Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-34298391, toon-db-7293697, toon-db-45536531, toon-db-97268402",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Mind Scan. At the start of resolution, apply World to banish Rabbit",
+        "presentation": {
+          "play": "Mind Scan. At the start of resolution, apply World to banish Rabbit",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n21"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "until just after this effect resolves. Scan must stay face-up; Rabbit",
+        "presentation": {
+          "play": "until just after this effect resolves. Scan must stay face-up; Rabbit",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n22"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "returns, not a new Summon.",
+        "presentation": {
+          "play": "returns, not a new Summon.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n23"
+      },
+      {
+        "id": "n24",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Funny Dark Rabbit to banished.",
+        "presentation": {
+          "play": "Presentation: move Funny Dark Rabbit from monster to banished.",
+          "piece": 0,
+          "to": "banished",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 45536531,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n25",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Funny Dark Rabbit to monster.",
+        "presentation": {
+          "play": "Presentation: move Funny Dark Rabbit from banished to monster.",
+          "piece": 0,
+          "to": "monster",
+          "side": 0,
+          "slot": 3,
+          "position": 1,
+          "code": 45536531,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n26",
+        "actor": "player",
+        "action": "other",
+        "note": "Use the returned Rabbit\u2019s fresh effect to place World #2 over #1. The",
+        "presentation": {
+          "play": "Use the returned Rabbit\u2019s fresh effect to place World #2 over #1. The first goes to the GY. Rabbit\u2019s original name cannot be blinked again this turn. Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-45536531, toon-db-7293697",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "first goes to the GY. Rabbit\u2019s original name cannot be blinked again",
+        "presentation": {
+          "play": "first goes to the GY. Rabbit\u2019s original name cannot be blinked again",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n27"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "this turn.",
+        "presentation": {
+          "play": "this turn.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n28"
+      },
+      {
+        "id": "n29",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Perfect Toon World from spell to grave.",
+        "presentation": {
+          "play": "Presentation: move Perfect Toon World from spell to grave.",
+          "piece": 1,
+          "to": "grave",
+          "side": 0,
+          "slot": 1,
+          "position": 1,
+          "code": 7293697,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n30",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Perfect Toon World to spell.",
+        "presentation": {
+          "play": "Presentation: move Perfect Toon World from deck to spell.",
+          "piece": 2,
+          "to": "spell",
+          "side": 0,
+          "slot": 5,
+          "position": 1,
+          "code": 7293697,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n31",
+        "actor": "player",
+        "action": "other",
+        "note": "World #2 adds Animimicat. Use Rabbit\u2019s additional Normal Summon for",
+        "presentation": {
+          "play": "World #2 adds Animimicat. Use Rabbit\u2019s additional Normal Summon for it. Zone: 5 Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-7293697, toon-db-72921536, toon-db-45536531",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "it. Zone: 5",
+        "presentation": {
+          "play": "it. Zone: 5",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n32"
+      },
+      {
+        "id": "n33",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Animimicat to hand.",
+        "presentation": {
+          "play": "Presentation: move Animimicat from deck to hand.",
+          "piece": 6,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 72921536,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n34",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Animimicat to monster.",
+        "presentation": {
+          "play": "Presentation: move Animimicat from hand to monster.",
+          "piece": 6,
+          "to": "monster",
+          "side": 0,
+          "slot": 4,
+          "position": 1,
+          "code": 72921536,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n35",
+        "actor": "player",
+        "action": "other",
+        "note": "Activate Animimicat. On resolution Tribute the spent Rabbit and",
+        "presentation": {
+          "play": "Activate Animimicat. On resolution Tribute the spent Rabbit and Special Summon Rabbit #2 from Deck. The Tribute is not a cost. Zone: 4 Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-72921536, toon-db-45536531",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Special Summon Rabbit #2 from Deck. The Tribute is not a cost. Zone: 4",
+        "presentation": {
+          "play": "Special Summon Rabbit #2 from Deck. The Tribute is not a cost. Zone: 4",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n36"
+      },
+      {
+        "id": "n37",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Funny Dark Rabbit to grave.",
+        "presentation": {
+          "play": "Presentation: move Funny Dark Rabbit from monster to grave.",
+          "piece": 0,
+          "to": "grave",
+          "side": 0,
+          "slot": 2,
+          "position": 1,
+          "code": 45536531,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n38",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Funny Dark Rabbit to monster.",
+        "presentation": {
+          "play": "Presentation: move Funny Dark Rabbit from deck to monster.",
+          "piece": 7,
+          "to": "monster",
+          "side": 0,
+          "slot": 3,
+          "position": 1,
+          "code": 45536531,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n39",
+        "actor": "player",
+        "action": "other",
+        "note": "Rabbit #2 places World #3 over #2. This is the final Field search",
+        "presentation": {
+          "play": "Rabbit #2 places World #3 over #2. This is the final Field search available this turn. Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-45536531, toon-db-7293697",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "available this turn.",
+        "presentation": {
+          "play": "available this turn.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n40"
+      },
+      {
+        "id": "n41",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Perfect Toon World from spell to grave.",
+        "presentation": {
+          "play": "Presentation: move Perfect Toon World from spell to grave.",
+          "piece": 2,
+          "to": "grave",
+          "side": 0,
+          "slot": 3,
+          "position": 1,
+          "code": 7293697,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n42",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Perfect Toon World to spell.",
+        "presentation": {
+          "play": "Presentation: move Perfect Toon World from deck to spell.",
+          "piece": 3,
+          "to": "spell",
+          "side": 0,
+          "slot": 5,
+          "position": 1,
+          "code": 7293697,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n43",
+        "actor": "player",
+        "action": "other",
+        "note": "Use World to add Evil Box. With Toon World up, Special Summon Box from",
+        "presentation": {
+          "play": "Use World to add Evil Box. With Toon World up, Special Summon Box from hand and Set Toon Terror from Deck. The Counter Trap is for next turn. Zone: Box in 2; Terror in Spell/Trap Zone. Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-7293697, toon-db-8915275, toon-db-53094821",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "hand and Set Toon Terror from Deck. The Counter Trap is for next turn.",
+        "presentation": {
+          "play": "hand and Set Toon Terror from Deck. The Counter Trap is for next turn.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n44"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Zone: Box in 2; Terror in Spell/Trap Zone.",
+        "presentation": {
+          "play": "Zone: Box in 2; Terror in Spell/Trap Zone.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n45"
+      },
+      {
+        "id": "n46",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Evil Box to hand.",
+        "presentation": {
+          "play": "Presentation: move Evil Box from deck to hand.",
+          "piece": 8,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 8915275,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n47",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Evil Box to monster.",
+        "presentation": {
+          "play": "Presentation: move Evil Box from hand to monster.",
+          "piece": 8,
+          "to": "monster",
+          "side": 0,
+          "slot": 1,
+          "position": 1,
+          "code": 8915275,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n48",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Toon Terror to spell.",
+        "presentation": {
+          "play": "Presentation: move Toon Terror from deck to spell.",
+          "piece": 9,
+          "to": "spell",
+          "side": 0,
+          "slot": 1,
+          "position": 8,
+          "code": 53094821,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n49",
+        "actor": "player",
+        "action": "other",
+        "note": "Link Summon Arms Mouser with Cat and the second Rabbit. Its Link",
+        "presentation": {
+          "play": "Link Summon Arms Mouser with Cat and the second Rabbit. Its Link trigger sends Kitt from Deck and Bucephalus II from Extra; leave Box in 2. Locks: Rest of turn: only Beasts, Beast-Warriors or Winged Beasts from the Extra Deck. Zone: EMZ \u2192 1 and 3 Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-33781156, toon-db-72921536, toon-db-45536531, toon-db-56196385, toon-db-10019086",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "trigger sends Kitt from Deck and Bucephalus II from Extra; leave Box",
+        "presentation": {
+          "play": "trigger sends Kitt from Deck and Bucephalus II from Extra; leave Box",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n50"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "in 2. Locks: Rest of turn: only Beasts, Beast-Warriors or Winged",
+        "presentation": {
+          "play": "in 2. Locks: Rest of turn: only Beasts, Beast-Warriors or Winged",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n51"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Beasts from the Extra Deck. Zone: EMZ \u2192 1 and 3",
+        "presentation": {
+          "play": "Beasts from the Extra Deck. Zone: EMZ \u2192 1 and 3",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n52"
+      },
+      {
+        "id": "n53",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Animimicat to grave.",
+        "presentation": {
+          "play": "Presentation: move Animimicat from monster to grave.",
+          "piece": 6,
+          "to": "grave",
+          "side": 0,
+          "slot": 4,
+          "position": 1,
+          "code": 72921536,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n54",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Funny Dark Rabbit to grave.",
+        "presentation": {
+          "play": "Presentation: move Funny Dark Rabbit from monster to grave.",
+          "piece": 7,
+          "to": "grave",
+          "side": 0,
+          "slot": 5,
+          "position": 1,
+          "code": 45536531,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n55",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Arms Mouser to monster.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Arms Mouser from extra to monster.",
+          "piece": 60,
+          "to": "monster",
+          "side": 0,
+          "slot": 5,
+          "position": 1,
+          "code": 33781156,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n56",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Kitt to grave.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Kitt from deck to grave.",
+          "piece": 10,
+          "to": "grave",
+          "side": 0,
+          "slot": 6,
+          "position": 1,
+          "code": 56196385,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n57",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Arms Bucephalus II to grave.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Arms Bucephalus II from extra to grave.",
+          "piece": 61,
+          "to": "grave",
+          "side": 0,
+          "slot": 7,
+          "position": 1,
+          "code": 10019086,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n58",
+        "actor": "player",
+        "action": "other",
+        "note": "Kitt sends Nervall from Deck; Bucephalus sends Chimera the King of",
+        "presentation": {
+          "play": "Kitt sends Nervall from Deck; Bucephalus sends Chimera the King of Phantom Beasts from Extra. On the next Chain Nervall adds Tri-Brigade Springans Kitt. Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-56196385, toon-db-14816857, toon-db-10019086, toon-db-1769875, toon-db-19304410",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Phantom Beasts from Extra. On the next Chain Nervall adds Tri-Brigade",
+        "presentation": {
+          "play": "Phantom Beasts from Extra. On the next Chain Nervall adds Tri-Brigade",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n59"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Springans Kitt.",
+        "presentation": {
+          "play": "Springans Kitt.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n60"
+      },
+      {
+        "id": "n61",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Nervall to grave.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Nervall from deck to grave.",
+          "piece": 11,
+          "to": "grave",
+          "side": 0,
+          "slot": 8,
+          "position": 1,
+          "code": 14816857,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n62",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Chimera the King of Phantom Beasts to grave.",
+        "presentation": {
+          "play": "Presentation: move Chimera the King of Phantom Beasts from extra to grave.",
+          "piece": 62,
+          "to": "grave",
+          "side": 0,
+          "slot": 9,
+          "position": 1,
+          "code": 1769875,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n63",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Springans Kitt to hand.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Springans Kitt from deck to hand.",
+          "piece": 12,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 19304410,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n64",
+        "actor": "player",
+        "action": "other",
+        "note": "With Mouser up, Special Summon Springans Kitt from hand to 5. Link",
+        "presentation": {
+          "play": "With Mouser up, Special Summon Springans Kitt from hand to 5. Link that Level 4 LIGHT Beast into Snatchy at 3. Skip Snatchy\u2019s Field effect. Springans Kitt revives Nervall in Defense at 4. Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-33781156, toon-db-19304410, toon-db-30581601, toon-db-14816857",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "that Level 4 LIGHT Beast into Snatchy at 3. Skip Snatchy\u2019s Field",
+        "presentation": {
+          "play": "that Level 4 LIGHT Beast into Snatchy at 3. Skip Snatchy\u2019s Field",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n65"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "effect. Springans Kitt revives Nervall in Defense at 4.",
+        "presentation": {
+          "play": "effect. Springans Kitt revives Nervall in Defense at 4.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n66"
+      },
+      {
+        "id": "n67",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Springans Kitt to monster.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Springans Kitt from hand to monster.",
+          "piece": 12,
+          "to": "monster",
+          "side": 0,
+          "slot": 4,
+          "position": 1,
+          "code": 19304410,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n68",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Springans Kitt to grave.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Springans Kitt from monster to grave.",
+          "piece": 12,
+          "to": "grave",
+          "side": 0,
+          "slot": 10,
+          "position": 1,
+          "code": 19304410,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n69",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Yummy\u2605Snatchy to monster.",
+        "presentation": {
+          "play": "Presentation: move Yummy\u2605Snatchy from extra to monster.",
+          "piece": 63,
+          "to": "monster",
+          "side": 0,
+          "slot": 2,
+          "position": 1,
+          "code": 30581601,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n70",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Nervall to monster.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Nervall from grave to monster.",
+          "piece": 11,
+          "to": "monster",
+          "side": 0,
+          "slot": 3,
+          "position": 4,
+          "code": 14816857,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n71",
+        "actor": "player",
+        "action": "other",
+        "note": "Nervall banishes four to Special Summon Shuraig #1 to 1. Decline its",
+        "presentation": {
+          "play": "Nervall banishes four to Special Summon Shuraig #1 to 1. Decline its banish. Preserve Cat, Chimera and Rabbit #2 in GY. Costs: Banish Kitt, Rabbit #1, Bucephalus II and Springans Kitt from GY Locks: Rest of turn: only Beasts, Beast-Warriors or Winged Beasts as Link Material. Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-14816857, toon-db-99726621, toon-db-56196385, toon-db-45536531, toon-db-10019086, toon-db-19304410",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "banish. Preserve Cat, Chimera and Rabbit #2 in GY. Costs: Banish Kitt,",
+        "presentation": {
+          "play": "banish. Preserve Cat, Chimera and Rabbit #2 in GY. Costs: Banish Kitt,",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n72"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Rabbit #1, Bucephalus II and Springans Kitt from GY Locks: Rest of",
+        "presentation": {
+          "play": "Rabbit #1, Bucephalus II and Springans Kitt from GY Locks: Rest of",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n73"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "turn: only Beasts, Beast-Warriors or Winged Beasts as Link Material.",
+        "presentation": {
+          "play": "turn: only Beasts, Beast-Warriors or Winged Beasts as Link Material.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n74"
+      },
+      {
+        "id": "n75",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Kitt to banished.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Kitt from grave to banished.",
+          "piece": 10,
+          "to": "banished",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 56196385,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n76",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Funny Dark Rabbit to banished.",
+        "presentation": {
+          "play": "Presentation: move Funny Dark Rabbit from grave to banished.",
+          "piece": 0,
+          "to": "banished",
+          "side": 0,
+          "slot": 1,
+          "position": 1,
+          "code": 45536531,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n77",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Arms Bucephalus II to banished.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Arms Bucephalus II from grave to banished.",
+          "piece": 61,
+          "to": "banished",
+          "side": 0,
+          "slot": 2,
+          "position": 1,
+          "code": 10019086,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n78",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Springans Kitt to banished.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Springans Kitt from grave to banished.",
+          "piece": 12,
+          "to": "banished",
+          "side": 0,
+          "slot": 3,
+          "position": 1,
+          "code": 19304410,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n79",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Shuraig the Ominous Omen to monster.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Shuraig the Ominous Omen from extra to monster.",
+          "piece": 64,
+          "to": "monster",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 99726621,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n80",
+        "actor": "player",
+        "action": "other",
+        "note": "Link Snatchy and Shuraig as one each into Ferrijit at 3 under Mouser.",
+        "presentation": {
+          "play": "Link Snatchy and Shuraig as one each into Ferrijit at 3 under Mouser. Shuraig\u2019s GY search can now reach Level 4: add Fraktall. Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-30581601, toon-db-99726621, toon-db-26847978, toon-db-33781156, toon-db-87209160",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Shuraig\u2019s GY search can now reach Level 4: add Fraktall.",
+        "presentation": {
+          "play": "Shuraig\u2019s GY search can now reach Level 4: add Fraktall.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n81"
+      },
+      {
+        "id": "n82",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Yummy\u2605Snatchy to grave.",
+        "presentation": {
+          "play": "Presentation: move Yummy\u2605Snatchy from monster to grave.",
+          "piece": 63,
+          "to": "grave",
+          "side": 0,
+          "slot": 6,
+          "position": 1,
+          "code": 30581601,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n83",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Shuraig the Ominous Omen to grave.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Shuraig the Ominous Omen from monster to grave.",
+          "piece": 64,
+          "to": "grave",
+          "side": 0,
+          "slot": 7,
+          "position": 1,
+          "code": 99726621,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n84",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Ferrijit the Barren Blossom to monster.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Ferrijit the Barren Blossom from extra to monster.",
+          "piece": 66,
+          "to": "monster",
+          "side": 0,
+          "slot": 2,
+          "position": 1,
+          "code": 26847978,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n85",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Fraktall to hand.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Fraktall from deck to hand.",
+          "piece": 13,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 87209160,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n86",
+        "actor": "player",
+        "action": "other",
+        "note": "Ferrijit Special Summons Fraktall from hand to 5. Use its field effect",
+        "presentation": {
+          "play": "Ferrijit Special Summons Fraktall from hand to 5. Use its field effect to Special Summon Double Dragon Lords to Mouser\u2019s free arrow at 1. Costs: Banish Snatchy and Rabbit #2 from GY Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-26847978, toon-db-87209160, toon-db-65711558, toon-db-33781156, toon-db-30581601, toon-db-45536531",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "to Special Summon Double Dragon Lords to Mouser\u2019s free arrow at 1.",
+        "presentation": {
+          "play": "to Special Summon Double Dragon Lords to Mouser\u2019s free arrow at 1.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n87"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Costs: Banish Snatchy and Rabbit #2 from GY",
+        "presentation": {
+          "play": "Costs: Banish Snatchy and Rabbit #2 from GY",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n88"
+      },
+      {
+        "id": "n89",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Fraktall to monster.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Fraktall from hand to monster.",
+          "piece": 13,
+          "to": "monster",
+          "side": 0,
+          "slot": 4,
+          "position": 1,
+          "code": 87209160,
+          "turn": 1
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Move Yummy\u2605Snatchy to banished.",
+        "presentation": {
+          "play": "Presentation: move Yummy\u2605Snatchy from grave to banished.",
+          "piece": 63,
+          "to": "banished",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 30581601,
+          "turn": 1
+        },
+        "id": "n90"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Move Funny Dark Rabbit #2 to banished.",
+        "presentation": {
+          "play": "Presentation: move Funny Dark Rabbit #2 from grave to banished.",
+          "piece": 7,
+          "to": "banished",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 45536531,
+          "turn": 1
+        },
+        "id": "n91"
+      },
+      {
+        "id": "n92",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Ancient Warriors Oath - Double Dragon Lords to monster.",
+        "presentation": {
+          "play": "Presentation: move Ancient Warriors Oath - Double Dragon Lords from extra to monster.",
+          "piece": 67,
+          "to": "monster",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 65711558,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n93",
+        "actor": "player",
+        "action": "other",
+        "note": "Link Ferrijit (2), Nervall (1) and Fraktall (1) into Shuraig #2 at 3.",
+        "presentation": {
+          "play": "Link Ferrijit (2), Nervall (1) and Fraktall (1) into Shuraig #2 at 3. Keep Mouser. Skip the optional hand filter and banish. Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-26847978, toon-db-14816857, toon-db-87209160, toon-db-99726621, toon-db-33781156",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Keep Mouser. Skip the optional hand filter and banish.",
+        "presentation": {
+          "play": "Keep Mouser. Skip the optional hand filter and banish.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n94"
+      },
+      {
+        "id": "n95",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Ferrijit the Barren Blossom to grave.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Ferrijit the Barren Blossom from monster to grave.",
+          "piece": 66,
+          "to": "grave",
+          "side": 0,
+          "slot": 8,
+          "position": 1,
+          "code": 26847978,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n96",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Nervall to grave.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Nervall from monster to grave.",
+          "piece": 11,
+          "to": "grave",
+          "side": 0,
+          "slot": 9,
+          "position": 1,
+          "code": 14816857,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n97",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Fraktall to grave.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Fraktall from monster to grave.",
+          "piece": 13,
+          "to": "grave",
+          "side": 0,
+          "slot": 10,
+          "position": 1,
+          "code": 87209160,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n98",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Shuraig the Ominous Omen to monster.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Shuraig the Ominous Omen from extra to monster.",
+          "piece": 65,
+          "to": "monster",
+          "side": 0,
+          "slot": 2,
+          "position": 1,
+          "code": 99726621,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n99",
+        "actor": "player",
+        "action": "other",
+        "note": "Box targets Mage in GY. Blink Box with World on resolution, bottom",
+        "presentation": {
+          "play": "Box targets Mage in GY. Blink Box with World on resolution, bottom Mage, return Box. On a fresh Chain use it again to return Shuraig #1 from GY to the Extra Deck. Sources: toon-trif-23, toon-trif-28, toon-trif-30, toon-y-rabbit, toon-db-8915275, toon-db-34314989, toon-db-7293697, toon-db-99726621",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Mage, return Box. On a fresh Chain use it again to return Shuraig #1",
+        "presentation": {
+          "play": "Mage, return Box. On a fresh Chain use it again to return Shuraig #1",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n100"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "from GY to the Extra Deck.",
+        "presentation": {
+          "play": "from GY to the Extra Deck.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n101"
+      },
+      {
+        "id": "n102",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Evil Box to banished.",
+        "presentation": {
+          "play": "Presentation: move Evil Box from monster to banished.",
+          "piece": 8,
+          "to": "banished",
+          "side": 0,
+          "slot": 4,
+          "position": 1,
+          "code": 8915275,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n103",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Dark-Eyes Illusionist Faceless Mage to deck.",
+        "presentation": {
+          "play": "Presentation: move Dark-Eyes Illusionist Faceless Mage from grave to deck.",
+          "piece": 4,
+          "to": "deck",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 34314989,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n104",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Evil Box to monster.",
+        "presentation": {
+          "play": "Presentation: move Evil Box from banished to monster.",
+          "piece": 8,
+          "to": "monster",
+          "side": 0,
+          "slot": 1,
+          "position": 1,
+          "code": 8915275,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n105",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Tri-Brigade Shuraig the Ominous Omen to extra.",
+        "presentation": {
+          "play": "Presentation: move Tri-Brigade Shuraig the Ominous Omen from grave to extra.",
+          "piece": 64,
+          "to": "extra",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 99726621,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n106",
+        "actor": "player",
+        "action": "other",
+        "note": "Outcome: Send Mouser for Lords to target and bounce a face-up card. In",
+        "presentation": {
+          "play": "Outcome: Send Mouser for Lords to target and bounce a face-up card. In the next Chain Mouser can turn a different eligible face-up monster face-down. Follow-up: On their turn banish Chimera from GY targeting Cat there. Reviving Cat triggers Shuraig in a new Chain; only one Shuraig banish that turn. Keep World for Cat and Terror. Locks: Rest of turn: only Beasts, Beast-Warriors or Winged Beasts as Link Material.; Rest of turn: only Beasts, Beast-Warriors or Winged Beasts from the Extra Deck.",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "the next Chain Mouser can turn a different eligible face-up monster",
+        "presentation": {
+          "play": "the next Chain Mouser can turn a different eligible face-up monster",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n107"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "face-down. Follow-up: On their turn banish Chimera from GY targeting",
+        "presentation": {
+          "play": "face-down. Follow-up: On their turn banish Chimera from GY targeting",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n108"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Cat there. Reviving Cat triggers Shuraig in a new Chain; only one",
+        "presentation": {
+          "play": "Cat there. Reviving Cat triggers Shuraig in a new Chain; only one",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n109"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Shuraig banish that turn. Keep World for Cat and Terror. Locks: Rest",
+        "presentation": {
+          "play": "Shuraig banish that turn. Keep World for Cat and Terror. Locks: Rest",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n110"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "of turn: only Beasts, Beast-Warriors or Winged Beasts as Link",
+        "presentation": {
+          "play": "of turn: only Beasts, Beast-Warriors or Winged Beasts as Link",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n111"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Material.; Rest of turn: only Beasts, Beast-Warriors or Winged Beasts",
+        "presentation": {
+          "play": "Material.; Rest of turn: only Beasts, Beast-Warriors or Winged Beasts",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n112"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "from the Extra Deck.",
+        "presentation": {
+          "play": "from the Extra Deck.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n113"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "source": "n0",
+        "target": "n1",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e1",
+        "source": "n1",
+        "target": "n2",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "n2",
+        "target": "n3",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e3",
+        "source": "n3",
+        "target": "n4",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e4",
+        "source": "n4",
+        "target": "n5",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e5",
+        "source": "n5",
+        "target": "n6",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e6",
+        "source": "n6",
+        "target": "n7",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e7",
+        "source": "n7",
+        "target": "n8",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e8",
+        "source": "n8",
+        "target": "n9",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e9",
+        "source": "n9",
+        "target": "n10",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e10",
+        "source": "n10",
+        "target": "n11",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e11",
+        "source": "n11",
+        "target": "n12",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e12",
+        "source": "n12",
+        "target": "n13",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e13",
+        "source": "n13",
+        "target": "n14",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e14",
+        "source": "n14",
+        "target": "n15",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e15",
+        "source": "n15",
+        "target": "n16",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e16",
+        "source": "n16",
+        "target": "n17",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e17",
+        "source": "n17",
+        "target": "n18",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e18",
+        "source": "n18",
+        "target": "n19",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e19",
+        "source": "n19",
+        "target": "n20",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e20",
+        "source": "n20",
+        "target": "n21",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e21",
+        "source": "n21",
+        "target": "n22",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e22",
+        "source": "n22",
+        "target": "n23",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e23",
+        "source": "n23",
+        "target": "n24",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e24",
+        "source": "n24",
+        "target": "n25",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e25",
+        "source": "n25",
+        "target": "n26",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e26",
+        "source": "n26",
+        "target": "n27",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e27",
+        "source": "n27",
+        "target": "n28",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e28",
+        "source": "n28",
+        "target": "n29",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e29",
+        "source": "n29",
+        "target": "n30",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e30",
+        "source": "n30",
+        "target": "n31",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e31",
+        "source": "n31",
+        "target": "n32",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e32",
+        "source": "n32",
+        "target": "n33",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e33",
+        "source": "n33",
+        "target": "n34",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e34",
+        "source": "n34",
+        "target": "n35",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e35",
+        "source": "n35",
+        "target": "n36",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e36",
+        "source": "n36",
+        "target": "n37",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e37",
+        "source": "n37",
+        "target": "n38",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e38",
+        "source": "n38",
+        "target": "n39",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e39",
+        "source": "n39",
+        "target": "n40",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e40",
+        "source": "n40",
+        "target": "n41",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e41",
+        "source": "n41",
+        "target": "n42",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e42",
+        "source": "n42",
+        "target": "n43",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e43",
+        "source": "n43",
+        "target": "n44",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e44",
+        "source": "n44",
+        "target": "n45",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e45",
+        "source": "n45",
+        "target": "n46",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e46",
+        "source": "n46",
+        "target": "n47",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e47",
+        "source": "n47",
+        "target": "n48",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e48",
+        "source": "n48",
+        "target": "n49",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e49",
+        "source": "n49",
+        "target": "n50",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e50",
+        "source": "n50",
+        "target": "n51",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e51",
+        "source": "n51",
+        "target": "n52",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e52",
+        "source": "n52",
+        "target": "n53",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e53",
+        "source": "n53",
+        "target": "n54",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e54",
+        "source": "n54",
+        "target": "n55",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e55",
+        "source": "n55",
+        "target": "n56",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e56",
+        "source": "n56",
+        "target": "n57",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e57",
+        "source": "n57",
+        "target": "n58",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e58",
+        "source": "n58",
+        "target": "n59",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e59",
+        "source": "n59",
+        "target": "n60",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e60",
+        "source": "n60",
+        "target": "n61",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e61",
+        "source": "n61",
+        "target": "n62",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e62",
+        "source": "n62",
+        "target": "n63",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e63",
+        "source": "n63",
+        "target": "n64",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e64",
+        "source": "n64",
+        "target": "n65",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e65",
+        "source": "n65",
+        "target": "n66",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e66",
+        "source": "n66",
+        "target": "n67",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e67",
+        "source": "n67",
+        "target": "n68",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e68",
+        "source": "n68",
+        "target": "n69",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e69",
+        "source": "n69",
+        "target": "n70",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e70",
+        "source": "n70",
+        "target": "n71",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e71",
+        "source": "n71",
+        "target": "n72",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e72",
+        "source": "n72",
+        "target": "n73",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e73",
+        "source": "n73",
+        "target": "n74",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e74",
+        "source": "n74",
+        "target": "n75",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e75",
+        "source": "n75",
+        "target": "n76",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e76",
+        "source": "n76",
+        "target": "n77",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e77",
+        "source": "n77",
+        "target": "n78",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e78",
+        "source": "n78",
+        "target": "n79",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e79",
+        "source": "n79",
+        "target": "n80",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e80",
+        "source": "n80",
+        "target": "n81",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e81",
+        "source": "n81",
+        "target": "n82",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e82",
+        "source": "n82",
+        "target": "n83",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e83",
+        "source": "n83",
+        "target": "n84",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e84",
+        "source": "n84",
+        "target": "n85",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e85",
+        "source": "n85",
+        "target": "n86",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e86",
+        "source": "n86",
+        "target": "n87",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e87",
+        "source": "n87",
+        "target": "n88",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e88",
+        "source": "n88",
+        "target": "n89",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e89",
+        "source": "n89",
+        "target": "n90",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e90",
+        "source": "n90",
+        "target": "n91",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e91",
+        "source": "n91",
+        "target": "n92",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e92",
+        "source": "n92",
+        "target": "n93",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e93",
+        "source": "n93",
+        "target": "n94",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e94",
+        "source": "n94",
+        "target": "n95",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e95",
+        "source": "n95",
+        "target": "n96",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e96",
+        "source": "n96",
+        "target": "n97",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e97",
+        "source": "n97",
+        "target": "n98",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e98",
+        "source": "n98",
+        "target": "n99",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e99",
+        "source": "n99",
+        "target": "n100",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e100",
+        "source": "n100",
+        "target": "n101",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e101",
+        "source": "n101",
+        "target": "n102",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e102",
+        "source": "n102",
+        "target": "n103",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e103",
+        "source": "n103",
+        "target": "n104",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e104",
+        "source": "n104",
+        "target": "n105",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e105",
+        "source": "n105",
+        "target": "n106",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e106",
+        "source": "n106",
+        "target": "n107",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e107",
+        "source": "n107",
+        "target": "n108",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e108",
+        "source": "n108",
+        "target": "n109",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e109",
+        "source": "n109",
+        "target": "n110",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e110",
+        "source": "n110",
+        "target": "n111",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e111",
+        "source": "n111",
+        "target": "n112",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e112",
+        "source": "n112",
+        "target": "n113",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "line",
+        "name": "Guided line",
+        "root": "n0",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "n0",
+        "variant": "line"
+      }
+    ],
+    "goals": []
+  }
+}

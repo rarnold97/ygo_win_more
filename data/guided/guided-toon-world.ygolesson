@@ -1,0 +1,1118 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "guided-toon-world",
+  "revision": 1,
+  "title": "World first \u2192 Scan and a live Cat",
+  "objective": "Follow the guided presentation and source notes.",
+  "provenance": "data/guides/toon.json; TCG text, copy budget and zones checked December 19. Explicit material choices are editorial; not a replay. Reconstructed presentation, not engine certified.",
+  "status": "draft",
+  "recording": null,
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "pc0",
+          "passcode": 7293697
+        },
+        {
+          "id": "pc1",
+          "passcode": 45536531
+        },
+        {
+          "id": "pc2",
+          "passcode": 7293697
+        },
+        {
+          "id": "pc3",
+          "passcode": 34314989
+        },
+        {
+          "id": "pc4",
+          "passcode": 34298391
+        },
+        {
+          "id": "pc5",
+          "passcode": 7293697
+        },
+        {
+          "id": "pc6",
+          "passcode": 72921536
+        },
+        {
+          "id": "pc7",
+          "passcode": 45536531
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "pc0"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "oc0",
+          "passcode": 14558127
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "oc0"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "duelingbook-replay-v1"
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "n0",
+        "actor": "player",
+        "action": "other",
+        "note": "Guided presentation, not engine certified. Main Phase 1; empty own",
+        "presentation": {
+          "play": "Guided presentation, not engine certified. Main Phase 1; empty own field, GY and banishment, Normal Summon available. No prior effects or locks. Resolve unopposed; decline optional effects unless specified. Use the left Extra Monster Zone (EMZ); number Main Monster Zones 1\u20135 from your left. Reserve indicated arrows. For the declaration example assume Effect Veiler is visible and has not activated in this Chain; otherwise name the live threat before it activates. ",
+          "hand": 1,
+          "deck0": 7,
+          "deck1": 0,
+          "extra0": 0,
+          "extra1": 0,
+          "card0": 7293697,
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "field, GY and banishment, Normal Summon available. No prior effects or",
+        "presentation": {
+          "play": "field, GY and banishment, Normal Summon available. No prior effects or",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n1"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "locks. Resolve unopposed; decline optional effects unless specified.",
+        "presentation": {
+          "play": "locks. Resolve unopposed; decline optional effects unless specified.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n2"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Use the left Extra Monster Zone (EMZ); number Main Monster Zones 1\u20135",
+        "presentation": {
+          "play": "Use the left Extra Monster Zone (EMZ); number Main Monster Zones 1\u20135",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n3"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "from your left. Reserve indicated arrows. For the declaration example",
+        "presentation": {
+          "play": "from your left. Reserve indicated arrows. For the declaration example",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n4"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "assume Effect Veiler is visible and has not activated in this Chain;",
+        "presentation": {
+          "play": "assume Effect Veiler is visible and has not activated in this Chain;",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n5"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "otherwise name the live threat before it activates.",
+        "presentation": {
+          "play": "otherwise name the live threat before it activates.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n6"
+      },
+      {
+        "id": "n7",
+        "actor": "player",
+        "action": "other",
+        "note": "Activate Perfect Toon World and search Rabbit. This spends search one",
+        "presentation": {
+          "play": "Activate Perfect Toon World and search Rabbit. This spends search one before a monster hits play. Sources: toon-trif-6, toon-trif-8, toon-y-rabbit, toon-db-7293697, toon-db-45536531",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "before a monster hits play.",
+        "presentation": {
+          "play": "before a monster hits play.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n8"
+      },
+      {
+        "id": "n9",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Perfect Toon World to spell.",
+        "presentation": {
+          "play": "Presentation: move Perfect Toon World from hand to spell.",
+          "piece": 0,
+          "to": "spell",
+          "side": 0,
+          "slot": 5,
+          "position": 1,
+          "code": 7293697,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n10",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Funny Dark Rabbit to hand.",
+        "presentation": {
+          "play": "Presentation: move Funny Dark Rabbit from deck to hand.",
+          "piece": 1,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 45536531,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n11",
+        "actor": "player",
+        "action": "other",
+        "note": "Normal Summon Funny Dark Rabbit. Reserve its additional Normal for a",
+        "presentation": {
+          "play": "Normal Summon Funny Dark Rabbit. Reserve its additional Normal for a monster mentioning Toon World; gain this only once. Zone: 4 Sources: toon-trif-6, toon-trif-8, toon-y-rabbit, toon-db-45536531",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "monster mentioning Toon World; gain this only once. Zone: 4",
+        "presentation": {
+          "play": "monster mentioning Toon World; gain this only once. Zone: 4",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n12"
+      },
+      {
+        "id": "n13",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Funny Dark Rabbit to monster.",
+        "presentation": {
+          "play": "Presentation: move Funny Dark Rabbit from hand to monster.",
+          "piece": 1,
+          "to": "monster",
+          "side": 0,
+          "slot": 3,
+          "position": 1,
+          "code": 45536531,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n14",
+        "actor": "player",
+        "action": "other",
+        "note": "Rabbit places World #2 from Deck over the opening Field. Use this new",
+        "presentation": {
+          "play": "Rabbit places World #2 from Deck over the opening Field. Use this new copy to search Dark-Eyes Illusionist Faceless Mage. Zone: Field Zone Sources: toon-trif-6, toon-trif-8, toon-y-rabbit, toon-db-45536531, toon-db-7293697, toon-db-34314989",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "copy to search Dark-Eyes Illusionist Faceless Mage. Zone: Field Zone",
+        "presentation": {
+          "play": "copy to search Dark-Eyes Illusionist Faceless Mage. Zone: Field Zone",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n15"
+      },
+      {
+        "id": "n16",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Perfect Toon World from spell to grave.",
+        "presentation": {
+          "play": "Presentation: move Perfect Toon World from spell to grave.",
+          "piece": 0,
+          "to": "grave",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 7293697,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n17",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Perfect Toon World to spell.",
+        "presentation": {
+          "play": "Presentation: move Perfect Toon World from deck to spell.",
+          "piece": 2,
+          "to": "spell",
+          "side": 0,
+          "slot": 5,
+          "position": 1,
+          "code": 7293697,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n18",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Dark-Eyes Illusionist Faceless Mage to hand.",
+        "presentation": {
+          "play": "Presentation: move Dark-Eyes Illusionist Faceless Mage from deck to hand.",
+          "piece": 3,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 34314989,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n19",
+        "actor": "player",
+        "action": "other",
+        "note": "Discard Mage to place Mind Scan face-up. Keep Rabbit here. World",
+        "presentation": {
+          "play": "Discard Mage to place Mind Scan face-up. Keep Rabbit here. World supplies the Toon card: inspect their hand and Set cards before choosing a name. Costs: Discard Mage Sources: toon-trif-6, toon-trif-8, toon-y-rabbit, toon-db-34314989, toon-db-34298391, toon-db-7293697, toon-db-45536531",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "supplies the Toon card: inspect their hand and Set cards before",
+        "presentation": {
+          "play": "supplies the Toon card: inspect their hand and Set cards before",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n20"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "choosing a name. Costs: Discard Mage",
+        "presentation": {
+          "play": "choosing a name. Costs: Discard Mage",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n21"
+      },
+      {
+        "id": "n22",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Dark-Eyes Illusionist Faceless Mage to grave.",
+        "presentation": {
+          "play": "Presentation: move Dark-Eyes Illusionist Faceless Mage from hand to grave.",
+          "piece": 3,
+          "to": "grave",
+          "side": 0,
+          "slot": 1,
+          "position": 1,
+          "code": 34314989,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n23",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Mind Scan to spell.",
+        "presentation": {
+          "play": "Presentation: move Mind Scan from deck to spell.",
+          "piece": 4,
+          "to": "spell",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 34298391,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n24",
+        "actor": "player",
+        "action": "other",
+        "note": "With Rabbit a Toon and World a Toon Spell, declare Effect Veiler with",
+        "presentation": {
+          "play": "With Rabbit a Toon and World a Toon Spell, declare Effect Veiler with Mind Scan. At the start of resolution, apply World to banish Rabbit until just after this effect resolves. Scan must stay face-up; Rabbit returns, not a new Summon. Sources: toon-trif-6, toon-trif-8, toon-y-rabbit, toon-db-34298391, toon-db-7293697, toon-db-45536531, toon-db-97268402",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Mind Scan. At the start of resolution, apply World to banish Rabbit",
+        "presentation": {
+          "play": "Mind Scan. At the start of resolution, apply World to banish Rabbit",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n25"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "until just after this effect resolves. Scan must stay face-up; Rabbit",
+        "presentation": {
+          "play": "until just after this effect resolves. Scan must stay face-up; Rabbit",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n26"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "returns, not a new Summon.",
+        "presentation": {
+          "play": "returns, not a new Summon.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n27"
+      },
+      {
+        "id": "n28",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Funny Dark Rabbit to banished.",
+        "presentation": {
+          "play": "Presentation: move Funny Dark Rabbit from monster to banished.",
+          "piece": 1,
+          "to": "banished",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 45536531,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n29",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Funny Dark Rabbit to monster.",
+        "presentation": {
+          "play": "Presentation: move Funny Dark Rabbit from banished to monster.",
+          "piece": 1,
+          "to": "monster",
+          "side": 0,
+          "slot": 3,
+          "position": 1,
+          "code": 45536531,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n30",
+        "actor": "player",
+        "action": "other",
+        "note": "Returned Rabbit replaces World #2 with #3. Use the last search for Cat",
+        "presentation": {
+          "play": "Returned Rabbit replaces World #2 with #3. Use the last search for Cat and additional Normal Summon it in 5. Sources: toon-trif-6, toon-trif-8, toon-y-rabbit, toon-db-45536531, toon-db-7293697, toon-db-72921536",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "and additional Normal Summon it in 5.",
+        "presentation": {
+          "play": "and additional Normal Summon it in 5.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n31"
+      },
+      {
+        "id": "n32",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Perfect Toon World from spell to grave.",
+        "presentation": {
+          "play": "Presentation: move Perfect Toon World from spell to grave.",
+          "piece": 2,
+          "to": "grave",
+          "side": 0,
+          "slot": 2,
+          "position": 1,
+          "code": 7293697,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n33",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Perfect Toon World to spell.",
+        "presentation": {
+          "play": "Presentation: move Perfect Toon World from deck to spell.",
+          "piece": 5,
+          "to": "spell",
+          "side": 0,
+          "slot": 5,
+          "position": 1,
+          "code": 7293697,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n34",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Animimicat to hand.",
+        "presentation": {
+          "play": "Presentation: move Animimicat from deck to hand.",
+          "piece": 6,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 72921536,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n35",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Animimicat to monster.",
+        "presentation": {
+          "play": "Presentation: move Animimicat from hand to monster.",
+          "piece": 6,
+          "to": "monster",
+          "side": 0,
+          "slot": 4,
+          "position": 1,
+          "code": 72921536,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n36",
+        "actor": "player",
+        "action": "other",
+        "note": "Cat Tributes Rabbit by effect and Special Summons Rabbit #2 from Deck",
+        "presentation": {
+          "play": "Cat Tributes Rabbit by effect and Special Summons Rabbit #2 from Deck into 4. There is no fourth search. Keep both monsters rather than link away every Toon. Sources: toon-trif-6, toon-trif-8, toon-y-rabbit, toon-db-72921536, toon-db-45536531, toon-db-7293697",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "into 4. There is no fourth search. Keep both monsters rather than link",
+        "presentation": {
+          "play": "into 4. There is no fourth search. Keep both monsters rather than link",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n37"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "away every Toon.",
+        "presentation": {
+          "play": "away every Toon.",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n38"
+      },
+      {
+        "id": "n39",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Funny Dark Rabbit to grave.",
+        "presentation": {
+          "play": "Presentation: move Funny Dark Rabbit from monster to grave.",
+          "piece": 1,
+          "to": "grave",
+          "side": 0,
+          "slot": 3,
+          "position": 1,
+          "code": 45536531,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n40",
+        "actor": "player",
+        "action": "other",
+        "note": "Move Funny Dark Rabbit to monster.",
+        "presentation": {
+          "play": "Presentation: move Funny Dark Rabbit from deck to monster.",
+          "piece": 7,
+          "to": "monster",
+          "side": 0,
+          "slot": 3,
+          "position": 1,
+          "code": 45536531,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n41",
+        "actor": "player",
+        "action": "other",
+        "note": "Outcome: Scan can declare again next turn. Hold Cat for their Main",
+        "presentation": {
+          "play": "Outcome: Scan can declare again next turn. Hold Cat for their Main Phase. No Terror or Box from this budget. Follow-up: With no spare World in Deck, use the surviving Field\u2019s next search for Box if still available. Locks: ",
+          "turn": 1,
+          "annotation": true
+        }
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "Phase. No Terror or Box from this budget. Follow-up: With no spare",
+        "presentation": {
+          "play": "Phase. No Terror or Box from this budget. Follow-up: With no spare",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n42"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "World in Deck, use the surviving Field\u2019s next search for Box if still",
+        "presentation": {
+          "play": "World in Deck, use the surviving Field\u2019s next search for Box if still",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n43"
+      },
+      {
+        "actor": "player",
+        "action": "other",
+        "note": "available. Locks:",
+        "presentation": {
+          "play": "available. Locks:",
+          "turn": 1,
+          "annotation": true
+        },
+        "id": "n44"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "source": "n0",
+        "target": "n1",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e1",
+        "source": "n1",
+        "target": "n2",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "n2",
+        "target": "n3",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e3",
+        "source": "n3",
+        "target": "n4",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e4",
+        "source": "n4",
+        "target": "n5",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e5",
+        "source": "n5",
+        "target": "n6",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e6",
+        "source": "n6",
+        "target": "n7",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e7",
+        "source": "n7",
+        "target": "n8",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e8",
+        "source": "n8",
+        "target": "n9",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e9",
+        "source": "n9",
+        "target": "n10",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e10",
+        "source": "n10",
+        "target": "n11",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e11",
+        "source": "n11",
+        "target": "n12",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e12",
+        "source": "n12",
+        "target": "n13",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e13",
+        "source": "n13",
+        "target": "n14",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e14",
+        "source": "n14",
+        "target": "n15",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e15",
+        "source": "n15",
+        "target": "n16",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e16",
+        "source": "n16",
+        "target": "n17",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e17",
+        "source": "n17",
+        "target": "n18",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e18",
+        "source": "n18",
+        "target": "n19",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e19",
+        "source": "n19",
+        "target": "n20",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e20",
+        "source": "n20",
+        "target": "n21",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e21",
+        "source": "n21",
+        "target": "n22",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e22",
+        "source": "n22",
+        "target": "n23",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e23",
+        "source": "n23",
+        "target": "n24",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e24",
+        "source": "n24",
+        "target": "n25",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e25",
+        "source": "n25",
+        "target": "n26",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e26",
+        "source": "n26",
+        "target": "n27",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e27",
+        "source": "n27",
+        "target": "n28",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e28",
+        "source": "n28",
+        "target": "n29",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e29",
+        "source": "n29",
+        "target": "n30",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e30",
+        "source": "n30",
+        "target": "n31",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e31",
+        "source": "n31",
+        "target": "n32",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e32",
+        "source": "n32",
+        "target": "n33",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e33",
+        "source": "n33",
+        "target": "n34",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e34",
+        "source": "n34",
+        "target": "n35",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e35",
+        "source": "n35",
+        "target": "n36",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e36",
+        "source": "n36",
+        "target": "n37",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e37",
+        "source": "n37",
+        "target": "n38",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e38",
+        "source": "n38",
+        "target": "n39",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e39",
+        "source": "n39",
+        "target": "n40",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e40",
+        "source": "n40",
+        "target": "n41",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e41",
+        "source": "n41",
+        "target": "n42",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e42",
+        "source": "n42",
+        "target": "n43",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e43",
+        "source": "n43",
+        "target": "n44",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "line",
+        "name": "Guided line",
+        "root": "n0",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "n0",
+        "variant": "line"
+      }
+    ],
+    "goals": []
+  }
+}

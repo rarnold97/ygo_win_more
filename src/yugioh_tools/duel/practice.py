@@ -20,6 +20,7 @@ from typing import Literal, Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from yugioh_tools.duel.guided import inventory, replay_player
 from yugioh_tools.lessons import CardCopy, LessonDocument, Seat, Setup, Slug, parse_lesson
 
 
@@ -36,6 +37,7 @@ class LaunchRequest(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
     lessonId: Slug
     revision: int = Field(ge=1)
+    sha256: str | None = Field(default=None, pattern=r'^[0-9a-f]{64}$')
 
 
 class CardCheckRequest(BaseModel):
@@ -254,10 +256,13 @@ class Practice:
             ready: bool = evidence_valid and assets_available
             gap: str = next((node.unresolved for node in document.graph.nodes if node.unresolved), f'No native validation for {document.title}; setup and outcomes require review.')
             reason: str = 'Native launch available.' if ready else 'Set YGOTOOLS_MDPRO3_ROOT to a compatible lesson-runtime-v2 package with MDPro3.app, Data/script.zip, Data/locales/en-US/cards.cdb and required Art.' if evidence_valid else gap if not verified else f'Validation failed for variant {failed_variant}.' if failed_variant else 'Validation evidence is missing or does not match this lesson and its variants.'
-            rows.append({'id': document.id, 'title': document.title, 'revision': document.revision, 'objective': document.objective, 'provenance': document.provenance, 'ready': ready, 'reason': reason, 'steps': [node.note or node.unresolved or node.action for node in document.graph.nodes]})
+            rows.append({'kind': 'practice' if verified else 'study', 'id': document.id, 'title': document.title, 'revision': document.revision, 'objective': document.objective, 'provenance': document.provenance, 'ready': ready, 'reason': reason, 'steps': [node.note or node.unresolved or node.action for node in document.graph.nodes]})
+            if verified and entry is not None:
+                rows[-1]['sha256'] = entry.sha256
+        rows.extend(row for row, _, _ in inventory(self.root))
         return {'lessons': rows}
 
-    def launch(self, lesson_id: str, revision: int) -> None:
+    def launch(self, lesson_id: str, revision: int, sha256: str | None = None) -> None:
         with self.lock:
             rows: object = self.catalog()['lessons']
             assert isinstance(rows, list)
@@ -266,11 +271,50 @@ class Practice:
                 raise PracticeError(404, 'Lesson not found.')
             if not matches or matches[0]['revision'] != revision:
                 matching: list[dict[str, object]] = [row for row in rows if row['id'] == lesson_id and row['revision'] == revision]
+                if any(row.get('kind') in ('guided', 'replay') for row in matching):
+                    raise PracticeError(503, str(matching[0]['reason']))
                 if any(str(row['reason']).startswith('Set YGOTOOLS') for row in matching):
                     raise PracticeError(503, 'Set YGOTOOLS_MDPRO3_ROOT to a compatible lesson-runtime-v2 package with MDPro3.app, Data/script.zip, Data/locales/en-US/cards.cdb and Art.')
                 raise PracticeError(409, 'Lesson is stale or unavailable; refresh the catalog.')
+            if matches[0].get('kind') in ('guided', 'replay') and sha256 != matches[0].get('sha256'):
+                raise PracticeError(409, 'Lesson changed; refresh the catalog.')
             if self.process is not None and self.process.poll() is None:
                 raise PracticeError(409, 'A launched lesson is already running.')
+            selected: tuple[dict[str, object], Path, Path] | None = next((item for item in inventory(self.root) if item[0]['id'] == lesson_id and item[0]['revision'] == revision and item[0]['ready']), None)
+            if selected is not None:
+                if selected[0]['sha256'] != matches[0].get('sha256'):
+                    raise PracticeError(409, 'Lesson changed; refresh the catalog.')
+                try:
+                    cache: Path = Path(os.environ.get('LESSON_REPLAY_CACHE', str(self.root / 'data/cache/duelingbook'))).resolve()
+                    data: bytes = read_local_record(selected[1])
+                    if hashlib.sha256(data).hexdigest() != sha256:
+                        raise PracticeError(409, 'Lesson changed; refresh the catalog.')
+                    try:
+                        with sqlite3.connect(cache / 'index.sqlite3') as db:
+                            cached: tuple[bytes, str] | None = db.execute('SELECT data, sha256 FROM guided_lessons WHERE id=? AND revision=?', (lesson_id, revision)).fetchone()
+                        if cached is not None and cached[1] == sha256 and hashlib.sha256(cached[0]).hexdigest() == sha256:
+                            data = cached[0]
+                    except sqlite3.Error:
+                        pass
+                    destination: Path = self.root / '.cache/native-lessons/playback'
+                    destination.mkdir(parents=True, exist_ok=True)
+                    with tempfile.NamedTemporaryFile(dir=destination, prefix='staging-', delete=False) as staged:
+                        staged.write(data)
+                        staged_path: Path = Path(staged.name)
+                    source: Path = destination / (lesson_id + '-' + sha256 + '.ygolesson')
+                    os.replace(staged_path, source)
+                except (OSError, ValueError) as error:
+                    raise PracticeError(503, 'Could not stage the lesson.') from error
+                player: Path = replay_player()
+                executable: Path = player / 'MDPro3.app/Contents/MacOS/MDPro3'
+                try:
+                    (self.root / '.cache/native-lessons').mkdir(parents=True, exist_ok=True)
+                    self.process = subprocess.Popen([str(executable), '--lesson', str(source), '--lesson-data', str(selected[2]), '-screen-fullscreen', '0', '-screen-width', '1280', '-screen-height', '800', '-logFile', str(self.root / '.cache/native-lessons/player.log')], shell=False)
+                    return
+                except OSError as error:
+                    raise PracticeError(503, 'Could not start MDPro3; check the local installation.') from error
+            if matches[0].get('kind') in ('guided', 'replay'):
+                raise PracticeError(409, 'Lesson changed; refresh the catalog.')
             package: Path | None = self.package
             if package is None:
                 raise PracticeError(503, 'Set YGOTOOLS_MDPRO3_ROOT to the MDPro3 package folder.')

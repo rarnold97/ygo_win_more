@@ -181,7 +181,7 @@ For browser tests, install Chromium with `PLAYWRIGHT_BROWSERS_PATH=../.cache/pla
 
 ## MDPro3 lessons
 
-The `#lesson-designer` exports drafts. The public `#lesson-library` starts empty; the local site lists native practice lessons and drafts. The included Herald/Nibiru example runs separately in the native MDPro3 preview, as documented in the engine guide. Production playable publication awaits desktop validation. No `ygolesson` URL handler is shipped.
+The `#lesson-designer` exports drafts. The **Replays and lessons** home tile opens a searchable catalogue across guides on the local site; the catalogue also separates study-only drafts. The included Herald/Nibiru example runs separately in the native MDPro3 preview, as documented in the engine guide. Production playable publication awaits desktop validation. No `ygolesson` URL handler is shipped.
 
 See the [interruption lesson guide](docs/interruption-lessons.md) and [MDPro3 engine guide](engine/mdpro3/README.md) for lesson setup. The optional asset bundles are pinned at `extern/mdpro3-assetbundles` and occupy approximately 29 GB in the existing checkout. Recursive submodule updates skip them by default. To opt in, run:
 
@@ -199,6 +199,10 @@ Build the local site as described above, then run `uv run python -m yugioh_tools
 and open `http://127.0.0.1:8765/#lesson-library`. Native lessons are launched
 only when selected explicitly; draft lessons are available for review without
 being treated as verified native exercises.
+
+For guided routes and prepared replays, the local site prefers a compatible `/Volumes/OSCOO-MD200/Applications/MDPro3 Full Deck Studio` installation and falls back to `MDPro3 DuelingBook 3D`; set `MDPRO3_REPLAY_PLAYER` to select a compatible package explicitly. The CLI replay launcher has its own default.
+
+Guided Medius routes and prepared DuelingBook games open in a standalone MDPro3 window when you select **Open in MDPro3**. Start the local site with `./winmore_cli site`; a static deployment cannot launch local files. The server resolves the selected lesson and revision locally, and never starts playback on page load. Guided lines are authored presentations, not engine-certified rulings. For an unprepared replay, use the conversion command shown on the page with the saved response JSON and `--art`, then refresh the catalogue. Playback needs the compatible replay player and prepared artwork; see the [CLI manual](docs/cli-user-manual.md) for setup and conversion.
 
 To edit a lesson locally, open `http://127.0.0.1:8765/#lesson-designer` and use **Open lesson** to load a `.ygolesson`, including the examples in `engine/mdpro3/examples/designer/`. **Check & export** checks a completed lesson before export; saving a partial draft leaves it unverified for review. New exports are checked against the repository's October 2026 TCG restrictions. The included Herald historical example contains a forbidden card under those restrictions. Validation covers mapped effects and summon prompts; it does not certify every effect or replace official rulings. In the Ash example, press **V** to switch variants.
 

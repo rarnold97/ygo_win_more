@@ -47,3 +47,24 @@ if (existsSync(contentPath)) {
   renameSync(staged, `${directory}/index.json`);
   console.log(`Prepared local artwork for ${Object.keys(index).length} of ${cards.size} site cards.`);
 }
+
+// Native lessons use the same offline artwork exporter as replay conversion.
+const guidedIndex = resolve('../data/guided/index.json');
+if (existsSync(guidedIndex)) {
+  const cache = process.env.LESSON_REPLAY_CACHE
+    ? resolve(process.env.LESSON_REPLAY_CACHE)
+    : resolve('../data/cache/duelingbook');
+  const art = resolve(cache, 'lessons/Art');
+  const ids = new Set();
+  for (const { lessonId } of JSON.parse(readFileSync(guidedIndex, 'utf8'))) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(lessonId)) continue;
+    const path = resolve('../data/guided', `${lessonId}.ygolesson`);
+    if (!existsSync(path)) continue;
+    const lesson = JSON.parse(readFileSync(path, 'utf8'));
+    for (const seat of [lesson.setup.player, lesson.setup.opponent])
+      for (const card of [...seat.main, ...seat.extra]) ids.add(card.passcode);
+  }
+  const missing = [...ids].filter((id) => !existsSync(resolve(art, `${id}.jpg`)));
+  if (missing.length && existsSync(resolve('..', bundles)) && !exportArtwork(missing, art))
+    console.warn('Could not prepare native lesson artwork.');
+}

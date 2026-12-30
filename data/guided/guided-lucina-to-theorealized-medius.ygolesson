@@ -1,0 +1,492 @@
+{
+  "format": "ygolesson",
+  "version": 1,
+  "id": "guided-lucina-to-theorealized-medius",
+  "revision": 1,
+  "title": "Lucina alone \u2192 Theorealized Medius",
+  "objective": "Follow the guided presentation; notes describe the line.",
+  "provenance": "data/guides/trif-medius.json; post-october-lesson-54, replay-text-check; reconstructed presentation, not engine certified.",
+  "status": "draft",
+  "recording": null,
+  "setup": {
+    "player": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "pc0",
+          "passcode": 13597785
+        },
+        {
+          "id": "pc1",
+          "passcode": 12375297
+        },
+        {
+          "id": "pc2",
+          "passcode": 85976588
+        },
+        {
+          "id": "pc3",
+          "passcode": 24092792
+        },
+        {
+          "id": "pc4",
+          "passcode": 90875418
+        },
+        {
+          "id": "pc5",
+          "passcode": 36709484
+        },
+        {
+          "id": "pc6",
+          "passcode": 97556336
+        },
+        {
+          "id": "pc7",
+          "passcode": 70488851
+        },
+        {
+          "id": "pc8",
+          "passcode": 36270527
+        },
+        {
+          "id": "pc9",
+          "passcode": 62368221
+        },
+        {
+          "id": "pc10",
+          "passcode": 37279096
+        },
+        {
+          "id": "pc11",
+          "passcode": 99753860
+        }
+      ],
+      "extra": [
+        {
+          "id": "px0",
+          "passcode": 42302563
+        },
+        {
+          "id": "px1",
+          "passcode": 31822037
+        },
+        {
+          "id": "px2",
+          "passcode": 29301450
+        },
+        {
+          "id": "px3",
+          "passcode": 4063756
+        },
+        {
+          "id": "px4",
+          "passcode": 8165596
+        }
+      ],
+      "opening": [
+        "pc0"
+      ]
+    },
+    "opponent": {
+      "lp": 8000,
+      "main": [
+        {
+          "id": "oc0",
+          "passcode": 94145021
+        },
+        {
+          "id": "oc1",
+          "passcode": 97268402
+        }
+      ],
+      "extra": [],
+      "opening": [
+        "oc0"
+      ]
+    },
+    "first": "player",
+    "seed": 1,
+    "seed_convention": "ocgcore-u32-v1",
+    "draw_direction": "first",
+    "draw_count": 1,
+    "rules": "duelingbook-replay-v1"
+  },
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "n0",
+        "actor": "player",
+        "action": "other",
+        "note": "Start: Lucina in hand. Presentation only; not engine validated.",
+        "presentation": {
+          "play": "Start: Lucina in hand. Presentation only; not engine validated.",
+          "hand": 1,
+          "deck0": 11,
+          "deck1": 1,
+          "extra0": 5,
+          "extra1": 0,
+          "card0": 13597785,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n1",
+        "actor": "player",
+        "action": "other",
+        "note": "Special Summon Lucina to center.",
+        "presentation": {
+          "play": "Special Summon Lucina to center.",
+          "piece": 0,
+          "to": "monster",
+          "side": 0,
+          "slot": 2,
+          "position": 1,
+          "code": 13597785,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n2",
+        "actor": "player",
+        "action": "other",
+        "note": "Lucina searches Peacock.",
+        "presentation": {
+          "play": "Lucina searches Peacock.",
+          "piece": 1,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 12375297,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n3",
+        "actor": "player",
+        "action": "other",
+        "note": "Normal Summon Peacock; do not change Levels.",
+        "presentation": {
+          "play": "Normal Summon Peacock; do not change Levels.",
+          "piece": 1,
+          "to": "monster",
+          "side": 0,
+          "slot": 1,
+          "position": 1,
+          "code": 12375297,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n4",
+        "actor": "player",
+        "action": "other",
+        "note": "Use Lucina as Synchro material.",
+        "presentation": {
+          "play": "Use Lucina as Synchro material.",
+          "piece": 0,
+          "to": "grave",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 13597785,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n5",
+        "actor": "player",
+        "action": "other",
+        "note": "Use Peacock as Synchro material.",
+        "presentation": {
+          "play": "Use Peacock as Synchro material.",
+          "piece": 1,
+          "to": "grave",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 12375297,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n6",
+        "actor": "player",
+        "action": "other",
+        "note": "Synchro Summon Strelitzia.",
+        "presentation": {
+          "play": "Synchro Summon Strelitzia.",
+          "piece": 60,
+          "to": "monster",
+          "side": 0,
+          "slot": 1,
+          "position": 1,
+          "code": 42302563,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n7",
+        "actor": "player",
+        "action": "other",
+        "note": "Peacock searches Fortuna.",
+        "presentation": {
+          "play": "Peacock searches Fortuna.",
+          "piece": 2,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 85976588,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n8",
+        "actor": "player",
+        "action": "other",
+        "note": "Special Summon Fortuna to center.",
+        "presentation": {
+          "play": "Special Summon Fortuna to center.",
+          "piece": 2,
+          "to": "monster",
+          "side": 0,
+          "slot": 2,
+          "position": 1,
+          "code": 85976588,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n9",
+        "actor": "player",
+        "action": "other",
+        "note": "Fortuna places Rhapsodia face-up.",
+        "presentation": {
+          "play": "Fortuna places Rhapsodia face-up.",
+          "piece": 3,
+          "to": "spell",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 24092792,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n10",
+        "actor": "player",
+        "action": "other",
+        "note": "Use Strelitzia as Link material; do not revive it.",
+        "presentation": {
+          "play": "Use Strelitzia as Link material; do not revive it.",
+          "piece": 60,
+          "to": "grave",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 42302563,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n11",
+        "actor": "player",
+        "action": "other",
+        "note": "Use Fortuna as Link material.",
+        "presentation": {
+          "play": "Use Fortuna as Link material.",
+          "piece": 2,
+          "to": "grave",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 85976588,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n12",
+        "actor": "player",
+        "action": "other",
+        "note": "Link Summon Purification.",
+        "presentation": {
+          "play": "Link Summon Purification.",
+          "piece": 61,
+          "to": "monster",
+          "side": 0,
+          "slot": 5,
+          "position": 1,
+          "code": 31822037,
+          "turn": 1
+        }
+      },
+      {
+        "id": "n13",
+        "actor": "player",
+        "action": "other",
+        "note": "Purification searches Theorealized Medius.",
+        "presentation": {
+          "play": "Purification searches Theorealized Medius.",
+          "piece": 4,
+          "to": "hand",
+          "side": 0,
+          "slot": 0,
+          "position": 1,
+          "code": 90875418,
+          "turn": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "source": "n0",
+        "target": "n1",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e1",
+        "source": "n1",
+        "target": "n2",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e2",
+        "source": "n2",
+        "target": "n3",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e3",
+        "source": "n3",
+        "target": "n4",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e4",
+        "source": "n4",
+        "target": "n5",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e5",
+        "source": "n5",
+        "target": "n6",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e6",
+        "source": "n6",
+        "target": "n7",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e7",
+        "source": "n7",
+        "target": "n8",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e8",
+        "source": "n8",
+        "target": "n9",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e9",
+        "source": "n9",
+        "target": "n10",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e10",
+        "source": "n10",
+        "target": "n11",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e11",
+        "source": "n11",
+        "target": "n12",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      },
+      {
+        "id": "e12",
+        "source": "n12",
+        "target": "n13",
+        "variants": [
+          "line"
+        ],
+        "kind": "continuation",
+        "order": 0
+      }
+    ],
+    "variants": [
+      {
+        "id": "line",
+        "name": "Guided line",
+        "root": "n0",
+        "watch_default": true
+      }
+    ],
+    "starts": [
+      {
+        "id": "start",
+        "name": "Start",
+        "node": "n0",
+        "variant": "line"
+      }
+    ],
+    "goals": []
+  }
+}
