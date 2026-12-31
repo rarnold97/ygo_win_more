@@ -2,6 +2,30 @@
 
 A local, source-linked **TCG Advanced-only** study site and reusable guide generator. Search the library for Toon or Medius / Power Patron, or open the standalone Meta Counter Guide without selecting a deck.
 
+## MDPro3 users must bring their own assets
+
+For MDPro3 builds that use the Unity asset bundles, download your own copy from MoeNext GitLab. This project records the upstream revision as a Git submodule at `extern/mdpro3-assetbundles`. A normal clone skips the download. Allow approximately 29 GB for the existing checkout. The web guide can run without it. [Upstream asset bundles](https://code.moenext.com/sherry_chaos/mdpro3-assetbundles)
+
+**Download over HTTPS.** The upstream project is public. From the Win More repository root, run the following commands. The explicit `--checkout` overrides the submodule’s `update = none` setting and fetches the revision pinned by your checkout.
+
+```sh
+git submodule update --init --checkout -- extern/mdpro3-assetbundles
+git submodule status -- extern/mdpro3-assetbundles
+```
+
+A space before the commit hash means the checkout matches the pin. A leading `-` means initialization is pending. A leading `+` means the checked-out revision differs. Save any local asset changes before updating. Run the same update command after pulling a Win More revision that changes the pin.
+
+**Use a MoeNext account for SSH.** Register on the MoeNext GitLab instance with a username, email and password, complete the verification requested by the site, and sign in. Add your **public** SSH key to your profile. [Create a MoeNext account](https://code.moenext.com/users/sign_up) · [Manage SSH keys](https://code.moenext.com/-/user_settings/ssh_keys)
+
+For a fresh asset checkout over SSH, run the commands below from the Win More root. MoeNext uses `code.moenext.com` for its web interface and `git.moenext.com` for SSH. The URL override applies only to your local checkout.
+
+```sh
+git submodule init -- extern/mdpro3-assetbundles
+git config --local submodule.extern/mdpro3-assetbundles.url git@git.moenext.com:sherry_chaos/mdpro3-assetbundles.git
+git submodule update --checkout -- extern/mdpro3-assetbundles
+git submodule status -- extern/mdpro3-assetbundles
+```
+
 ## Start here
 
 **[CLI user manual](docs/cli-user-manual.md)** · [First run](docs/cli-user-manual.md#first-run) · [Command reference](docs/cli-user-manual.md#command-reference) · [Troubleshooting](docs/cli-user-manual.md#troubleshooting)
@@ -183,13 +207,7 @@ For browser tests, install Chromium with `PLAYWRIGHT_BROWSERS_PATH=../.cache/pla
 
 The `#lesson-designer` exports drafts. The **Replays and lessons** home tile opens a searchable catalogue across guides on the local site; the catalogue also separates study-only drafts. The included Herald/Nibiru example runs separately in the native MDPro3 preview, as documented in the engine guide. Production playable publication awaits desktop validation. No `ygolesson` URL handler is shipped.
 
-See the [interruption lesson guide](docs/interruption-lessons.md) and [MDPro3 engine guide](engine/mdpro3/README.md) for lesson setup. The optional asset bundles are pinned at `extern/mdpro3-assetbundles` and occupy approximately 29 GB in the existing checkout. Recursive submodule updates skip them by default. To opt in, run:
-
-```sh
-git submodule update --init --checkout extern/mdpro3-assetbundles
-```
-
-If you already have a clone at that path at the pinned commit, you can use it without moving it or downloading it again. If it is at another commit or contains changes you want to preserve, back it up or move it elsewhere before initializing the submodule; Git may refuse to clone into an existing directory. The probability calculator reference is also skipped by default and can be initialized explicitly with `git submodule update --init --checkout extern/ygo-advanced-probability-calculator-web`.
+See the [interruption lesson guide](docs/interruption-lessons.md) and [MDPro3 engine guide](engine/mdpro3/README.md) for lesson setup. For the asset download and verification commands, see [MDPro3 users must bring their own assets](#mdpro3-users-must-bring-their-own-assets). The probability calculator reference is also skipped by default and can be initialized explicitly with `git submodule update --init --checkout extern/ygo-advanced-probability-calculator-web`.
 
 For local native practice, set `YGOTOOLS_MDPRO3_ROOT` to the folder containing
 `MDPro3.app`, `Data/script.zip`, `Data/locales/en-US/cards.cdb`, and `Art`.
