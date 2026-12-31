@@ -11,8 +11,9 @@ test("the library is lazy and all 13 lists open with ordered full faces", async 
       downloads.push(request.url());
   });
   await page.goto("/");
-  const link = page.getByRole("link", { name: "Hypergeometric Calculator" });
+  const link = page.getByRole("link", { name: "Hypergeometric Calculator App", exact: true });
   await expect(link).toBeVisible();
+  await expect(link.locator('svg[data-icon="calculator"]')).toBeVisible();
   expect(downloads).toEqual([]);
   await link.click();
   await expect(page.locator("[data-deck-id]")).toHaveCount(13);
@@ -58,6 +59,7 @@ test("the library is lazy and all 13 lists open with ordered full faces", async 
   ).toBeVisible({ timeout: 20000 });
   await page.getByRole("link", { name: "Back to library" }).click();
   await expect(link).toBeVisible();
+  await expect(link.locator('svg[data-icon="calculator"]')).toBeVisible();
 });
 
 test("paste non-guide cards, inspect odds, edit by keyboard, and keep unknown tiles", async ({
@@ -348,6 +350,15 @@ test("Modify labels applies overlapping roles, preserves deck counts and ends on
     page.locator(".tagrow button").filter({ hasText: name });
   await expect(button("Modify labels")).toBeVisible({ timeout: 3000 });
   await button("Modify labels").click();
+  await expect(label("Bricks").locator("i")).toHaveCSS(
+    "background-color",
+    "rgb(255, 78, 32)",
+  );
+  await label("Bricks").click();
+  await card.click();
+  await expect(
+    page.locator(".tagstats details").filter({ hasText: "Bricks" }),
+  ).toContainText("31.642%");
   await label("Hand-Traps").click();
   await card.click();
   await card.click();
@@ -375,6 +386,7 @@ test("Modify labels applies overlapping roles, preserves deck counts and ends on
     43,
   );
   await page.reload();
+  await expect(label("Bricks")).toContainText("3");
   await expect(label("Hand-Traps")).toContainText("3");
   await card.click();
   await expect(page.getByRole("dialog")).toBeVisible();

@@ -937,6 +937,7 @@ export const defaultLabels = [
   "Hand-Traps",
   "Tech",
   "Other",
+  "Bricks",
 ];
 const labelColors = [
   "#5de29b",
@@ -944,6 +945,7 @@ const labelColors = [
   "#ff737b",
   "#bf94ff",
   "#ffcb54",
+  "#ff4e20",
   "#50e6ec",
   "#ff9c60",
   "#f48ec9",
