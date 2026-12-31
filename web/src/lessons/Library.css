@@ -60,17 +60,22 @@
 
 .catalogue-tile {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: auto 1fr;
+  align-items: center;
   max-width: 42rem;
   text-decoration: none;
   border: 1px solid var(--line);
   border-radius: 5px;
   background: var(--panel);
 }
-.catalogue-tile .tile-copy { grid-template-rows: auto auto 1fr auto; }
-.catalogue-tile strong { text-wrap: balance; }
-.catalogue-tile .section-kicker { display: flex; align-items: center; gap: .65rem; }
-.catalogue-tile .section-kicker svg { font-size: 1.75rem; }
+.catalogue-tile .tile-copy { align-self: stretch; grid-template-rows: auto auto 1fr auto; }
+.catalogue-tile strong { text-wrap: balance; font-size: clamp(1.35rem, 2.5vw, 2rem); }
+.catalogue-icon {
+  width: 3rem;
+  height: 3.5rem;
+  margin-left: 1.5rem;
+  color: var(--accent);
+}
 .catalogue-tile:hover {
   border-color: var(--accent);
 }
